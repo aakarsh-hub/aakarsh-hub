@@ -1,0 +1,766 @@
+"""Never Noticed — batch 2 engine.
+Photo-real close-up opening, question spoken in the first second, no dead air,
+answer by ~6 s, bonus fact, either/or question, follow prompt, seamless loop."""
+import math, os, subprocess, hashlib, wave
+import numpy as np
+import skia
+import soundfile as sf
+
+W, H, FPS = 1080, 1920, 30
+IW, IH = 1152, 2048
+BASE = W / IW            # 0.9375, image fills the frame exactly at zoom 1
+SR = 48000
+ROOT = os.path.dirname(os.path.abspath(__file__))
+YEL, RED, GRN, BLU, WHT = "#FFD400", "#FF3B30", "#34C759", "#4FC3FF", "#FFFFFF"
+
+
+def C(hexs, a=1.0):
+    h = hexs.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return skia.Color(r, g, b, int(max(0, min(1, a)) * 255))
+
+
+def P(col, a=1.0, **kw):
+    return skia.Paint(AntiAlias=True, Color=C(col, a), **kw)
+
+
+_FONTS = {}
+
+
+def font(weight, size):
+    key = (weight, round(size, 1))
+    if key not in _FONTS:
+        w = {"black": skia.FontStyle.kBlack_Weight, "xbold": skia.FontStyle.kExtraBold_Weight,
+             "bold": skia.FontStyle.kBold_Weight, "semi": skia.FontStyle.kSemiBold_Weight}[weight]
+        tf = skia.Typeface.MakeFromName("Inter", skia.FontStyle(w, skia.FontStyle.kNormal_Width, skia.FontStyle.kUpright_Slant))
+        _FONTS[key] = skia.Font(tf, size)
+    return _FONTS[key]
+
+
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def prog(t, a, b):
+    return clamp((t - a) / max(1e-6, b - a))
+
+
+def ease(k):
+    return k * k * (3 - 2 * k)
+
+
+def e_out(k):
+    return 1 - (1 - k) ** 3
+
+
+def e_back(k):
+    c = 1.70158
+    return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2
+
+
+def lerp(a, b, k):
+    return a + (b - a) * k
+
+
+def text_c(c, s, x, y, size, col="#FFFFFF", weight="black", a=1.0, stroke=0, track=0):
+    f = font(weight, size)
+    w = f.measureText(s) + track * max(0, len(s) - 1)
+    x0 = x - w / 2
+    if track:
+        for ch in s:
+            if stroke:
+                c.drawString(ch, x0, y, f, skia.Paint(AntiAlias=True, Color=C("#000000", a), Style=skia.Paint.kStroke_Style, StrokeWidth=stroke, StrokeJoin=skia.Paint.kRound_Join))
+            c.drawString(ch, x0, y, f, P(col, a))
+            x0 += f.measureText(ch) + track
+        return w
+    if stroke:
+        c.drawString(s, x0, y, f, skia.Paint(AntiAlias=True, Color=C("#000000", a), Style=skia.Paint.kStroke_Style, StrokeWidth=stroke, StrokeJoin=skia.Paint.kRound_Join))
+    c.drawString(s, x0, y, f, P(col, a))
+    return w
+
+
+# --------------------------------------------------------------------------------------------- voice
+_K = None
+
+
+def kokoro():
+    global _K
+    if _K is None:
+        from kokoro_onnx import Kokoro
+        _K = Kokoro(os.environ.get("KOKORO_ONNX", "/home/claude/tts/kokoro-v1.0.onnx"), os.environ.get("KOKORO_VOICES", "/home/claude/tts/voices-v1.0.bin"))
+    return _K
+
+
+def tts(s, speed, voice="af_heart"):
+    d = os.path.join(ROOT, "voice")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, hashlib.md5(f"{voice}|{speed}|{s}".encode()).hexdigest()[:12] + ".wav")
+    if os.path.exists(p):
+        return sf.read(p, dtype="float32")
+    sig, sr = kokoro().create(s, voice=voice, speed=speed, lang="en-us")
+    sig = np.asarray(sig, dtype=np.float32)
+    env = np.convolve(np.abs(sig), np.ones(240) / 240, mode="same")
+    idx = np.where(env > 0.012)[0]
+    if len(idx):
+        sig = sig[max(0, idx[0] - int(0.015 * sr)): idx[-1] + int(0.04 * sr)]
+    sf.write(p, sig, sr)
+    return sig, sr
+
+
+def vo_line(d, i, whisper=False, sr=24000):
+    """Load a pre-made voiceover line (l{i}.mp3), trim silence, level it."""
+    p = os.path.join(d, f"l{i}.mp3")
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    sig = np.frombuffer(raw, np.float32).copy()
+    env = np.convolve(np.abs(sig), np.ones(240) / 240, mode="same")
+    idx = np.where(env > 0.008)[0]
+    if len(idx):
+        sig = sig[max(0, idx[0] - int(0.02 * sr)): idx[-1] + int(0.06 * sr)]
+    act = sig[np.abs(sig) > 0.01]
+    rms = np.sqrt((act ** 2).mean()) if len(act) else 0.1
+    sig *= (0.14 * (0.8 if whisper else 1.0)) / max(rms, 1e-4)
+    pk = np.abs(sig).max()
+    if pk > 0.97:
+        sig *= 0.97 / pk
+    return sig.astype(np.float32), sr
+
+
+# --------------------------------------------------------------------------------------------- grade
+_GRADE = None
+
+
+def grade_layer():
+    """vignette + darker top/bottom so text always reads, plus light film grain"""
+    global _GRADE
+    if _GRADE is None:
+        s = skia.Surface(W, H)
+        c = s.getCanvas()
+        c.clear(C("#000000", 0))
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial(
+            (W / 2, H * 0.5), 1150, [C("#000000", 0), C("#000000", 0), C("#000000", 0.55)], [0, 0.55, 1])))
+        c.drawRect(skia.Rect(0, 0, W, 640), skia.Paint(Shader=skia.GradientShader.MakeLinear(
+            [(0, 0), (0, 640)], [C("#000000", 0.55), C("#000000", 0)])))
+        c.drawRect(skia.Rect(0, 1220, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear(
+            [(0, 1220), (0, H)], [C("#000000", 0), C("#000000", 0.7)])))
+        rng = np.random.default_rng(3)
+        g = skia.Paint()
+        for _ in range(7000):
+            x, y = rng.uniform(0, W), rng.uniform(0, H)
+            g.setColor(C("#FFFFFF" if rng.random() > 0.5 else "#000000", 0.04))
+            c.drawRect(skia.Rect(x, y, x + 2, y + 2), g)
+        _GRADE = s.makeImageSnapshot()
+    return _GRADE
+
+
+_IMGS = {}
+
+
+def load_img(name):
+    if name not in _IMGS:
+        _IMGS[name] = skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(os.path.join(ROOT, "img", name + ".jpg")))
+    return _IMGS[name]
+
+
+# --------------------------------------------------------------------------------------------- video
+class Video:
+    LOOP = 0.3
+
+    def __init__(self, spec):
+        self.sp = spec
+        self.name = spec["name"]
+        self.narrate()
+        self.groups = self.caption_groups()
+
+    # narration: one clip per line, tight gaps, no dead air
+    def narrate(self):
+        self.L, self.words, parts = [], [], []
+        t, sr = 0.0, 24000
+        for i, ln in enumerate(self.sp["lines"]):
+            fl = ln.get("fl", "")
+            pc = self.sp.get("pace", {})
+            if i:
+                t += pc.get("gapN", 0.16) if "N" in fl else pc.get("gap", 0.07)
+                if "P" in fl:
+                    t += pc.get("preP", 0.0)
+            sp = pc.get("hook", 1.16) if "H" in fl else (pc.get("payoff", 1.04) if "P" in fl else pc.get("speed", 1.1))
+            if self.sp.get("vo"):
+                sig, sr = vo_line(self.sp["vo"], i, i in self.sp.get("vo_whisper", ()))
+            else:
+                sig, sr = tts(ln["say"], sp, self.sp.get("voice", "af_heart"))
+            d = len(sig) / sr
+            self.L.append(dict(ln, start=t, end=t + d))
+            toks = ln["say"].split()
+            wts = [sum(ch.isalnum() for ch in w) + 1.5 + (2.5 if w[-1] in ",.?!:" else 0) for w in toks]
+            tot, acc = sum(wts), 0.0
+            for w, wt in zip(toks, wts):
+                self.words.append((i, w, t + d * acc / tot, t + d * (acc + wt) / tot))
+                acc += wt
+            pad = int(t * sr) - sum(len(p) for p in parts)
+            parts.append(np.zeros(max(0, pad), np.float32))
+            parts.append(sig)
+            t += d
+        self.vsr = sr
+        self.voice = np.concatenate(parts)
+        self.DUR = round(t + 0.45, 2)
+        self.iP = next((i for i, l in enumerate(self.L) if "P" in l.get("fl", "")), 1)
+
+    def caption_groups(self):
+        runs, cur = [], []
+        for i, wd in enumerate(self.words):
+            cur.append(wd)
+            if wd[1][-1] in ",.?!:" or i == len(self.words) - 1 or self.words[i + 1][0] != wd[0]:
+                runs.append(cur)
+                cur = []
+        out = []
+        for r in runs:
+            n = len(r)
+            k = max(1, math.ceil(n / 3))
+            sizes = [n // k + (1 if j < n % k else 0) for j in range(k)]
+            i = 0
+            for s in sizes:
+                out.append(r[i:i + s])
+                i += s
+        return out
+
+    def line_at(self, t):
+        return max([i for i, l in enumerate(self.L) if t >= l["start"] - 0.04] or [0])
+
+    # camera: each line names a zoom and a focus point in image pixels
+    def cam(self, t):
+        i = self.line_at(t)
+        cur = self.L[i]
+        prev = self.L[i - 1] if i else cur
+        a = prev.get("cam", self.sp["cam0"])
+        b = cur.get("cam", a)
+        if i == 0:
+            a = b = cur.get("cam", self.sp["cam0"])
+        if cur.get("img", self.sp.get("img")) != prev.get("img", self.sp.get("img")):
+            a = b                       # hard cut to a new photo: no pan between photos
+        k = ease(prog(t, cur["start"] - 0.05, cur["start"] + 0.55))
+        z = lerp(a[0], b[0], k) * (1 + 0.035 * prog(t, cur["start"], cur["end"] + 0.3))
+        cx, cy = lerp(a[1], b[1], k), lerp(a[2], b[2], k)
+        newimg = i > 0 and cur.get("img", self.sp.get("img")) != prev.get("img", self.sp.get("img"))
+        punch = 0.05 * math.exp(-max(0, t - cur["start"]) * 7) if ("P" in cur.get("fl", "") or "N" in cur.get("fl", "") or newimg) else 0
+        z *= 1 + punch
+        s = BASE * z
+        cx = clamp(cx, W / 2 / s, IW - W / 2 / s)
+        cy = clamp(cy, H / 2 / s, IH - H / 2 / s)
+        return s, cx, cy
+
+    def to_screen(self, cam, x, y):
+        s, cx, cy = cam
+        return W / 2 + (x - cx) * s, H / 2 + (y - cy) * s
+
+    # ---- optional motion clip that replaces the first photo while that photo is on screen
+    def _clip_dir(self, clip):
+        d = os.path.join(ROOT, "clipcache", os.path.basename(clip).rsplit(".", 1)[0])
+        if not os.path.isdir(d):
+            os.makedirs(d)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-i", clip, "-vf",
+                            f"fps={FPS},scale={IW}:{IH}:force_original_aspect_ratio=increase,crop={IW}:{IH}",
+                            "-q:v", "2", os.path.join(d, "%04d.jpg")], check=True)
+        return d, sorted(os.listdir(d))
+
+    def clip_frame(self, t, i):
+        pclip = self.sp.get("pclip")
+        if pclip:
+            if not hasattr(self, "_pclip"):
+                d, files = self._clip_dir(pclip)
+                ip = next(j for j, l in enumerate(self.L) if "P" in l.get("fl", ""))
+                self._pclip = (d, files, ip, {})
+            d, files, ip, cache = self._pclip
+            if i == ip:
+                n = min(max(int((t - self.L[ip]["start"]) * FPS), 0), len(files) - 1)
+                if n not in cache:
+                    cache.clear()
+                    cache[n] = skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(os.path.join(d, files[n])))
+                return cache[n]
+        clip = self.sp.get("clip")
+        if not clip:
+            return None
+        if not hasattr(self, "_clip"):
+            d = os.path.join(ROOT, "clipcache", os.path.basename(clip).rsplit(".", 1)[0])
+            if not os.path.isdir(d):
+                os.makedirs(d)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-i", clip, "-vf",
+                                f"fps={FPS},scale={IW}:{IH}:force_original_aspect_ratio=increase,crop={IW}:{IH}",
+                                "-q:v", "2", os.path.join(d, "%04d.jpg")], check=True)
+            files = sorted(os.listdir(d))
+            base = self.sp.get("img")
+            k = 0
+            while k < len(self.L) and self.L[k].get("img", base) == base:
+                k += 1
+            self._clip = (d, files, k, {})
+        d, files, k, cache = self._clip
+        if i >= k:
+            return None
+        n = min(int(t * FPS), len(files) - 1)
+        if n not in cache:
+            cache.clear()
+            cache[n] = skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(os.path.join(d, files[n])))
+        return cache[n]
+
+    # ---- frame
+    def frame(self, c, t, base=True):
+        i = self.line_at(t)
+        ln = self.L[i]
+        img = self.clip_frame(t, i) or load_img(ln.get("img", self.sp.get("img")))
+        cam = self.cam(t)
+        s, cx, cy = cam
+        c.save()
+        c.translate(W / 2, H / 2)
+        c.scale(s, s)
+        c.translate(-cx, -cy)
+        c.drawImageRect(img, skia.Rect(0, 0, IW, IH), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+        c.restore()
+        c.drawImage(grade_layer(), 0, 0)
+
+        for j, l in enumerate(self.L):           # overlays belong to the line that starts them
+            for ov in l.get("ov", []):
+                t0 = l["start"] + ov.get("at", 0)
+                t1 = (self.L[j + ov.get("span", 1)]["start"] if j + ov.get("span", 1) < len(self.L) else self.DUR) + 0.15
+                if t0 - 0.01 <= t <= t1:
+                    self.overlay(c, t, cam, ov, t0, t1)
+
+        p1 = self.L[self.iP]["start"]
+        if t >= p1:
+            fa = 0.32 * math.exp(-(t - p1) * 10)
+            if fa > 0.004:
+                c.drawRect(skia.Rect(0, 0, W, H), P("#FFFFFF", fa))
+        for j, l in enumerate(self.L):            # flash on photo cuts
+            cut = j > 0 and l.get("img", self.sp.get("img")) != self.L[j - 1].get("img", self.sp.get("img"))
+            if ("N" in l.get("fl", "") or cut) and t >= l["start"]:
+                fa = (0.5 if "N" in l.get("fl", "") else 0.22) * math.exp(-(t - l["start"]) * (12 if "N" in l.get("fl", "") else 18))
+                if fa > 0.004:
+                    c.drawRect(skia.Rect(0, 0, W, H), P("#FFFFFF", fa))
+
+        self.hook_title(c, t)
+        self.end_chips(c, t)
+        self.karaoke(c, t)
+        text_c(c, "@nevernoticed.daily", W / 2, 1668, 30, "#FFFFFF", "semi", a=0.55)
+        if base and t > self.DUR - self.LOOP:
+            k = prog(t, self.DUR - self.LOOP, self.DUR)
+            c.saveLayerAlpha(None, int(255 * ease(k)))
+            self.frame(c, 0.0, base=False)
+            c.restore()
+
+    # ---- the question on screen: big for the first line, then a small title that stays
+    def hook_title(self, c, t):
+        l1, l2 = self.sp["title"]
+        e0 = self.L[0]["end"]
+        k = ease(prog(t, e0 + 0.05, e0 + 0.45))
+        y0 = lerp(380, 250, k)
+        sz = lerp(84, 50, k)
+        pop = 1 + 0.12 * (1 - e_out(prog(t, 0, 0.25)))
+        c.save()
+        c.translate(W / 2, y0)
+        c.scale(pop, pop)
+        for j, (line, col) in enumerate(((l1, WHT), (l2, YEL))):
+            f = font("black", sz)
+            w = f.measureText(line)
+            zz = min(1.0, 980 / max(1, w))
+            c.save()
+            c.translate(0, j * sz * 1.12)
+            c.scale(zz, zz)
+            text_c(c, line, 0, 0, sz, col, "black", stroke=sz * 0.2)
+            c.restore()
+        c.restore()
+
+    def end_chips(self, c, t):
+        for l in self.L:
+            if "Q" in l.get("fl", "") or "F" in l.get("fl", ""):
+                k = prog(t, l["start"], l["start"] + 0.3)
+                if k <= 0:
+                    continue
+                fade = 1 - prog(t, self.DUR - self.LOOP - 0.05, self.DUR - self.LOOP + 0.05)
+                lab = l.get("chip", "YES or NO?" if "Q" in l["fl"] else "FOLLOW FOR MORE")
+                y = 1215 if "Q" in l["fl"] else 1325
+                col = YEL if "Q" in l["fl"] else WHT
+                sc = lerp(0.6, 1.0, e_back(k))
+                c.save()
+                c.translate(W / 2, y)
+                c.scale(sc, sc)
+                f = font("black", 52)
+                w = f.measureText(lab)
+                c.drawRoundRect(skia.Rect(-w / 2 - 40, -52, w / 2 + 40, 48), 50, 50, P(col, fade))
+                c.drawString(lab, -w / 2, 18, f, P("#0B0B0B", fade))
+                c.restore()
+
+    def karaoke(self, c, t):
+        cur = None
+        for gi, g in enumerate(self.groups):
+            if (g[0][2] - 0.04 if gi else -1) <= t <= g[-1][3] + 0.1:
+                cur = g
+        if cur is None:
+            return
+        ws = [w.upper() for (_, w, a, b) in cur]
+        size = 92
+        f = font("black", size)
+        sp = f.measureText(" ") * 1.7
+        tot = sum(f.measureText(w) for w in ws) + sp * (len(ws) - 1)
+        if tot > 980:
+            size = 92 * 980 / tot
+            f = font("black", size)
+            sp = f.measureText(" ") * 1.7
+        widths = [f.measureText(w) for w in ws]
+        tot = sum(widths) + sp * (len(ws) - 1)
+        k = prog(t, cur[0][2] - 0.04, cur[0][2] + 0.08)
+        sc = lerp(0.82, 1.0, e_back(k))
+        c.save()
+        c.translate(W / 2, 1500)
+        c.scale(sc, sc)
+        x = -tot / 2
+        st = skia.Paint(AntiAlias=True, Color=C("#000000"), Style=skia.Paint.kStroke_Style, StrokeWidth=18, StrokeJoin=skia.Paint.kRound_Join)
+        for (li, w, a, b), word, wd in zip(cur, ws, widths):
+            on = a - 0.03 <= t <= b + 0.05
+            pop = 1 + (0.08 * math.sin(math.pi * prog(t, a - 0.03, min(b, a + 0.16))) if on else 0)
+            c.save()
+            c.translate(x + wd / 2, 0)
+            c.scale(pop, pop)
+            c.drawString(word, -wd / 2, size * 0.35, f, st)
+            c.drawString(word, -wd / 2, size * 0.35, f, P(YEL if on else WHT))
+            c.restore()
+            x += wd + sp
+        c.restore()
+
+    # ---- overlays, positioned in photo pixels so they stay glued to the object
+    def overlay(self, c, t, cam, ov, t0, t1):
+        kind = ov["k"]
+        fade = 1 - prog(t, t1 - 0.2, t1)
+        k = prog(t, t0, t0 + 0.45)
+        s = cam[0]
+        if kind == "circle":
+            x, y = self.to_screen(cam, ov["x"], ov["y"])
+            r = ov["r"] * s * (1 + 0.04 * math.sin((t - t0) * 6))
+            col = ov.get("col", RED)
+            sweep = 360 * e_out(k)
+            glow = skia.Paint(AntiAlias=True, Color=C(col, 0.45 * fade), Style=skia.Paint.kStroke_Style, StrokeWidth=22,
+                              MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 10))
+            ring = skia.Paint(AntiAlias=True, Color=C(col, fade), Style=skia.Paint.kStroke_Style, StrokeWidth=11, StrokeCap=skia.Paint.kRound_Cap)
+            rect = skia.Rect(x - r, y - r, x + r, y + r)
+            c.drawArc(rect, -90, sweep, False, glow)
+            c.drawArc(rect, -90, sweep, False, ring)
+        elif kind == "arrow":
+            x, y = self.to_screen(cam, ov["x"], ov["y"])
+            ang = math.radians(ov.get("ang", -135))
+            L = 150
+            bob = 14 * math.sin((t - t0) * 7)
+            tip = (x + math.cos(ang) * (ov.get("gap", 60) + bob), y + math.sin(ang) * (ov.get("gap", 60) + bob))
+            tail = (tip[0] + math.cos(ang) * L * e_out(k), tip[1] + math.sin(ang) * L * e_out(k))
+            col = ov.get("col", RED)
+            pa = skia.Paint(AntiAlias=True, Color=C(col, fade), Style=skia.Paint.kStroke_Style, StrokeWidth=14, StrokeCap=skia.Paint.kRound_Cap)
+            c.drawLine(*tail, *tip, pa)
+            for d in (-0.6, 0.6):
+                c.drawLine(*tip, tip[0] + math.cos(ang + d) * 46, tip[1] + math.sin(ang + d) * 46, pa)
+        elif kind == "label":
+            if "sx" in ov:
+                x, y = ov["sx"], ov["sy"]
+            else:
+                x, y = self.to_screen(cam, ov["x"], ov["y"])
+                x += ov.get("dx", 0)
+                y += ov.get("dy", -140)
+            col = ov.get("col", YEL)
+            sc = lerp(0.5, 1.0, e_back(prog(t, t0, t0 + 0.3)))
+            c.save()
+            c.translate(x, y)
+            c.scale(sc, sc)
+            f = font("black", ov.get("size", 46))
+            w = f.measureText(ov["text"])
+            c.drawRoundRect(skia.Rect(-w / 2 - 26, -44, w / 2 + 26, 30), 18, 18, P(col, 0.95 * fade))
+            c.drawString(ov["text"], -w / 2, 13, f, P("#0B0B0B", fade))
+            c.restore()
+        elif kind in ("air", "drops", "heat"):
+            x, y = self.to_screen(cam, ov["x"], ov["y"])
+            n = ov.get("n", 7)
+            for j in range(n):
+                ph = ((t - t0) * ov.get("rate", 1.3) + j / n) % 1.0
+                a = fade * math.sin(math.pi * ph) * prog(t, t0, t0 + 0.3)
+                if kind == "air":
+                    px = x + (j % 3 - 1) * 48 + math.sin(j * 2.1 + ph * 6) * 18
+                    py = y - 30 - ph * 560
+                    glow = skia.Paint(AntiAlias=True, Color=C("#4FC3FF", 0.6 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=20, StrokeCap=skia.Paint.kRound_Cap,
+                                      MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8))
+                    pa = skia.Paint(AntiAlias=True, Color=C("#FFFFFF", a), Style=skia.Paint.kStroke_Style, StrokeWidth=11, StrokeCap=skia.Paint.kRound_Cap)
+                    for pp in (glow, pa):
+                        c.drawLine(px, py + 70, px, py, pp)
+                        c.drawLine(px, py, px - 26, py + 28, pp)
+                        c.drawLine(px, py, px + 26, py + 28, pp)
+                elif kind == "drops":
+                    px = x + (j - n / 2) * 18 * ov.get("spread", 1)
+                    py = y - 380 + ph * 760 * ov.get("fall", 1) + (380 if ov.get("from_hole") else 0)
+                    pth = skia.Path()
+                    pth.moveTo(px, py - 46)
+                    pth.cubicTo(px + 25, py - 7, px + 25, py + 25, px, py + 25)
+                    pth.cubicTo(px - 25, py + 25, px - 25, py - 7, px, py - 46)
+                    c.drawPath(pth, P(BLU, 0.9 * a))
+                else:
+                    pa = skia.Paint(AntiAlias=True, Color=C("#FF8A3D", 0.9 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=8, StrokeCap=skia.Paint.kRound_Cap)
+                    pth = skia.Path()
+                    px0 = x + (j % 3 - 1) * 46 * ov.get("spread", 1)
+                    py0 = y - ph * 420
+                    pth.moveTo(px0, py0)
+                    for q in range(1, 7):
+                        pth.lineTo(px0 + math.sin(q * 1.4 + (t - t0) * 8) * 12, py0 - q * 16)
+                    c.drawPath(pth, pa)
+        elif kind == "band":
+            x0, y0 = self.to_screen(cam, 0, ov["y0"])
+            x1, y1 = self.to_screen(cam, IW, ov["y1"])
+            pa = skia.Paint(AntiAlias=True, Color=C(YEL, fade), Style=skia.Paint.kStroke_Style, StrokeWidth=9,
+                            PathEffect=skia.DashPathEffect.Make([34, 20], (t - t0) * 120))
+            r = skia.Rect(26, y0, W - 26, y0 + (y1 - y0) * e_out(k))
+            c.drawRoundRect(r, 20, 20, P(YEL, 0.12 * fade))
+            c.drawRoundRect(r, 20, 20, pa)
+        elif kind == "mark":                      # ✓ or ✗ in a disc
+            x, y = self.to_screen(cam, ov["x"], ov["y"])
+            x += ov.get("dx", 0)
+            y += ov.get("dy", 0)
+            ok = ov.get("ok", True)
+            sc = e_back(prog(t, t0, t0 + 0.3))
+            c.save()
+            c.translate(x, y)
+            c.scale(sc, sc)
+            c.drawCircle(0, 0, 46, P(GRN if ok else RED, fade))
+            pa = skia.Paint(AntiAlias=True, Color=C("#FFFFFF", fade), Style=skia.Paint.kStroke_Style, StrokeWidth=11, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+            pth = skia.Path()
+            if ok:
+                pth.moveTo(-20, 2)
+                pth.lineTo(-6, 17)
+                pth.lineTo(22, -16)
+            else:
+                pth.moveTo(-17, -17)
+                pth.lineTo(17, 17)
+                pth.moveTo(17, -17)
+                pth.lineTo(-17, 17)
+            c.drawPath(pth, pa)
+            c.restore()
+        elif kind == "stamp":
+            sc = lerp(2.2, 1.0, e_out(prog(t, t0, t0 + 0.22)))
+            a = prog(t, t0, t0 + 0.12) * fade
+            c.save()
+            c.translate(ov["sx"], ov["sy"])
+            c.rotate(ov.get("rot", -8))
+            c.scale(sc, sc)
+            f = font("black", ov.get("size", 120))
+            w = f.measureText(ov["text"])
+            c.drawRoundRect(skia.Rect(-w / 2 - 34, -110, w / 2 + 34, 40), 22, 22,
+                            skia.Paint(AntiAlias=True, Color=C(ov.get("col", RED), a), Style=skia.Paint.kStroke_Style, StrokeWidth=12))
+            c.drawString(ov["text"], -w / 2, 0, f, P(ov.get("col", RED), a))
+            c.restore()
+        elif kind == "dim":                       # night-mode mirror: dims the bright lights
+            c.drawRect(skia.Rect(0, 0, W, H), P("#000000", 0.45 * e_out(k) * fade))
+        elif kind == "lace":
+            pts = [self.to_screen(cam, *p) for p in ov["pts"]]
+            pth = skia.Path()
+            pth.moveTo(*pts[0])
+            for a_, b_ in zip(pts[1::2], pts[2::2]):
+                pth.quadTo(*a_, *b_)
+            m = skia.PathMeasure(pth, False)
+            seg = skia.Path()
+            m.getSegment(0, m.getLength() * e_out(prog(t, t0, t0 + 0.8)), seg, True)
+            c.drawPath(seg, skia.Paint(AntiAlias=True, Color=C("#000000", 0.5 * fade), Style=skia.Paint.kStroke_Style, StrokeWidth=34, StrokeCap=skia.Paint.kRound_Cap))
+            c.drawPath(seg, skia.Paint(AntiAlias=True, Color=C("#F4EEDF", fade), Style=skia.Paint.kStroke_Style, StrokeWidth=26, StrokeCap=skia.Paint.kRound_Cap))
+        elif kind == "stress":                    # square vs round window: where the stress goes
+            x0, y0 = self.to_screen(cam, ov["box"][0], ov["box"][1])
+            x1, y1 = self.to_screen(cam, ov["box"][2], ov["box"][3])
+            rr = ov.get("round", 0) * s
+            outline = skia.Paint(AntiAlias=True, Color=C("#FFFFFF", 0.9 * fade), Style=skia.Paint.kStroke_Style, StrokeWidth=10)
+            c.drawRoundRect(skia.Rect(x0, y0, x1, y1), rr, rr, outline)
+            if not ov.get("round"):
+                for (cx_, cy_) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+                    pul = 0.6 + 0.4 * math.sin((t - t0) * 9)
+                    c.drawCircle(cx_, cy_, 70 * e_out(k), skia.Paint(AntiAlias=True, Color=C(RED, 0.55 * pul * fade),
+                                 MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24)))
+                    c.drawCircle(cx_, cy_, 16, P(RED, fade))
+                if ov.get("crack"):
+                    kk = prog(t, t0 + 0.5, t0 + 1.4)
+                    pa = skia.Paint(AntiAlias=True, Color=C(RED, fade), Style=skia.Paint.kStroke_Style, StrokeWidth=7)
+                    pth = skia.Path()
+                    pth.moveTo(x1, y0)
+                    pts = [(x1 + 40, y0 - 50), (x1 + 25, y0 - 110), (x1 + 75, y0 - 170), (x1 + 60, y0 - 240)]
+                    n = int(len(pts) * kk)
+                    for p_ in pts[:n]:
+                        pth.lineTo(*p_)
+                    c.drawPath(pth, pa)
+            else:
+                pa = skia.Paint(AntiAlias=True, Color=C(GRN, 0.8 * fade), Style=skia.Paint.kStroke_Style, StrokeWidth=6)
+                for j in range(14):
+                    ang = j / 14 * 2 * math.pi + (t - t0) * 0.6
+                    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
+                    px, py = mx + math.cos(ang) * rx, my + math.sin(ang) * ry
+                    c.drawLine(px, py, px + math.cos(ang) * 46 * e_out(k), py + math.sin(ang) * 46 * e_out(k), pa)
+        elif kind == "badge":                     # countdown number for the compilation
+            sc = e_back(prog(t, t0, t0 + 0.3))
+            c.save()
+            c.translate(ov.get("sx", 150), ov.get("sy", 560))
+            c.scale(sc, sc)
+            c.drawCircle(0, 0, 92, P(YEL, fade))
+            text_c(c, ov["text"], 0, 34, 100, "#0B0B0B", "black", a=fade)
+            c.restore()
+
+    # ------------------------------------------------------------------------------------- render
+    def still(self, t, path):
+        s = skia.Surface(W, H)
+        with s as c:
+            self.frame(c, t)
+        s.makeImageSnapshot().save(path, skia.kPNG)
+
+    def render_video(self, path):
+        n = int(round(self.DUR * FPS))
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
+                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                              "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+        arr = np.zeros((H, W, 4), np.uint8)
+        surf = skia.Surface(arr)
+        for f in range(n):
+            with surf as c:
+                c.clear(C("#000000"))
+                self.frame(c, f / FPS)
+            p.stdin.write(arr.tobytes())
+        p.stdin.close()
+        p.wait()
+
+    def build(self, outdir):
+        os.makedirs(outdir, exist_ok=True)
+        v = os.path.join(outdir, self.name + "_v.mp4")
+        self.render_video(v)
+        N = int((self.DUR + 0.1) * SR)
+        voice = np.interp(np.arange(int(len(self.voice) * SR / self.vsr)) * self.vsr / SR, np.arange(len(self.voice)), self.voice)
+        vv = np.zeros(N)
+        vv[:min(N, len(voice))] = voice[:N]
+        vv /= max(1e-6, np.max(np.abs(vv)))
+        mus = music(self.DUR, N, self.sp.get("bpm", 112), self.sp.get("prog", 0),
+                    payoff=self.L[self.iP]["start"], cuts=[l["start"] for l in self.L if "N" in l.get("fl", "")])
+        fx = sfx(N, self)
+        env = np.convolve(np.abs(vv), np.ones(int(0.06 * SR)) / int(0.06 * SR), mode="same")
+        env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1)
+        duck = 1 - 0.55 * np.convolve(env, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
+        out = mus * duck[:, None] * 0.38 + fx * 0.45 + np.stack([vv, vv], 1) * 0.95
+        e = int((self.DUR - 0.35) * SR)
+        fade = np.ones(N)
+        fade[e:] = np.linspace(1, 0.6, N - e)
+        out *= fade[:, None]
+        out /= np.max(np.abs(out)) / 0.92
+        wav = os.path.join(outdir, self.name + ".wav")
+        with wave.open(wav, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((out * 32767).astype("<i2").tobytes())
+        final = os.path.join(outdir, self.name + ".mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
+                        "-movflags", "+faststart", final], check=True)
+        os.remove(v)
+        os.remove(wav)
+        return final
+
+
+# --------------------------------------------------------------------------------------------- audio
+PROGS = [[(57, 1), (53, 0), (60, 0), (55, 0)], [(57, 1), (55, 0), (53, 0), (52, 0)],
+         [(50, 1), (58, 0), (53, 0), (60, 0)], [(52, 1), (48, 0), (55, 0), (50, 0)]]
+
+
+def mf(m):
+    return 440.0 * 2 ** ((m - 69) / 12)
+
+
+def noise(n, rng, smooth=0.0):
+    x = rng.standard_normal(n)
+    if smooth:
+        k = int(max(1, smooth * 40))
+        x = np.convolve(x, np.ones(k) / k, mode="same")
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
+def music(dur, N, bpm, prog_i, payoff, cuts=()):
+    out = np.zeros((N, 2))
+    rng = np.random.default_rng(5)
+
+    def add(sig, t, g=1.0, pan=0.0):
+        i = int(t * SR)
+        if i < 0 or i >= N:
+            return
+        s = sig[: N - i] * g
+        out[i:i + len(s), 0] += s * (1 - max(0, pan))
+        out[i:i + len(s), 1] += s * (1 + min(0, pan))
+
+    def tone(f, d, dec, parts=((1, 1),), atk=0.004):
+        n = int(d * SR)
+        tt = np.arange(n) / SR
+        return sum(w * np.sin(2 * np.pi * f * m * tt) for m, w in parts) * np.minimum(1, tt / atk) * np.exp(-tt / dec)
+
+    beat = 60 / bpm
+    bar = 4 * beat
+    prog = PROGS[prog_i % 4]
+    tt = np.arange(int(0.4 * SR)) / SR
+    kick = np.sin(2 * np.pi * np.cumsum(42 + 90 * np.exp(-tt / 0.035)) / SR) * np.exp(-tt / 0.17)
+    hn = int(0.05 * SR)
+    hat = np.diff(noise(hn, rng), prepend=0) * np.exp(-np.arange(hn) / (0.01 * SR))
+    cn = int(0.22 * SR)
+    clap = np.diff(noise(cn, rng), prepend=0) * np.exp(-np.arange(cn) / (0.05 * SR)) * 0.6
+    step = beat / 2
+    t, k = 0.0, 0
+    while t < dur:
+        root, minor = prog[int(t // bar) % 4]
+        triad = [root, root + (3 if minor else 4), root + 7]
+        hot = t >= payoff
+        arp = [0, 1, 2, 1, 2, 0, 1, 2][k % 8]
+        add(tone(mf(triad[arp] + 12), 0.35, 0.1, ((1, 1), (2, 0.25), (3, 0.08))), t, 0.08 + 0.03 * hot, 0.35 if k % 2 else -0.35)
+        if k % 2 == 0:
+            add(kick, t, 0.5 if (hot or k % 4 == 0) else 0.0)
+            add(tone(mf(root - 12), beat * 0.9, 0.28, ((1, 1), (2, 0.35))), t, 0.24)
+        add(hat, t, 0.06 if k % 2 else 0.035, 0.2)
+        if hot and k % 8 in (2, 6):
+            add(clap, t, 0.12)
+        if k % 8 == 0:
+            pn = int(bar * SR)
+            pt = np.arange(pn) / SR
+            pad = sum(np.sin(2 * np.pi * mf(m) * pt) + 0.4 * np.sin(2 * np.pi * mf(m) * 1.005 * pt) for m in triad)
+            add(pad * np.minimum(1, pt / 0.4) * np.minimum(1, (bar - pt) / 0.4), t, 0.02)
+        t += step
+        k += 1
+    pump = np.ones(N)
+    bt = 0.0
+    while bt < dur:
+        i = int(bt * SR)
+        m = min(N - i, int(beat * SR))
+        if m > 0:
+            pump[i:i + m] = 1 - 0.4 * np.exp(-np.arange(m) / (0.08 * SR))
+        bt += beat
+    out *= pump[:, None]
+    rn = int(1.0 * SR)
+    sw = np.sin(2 * np.pi * np.cumsum(np.linspace(220, 1500, rn)) / SR) * 0.3 + noise(rn, rng, 0.2) * 0.5
+    add(sw * (np.arange(rn) / rn) ** 2.4, payoff - 1.0, 0.35)
+    for d_t, g in [(payoff, 1.0)] + [(c_, 0.55) for c_ in cuts]:
+        add(kick, d_t, 1.1 * g)
+        bn = int(1.2 * SR)
+        b_t = np.arange(bn) / SR
+        add(np.sin(2 * np.pi * np.cumsum(np.linspace(70, 32, bn)) / SR) * np.exp(-b_t / 0.45), d_t, 0.8 * g)
+    return out / (np.max(np.abs(out)) + 1e-9) * 0.9
+
+
+def sfx(N, vid):
+    fx = np.zeros((N, 2))
+    rng = np.random.default_rng(9)
+
+    def add(sig, t, g=1.0):
+        i = int(t * SR)
+        if i < 0 or i >= N:
+            return
+        s = sig[: N - i] * g
+        fx[i:i + len(s), 0] += s
+        fx[i:i + len(s), 1] += s
+    for l in vid.L[1:]:
+        n = int(0.4 * SR)
+        x = noise(n, rng, 0.4)
+        add(x * np.sin(np.pi * np.arange(n) / n) ** 2, l["start"] - 0.22, 0.22)
+    pn = int(0.12 * SR)
+    pt = np.arange(pn) / SR
+    pop = np.sin(2 * np.pi * (900 + 1400 * np.exp(-pt / 0.02)) * pt) * np.exp(-pt / 0.03)
+    for l in vid.L:
+        for ov in l.get("ov", []):
+            if ov["k"] in ("circle", "label", "mark", "badge", "stamp"):
+                add(pop, l["start"] + ov.get("at", 0), 0.25)
+    return fx / max(np.max(np.abs(fx)) / 0.8, 1e-9)
