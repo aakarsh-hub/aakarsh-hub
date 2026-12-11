@@ -28,7 +28,14 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - Add one line of real perspective or a practical tip where it fits.
 - Only use "terrifying/scary" when the story genuinely involves danger. No invented numbers; verify facts against two reliable sources.
 
+## Follower-building (added 11 Dec 2026: ~10K views had brought ~7 followers)
+- Episode number = days since 5 Dec 2026 (6 Dec = #1, 28 Dec = #23). Every video carries a small series badge, e.g. "NEVER NOTICED #23", in a top corner from frame 0, so the channel reads as a series.
+- Last ~1.5 s: an on-screen line (not spoken), e.g. "A new one every night 🔔". No spoken "follow for more"; it hurts the loop.
+- Every caption has one series line, e.g. "Never Noticed #23 · a new everyday secret every night at 10pm", plus a tease of the next day's topic ("Tomorrow: why ...").
+- Comment bait: a question with a one-word answer (e.g. "Did you know? Yes or no", "Coins, tickets or watches?"). Put it in Instagram's first comment when Buffer's plan allows firstComment; otherwise in the caption. Buffer can't pin comments; pinning is manual in each app.
+- Topic mix: TikTok shows the videos mostly to UK women aged 18–34, YouTube mostly to US men. Each week, mix at least 2–3 home, kitchen, personal-care or travel topics in with car and tool topics.
+
 ## Posting
 - Every day at 22:00 Europe/London, one video to Instagram, TikTok and YouTube via Buffer (org 6b0fc54dffd664ac9d35b76e; IG 6b13c0908541f09ecb52618b, TikTok 6b13c27f8541f09ecb526d9b, YouTube 6b13c11b8541f09ecb52651e).
 - Cover frame: thumbnailOffset 1000 on IG and TikTok. YouTube: type short, category 27, not made for kids, public, AI-generated on. TikTok: AI-generated on.
-- Audience: ~55–70% US, then UK; ages 13–17, 25–34 and 35–44 roughly equal; ~69% male.
+- Audience (11 Dec 2026): YouTube ~70% US, 69% male, ages 13–17 / 25–34 / 35–44 roughly equal. TikTok viewers 88.5% UK, 83% female, 18–24 41%, most active 9–10pm London. Instagram: 98.9% non-followers, demographics hidden until 100 followers.
