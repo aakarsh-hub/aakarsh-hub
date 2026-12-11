@@ -31,7 +31,7 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 ## Follower-building (added 11 Dec 2026: ~10K views had brought ~7 followers)
 - Episode number = days since 5 Dec 2026 (6 Dec = #1, 28 Dec = #23). Every video carries a small series badge, e.g. "NEVER NOTICED #23", in a top corner from frame 0, so the channel reads as a series.
 - Last ~1.5 s: an on-screen line (not spoken), e.g. "A new one every night 🔔". No spoken "follow for more"; it hurts the loop.
-- Every caption has one series line, e.g. "Never Noticed #23 · a new everyday secret every night at 10pm", plus a tease of the next day's topic ("Tomorrow: why ...").
+- Every caption has one series line, e.g. "Never Noticed, episode 23 · a new everyday secret every night at 10pm" (write "episode 23", never "#23" in captions: Instagram turns "#23" into a hashtag), plus a tease of the next day's topic ("Tomorrow: why ...").
 - Comment bait: a question with a one-word answer (e.g. "Did you know? Yes or no", "Coins, tickets or watches?"). Put it in Instagram's first comment when Buffer's plan allows firstComment; otherwise in the caption. Buffer can't pin comments; pinning is manual in each app.
 - Topic mix: TikTok shows the videos mostly to UK women aged 18–34, YouTube mostly to US men. Each week, mix at least 2–3 home, kitchen, personal-care or travel topics in with car and tool topics.
 
