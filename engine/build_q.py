@@ -1,0 +1,44 @@
+# Re-render of the queued videos with the safe-zone layout, series badge and end line.
+import sys, os, engine, specs_rw, specs3d
+PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.2, gapN=0.28, preP=0.22)
+CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
+             b2_02_converse="converse", b2_03_towel="towel", b2_04_screws="screws", b2_05_padlock="padlock",
+             b2_06_rivets="rivet", b2_07_car_features="trunk", b3_01_plane_window="window", b3_02_keyboard="keyboard",
+             b3_03_coin_ridges="coin", b3_04_tape_measure="tape", b3_05_pencil="pencil", b3_06_side_mirror="sidemirror",
+             b3_07_kitchen_features="foil")
+EP = dict(b1_06_windscreen=6, b1_07_cabin_lights=7, b1_08_top3=8, b2_01_chair=9, b2_02_converse=10, b2_04_screws=11,
+          b2_05_padlock=12, b2_03_towel=13, b2_06_rivets=14, b2_07_car_features=15, b3_01_plane_window=16,
+          b3_02_keyboard=17, b3_03_coin_ridges=18, b3_06_side_mirror=19, b3_05_pencil=20, b3_04_tape_measure=21,
+          b3_07_kitchen_features=22)
+DROP = dict(b2_07_car_features=(4,), b3_07_kitchen_features=(2, 6))   # supporting lines cut for length
+WHISPER = ("b3_01_plane_window", "b3_03_coin_ridges", "b1_07_cabin_lights")
+SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL}
+
+def spec(base, suffix):
+    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base])
+    drop = DROP.get(base, ())
+    lines = []
+    for i, l in enumerate(s["lines"]):
+        if i in drop:
+            continue
+        l = dict(l, vo_i=i)
+        if l.get("ov"):   # an overlay spanning dropped lines now spans only the kept ones
+            l["ov"] = [dict(o, span=max(1, sum(1 for j in range(i, i + o.get("span", 1)) if j not in drop)))
+                       for o in l["ov"]]
+        lines.append(l)
+    s["lines"] = lines
+    clip = os.path.join("clips", CLIPS[base] + ".mp4")
+    if os.path.exists(clip):
+        s["clip"] = os.path.abspath(clip)
+    pc = os.path.join("clips", "p_" + base + ".mp4")
+    if os.path.exists(pc):
+        s["pclip"] = os.path.abspath(pc)
+    vd = os.path.abspath(os.path.join("vo", base))
+    if os.path.isdir(vd):
+        s["vo"] = vd
+        s["vo_whisper"] = (2,) if base in WHISPER else ()
+    return s
+
+if __name__ == "__main__":
+    for base in sys.argv[2].split(","):
+        print(engine.Video(spec(base, sys.argv[1])).build("out"), flush=True)

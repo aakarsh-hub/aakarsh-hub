@@ -29,8 +29,8 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - Only use "terrifying/scary" when the story genuinely involves danger. No invented numbers; verify facts against two reliable sources.
 
 ## Follower-building (added 11 Dec 2026: ~10K views had brought ~7 followers)
-- Episode number = days since 5 Dec 2026 (6 Dec = #1, 28 Dec = #23). Every video carries a small series badge, e.g. "NEVER NOTICED #23", in a top corner from frame 0, so the channel reads as a series.
-- Last ~1.5 s: an on-screen line (not spoken), e.g. "A new one every night 🔔". No spoken "follow for more"; it hurts the loop.
+- Episode number = days since 5 Dec 2026 (6 Dec = #1, 28 Dec = #23). Pass it as the spec key `ep`: the engine draws a small "NEVER NOTICED #23" badge under the small title once the big opening question shrinks (top corners are covered by app icons).
+- Last ~1.7 s: the engine shows a yellow "A NEW ONE EVERY NIGHT" pill above the captions (only when `ep` is set). No spoken "follow for more"; it hurts the loop.
 - Every caption has one series line, e.g. "Never Noticed, episode 23 · a new everyday secret every night at 10pm" (write "episode 23", never "#23" in captions: Instagram turns "#23" into a hashtag), plus a tease of the next day's topic ("Tomorrow: why ...").
 - Comment bait: a question with a one-word answer (e.g. "Did you know? Yes or no", "Coins, tickets or watches?"). Put it in Instagram's first comment when Buffer's plan allows firstComment; otherwise in the caption. Buffer can't pin comments; pinning is manual in each app.
 - Topic mix: TikTok shows the videos mostly to UK women aged 18–34, YouTube mostly to US men. Each week, mix at least 2–3 home, kitchen, personal-care or travel topics in with car and tool topics.
@@ -39,3 +39,9 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - Every day at 22:00 Europe/London, one video to Instagram, TikTok and YouTube via Buffer (org 6b0fc54dffd664ac9d35b76e; IG 6b13c0908541f09ecb52618b, TikTok 6b13c27f8541f09ecb526d9b, YouTube 6b13c11b8541f09ecb52651e).
 - Cover frame: thumbnailOffset 1000 on IG and TikTok. YouTube: type short, category 27, not made for kids, public, AI-generated on. TikTok: AI-generated on.
 - Audience (11 Dec 2026): YouTube ~70% US, 69% male, ages 13–17 / 25–34 / 35–44 roughly equal. TikTok viewers 88.5% UK, 83% female, 18–24 41%, most active 9–10pm London. Instagram: 98.9% non-followers, demographics hidden until 100 followers.
+
+## Safe zones (TikTok / Reels / Shorts buttons and text)
+- The like/comment/share buttons cover x > 930 from about y 760 to 1540; the account name and caption text cover y > 1540; the top bar covers y < 130.
+- Burned-in captions are centred at x 520, y 1420, at most 760 px wide (`CAP_X, CAP_Y, CAP_W` in engine.py), so no word goes under the buttons. Keep labels and circles out of those areas too. Screen-positioned stamps are pushed up so their lower edge stays above y 1240 (`STAMP_MAX`), clear of the captions and the end pill.
+- The opening question is capped at 960 px including its pop-in, so it never touches the frame edges.
+- Length: aim for 17-25 s. Cut supporting lines before cutting a list item: the voice counts the items. To drop a line but keep its voice file, give the remaining lines `vo_i` (see build_q.py).

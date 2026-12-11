@@ -163,6 +163,11 @@ def load_img(name):
 
 
 # --------------------------------------------------------------------------------------------- video
+CAP_X, CAP_Y, CAP_W = 520, 1420, 760   # captions: clear of right-hand buttons (x>930) and bottom text (y>1540)
+BADGE_Y, END_Y = 364, 1292
+STAMP_MAX = 1240   # lowest edge of a screen-positioned stamp
+
+
 class Video:
     LOOP = 0.3
 
@@ -185,7 +190,8 @@ class Video:
                     t += pc.get("preP", 0.0)
             sp = pc.get("hook", 1.16) if "H" in fl else (pc.get("payoff", 1.04) if "P" in fl else pc.get("speed", 1.1))
             if self.sp.get("vo"):
-                sig, sr = vo_line(self.sp["vo"], i, i in self.sp.get("vo_whisper", ()))
+                vi = ln.get("vo_i", i)
+                sig, sr = vo_line(self.sp["vo"], vi, vi in self.sp.get("vo_whisper", ()))
             else:
                 sig, sr = tts(ln["say"], sp, self.sp.get("voice", "af_heart"))
             d = len(sig) / sr
@@ -338,6 +344,7 @@ class Video:
         self.hook_title(c, t)
         self.end_chips(c, t)
         self.karaoke(c, t)
+        self.series(c, t)
         text_c(c, "@nevernoticed.daily", W / 2, 1668, 30, "#FFFFFF", "semi", a=0.55)
         if base and t > self.DUR - self.LOOP:
             k = prog(t, self.DUR - self.LOOP, self.DUR)
@@ -359,13 +366,43 @@ class Video:
         for j, (line, col) in enumerate(((l1, WHT), (l2, YEL))):
             f = font("black", sz)
             w = f.measureText(line)
-            zz = min(1.0, 980 / max(1, w))
+            zz = min(1.0, 960 / max(1, w * pop))
             c.save()
             c.translate(0, j * sz * 1.12)
             c.scale(zz, zz)
             text_c(c, line, 0, 0, sz, col, "black", stroke=sz * 0.2)
             c.restore()
         c.restore()
+
+    # ---- series branding: episode badge under the small title, "new one every night" near the end
+    def series(self, c, t):
+        ep = self.sp.get("ep")
+        if not ep:
+            return
+        e0 = self.L[0]["end"]
+        a = ease(prog(t, e0 + 0.35, e0 + 0.7))
+        if a > 0:
+            f1, f2 = font("black", 34), font("black", 34)
+            s1, s2 = "NEVER NOTICED ", f"#{ep}"
+            w1, w2 = f1.measureText(s1), f2.measureText(s2)
+            w = w1 + w2
+            y = BADGE_Y
+            c.drawRoundRect(skia.Rect(W / 2 - w / 2 - 22, y - 34, W / 2 + w / 2 + 22, y + 14), 24, 24, P("#000000", 0.55 * a))
+            c.drawString(s1, W / 2 - w / 2, y, f1, P(WHT, a))
+            c.drawString(s2, W / 2 - w / 2 + w1, y, f2, P(YEL, a))
+        t0 = self.DUR - self.LOOP - 1.7
+        k = prog(t, t0, t0 + 0.3)
+        if k > 0:
+            lab = "A NEW ONE EVERY NIGHT"
+            f = font("black", 44)
+            w = f.measureText(lab)
+            sc = lerp(0.6, 1.0, e_back(k))
+            c.save()
+            c.translate(W / 2, END_Y)
+            c.scale(sc, sc)
+            c.drawRoundRect(skia.Rect(-w / 2 - 34, -46, w / 2 + 34, 22), 34, 34, P(YEL, min(1, k * 2)))
+            c.drawString(lab, -w / 2, 0, f, P("#0B0B0B", min(1, k * 2)))
+            c.restore()
 
     def end_chips(self, c, t):
         for l in self.L:
@@ -399,8 +436,8 @@ class Video:
         f = font("black", size)
         sp = f.measureText(" ") * 1.7
         tot = sum(f.measureText(w) for w in ws) + sp * (len(ws) - 1)
-        if tot > 980:
-            size = 92 * 980 / tot
+        if tot > CAP_W:
+            size = 92 * CAP_W / tot
             f = font("black", size)
             sp = f.measureText(" ") * 1.7
         widths = [f.measureText(w) for w in ws]
@@ -408,7 +445,7 @@ class Video:
         k = prog(t, cur[0][2] - 0.04, cur[0][2] + 0.08)
         sc = lerp(0.82, 1.0, e_back(k))
         c.save()
-        c.translate(W / 2, 1500)
+        c.translate(CAP_X, CAP_Y)
         c.scale(sc, sc)
         x = -tot / 2
         st = skia.Paint(AntiAlias=True, Color=C("#000000"), Style=skia.Paint.kStroke_Style, StrokeWidth=18, StrokeJoin=skia.Paint.kRound_Join)
@@ -538,7 +575,8 @@ class Video:
             sc = lerp(2.2, 1.0, e_out(prog(t, t0, t0 + 0.22)))
             a = prog(t, t0, t0 + 0.12) * fade
             c.save()
-            c.translate(ov["sx"], ov["sy"])
+            sy = min(ov["sy"], STAMP_MAX - 0.6 * ov.get("size", 100))   # keep clear of captions and the end pill
+            c.translate(ov["sx"], sy)
             c.rotate(ov.get("rot", -8))
             c.scale(sc, sc)
             f = font("black", ov.get("size", 120))
