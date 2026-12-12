@@ -40,5 +40,9 @@ def spec(base, suffix):
     return s
 
 if __name__ == "__main__":
+    # optional 3rd arg: end line text, e.g. "A NEW ONE EVERY DAY" for platforms whose audience peak is in daytime
     for base in sys.argv[2].split(","):
-        print(engine.Video(spec(base, sys.argv[1])).build("out"), flush=True)
+        s = spec(base, sys.argv[1])
+        if len(sys.argv) > 3:
+            s["endline"] = sys.argv[3]
+        print(engine.Video(s).build("out"), flush=True)

@@ -393,7 +393,7 @@ class Video:
         t0 = self.DUR - self.LOOP - 1.7
         k = prog(t, t0, t0 + 0.3)
         if k > 0:
-            lab = "A NEW ONE EVERY NIGHT"
+            lab = self.sp.get("endline", "A NEW ONE EVERY NIGHT")
             f = font("black", 44)
             w = f.measureText(lab)
             sc = lerp(0.6, 1.0, e_back(k))

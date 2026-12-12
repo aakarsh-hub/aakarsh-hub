@@ -45,3 +45,12 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - Burned-in captions are centred at x 520, y 1420, at most 760 px wide (`CAP_X, CAP_Y, CAP_W` in engine.py), so no word goes under the buttons. Keep labels and circles out of those areas too. Screen-positioned stamps are pushed up so their lower edge stays above y 1240 (`STAMP_MAX`), clear of the captions and the end pill.
 - The opening question is capped at 960 px including its pop-in, so it never touches the frame edges.
 - Length: aim for 17-25 s. Cut supporting lines before cutting a list item: the voice counts the items. To drop a line but keep its voice file, give the remaining lines `vo_i` (see build_q.py).
+
+## Posting times (rule: each platform posts at its main audience country's peak)
+- If that peak is daytime, the video's end line and caption say "every day"; if it is night, they say "every night". Never put a clock time in captions.
+- TikTok 21:00 UK (audience ~90% UK/Ireland, most active 9-10pm) -> night: night video, "a new everyday secret every night".
+- Instagram 21:00 UK (no breakdown yet; treated as UK) -> night.
+- YouTube 21:00 UK = 4pm US Eastern (audience ~70% US, daytime peak) -> day: `_day` video (end line "A NEW ONE EVERY DAY"), "a new everyday secret every day".
+- Facebook (Metricool) 12:00 UK (midday peak) -> day.
+- Render both versions: `python3 build_q.py <suffix> <names>` (night) and `python3 build_q.py <suffix>d <names> "A NEW ONE EVERY DAY"` (day).
+- Buffer: to turn a draft into a scheduled post, send saveToDraft false with mode customScheduled and dueAt.
