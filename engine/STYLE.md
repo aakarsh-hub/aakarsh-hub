@@ -49,8 +49,8 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 
 ## Posting times (rule: each platform posts at its main audience country's peak)
 - If that peak is daytime, the caption's series line says "every day"; if it is night, it says "every night". Never put a clock time in captions. (The video's end card says "tomorrow", which fits both, so one render serves all four platforms.)
-- TikTok 21:00 UK (audience ~90% UK/Ireland, most active 9-10pm) -> night: night video, "a new everyday secret every night".
-- Instagram 21:00 UK (no breakdown yet; treated as UK) -> night.
+- TikTok 18:00 UK (from 14 Dec; audience ~90% UK/Ireland, followers most active 9-10pm; posting at 6pm catches the general evening peak and gives the video ~3 h to build before the followers' peak) -> evening: "a new everyday secret every night".
+- Instagram 18:00 UK (from 14 Dec; treated as UK) -> evening: "every night".
 - YouTube 21:00 UK = 4pm US Eastern (audience ~70% US, daytime peak) -> day: "a new everyday secret every day".
 - Facebook (Metricool) 12:00 UK (midday peak) -> day.
 - Render once: `python3 build_q.py <suffix> <names>`; the same file goes to all four platforms.
