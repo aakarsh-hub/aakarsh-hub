@@ -393,15 +393,23 @@ class Video:
         t0 = self.DUR - self.LOOP - 1.7
         k = prog(t, t0, t0 + 0.3)
         if k > 0:
-            lab = self.sp.get("endline", "A NEW ONE EVERY NIGHT")
-            f = font("black", 44)
-            w = f.measureText(lab)
+            # end card: question line (white on dark) + follow line (black on yellow)
+            top = self.sp.get("endtop", "LEARNED SOMETHING?")
+            lab = self.sp.get("endline", f"FOLLOW FOR #{int(ep) + 1} TOMORROW")
+            al = min(1, k * 2)
             sc = lerp(0.6, 1.0, e_back(k))
             c.save()
             c.translate(W / 2, END_Y)
             c.scale(sc, sc)
-            c.drawRoundRect(skia.Rect(-w / 2 - 34, -46, w / 2 + 34, 22), 34, 34, P(YEL, min(1, k * 2)))
-            c.drawString(lab, -w / 2, 0, f, P("#0B0B0B", min(1, k * 2)))
+            if top:
+                ft = font("black", 40)
+                wt = ft.measureText(top)
+                c.drawRoundRect(skia.Rect(-wt / 2 - 28, -124, wt / 2 + 28, -66), 29, 29, P("#000000", 0.72 * al))
+                c.drawString(top, -wt / 2, -81, ft, P(WHT, al))
+            f = font("black", 46)
+            w = f.measureText(lab)
+            c.drawRoundRect(skia.Rect(-w / 2 - 34, -48, w / 2 + 34, 22), 35, 35, P(YEL, al))
+            c.drawString(lab, -w / 2, 0, f, P("#0B0B0B", al))
             c.restore()
 
     def end_chips(self, c, t):
@@ -574,6 +582,9 @@ class Video:
         elif kind == "stamp":
             sc = lerp(2.2, 1.0, e_out(prog(t, t0, t0 + 0.22)))
             a = prog(t, t0, t0 + 0.12) * fade
+            if self.sp.get("ep"):                 # make room for the end card
+                te = self.DUR - self.LOOP - 1.7
+                a *= 1 - prog(t, te - 0.15, te + 0.1)
             c.save()
             sy = min(ov["sy"], STAMP_MAX - 0.6 * ov.get("size", 100))   # keep clear of captions and the end pill
             c.translate(ov["sx"], sy)

@@ -30,7 +30,7 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 
 ## Follower-building (added 11 Dec 2026: ~10K views had brought ~7 followers)
 - Episode number = days since 5 Dec 2026 (6 Dec = #1, 28 Dec = #23). Pass it as the spec key `ep`: the engine draws a small "NEVER NOTICED #23" badge under the small title once the big opening question shrinks (top corners are covered by app icons).
-- Last ~1.7 s: the engine shows a yellow "A NEW ONE EVERY NIGHT" pill above the captions (only when `ep` is set). No spoken "follow for more"; it hurts the loop.
+- Last ~1.7 s: the engine shows a two-line end card above the captions (only when `ep` is set): "LEARNED SOMETHING?" (white on dark) over a yellow "FOLLOW FOR #<ep+1> TOMORROW". Any stamp still on screen fades out as the card appears. The card is on screen only: no spoken "follow for more", it adds length and breaks the loop. Spec keys `endtop` / `endline` override the two lines.
 - Every caption has one series line, e.g. "Never Noticed, episode 23 · a new everyday secret every night at 10pm" (write "episode 23", never "#23" in captions: Instagram turns "#23" into a hashtag), plus a tease of the next day's topic ("Tomorrow: why ...").
 - Comment bait: a question with a one-word answer (e.g. "Did you know? Yes or no", "Coins, tickets or watches?"). Put it in Instagram's first comment when Buffer's plan allows firstComment; otherwise in the caption. Buffer can't pin comments; pinning is manual in each app.
 - Topic mix: TikTok shows the videos mostly to UK women aged 18–34, YouTube mostly to US men. Each week, mix at least 2–3 home, kitchen, personal-care or travel topics in with car and tool topics.
@@ -47,10 +47,10 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - Length: aim for 17-25 s. Cut supporting lines before cutting a list item: the voice counts the items. To drop a line but keep its voice file, give the remaining lines `vo_i` (see build_q.py).
 
 ## Posting times (rule: each platform posts at its main audience country's peak)
-- If that peak is daytime, the video's end line and caption say "every day"; if it is night, they say "every night". Never put a clock time in captions.
+- If that peak is daytime, the caption's series line says "every day"; if it is night, it says "every night". Never put a clock time in captions. (The video's end card says "tomorrow", which fits both, so one render serves all four platforms.)
 - TikTok 21:00 UK (audience ~90% UK/Ireland, most active 9-10pm) -> night: night video, "a new everyday secret every night".
 - Instagram 21:00 UK (no breakdown yet; treated as UK) -> night.
-- YouTube 21:00 UK = 4pm US Eastern (audience ~70% US, daytime peak) -> day: `_day` video (end line "A NEW ONE EVERY DAY"), "a new everyday secret every day".
+- YouTube 21:00 UK = 4pm US Eastern (audience ~70% US, daytime peak) -> day: "a new everyday secret every day".
 - Facebook (Metricool) 12:00 UK (midday peak) -> day.
-- Render both versions: `python3 build_q.py <suffix> <names>` (night) and `python3 build_q.py <suffix>d <names> "A NEW ONE EVERY DAY"` (day).
+- Render once: `python3 build_q.py <suffix> <names>`; the same file goes to all four platforms.
 - Buffer: to turn a draft into a scheduled post, send saveToDraft false with mode customScheduled and dueAt.
