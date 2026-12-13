@@ -1,5 +1,5 @@
 # Re-render of the queued videos with the safe-zone layout, series badge and end line.
-import sys, os, engine, specs_rw, specs3d
+import sys, os, engine, specs_rw, specs3d, upgrades
 PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)
 VO_TEMPO = 1.18   # narration sped up ~18% (pitch kept) to sit near the niche pace, ~185-195 wpm
 CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
@@ -15,7 +15,7 @@ DROP = dict(b2_07_car_features=(4,), b3_07_kitchen_features=(2, 6))   # supporti
 WHISPER = ("b3_01_plane_window", "b3_03_coin_ridges", "b1_07_cabin_lights")
 SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL}
 
-def spec(base, suffix):
+def spec(base, suffix, up=False):
     s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
     drop = DROP.get(base, ())
     lines = []
@@ -28,6 +28,8 @@ def spec(base, suffix):
                        for o in l["ov"]]
         lines.append(l)
     s["lines"] = lines
+    if up:
+        upgrades.apply(s, base, [l["vo_i"] for l in lines])
     clip = os.path.join("clips", CLIPS[base] + ".mp4")
     if os.path.exists(clip):
         s["clip"] = os.path.abspath(clip)
@@ -43,7 +45,7 @@ def spec(base, suffix):
 if __name__ == "__main__":
     # optional 3rd arg: end line text, e.g. "A NEW ONE EVERY DAY" for platforms whose audience peak is in daytime
     for base in sys.argv[2].split(","):
-        s = spec(base, sys.argv[1])
+        s = spec(base, sys.argv[1], up=os.environ.get("UP") == "1")
         if len(sys.argv) > 3:
             s["endline"] = sys.argv[3]
         print(engine.Video(s).build("out"), flush=True)

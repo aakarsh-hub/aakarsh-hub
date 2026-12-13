@@ -167,6 +167,8 @@ def load_img(name):
 CAP_X, CAP_Y, CAP_W = 520, 1420, 760   # captions: clear of right-hand buttons (x>930) and bottom text (y>1540)
 BADGE_Y, END_Y = 364, 1292
 STAMP_MAX = 1240   # lowest edge of a screen-positioned stamp
+SUBSHOTS = [(1.18, 70, -40), (1.08, -80, 30), (1.26, 30, 60), (1.12, -50, -60)]   # zoom, shift (image px at 1x)
+TAG_Y = 800        # end tagline
 
 
 class Video:
@@ -249,11 +251,40 @@ class Video:
         cx, cy = lerp(a[1], b[1], k), lerp(a[2], b[2], k)
         newimg = i > 0 and cur.get("img", self.sp.get("img")) != prev.get("img", self.sp.get("img"))
         punch = 0.05 * math.exp(-max(0, t - cur["start"]) * 7) if ("P" in cur.get("fl", "") or "N" in cur.get("fl", "") or newimg) else 0
+        q, tq = self.subshot(i, t)
+        if q:                                     # hard reframe inside a long line: a new shot every ~1.6 s
+            zm, dx, dy = SUBSHOTS[(q - 1 + i) % len(SUBSHOTS)]
+            z *= zm
+            cx += dx / z
+            cy += dy / z
+            punch += 0.045 * math.exp(-max(0, t - tq) * 8)
         z *= 1 + punch
         s = BASE * z
         cx = clamp(cx, W / 2 / s, IW - W / 2 / s)
         cy = clamp(cy, H / 2 / s, IH - H / 2 / s)
         return s, cx, cy
+
+    def subshot(self, i, t):
+        """Which sub-shot of line i is on screen at t (0 = the line's own framing) and when it started."""
+        if not self.sp.get("subshots"):
+            return 0, 0.0
+        l = self.L[i]
+        end = self.L[i + 1]["start"] if i + 1 < len(self.L) else self.DUR
+        d = end - l["start"]
+        n = max(1, round(d / self.sp.get("shot_len", 1.6)))
+        if n == 1:
+            return 0, 0.0
+        q = min(n - 1, int((t - l["start"]) / (d / n)))
+        return max(0, q), l["start"] + max(0, q) * d / n
+
+    def subshot_times(self):
+        out = []
+        for i, l in enumerate(self.L):
+            end = self.L[i + 1]["start"] if i + 1 < len(self.L) else self.DUR
+            d = end - l["start"]
+            n = max(1, round(d / self.sp.get("shot_len", 1.6))) if self.sp.get("subshots") else 1
+            out += [l["start"] + q * d / n for q in range(1, n)]
+        return out
 
     def to_screen(self, cam, x, y):
         s, cx, cy = cam
@@ -270,6 +301,19 @@ class Video:
         return d, sorted(os.listdir(d))
 
     def clip_frame(self, t, i):
+        lc = self.L[i].get("clip")              # per-line mechanism clip: plays from the start of that line
+        if lc:
+            if not hasattr(self, "_lclips"):
+                self._lclips = {}
+            if i not in self._lclips:
+                d, files = self._clip_dir(lc)
+                self._lclips[i] = (d, files, {})
+            d, files, cache = self._lclips[i]
+            n = min(max(int((t - self.L[i]["start"]) * FPS), 0), len(files) - 1)
+            if n not in cache:
+                cache.clear()
+                cache[n] = skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(os.path.join(d, files[n])))
+            return cache[n]
         pclip = self.sp.get("pclip")
         if pclip:
             if not hasattr(self, "_pclip"):
@@ -323,12 +367,19 @@ class Video:
         c.restore()
         c.drawImage(grade_layer(), 0, 0)
 
-        for j, l in enumerate(self.L):           # overlays belong to the line that starts them
-            for ov in l.get("ov", []):
-                t0 = l["start"] + ov.get("at", 0)
-                t1 = (self.L[j + ov.get("span", 1)]["start"] if j + ov.get("span", 1) < len(self.L) else self.DUR) + 0.15
-                if t0 - 0.01 <= t <= t1:
-                    self.overlay(c, t, cam, ov, t0, t1)
+        te = self.DUR - self.LOOP - 1.7
+        ova = 1 - prog(t, te - 0.15, te + 0.15) if self.sp.get("tagline") else 1
+        if ova > 0:
+            if ova < 1:
+                c.saveLayerAlpha(None, int(255 * ova))
+            for j, l in enumerate(self.L):           # overlays belong to the line that starts them
+                for ov in l.get("ov", []):
+                    t0 = l["start"] + ov.get("at", 0)
+                    t1 = (self.L[j + ov.get("span", 1)]["start"] if j + ov.get("span", 1) < len(self.L) else self.DUR) + 0.15
+                    if t0 - 0.01 <= t <= t1:
+                        self.overlay(c, t, cam, ov, t0, t1)
+            if ova < 1:
+                c.restore()
 
         p1 = self.L[self.iP]["start"]
         if t >= p1:
@@ -345,6 +396,7 @@ class Video:
         self.hook_title(c, t)
         self.end_chips(c, t)
         self.karaoke(c, t)
+        self.tagline(c, t)
         self.series(c, t)
         text_c(c, "@nevernoticed.daily", W / 2, 1668, 30, "#FFFFFF", "semi", a=0.55)
         if base and t > self.DUR - self.LOOP:
@@ -412,6 +464,39 @@ class Video:
             c.drawRoundRect(skia.Rect(-w / 2 - 34, -48, w / 2 + 34, 22), 35, 35, P(YEL, al))
             c.drawString(lab, -w / 2, 0, f, P("#0B0B0B", al))
             c.restore()
+
+    def tagline(self, c, t):
+        tag = self.sp.get("tagline")
+        if not tag:
+            return
+        t0 = self.DUR - self.LOOP - 1.7
+        k = prog(t, t0, t0 + 0.28)
+        if k <= 0:
+            return
+        words = tag.upper().split()
+        size = 96
+        f = font("black", size)
+        sp = f.measureText(" ")
+        tot = sum(f.measureText(w) for w in words) + sp * (len(words) - 1)
+        if tot > 900:
+            size = int(size * 900 / tot)
+            f = font("black", size)
+            sp = f.measureText(" ")
+            tot = sum(f.measureText(w) for w in words) + sp * (len(words) - 1)
+        sc = lerp(1.35, 1.0, e_out(k))
+        a = min(1, k * 2)
+        c.save()
+        c.translate(W / 2, TAG_Y)
+        c.scale(sc, sc)
+        c.drawRoundRect(skia.Rect(-tot / 2 - 40, -size - 10, tot / 2 + 40, size * 0.42), 30, 30, P("#000000", 0.55 * a))
+        x = -tot / 2
+        for j, w in enumerate(words):
+            col = YEL if j == len(words) - 1 else WHT
+            stroke = skia.Paint(AntiAlias=True, Color=C("#000000", a), Style=skia.Paint.kStroke_Style, StrokeWidth=10, StrokeJoin=skia.Paint.kRound_Join)
+            c.drawString(w, x, 0, f, stroke)
+            c.drawString(w, x, 0, f, P(col, a))
+            x += f.measureText(w) + sp
+        c.restore()
 
     def end_chips(self, c, t):
         for l in self.L:
@@ -492,7 +577,8 @@ class Video:
             ang = math.radians(ov.get("ang", -135))
             L = 150
             bob = 14 * math.sin((t - t0) * 7)
-            tip = (x + math.cos(ang) * (ov.get("gap", 60) + bob), y + math.sin(ang) * (ov.get("gap", 60) + bob))
+            gap = ov["gap_r"] * s + 28 if "gap_r" in ov else ov.get("gap", 60)
+            tip = (x + math.cos(ang) * (gap + bob), y + math.sin(ang) * (gap + bob))
             tail = (tip[0] + math.cos(ang) * L * e_out(k), tip[1] + math.sin(ang) * L * e_out(k))
             col = ov.get("col", RED)
             pa = skia.Paint(AntiAlias=True, Color=C(col, fade), Style=skia.Paint.kStroke_Style, StrokeWidth=14, StrokeCap=skia.Paint.kRound_Cap)
@@ -549,6 +635,14 @@ class Video:
                     for q in range(1, 7):
                         pth.lineTo(px0 + math.sin(q * 1.4 + (t - t0) * 8) * 12, py0 - q * 16)
                     c.drawPath(pth, pa)
+        elif kind == "pulse":                     # sonar rings spreading from the point that matters
+            x, y = self.to_screen(cam, ov["x"], ov["y"])
+            r0 = ov.get("r", 60) * s
+            for j in range(3):
+                ph = ((t - t0) * 1.1 + j / 3) % 1.0
+                a = fade * (1 - ph) * prog(t, t0, t0 + 0.3)
+                c.drawCircle(x, y, r0 * (1 + 1.1 * ph), skia.Paint(AntiAlias=True, Color=C(ov.get("col", YEL), 0.8 * a),
+                             Style=skia.Paint.kStroke_Style, StrokeWidth=7))
         elif kind == "band":
             x0, y0 = self.to_screen(cam, 0, ov["y0"])
             x1, y1 = self.to_screen(cam, IW, ov["y1"])
@@ -809,8 +903,149 @@ def sfx(N, vid):
     pn = int(0.12 * SR)
     pt = np.arange(pn) / SR
     pop = np.sin(2 * np.pi * (900 + 1400 * np.exp(-pt / 0.02)) * pt) * np.exp(-pt / 0.03)
+    foley = vid.sp.get("foley_on")
     for l in vid.L:
         for ov in l.get("ov", []):
-            if ov["k"] in ("circle", "label", "mark", "badge", "stamp"):
-                add(pop, l["start"] + ov.get("at", 0), 0.25)
+            t0 = l["start"] + ov.get("at", 0)
+            k = ov["k"]
+            if foley and k == "stamp":
+                add(FOLEY["thud"](rng), t0, 0.5)
+            elif foley and k == "mark":
+                add(FOLEY["ding" if ov.get("ok", True) else "buzz"](rng), t0, 0.35)
+            elif k in ("circle", "label", "mark", "badge", "stamp"):
+                add(pop, t0, 0.25)
+            if foley and k == "air":
+                add(FOLEY["hiss"](rng), t0, 0.35)
+            if foley and k == "heat":
+                add(FOLEY["hiss"](rng, 1.4, 2500), t0, 0.22)
+            if foley and k == "drops":
+                for q in range(4):
+                    add(FOLEY["drip"](rng, 700 + 160 * q), t0 + 0.25 + q * 0.42, 0.4)
+    if foley:
+        for tq in vid.subshot_times():           # a light whoosh on every sub-shot cut
+            n = int(0.25 * SR)
+            x = noise(n, rng, 0.2)
+            add(x * np.sin(np.pi * np.arange(n) / n) ** 2, tq - 0.12, 0.14)
+        for fo in vid.sp.get("foley", []):
+            l = vid.L[min(fo["line"], len(vid.L) - 1)]
+            add(FOLEY[fo["kind"]](rng, *fo.get("args", ())), l["start"] + fo.get("at", 0.0), fo.get("g", 0.45))
     return fx / max(np.max(np.abs(fx)) / 0.8, 1e-9)
+
+
+# --------------------------------------------------------------------------------------------- foley
+def _env(n, atk, dec):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(atk, 1e-4)) * np.exp(-t / dec)
+
+
+def _bp(x, lo, hi):
+    """crude band-pass via FFT mask"""
+    F = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    F[(f < lo) | (f > hi)] = 0
+    y = np.fft.irfft(F, len(x))
+    return y / (np.max(np.abs(y)) + 1e-9)
+
+
+def f_click(rng, freq=3200):
+    n = int(0.06 * SR)
+    t = np.arange(n) / SR
+    return (_bp(rng.standard_normal(n), 1500, 9000) * 0.7 + np.sin(2 * np.pi * freq * t) * 0.6) * _env(n, 0.0005, 0.008)
+
+
+def f_thud(rng, freq=70):
+    n = int(0.45 * SR)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * np.cumsum(freq + 60 * np.exp(-t / 0.03)) / SR) * _env(n, 0.002, 0.12)
+    return body + _bp(rng.standard_normal(n), 80, 900) * _env(n, 0.001, 0.03) * 0.5
+
+
+def f_metal(rng, base=1100):
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    modes = [(1.0, 1.0, 0.35), (2.76, 0.6, 0.22), (5.40, 0.35, 0.12), (8.93, 0.2, 0.07)]
+    return sum(a * np.sin(2 * np.pi * base * m * t) * np.exp(-t / d) for m, a, d in modes) * np.minimum(1, t / 0.001)
+
+
+def f_hiss(rng, dur=1.2, centre=4500):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), centre * 0.5, centre * 2) * np.sin(np.pi * t / dur) ** 1.5
+
+
+def f_drip(rng, freq=800):
+    n = int(0.18 * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * np.cumsum(freq * (1 + 1.2 * (1 - np.exp(-t / 0.02)))) / SR) * _env(n, 0.001, 0.035)
+    return tone + _bp(rng.standard_normal(n), 2000, 7000) * _env(n, 0.0005, 0.01) * 0.25
+
+
+def f_ding(rng):
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 1568 * t) + 0.5 * np.sin(2 * np.pi * 2349 * t)) * _env(n, 0.002, 0.22)
+
+
+def f_buzz(rng):
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    return np.sign(np.sin(2 * np.pi * 110 * t)) * 0.5 * _env(n, 0.003, 0.15)
+
+
+def f_drill(rng, dur=1.1):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 150 + 25 * np.sin(2 * np.pi * 7 * t)
+    saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+    return _bp(saw + 0.3 * rng.standard_normal(n), 120, 4000) * np.minimum(1, t / 0.05) * np.minimum(1, (dur - t) / 0.08) * 0.6
+
+
+def f_rattle(rng, dur=0.6, rate=18):
+    out = np.zeros(int(dur * SR))
+    for q in range(int(dur * rate)):
+        c_ = f_click(rng, 2400 + 600 * rng.random()) * (0.5 + 0.5 * rng.random())
+        i = int(q / rate * SR)
+        out[i:i + len(c_)] += c_[: len(out) - i]
+    return out
+
+
+def f_typing(rng, dur=1.2):
+    out = np.zeros(int(dur * SR))
+    t = 0.0
+    while t < dur - 0.06:
+        c_ = f_click(rng, 1800 + 900 * rng.random()) * (0.6 + 0.4 * rng.random())
+        i = int(t * SR)
+        out[i:i + len(c_)] += c_[: len(out) - i]
+        t += 0.07 + 0.08 * rng.random()
+    return out
+
+
+def f_swish(rng, dur=0.5):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 300, 2500) * np.sin(np.pi * t / dur) ** 2
+
+
+def f_crinkle(rng, dur=0.8):
+    n = int(dur * SR)
+    x = rng.standard_normal(n) * (rng.random(n) < 0.02) * 4
+    return _bp(np.convolve(x, np.exp(-np.arange(80) / 12), mode="same"), 1500, 9000) * np.sin(np.pi * np.arange(n) / n)
+
+
+def f_zip(rng, dur=0.45):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    clicks = np.sin(2 * np.pi * np.cumsum(40 + 260 * t / dur) / SR) > 0.97
+    return _bp(clicks * 1.0 + 0.2 * rng.standard_normal(n), 800, 6000) * np.sin(np.pi * t / dur)
+
+
+def f_creak(rng, dur=1.0):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 90 + 40 * np.sin(2 * np.pi * 0.8 * t)
+    pulses = (np.sin(2 * np.pi * np.cumsum(f) / SR) > 0.9) * 1.0
+    return _bp(pulses + 0.1 * rng.standard_normal(n), 200, 2500) * np.sin(np.pi * t / dur)
+
+
+FOLEY = dict(click=f_click, thud=f_thud, metal=f_metal, hiss=f_hiss, drip=f_drip, ding=f_ding, buzz=f_buzz,
+             drill=f_drill, rattle=f_rattle, typing=f_typing, swish=f_swish, crinkle=f_crinkle, zip=f_zip, creak=f_creak)

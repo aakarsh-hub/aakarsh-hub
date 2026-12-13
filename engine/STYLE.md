@@ -55,3 +55,12 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - Facebook (Metricool) 12:00 UK (midday peak) -> day.
 - Render once: `python3 build_q.py <suffix> <names>`; the same file goes to all four platforms.
 - Buffer: to turn a draft into a scheduled post, send saveToDraft false with mode customScheduled and dueAt.
+
+## Production v12 (from 14 Dec 2026)
+Applied with `UP=1 python3 build_q.py <suffix> <names>` (per-video settings in `upgrades.py`); new videos put the same keys straight in their spec.
+- `subshots: True`, `shot_len: 1.6` — long lines are split into punch-in reframes, so there is a new shot every ~1.6 s (competitors cut 4–12 times per 10 s). Each cut gets a light whoosh.
+- `foley_on: True` + `foley: [{line, kind, at, args?, g?}]` — object-matched sounds synthesised by the engine (`FOLEY`: click, thud, metal, hiss, drip, ding, buzz, drill, rattle, typing, swish, crinkle, zip, creak). Stamps thud, ✓ dings, ✗ buzzes, `air` hisses, `drops` drip automatically. vidIQ sound effects cannot be downloaded, so do not use them.
+- `pulse` overlay (sonar rings) is added under every circle so the point that matters keeps moving; use `arrow`, `air`, `drops`, `heat` to show the mechanism.
+- `tagline` — 2–4 words shown big at y≈800 in the last ~1.7 s, above the follow end card; line overlays fade out when it appears. In new videos it is also the last spoken line and loops into the hook.
+- Deadpan joke: one dry on-screen line (`joke` in upgrades.py → a white label at y 1215) or spoken, where it fits. Never on a line that has a stamp.
+- Motion (new batches): 3 mechanism clips per video showing the "why" in action: spec `clip` (hook), `pclip` (payoff) and a per-line `clip` key (plays from that line's start). minimax-h3 768p 5 s ≈ 30 credits each.
