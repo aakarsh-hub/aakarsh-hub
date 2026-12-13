@@ -64,3 +64,14 @@ Applied with `UP=1 python3 build_q.py <suffix> <names>` (per-video settings in `
 - `tagline` — 2–4 words shown big at y≈800 in the last ~1.7 s, above the follow end card; line overlays fade out when it appears. In new videos it is also the last spoken line and loops into the hook.
 - Deadpan joke: one dry on-screen line (`joke` in upgrades.py → a white label at y 1215) or spoken, where it fits. Never on a line that has a stamp.
 - Motion (new batches): 3 mechanism clips per video showing the "why" in action: spec `clip` (hook), `pclip` (payoff) and a per-line `clip` key (plays from that line's start). minimax-h3 768p 5 s ≈ 30 credits each.
+
+## Production v13 (from the 28 Dec batch) — what the top accounts do, Dec 2026
+Studied: doctorhaw cow what-if (40.9M), greyboltsbody eyelash (13.5M), inplainmotion security tag (2.5M), zackdfilms Danish oaks (1.7M), oopslab safety coffin (1M), mud.and.crowns surnames (3.3M), leconfortdanslamaison pencil (1.5M).
+- **Look: stylized 3D animation with cutaways.** Every image prompt asks for the same look: "stylized 3D render, Blender style, soft studio lighting, clean simple shapes, vertical 9:16", and the answer shot is a CUTAWAY / X-RAY / CROSS-SECTION showing the inside (inside the lock, under the skin, inside the wall). No realistic people's faces. Motion clips start from these frames. Not photoreal: it reads as animation, which also keeps clear of Instagram's realistic-AI rule (we label anyway).
+- **Glow labels:** when the narrator names a part, `glow` it (green outline + CAPITAL label, `x,y,r` or `x,y,w,h` in image px, `text`). Prefer `glow` to `circle` for named parts.
+- **Numbers:** `counter` (from, to, pre, suf, sub, col) for any verified number (years, counts, %). Never invent a number.
+- **Colour meaning:** `label` with col GRN = good/works, RED = bad/fails (white text), YEL = neutral fact, BLU = measurement.
+- **Sound:** a quiet `ambience` bed that sets the scene (rain, wind, night, room, city, cabin, kitchen; or a list of [name, gain]); character reactions via foley `vox` (args: text, e.g. "Ow!", "Huh?", "Nope."), plus `boing`, `gasp`, `pop`, `riser`. Never use another creator's original audio (Instagram now detects AI copies that reuse it).
+- **Script shapes (rotate):** chain of fixes (problem → fix → new problem → fix, ends on irony); "thief/attacker tries X and fails" escalation; multi-question hook ("Why 6? Why not 4? Or 0?"); historical-irony or absurd deadpan ending; mid-sentence loop ending that runs into the hook ("…so next time you wonder" → "Where does…").
+- **Personal-relevance hooks:** "Check yours right now", "Try this right now", "If your … has this", numbered list episodes that invite "do mine next" comments.
+- **Length:** objects 18–25 s; history chains and what-ifs may run 30–45 s when every 2 s has new information.
