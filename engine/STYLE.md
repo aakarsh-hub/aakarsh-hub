@@ -44,6 +44,7 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - The like/comment/share buttons cover x > 930 from about y 760 to 1540; the account name and caption text cover y > 1540; the top bar covers y < 130.
 - Burned-in captions are centred at x 520, y 1420, at most 760 px wide (`CAP_X, CAP_Y, CAP_W` in engine.py), so no word goes under the buttons. Keep labels and circles out of those areas too. Screen-positioned stamps are pushed up so their lower edge stays above y 1240 (`STAMP_MAX`), clear of the captions and the end pill.
 - The opening question is capped at 960 px including its pop-in, so it never touches the frame edges.
+- Pace: the narration is sped up 18% (`VO_TEMPO = 1.18` in build_q.py, ffmpeg atempo, pitch unchanged) with short gaps between lines (gap 0.08 s, before a new section 0.14 s, before the answer 0.12 s). That puts it at about 185-200 words per minute; top Shorts in this niche measured 184-289 (median ~208) in Dec 2026, and the old pace (~160) was the slowest in the niche. Do not slow it back down.
 - Length: aim for 17-25 s. Cut supporting lines before cutting a list item: the voice counts the items. To drop a line but keep its voice file, give the remaining lines `vo_i` (see build_q.py).
 
 ## Posting times (rule: each platform posts at its main audience country's peak)

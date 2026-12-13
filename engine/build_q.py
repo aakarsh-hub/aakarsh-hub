@@ -1,6 +1,7 @@
 # Re-render of the queued videos with the safe-zone layout, series badge and end line.
 import sys, os, engine, specs_rw, specs3d
-PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.2, gapN=0.28, preP=0.22)
+PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)
+VO_TEMPO = 1.18   # narration sped up ~18% (pitch kept) to sit near the niche pace, ~185-195 wpm
 CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
              b2_02_converse="converse", b2_03_towel="towel", b2_04_screws="screws", b2_05_padlock="padlock",
              b2_06_rivets="rivet", b2_07_car_features="trunk", b3_01_plane_window="window", b3_02_keyboard="keyboard",
@@ -15,7 +16,7 @@ WHISPER = ("b3_01_plane_window", "b3_03_coin_ridges", "b1_07_cabin_lights")
 SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL}
 
 def spec(base, suffix):
-    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base])
+    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
     drop = DROP.get(base, ())
     lines = []
     for i, l in enumerate(s["lines"]):

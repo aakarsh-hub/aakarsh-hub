@@ -107,10 +107,11 @@ def tts(s, speed, voice="af_heart"):
     return sig, sr
 
 
-def vo_line(d, i, whisper=False, sr=24000):
-    """Load a pre-made voiceover line (l{i}.mp3), trim silence, level it."""
+def vo_line(d, i, whisper=False, sr=24000, tempo=1.0):
+    """Load a pre-made voiceover line (l{i}.mp3), speed it up without changing pitch, trim silence, level it."""
     p = os.path.join(d, f"l{i}.mp3")
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+    af = ["-af", f"atempo={tempo:.3f}"] if abs(tempo - 1.0) > 1e-3 else []
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, *af, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     sig = np.frombuffer(raw, np.float32).copy()
     env = np.convolve(np.abs(sig), np.ones(240) / 240, mode="same")
@@ -191,7 +192,7 @@ class Video:
             sp = pc.get("hook", 1.16) if "H" in fl else (pc.get("payoff", 1.04) if "P" in fl else pc.get("speed", 1.1))
             if self.sp.get("vo"):
                 vi = ln.get("vo_i", i)
-                sig, sr = vo_line(self.sp["vo"], vi, vi in self.sp.get("vo_whisper", ()))
+                sig, sr = vo_line(self.sp["vo"], vi, vi in self.sp.get("vo_whisper", ()), tempo=self.sp.get("vo_tempo", 1.0))
             else:
                 sig, sr = tts(ln["say"], sp, self.sp.get("voice", "af_heart"))
             d = len(sig) / sr
