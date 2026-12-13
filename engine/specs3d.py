@@ -82,7 +82,7 @@ TAPE = dict(name="b3_04_tape_measure", img="tape", cam0=(1.5, 651, 1300), bpm=11
 PENCIL = dict(name="b3_05_pencil", img="pencil", cam0=(1.4, 576, 1080), bpm=104, prog=3,
   title=("WHY AREN'T PENCILS", "ROUND?"),
   lines=[
-    dict(say="Pencils have six sides. Why not round?", fl="H", cam=(1.4, 576, 1080),
+    dict(say="Why does every pencil have six sides? Why not four? Or zero?", fl="H", cam=(1.4, 576, 1080),
          ov=[dict(k="circle", x=576, y=1060, r=150, span=2), dict(k="arrow", x=576, y=1060, ang=-40, gap=170, span=2)]),
     dict(say="Most people think it's just tradition.", cam=(1.2, 576, 1080),
          ov=[dict(k="stamp", text="TRADITION?", sx=540, sy=1260, size=100, at=0.1)]),

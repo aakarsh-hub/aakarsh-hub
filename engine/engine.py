@@ -600,7 +600,8 @@ class Video:
             f = font("black", ov.get("size", 46))
             w = f.measureText(ov["text"])
             c.drawRoundRect(skia.Rect(-w / 2 - 26, -44, w / 2 + 26, 30), 18, 18, P(col, 0.95 * fade))
-            c.drawString(ov["text"], -w / 2, 13, f, P("#0B0B0B", fade))
+            tcol = "#FFFFFF" if col.upper() in (RED, "#0B0B0B", "#000000", "#1E5BFF") else "#0B0B0B"
+            c.drawString(ov["text"], -w / 2, 13, f, P(tcol, fade))
             c.restore()
         elif kind in ("air", "drops", "heat"):
             x, y = self.to_screen(cam, ov["x"], ov["y"])
@@ -643,6 +644,52 @@ class Video:
                 a = fade * (1 - ph) * prog(t, t0, t0 + 0.3)
                 c.drawCircle(x, y, r0 * (1 + 1.1 * ph), skia.Paint(AntiAlias=True, Color=C(ov.get("col", YEL), 0.8 * a),
                              Style=skia.Paint.kStroke_Style, StrokeWidth=7))
+        elif kind == "glow":                      # part lights up green + capital label when it is named
+            x, y = self.to_screen(cam, ov["x"], ov["y"])
+            col = ov.get("col", GRN)
+            pul = 0.75 + 0.25 * math.sin((t - t0) * 7)
+            kk = e_out(prog(t, t0, t0 + 0.25))
+            if "w" in ov:
+                w_, h_ = ov["w"] * s / 2, ov["h"] * s / 2
+                rect = skia.Rect(x - w_, y - h_, x + w_, y + h_)
+                rr = min(w_, h_) * 0.35
+                c.drawRoundRect(rect, rr, rr, P(col, 0.22 * fade * kk))
+                c.drawRoundRect(rect, rr, rr, skia.Paint(AntiAlias=True, Color=C(col, 0.8 * pul * fade * kk), Style=skia.Paint.kStroke_Style,
+                                StrokeWidth=26, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14)))
+                c.drawRoundRect(rect, rr, rr, skia.Paint(AntiAlias=True, Color=C(col, fade * kk), Style=skia.Paint.kStroke_Style, StrokeWidth=8))
+                top = y - h_
+            else:
+                r = ov.get("r", 100) * s
+                c.drawCircle(x, y, r, P(col, 0.22 * fade * kk))
+                c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=C(col, 0.8 * pul * fade * kk), Style=skia.Paint.kStroke_Style,
+                             StrokeWidth=26, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14)))
+                c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color=C(col, fade * kk), Style=skia.Paint.kStroke_Style, StrokeWidth=8))
+                top = y - r
+            if ov.get("text"):
+                ly = max(430, top - 50)
+                f = font("black", ov.get("size", 44))
+                w = f.measureText(ov["text"])
+                lx = min(max(x, w / 2 + 50), W - w / 2 - 170)
+                c.drawString(ov["text"], lx - w / 2, ly, f, skia.Paint(AntiAlias=True, Color=C("#000000", fade * kk), Style=skia.Paint.kStroke_Style,
+                             StrokeWidth=10, StrokeJoin=skia.Paint.kRound_Join))
+                c.drawString(ov["text"], lx - w / 2, ly, f, P("#FFFFFF", fade * kk))
+        elif kind == "counter":                   # a number that counts up: 0 -> 90,000
+            kk = e_out(prog(t, t0, t0 + ov.get("dur", 1.2)))
+            v = ov.get("from", 0) + (ov["to"] - ov.get("from", 0)) * kk
+            dec = ov.get("dec", 0)
+            txt = ov.get("pre", "") + (f"{v:,.{dec}f}") + ov.get("suf", "")
+            sc = lerp(0.6, 1.0, e_back(prog(t, t0, t0 + 0.3)))
+            c.save()
+            c.translate(ov.get("sx", W / 2), ov.get("sy", 620))
+            c.scale(sc, sc)
+            f = font("black", ov.get("size", 130))
+            w = f.measureText(txt)
+            c.drawString(txt, -w / 2, 0, f, skia.Paint(AntiAlias=True, Color=C("#000000", 0.9 * fade), Style=skia.Paint.kStroke_Style,
+                         StrokeWidth=16, StrokeJoin=skia.Paint.kRound_Join))
+            c.drawString(txt, -w / 2, 0, f, P(ov.get("col", YEL), fade))
+            if ov.get("sub"):
+                text_c(c, ov["sub"], 0, 62, 44, WHT, "black", a=fade, stroke=8)
+            c.restore()
         elif kind == "band":
             x0, y0 = self.to_screen(cam, 0, ov["y0"])
             x1, y1 = self.to_screen(cam, IW, ov["y1"])
@@ -921,6 +968,13 @@ def sfx(N, vid):
             if foley and k == "drops":
                 for q in range(4):
                     add(FOLEY["drip"](rng, 700 + 160 * q), t0 + 0.25 + q * 0.42, 0.4)
+    amb = vid.sp.get("ambience")
+    if amb:                                       # a quiet bed that sets the scene, under the whole video
+        for a_ in ([amb] if isinstance(amb, str) else amb):
+            name, g = (a_, 0.12) if isinstance(a_, str) else (a_[0], a_[1])
+            bed = AMBIENCE[name](rng, N / SR)[:N]
+            fx[:len(bed), 0] += bed * g
+            fx[:len(bed), 1] += bed * g
     if foley:
         for tq in vid.subshot_times():           # a light whoosh on every sub-shot cut
             n = int(0.25 * SR)
@@ -1047,5 +1101,94 @@ def f_creak(rng, dur=1.0):
     return _bp(pulses + 0.1 * rng.standard_normal(n), 200, 2500) * np.sin(np.pi * t / dur)
 
 
-FOLEY = dict(click=f_click, thud=f_thud, metal=f_metal, hiss=f_hiss, drip=f_drip, ding=f_ding, buzz=f_buzz,
+def f_boing(rng, f0=180):
+    n = int(0.6 * SR)
+    t = np.arange(n) / SR
+    f = f0 * (1 + 0.6 * np.sin(2 * np.pi * 9 * t) * np.exp(-t / 0.25))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.003, 0.22)
+
+
+def f_gasp(rng, dur=0.5):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 700, 3500) * np.sin(np.pi * t / dur) ** 0.7 * np.minimum(1, t / 0.05)
+
+
+def f_pop(rng, f0=900):
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (f0 + 1400 * np.exp(-t / 0.02)) * t) * np.exp(-t / 0.03)
+
+
+def f_riser(rng, dur=0.9):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * np.cumsum(np.linspace(200, 1400, n)) / SR) * 0.4 + _bp(rng.standard_normal(n), 2000, 8000) * 0.5) * (t / dur) ** 2
+
+
+_VOX = {}
+
+
+def f_vox(rng, text="Ow!", voice="am_puck", speed=1.0):
+    """a short character reaction ("Ow!", "Huh?") from the local TTS voice"""
+    key = (text, voice, speed)
+    if key not in _VOX:
+        a, sr = kokoro().create(text, voice=voice, speed=speed, lang="en-us")
+        a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a)
+        _VOX[key] = a / (np.max(np.abs(a)) + 1e-9)
+    return _VOX[key]
+
+
+def amb_rain(rng, dur):
+    n = int(dur * SR)
+    x = _bp(rng.standard_normal(n), 400, 9000) * 0.6
+    drops = (rng.random(n) < 0.0008) * rng.random(n)
+    return x + _bp(np.convolve(drops, np.exp(-np.arange(200) / 30), mode="same"), 1500, 8000) * 0.8
+
+
+def amb_wind(rng, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 150, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * t + 1.3))
+
+
+def amb_night(rng, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    out = _bp(rng.standard_normal(n), 100, 600) * 0.3
+    for k in range(int(dur * 2)):                 # crickets
+        i = int(rng.random() * n)
+        m = int(0.08 * SR)
+        tt = np.arange(m) / SR
+        chirp = np.sin(2 * np.pi * 4300 * tt) * (np.sin(2 * np.pi * 40 * tt) > 0) * np.sin(np.pi * tt / 0.08)
+        out[i:i + m] += chirp[: n - i] * 0.25
+    return out
+
+
+def amb_room(rng, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 60, 400) * 0.5 + np.sin(2 * np.pi * 50 * t) * 0.05
+
+
+def amb_city(rng, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 80, 1200) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.11 * t))
+
+
+def amb_cabin(rng, dur):
+    n = int(dur * SR)
+    return _bp(rng.standard_normal(n), 60, 700)
+
+
+def amb_kitchen(rng, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return _bp(rng.standard_normal(n), 2000, 7000) * 0.25 * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * t)) + amb_room(rng, dur) * 0.5
+
+
+AMBIENCE = dict(rain=amb_rain, wind=amb_wind, night=amb_night, room=amb_room, city=amb_city, cabin=amb_cabin, kitchen=amb_kitchen)
+
+FOLEY = dict(boing=f_boing, gasp=f_gasp, pop=f_pop, riser=f_riser, vox=f_vox, click=f_click, thud=f_thud, metal=f_metal, hiss=f_hiss, drip=f_drip, ding=f_ding, buzz=f_buzz,
              drill=f_drill, rattle=f_rattle, typing=f_typing, swish=f_swish, crinkle=f_crinkle, zip=f_zip, creak=f_creak)

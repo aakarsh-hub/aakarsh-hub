@@ -63,6 +63,10 @@ UP = {
         foley=[dict(line=2, kind="click", at=0.5), dict(line=4, kind="swish", at=0.1), dict(line=5, kind="swish", at=0.6, args=(0.8,))]),
     "b3_05_pencil": dict(
         tagline="Six sides. Zero rolling.",
+        ambience="room",
+        extra_ov={0: [dict(k="label", text="6?", sx=300, sy=1215, size=60, col="#34C759", at=0.2),
+                      dict(k="label", text="4?", sx=540, sy=1215, size=60, col="#FFD400", at=2.0),
+                      dict(k="label", text="0?", sx=780, sy=1215, size=60, col="#FF3B30", at=2.9)]},
         joke=(3, "Gravity: 1. Round pencil: 0."),
         foley=[dict(line=3, kind="rattle", at=0.2, args=(0.9, 9)), dict(line=4, kind="click", at=0.5, args=(1600,)),
                dict(line=6, kind="rattle", at=0.6, args=(1.0, 20))]),
@@ -101,5 +105,10 @@ def apply(s, base, keep):
         l = lines[pos[j[0]]]
         if not any(o["k"] == "stamp" for o in l["ov"]):
             l["ov"].append(dict(k="label", text=j[1], sx=540, sy=1215, size=40, col="#FFFFFF", at=0.5))
+    for li, ovs in u.get("extra_ov", {}).items():  # extra overlays on original line numbers
+        if li in pos:
+            lines[pos[li]]["ov"] += [dict(o) for o in ovs]
+    if u.get("ambience"):
+        s["ambience"] = u["ambience"]
     s["lines"] = lines
     return s
