@@ -8,7 +8,7 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 - A spec is a dict: `name`, `img`, `lines` (each with `say`, `fl` flags, `img`, `cam`, overlays), optional `clip` (opening motion clip), `pclip` (answer-moment motion clip), `vo` (folder of per-line voiceover files `l0.mp3`…), `vo_whisper` (line indexes to level a little lower).
 - Flags: H = hook, P = payoff/answer (music drop, pclip plays here), N = big cut.
 - Examples: `specs3d.py`, `specs_rw.py`; render scripts `render3e.py`, `render_rw.py`.
-- Pace with voiceover: `PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.2, gapN=0.28, preP=0.22)`.
+- Pace with voiceover: `PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)` plus `VO_TEMPO = 1.18` (see "Pace" below).
 - Photos: vidIQ image generation at 1152x2048 (12 credits each). Motion clips: vidIQ MiniMax H3 768p, 4–6 s (24–36 credits), one opening clip and one answer-moment clip per video.
 
 ## Voice
