@@ -1,5 +1,5 @@
 # Re-render of the queued videos with the safe-zone layout, series badge and end line.
-import sys, os, engine, specs_rw, specs3d, upgrades
+import sys, os, engine, specs_rw, specs3d, specs4, upgrades
 PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)
 VO_TEMPO = 1.18   # narration sped up ~18% (pitch kept) to sit near the niche pace, ~185-195 wpm
 CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
@@ -9,11 +9,11 @@ CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_t
              b3_07_kitchen_features="foil")
 EP = dict(b1_06_windscreen=6, b1_07_cabin_lights=7, b1_08_top3=8, b2_01_chair=9, b2_02_converse=10, b2_04_screws=11,
           b2_05_padlock=12, b2_03_towel=13, b2_06_rivets=14, b2_07_car_features=15, b3_01_plane_window=16,
-          b3_02_keyboard=17, b3_03_coin_ridges=18, b3_06_side_mirror=19, b3_05_pencil=20, b3_04_tape_measure=21,
-          b3_07_kitchen_features=22)
+          b3_02_keyboard=17, b4_01_plane_list=18, b3_03_coin_ridges=19, b3_06_side_mirror=20, b3_05_pencil=21,
+          b3_04_tape_measure=22, b3_07_kitchen_features=23)   # 15 Dec: plane list inserted as #18, later episodes +1
 DROP = dict(b2_07_car_features=(4,), b3_07_kitchen_features=(2, 6))   # supporting lines cut for length
 WHISPER = ("b3_01_plane_window", "b3_03_coin_ridges", "b1_07_cabin_lights")
-SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL}
+SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL + specs4.ALL}
 
 def spec(base, suffix, up=False):
     s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
@@ -23,6 +23,11 @@ def spec(base, suffix, up=False):
         if i in drop:
             continue
         l = dict(l, vo_i=i)
+        if l.get("clip"):
+            if os.path.exists(l["clip"]):
+                l["clip"] = os.path.abspath(l["clip"])
+            else:                       # clip not downloaded: the still + engine camera motion stands in
+                l.pop("clip")
         if l.get("ov"):   # an overlay spanning dropped lines now spans only the kept ones
             l["ov"] = [dict(o, span=max(1, sum(1 for j in range(i, i + o.get("span", 1)) if j not in drop)))
                        for o in l["ov"]]
@@ -30,7 +35,7 @@ def spec(base, suffix, up=False):
     s["lines"] = lines
     if up:
         upgrades.apply(s, base, [l["vo_i"] for l in lines])
-    clip = os.path.join("clips", CLIPS[base] + ".mp4")
+    clip = os.path.join("clips", CLIPS.get(base, "_none") + ".mp4")
     if os.path.exists(clip):
         s["clip"] = os.path.abspath(clip)
     pc = os.path.join("clips", "p_" + base + ".mp4")

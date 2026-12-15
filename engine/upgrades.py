@@ -75,6 +75,13 @@ UP = {
         foley=[dict(line=0, kind="rattle", at=0.3, args=(0.4, 22)), dict(line=3, kind="click", at=0.4),
                dict(line=4, kind="click", at=0.2), dict(line=5, kind="click", at=0.2, args=(2600,)),
                dict(line=6, kind="metal", at=0.4, args=(2200,))]),
+    "b4_01_plane_list": dict(
+        tagline="Built for rule-breakers.",
+        ambience="cabin",
+        joke=(2, "Legroom: still missing."),
+        foley=[dict(line=1, kind="click", at=2.3), dict(line=2, kind="click", at=0.3), dict(line=2, kind="creak", at=0.8),
+               dict(line=3, kind="pop", at=1.3), dict(line=4, kind="hiss", at=0.2, args=(1.6, 1500), g=0.5),
+               dict(line=5, kind="vox", at=4.6, args=("Huh?",)), dict(line=6, kind="metal", at=1.6, args=(1400,))]),
     "b3_07_kitchen_features": dict(
         tagline="Read the box.",
         joke=(4, "Dishes: cancelled."),
