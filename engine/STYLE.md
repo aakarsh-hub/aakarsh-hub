@@ -107,3 +107,14 @@ v14 additions (16 Dec, approved):
   YouTube search read speech and on-screen text, not only the caption.
 - End on a visual punchline where it fits: the last shot shows the ironic or absurd result (Nev's reaction, the fix
   backfiring), not just text.
+
+## Growth additions (16 Dec 2026, approved)
+- LONG COMPILATION (watch hours): engine/build_long.py turns TikTok-style cuts into one 16:9 video (blurred background,
+  "#n of N" and the question in side panels) and writes YouTube chapter lines. First one covers everything public by
+  29 Dec (episodes 6–23, ~8 min); then one every second weekly batch with the videos since the last one, only when it
+  reaches 8+ minutes. Strongest video first. Posted as a regular (not Short) YouTube video via vidIQ and on Facebook.
+- SECOND DAILY SHORT ("remix", YouTube only, 23:00 London = 6pm US Eastern): a new 25–35 s script that recombines facts
+  and pictures we already have (themed lists, speed rounds, "which one did you know", part 2 of a winner) with a new Brian
+  voiceover (~15 credits) and no new images or clips. Only topics already public on the remix's date; at least one new
+  verified fact each; never re-upload an old video unchanged.
+- Profile: Nev avatar on all four accounts; bios in the channel voice (see the 16 Dec chat).
