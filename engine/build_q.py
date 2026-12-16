@@ -1,7 +1,10 @@
 # Re-render of the queued videos with the safe-zone layout, series badge and end line.
 import sys, os, engine, specs_rw, specs3d, specs4, upgrades
 PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)
-VO_TEMPO = 1.18   # narration sped up ~18% (pitch kept) to sit near the niche pace, ~185-195 wpm
+VO_TEMPO = 0.95   # 16 Dec: was 1.18 (~185-195 wpm). 30 viral AI explainers read at a median ~145 wpm; 0.95 gives ~160-165 wpm
+# v14 (episode 24 / 29 Dec onwards): no running "NEVER NOTICED #N" badge, no numbered card; a 3 s value card over the last line.
+V14_FROM = 24
+V14_CARD = dict(badge=False, endsec=3.0, endtop="NEVER NOTICED THAT?", endline="FOLLOW FOR EVERYDAY SECRETS")
 CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
              b2_02_converse="converse", b2_03_towel="towel", b2_04_screws="screws", b2_05_padlock="padlock",
              b2_06_rivets="rivet", b2_07_car_features="trunk", b3_01_plane_window="window", b3_02_keyboard="keyboard",
@@ -17,6 +20,8 @@ SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL + specs4.ALL}
 
 def spec(base, suffix, up=False):
     s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
+    if EP[base] >= V14_FROM:
+        s.update(V14_CARD)
     drop = DROP.get(base, ())
     lines = []
     for i, l in enumerate(s["lines"]):

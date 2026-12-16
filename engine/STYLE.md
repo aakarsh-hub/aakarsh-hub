@@ -76,3 +76,21 @@ Studied: doctorhaw cow what-if (40.9M), greyboltsbody eyelash (13.5M), inplainmo
 - **Script shapes (rotate):** chain of fixes (problem → fix → new problem → fix, ends on irony); "thief/attacker tries X and fails" escalation; multi-question hook ("Why 6? Why not 4? Or 0?"); historical-irony or absurd deadpan ending; mid-sentence loop ending that runs into the hook ("…so next time you wonder" → "Where does…").
 - **Personal-relevance hooks:** "Check yours right now", "Try this right now", "If your … has this", numbered list episodes that invite "do mine next" comments.
 - **Length:** objects 18–25 s; history chains and what-ifs may run 30–45 s when every 2 s has new information.
+
+## Production v14 (from episode 24 / 29 Dec 2026) — from 30 viral AI explainer shorts watched 16 Dec
+Findings (30 videos, 1.8M–30M views each, objects / history / what-if-body): 30/30 fully animated with the first frame
+already moving; 27 AI voice, 28 of 29 voices male, ~3/4 American, median ~145 wpm (only sub-30 s clips read faster than 180);
+23/30 have no follow request at all, the 7 that do use a 3–5 s value card ("to learn how things work"), never an episode number;
+1/30 shows an episode number (end only); endings: ~13 punchline, ~8 loop back into the hook, ~5 question to the viewer.
+Repeated script shapes: "you build it" chain (You want X → problem → fix → new problem → … → "Congrats, you just built a …"),
+myth-flip opener ("Your washing machine doesn't wash by spinning"), strange-history twist, "try it right now" (best retention),
+what-if escalation ending on a question.
+Rules from v14:
+- Voice: Brian on every platform, TikTok included (the af_heart TikTok test ended 16 Dec). VO_TEMPO 0.95 (~160–165 wpm).
+  Write scripts for ~155 wpm: 75–115 words for 30–45 s.
+- No running "NEVER NOTICED #N" badge and no numbered card: build_q.py sets badge False and a 3 s value card over the last
+  line ("NEVER NOTICED THAT?" / "FOLLOW FOR EVERYDAY SECRETS") for episode >= 24. TikTok cut: no card at all.
+- No episode numbers in captions either.
+- The first motion clip plays from frame 0 of the hook (the first thing on screen moves).
+- Length 30–45 s for chains and what-ifs, 20–30 s for single-fact objects, lists up to 35 s; every ~2–3 s brings a new beat.
+- End on a punchline or a loop line; what-ifs may end on a one-line question to the viewer. No spoken "follow".

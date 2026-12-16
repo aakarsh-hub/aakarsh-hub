@@ -87,7 +87,7 @@ def kokoro():
     global _K
     if _K is None:
         from kokoro_onnx import Kokoro
-        _K = Kokoro(os.environ.get("KOKORO_ONNX", "/home/claude/tts/kokoro-v1.0.onnx"), os.environ.get("KOKORO_VOICES", "/home/claude/tts/voices-v1.0.bin"))
+        _K = Kokoro("/home/claude/tts/kokoro-v1.0.onnx", "/home/claude/tts/voices-v1.0.bin")
     return _K
 
 
@@ -367,7 +367,7 @@ class Video:
         c.restore()
         c.drawImage(grade_layer(), 0, 0)
 
-        te = self.DUR - self.LOOP - 1.7
+        te = self.DUR - self.LOOP - self.sp.get("endsec", 1.7)
         ova = 1 - prog(t, te - 0.15, te + 0.15) if self.sp.get("tagline") else 1
         if ova > 0:
             if ova < 1:
@@ -433,7 +433,7 @@ class Video:
         if not ep:
             return
         e0 = self.L[0]["end"]
-        a = ease(prog(t, e0 + 0.35, e0 + 0.7))
+        a = ease(prog(t, e0 + 0.35, e0 + 0.7)) if self.sp.get("badge", True) else 0
         if a > 0:
             f1, f2 = font("black", 34), font("black", 34)
             s1, s2 = "NEVER NOTICED ", f"#{ep}"
@@ -443,7 +443,7 @@ class Video:
             c.drawRoundRect(skia.Rect(W / 2 - w / 2 - 22, y - 34, W / 2 + w / 2 + 22, y + 14), 24, 24, P("#000000", 0.55 * a))
             c.drawString(s1, W / 2 - w / 2, y, f1, P(WHT, a))
             c.drawString(s2, W / 2 - w / 2 + w1, y, f2, P(YEL, a))
-        t0 = self.DUR - self.LOOP - 1.7
+        t0 = self.DUR - self.LOOP - self.sp.get("endsec", 1.7)
         k = prog(t, t0, t0 + 0.3)
         if k > 0:
             # end card: question line (white on dark) + follow line (black on yellow)
@@ -469,7 +469,7 @@ class Video:
         tag = self.sp.get("tagline")
         if not tag:
             return
-        t0 = self.DUR - self.LOOP - 1.7
+        t0 = self.DUR - self.LOOP - self.sp.get("endsec", 1.7)
         k = prog(t, t0, t0 + 0.28)
         if k <= 0:
             return
@@ -725,7 +725,7 @@ class Video:
             sc = lerp(2.2, 1.0, e_out(prog(t, t0, t0 + 0.22)))
             a = prog(t, t0, t0 + 0.12) * fade
             if self.sp.get("ep"):                 # make room for the end card
-                te = self.DUR - self.LOOP - 1.7
+                te = self.DUR - self.LOOP - self.sp.get("endsec", 1.7)
                 a *= 1 - prog(t, te - 0.15, te + 0.1)
             c.save()
             sy = min(ov["sy"], STAMP_MAX - 0.6 * ov.get("size", 100))   # keep clear of captions and the end pill
