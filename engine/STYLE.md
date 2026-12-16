@@ -94,3 +94,16 @@ Rules from v14:
 - The first motion clip plays from frame 0 of the hook (the first thing on screen moves).
 - Length 30–45 s for chains and what-ifs, 20–30 s for single-fact objects, lists up to 35 s; every ~2–3 s brings a new beat.
 - End on a punchline or a loop line; what-ifs may end on a one-line question to the viewer. No spoken "follow".
+v14 additions (16 Dec, approved):
+- NEV, the recurring character: engine/img/nev_ref.jpg (raw: https://raw.githubusercontent.com/aakarsh-hub/aakarsh-hub/media/engine/img/nev_ref.jpg).
+  A small original stylized 3D clay figure: smooth round matte teal head, two glossy black dot eyes, no mouth/nose/hair,
+  bright yellow hoodie, teal mitten hands, white sneakers. Nev acts out the problem in 2–3 shots per video (pushing, trying,
+  failing, reacting); objects stay the hero of the answer/cutaway shot. Always pass nev_ref.jpg as a reference image and
+  describe him with the exact words above. Never put Nev in a medical or health role.
+- Spec "keys": 2–4 key nouns per video drawn in cyan in the captions (the spoken word still turns yellow).
+- Spec "hud": a persistent counter under the small title for what-ifs and timelines,
+  {"label": "YEAR", "at": [[line_index, "1690"], [4, "TODAY"]]}; appears after the hook title shrinks.
+- The first spoken sentence contains the exact phrase people search ("Why are plane windows round?"), because TikTok and
+  YouTube search read speech and on-screen text, not only the caption.
+- End on a visual punchline where it fits: the last shot shows the ironic or absurd result (Nev's reaction, the fix
+  backfiring), not just text.

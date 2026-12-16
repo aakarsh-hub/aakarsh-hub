@@ -176,6 +176,7 @@ class Video:
 
     def __init__(self, spec):
         self.sp = spec
+        self.KEYS = {w.upper() for w in spec.get("keys", ())}   # v14: words drawn in a second colour (cyan) in captions
         self.name = spec["name"]
         self.narrate()
         self.groups = self.caption_groups()
@@ -394,6 +395,7 @@ class Video:
                     c.drawRect(skia.Rect(0, 0, W, H), P("#FFFFFF", fa))
 
         self.hook_title(c, t)
+        self.hud(c, t)
         self.end_chips(c, t)
         self.karaoke(c, t)
         self.tagline(c, t)
@@ -425,6 +427,39 @@ class Video:
             c.scale(zz, zz)
             text_c(c, line, 0, 0, sz, col, "black", stroke=sz * 0.2)
             c.restore()
+        c.restore()
+
+    # ---- v14 HUD: one persistent counter for what-ifs ("YEAR 2026" -> "YEAR ∞"), value pops when it changes
+    # spec "hud": {"label": "YEAR", "at": [[line_index, "2026"], [3, "2100"], ...]}
+    def hud(self, c, t):
+        h = self.sp.get("hud")
+        if not h:
+            return
+        cur, ts = None, 0
+        for li, val in h["at"]:
+            if li < len(self.L) and t >= self.L[li]["start"] - 0.05:
+                cur, ts = val, self.L[li]["start"]
+        if cur is None:
+            return
+        a = ease(prog(t, ts - 0.05, ts + 0.15)) if ts == self.L[h["at"][0][0]]["start"] else 1
+        te = self.DUR - self.LOOP - self.sp.get("endsec", 1.7)
+        a *= 1 - 0.6 * prog(t, te - 0.1, te + 0.2)
+        e0 = self.L[0]["end"]
+        a *= ease(prog(t, e0 + 0.35, e0 + 0.7))       # waits until the big hook title has shrunk
+        pop = 1 + 0.18 * (1 - e_out(prog(t, ts, ts + 0.3)))
+        f1, f2 = font("black", 34), font("black", 44)
+        s1, s2 = h["label"].upper() + "  ", str(cur)
+        w1, w2 = f1.measureText(s1), f2.measureText(s2)
+        w = w1 + w2
+        c.save()
+        c.translate(W / 2, BADGE_Y)
+        c.drawRoundRect(skia.Rect(-w / 2 - 26, -42, w / 2 + 26, 18), 28, 28, P("#000000", 0.62 * a))
+        c.drawString(s1, -w / 2, 0, f1, P(WHT, a))
+        c.save()
+        c.translate(-w / 2 + w1 + w2 / 2, -12)
+        c.scale(pop, pop)
+        c.drawString(s2, -w2 / 2, 12, f2, P(YEL, a))
+        c.restore()
         c.restore()
 
     # ---- series branding: episode badge under the small title, "new one every night" near the end
@@ -550,7 +585,8 @@ class Video:
             c.translate(x + wd / 2, 0)
             c.scale(pop, pop)
             c.drawString(word, -wd / 2, size * 0.35, f, st)
-            c.drawString(word, -wd / 2, size * 0.35, f, P(YEL if on else WHT))
+            key = word.strip(".,!?;:'\"").upper() in self.KEYS
+            c.drawString(word, -wd / 2, size * 0.35, f, P(YEL if on else (BLU if key else WHT)))
             c.restore()
             x += wd + sp
         c.restore()
