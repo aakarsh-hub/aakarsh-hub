@@ -125,3 +125,10 @@ LIAM — "Energetic, Social Media Creator", young American male (voiceId TX3LPax
 (nPczCjzI2devNBz1zQrb, used until 28 Dec). Reason: the viral explainers studied mostly use a young, conversational
 American male; Brian is middle-aged and deep. Liam reads faster than Brian: measure words per minute on the first render
 and set VO_TEMPO in build_q.py between 0.88 and 1.0 so speech lands at 150–170 wpm; record the chosen value here.
+
+## Amazon affiliate (17 Dec 2026)
+Aakarsh's own Amazon UK Associates tag: nevernotice03-21 (account in his name, payments set up). Never use nevernotice0a-21
+(a different person's account). Links: https://www.amazon.co.uk/dp/<ASIN>?tag=nevernotice03-21 — real, in-stock products
+found on amazon.co.uk, no third-party link shorteners, never show prices, always the disclosure
+"As an Amazon Associate I earn from qualifying purchases." Links go where they are clickable: YouTube descriptions and
+Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio link page exists.
