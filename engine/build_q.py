@@ -4,7 +4,7 @@ PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)
 VO_TEMPO = 0.95   # 16 Dec: was 1.18 (~185-195 wpm). 30 viral AI explainers read at a median ~145 wpm; 0.95 gives ~160-165 wpm
 # v14 (episode 24 / 29 Dec onwards): no running "NEVER NOTICED #N" badge, no numbered card; a 3 s value card over the last line.
 V14_FROM = 24
-V14_CARD = dict(badge=False, endsec=3.0, endtop="NEVER NOTICED THAT?", endline="FOLLOW FOR EVERYDAY SECRETS")
+V14_CARD = dict(badge=False, loop=True, endsec=3.0, endtop="NEVER NOTICED THAT?", endline="FOLLOW FOR EVERYDAY SECRETS")
 CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
              b2_02_converse="converse", b2_03_towel="towel", b2_04_screws="screws", b2_05_padlock="padlock",
              b2_06_rivets="rivet", b2_07_car_features="trunk", b3_01_plane_window="window", b3_02_keyboard="keyboard",

@@ -178,6 +178,8 @@ class Video:
         self.sp = spec
         self.KEYS = {w.upper() for w in spec.get("keys", ())}   # v14: words drawn in a second colour (cyan) in captions
         self.name = spec["name"]
+        if spec.get("loop"):                 # v15: seamless loop — longer visual crossfade into frame 0, audio flows back into the start
+            self.LOOP = 0.5
         self.narrate()
         self.groups = self.caption_groups()
 
@@ -859,6 +861,10 @@ class Video:
         vv /= max(1e-6, np.max(np.abs(vv)))
         mus = music(self.DUR, N, self.sp.get("bpm", 112), self.sp.get("prog", 0),
                     payoff=self.L[self.iP]["start"], cuts=[l["start"] for l in self.L if "N" in l.get("fl", "")])
+        if self.sp.get("loop"):              # v15: music tail crossfades into the music's own start, so a replay has no seam
+            L = int(self.LOOP * SR)
+            r = np.linspace(0, 1, L)[:, None]
+            mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r
         fx = sfx(N, self)
         env = np.convolve(np.abs(vv), np.ones(int(0.06 * SR)) / int(0.06 * SR), mode="same")
         env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1)
@@ -866,7 +872,7 @@ class Video:
         out = mus * duck[:, None] * 0.38 + fx * 0.45 + np.stack([vv, vv], 1) * 0.95
         e = int((self.DUR - 0.35) * SR)
         fade = np.ones(N)
-        fade[e:] = np.linspace(1, 0.6, N - e)
+        fade[e:] = np.linspace(1, 1.0 if self.sp.get("loop") else 0.6, N - e)
         out *= fade[:, None]
         out /= np.max(np.abs(out)) / 0.92
         wav = os.path.join(outdir, self.name + ".wav")
