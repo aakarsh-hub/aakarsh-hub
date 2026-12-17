@@ -132,3 +132,11 @@ Aakarsh's own Amazon UK Associates tag: nevernotice03-21 (account in his name, p
 found on amazon.co.uk, no third-party link shorteners, never show prices, always the disclosure
 "As an Amazon Associate I earn from qualifying purchases." Links go where they are clickable: YouTube descriptions and
 Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio link page exists.
+
+## Link page (17 Dec 2026)
+- Public link-in-bio page: https://claude.ai/artifact/LVGtB7eTmZ2fh5teySWBun (Claude artifact slug 9dd03f78-0abe-4d89-a6c2-eea2e4e69a35, owned by Aakarsh's Claude account). Source: engine/linkpage/build.py (re-run to rebuild index.html).
+- Contents: Nev hero, follow buttons (YouTube, TikTok, Instagram, Facebook), one tap-to-reveal card per object video (question → one-line secret → Amazon UK link with tag nevernotice03-21), Associates disclosure, no prices.
+- Goes in: Instagram bio link, YouTube channel links, Facebook Page website; TikTok once the account can add a bio link.
+- Captions: Instagram object videos with an approved product: "🛒 The one from the video is linked in our bio". YouTube descriptions and Facebook captions: "More everyday secrets: <page URL>" before the hashtags. Never a raw URL in Instagram/TikTok captions.
+- Scheduled runs can't edit the page: they list each approved product under "Add to link page" and Aakarsh has it added in chat.
+- Amazon Associates: the page URL must be listed in the Associates account's website list.
