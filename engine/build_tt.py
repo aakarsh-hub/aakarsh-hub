@@ -1,5 +1,5 @@
 # TikTok cut. 16 Dec: same script and pictures as the main render, no series badge / follow end card / tagline / joke label.
-# Voice: from 16 Dec the same male narrator as the main render (Brian, natural speed). The 18 Dec female (af_heart) test was
+# Voice: the same male narrator as the main render (Brian until 28 Dec, Liam from 29 Dec; build_q.py sets the files). The 18 Dec female (af_heart) test was
 # dropped because 28 of 29 viral AI explainers studied used a male voice. Usage: python3 build_tt.py base1,base2,...
 import sys, engine, build_q
 TT_DROP = {}

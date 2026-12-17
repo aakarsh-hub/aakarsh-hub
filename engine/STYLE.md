@@ -118,3 +118,10 @@ v14 additions (16 Dec, approved):
   voiceover (~15 credits) and no new images or clips. Only topics already public on the remix's date; at least one new
   verified fact each; never re-upload an old video unchanged.
 - Profile: Nev avatar on all four accounts; bios in the channel voice (see the 16 Dec chat).
+
+## Voice change (17 Dec 2026, approved)
+From the remixes (21 Dec) and the main videos of 29 Dec onwards, every platform (TikTok included) uses vidIQ voice
+LIAM — "Energetic, Social Media Creator", young American male (voiceId TX3LPaxmHKxFdv7VOQHJ) — instead of Brian
+(nPczCjzI2devNBz1zQrb, used until 28 Dec). Reason: the viral explainers studied mostly use a young, conversational
+American male; Brian is middle-aged and deep. Liam reads faster than Brian: measure words per minute on the first render
+and set VO_TEMPO in build_q.py between 0.88 and 1.0 so speech lands at 150–170 wpm; record the chosen value here.
