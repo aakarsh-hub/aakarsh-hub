@@ -134,9 +134,9 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
 Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio link page exists.
 
 ## Link page (17 Dec 2026)
-- Public link-in-bio page: https://claude.ai/artifact/LVGtB7eTmZ2fh5teySWBun (Claude artifact slug 9dd03f78-0abe-4d89-a6c2-eea2e4e69a35, owned by Aakarsh's Claude account). Source: engine/linkpage/build.py (re-run to rebuild index.html).
+- Public link-in-bio page: https://nevernoticed.netlify.app (Netlify project "nevernoticed", site id dfecd469-fb64-48f3-b816-db58c10875f5, Aakarsh's Netlify account). Source: engine/linkpage/build.py → index.html. To update: rebuild, zip index.html, and drop the zip on app.netlify.com/projects/nevernoticed/deploys (the cloud and Mac shells can't reach Netlify's deploy API; Chrome drag-and-drop works).
+- Moved off claude.ai/artifact/... on 17 Dec because Amazon Associates refused that address ("appears popular and may not be owned by you"); nevernoticed.netlify.app IS in the Associates website list.
 - Contents: Nev hero, follow buttons (YouTube, TikTok, Instagram, Facebook), one tap-to-reveal card per object video (question → one-line secret → Amazon UK link with tag nevernotice03-21), Associates disclosure, no prices.
-- Goes in: Instagram bio link, YouTube channel links, Facebook Page website; TikTok once the account can add a bio link.
-- Captions: Instagram object videos with an approved product: "🛒 The one from the video is linked in our bio". YouTube descriptions and Facebook captions: "More everyday secrets: <page URL>" before the hashtags. Never a raw URL in Instagram/TikTok captions.
-- Scheduled runs can't edit the page: they list each approved product under "Add to link page" and Aakarsh has it added in chat.
-- Amazon Associates: the page URL must be listed in the Associates account's website list.
+- Set as: YouTube channel link "Things from our videos", Facebook Page link "Things from our videos". Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
+- Captions: Instagram object videos with an approved product: "🛒 The one from the video is linked in our bio". YouTube descriptions and Facebook captions: "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags (added to all 12 live Shorts on 17 Dec). Never a raw URL in Instagram/TikTok captions.
+- Scheduled runs can't deploy the page: they list each approved product under "Add to link page" and Aakarsh has it added in chat.
