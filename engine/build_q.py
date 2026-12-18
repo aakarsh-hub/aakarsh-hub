@@ -17,6 +17,16 @@ EP = dict(b1_06_windscreen=6, b1_07_cabin_lights=7, b1_08_top3=8, b2_01_chair=9,
 DROP = dict(b2_07_car_features=(4,), b3_07_kitchen_features=(2, 6))   # supporting lines cut for length
 WHISPER = ("b3_01_plane_window", "b3_03_coin_ridges", "b1_07_cabin_lights")
 SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL + specs4.ALL}
+# 18 Dec: lines 1-2 rewritten so the queued videos stop all opening "Most people think... The real reason is..."
+# value = (new text, new stamp text or None to keep). Voice files vo/<base>/l1.mp3, l2.mp3 replaced (old kept as *_old.mp3).
+NEWLINES = {
+    "b3_01_plane_window": {1: ("Look closely. Every corner is rounded.", "NO CORNERS"), 2: ("And that curve was paid for in a disaster.", None)},
+    "b3_02_keyboard": {1: ("Run your thumb over them right now.", "FEEL IT"), 2: ("Those bumps have a job.", None)},
+    "b3_03_coin_ridges": {1: ("Grip? Decoration? Neither.", None), 2: ("Blame a three hundred year old crime.", None)},
+    "b3_06_side_mirror": {1: ("Read the bottom line. Objects are closer than they appear.", "CLOSER?"), 2: ("That mirror is curved on purpose.", None)},
+    "b3_05_pencil": {1: ("Tradition? Not even close.", None), 2: ("Six sides solve three problems at once.", None)},
+    "b3_04_tape_measure": {1: ("Give it a wiggle. That's not wear and tear.", "NOT BROKEN"), 2: ("That wobble is on purpose.", None)},
+}
 
 def spec(base, suffix, up=False):
     s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
@@ -28,6 +38,11 @@ def spec(base, suffix, up=False):
         if i in drop:
             continue
         l = dict(l, vo_i=i)
+        if i in NEWLINES.get(base, {}):
+            say, stamp = NEWLINES[base][i]
+            l["say"] = say
+            if stamp:
+                l["ov"] = [dict(o, text=stamp) if o.get("k") == "stamp" else o for o in l.get("ov", [])]
         if l.get("clip"):
             if os.path.exists(l["clip"]):
                 l["clip"] = os.path.abspath(l["clip"])
@@ -49,7 +64,7 @@ def spec(base, suffix, up=False):
     vd = os.path.abspath(os.path.join("vo", base))
     if os.path.isdir(vd):
         s["vo"] = vd
-        s["vo_whisper"] = (2,) if base in WHISPER else ()
+        s["vo_whisper"] = (2,) if base in WHISPER and base not in NEWLINES else ()
     return s
 
 if __name__ == "__main__":
