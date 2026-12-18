@@ -8,15 +8,15 @@ Status values: `ready` (not yet produced) → `used <date / episode>` once the b
 entries marked "used …". Word counts are measured at ~155 wpm (vidIQ length check).
 
 ## This week's trends
-_Updated 18 Dec 2026 (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 4–18 Dec)._
-- **Holes and dents are the hottest object hook.** 4 separate "why do plug prongs have holes" Shorts broke out (7.6–35x), plus sink second hole, lollipop stick hole, nail-clipper hole, pen-cap hole (458K), plastic-chair hole (219K). "Why does X have a hole/dent" in the first line is the strongest pattern of the fortnight.
-- **Milk jug dent is the single biggest object this week:** magnify 2.4M views in 3 days (27.9K VPH) and @vasseurbeauty 1.6M (66x median) — both open on the jug's circle.
-- **Packaging/drinks secrets are rising:** soda bottle five-bump base (84K, 10.6x, animated), bottle-cap tamper ring (86K, 20x, 3D animation), "21 ridges on bottle caps", champagne science for the festive season.
-- **3D animation with a cutaway + a character beats live-action:** the 3D donut-hole reel hit 649K (3,048x the creator's median); the 3D plane-window-hole TikTok (looped) 332K, 77x. Animated character + "two designs, one fails" comparisons recur.
-- **Myth-busting framing works:** "placebo buttons that do nothing" 78K (156x); multiple titles lean on "the real reason…" / "not what you think".
-- **Seasonal / calendar hooks:** "February 2027 is a perfect calendar month" 790K on TikTok; champagne/festive drinks. New Year angles are open for 29 Dec–1 Jan.
-- **Lists still pull:** "things you never noticed had a hidden feature" 1.6M (IG) and long listicle montages; our numbered-list shape stays in rotation.
-- vidIQ rising-keyword research for "everyday object facts" returned no data this week.
+_Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 4–18 Dec)._
+- **"Why does X have a hole/dent" is still the strongest hook.** Plug-prong holes now have 4+ breakouts (7.6–35x), plus pen-cap hole (458K), plastic-chair hole (219K), lollipop-stick hole (8.7x), sink second hole; the milk-jug dent is at 2.5M on magnify (37K VPH) and 1.6M on @vasseurbeauty (66x).
+- **"Why does my bag/kit have this patch" works on Instagram:** "Why Backpacks Have A Pig Snout Patch…" 572K (8x the creator's median) — a travel object that suits both audiences.
+- **Myth-busting "it does nothing" framing:** "Buttons That Do Nothing" (placebo buttons) 78K at 156x median; titles lean on "the real reason…", "not what you think".
+- **Shape/geometry design questions:** manhole covers are round (two breakouts this week, up to 22x), "Why is everything made in a rectangle?" 2.8M, buckle middle prong 4.5x, "why US toilet doors don't reach the floor" 8.9x.
+- **3D animation with a cutaway + a character beats live-action:** 3D donut-hole reel 649K (3,048x median), 3D plane-window-hole TikTok 332K (77x, looped), 3D bottle-cap ring 86K (20x); physics demos travel too (liquid-hammer toy 343K, 270x).
+- **Seasonal / calendar hooks:** "February 2027 is a perfect calendar month" 790K on TikTok; festive drinks (champagne 175K). New Year angles stay open for 29 Dec–1 Jan.
+- **Lists still pull** ("things you never noticed had a hidden feature" 1.6M on IG; long listicle montages).
+- The YouTube trending feed for "everyday objects you never noticed" was thin this run (2 matches: hidden chess sets 65K / 6.5K VPH, Pocky's bare handle 27.6K), and vidIQ rising keywords for "everyday object facts" again returned no data.
 
 ---
 
@@ -140,3 +140,131 @@ _Updated 18 Dec 2026 (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTo
 - comment question: Which one surprised you, 1, 2 or 3? 👇
 - possible Amazon product type: reusable soda/sparkling-water bottle or home carbonation bottle
 - sources: https://soclevertv.com/episodes/pet-bottle-petaloid-feet/ (cites Toyo Seikan + patents US3722725A, US3598270A) · https://www.researchgate.net/publication/301089546_A_Short_History_of_Stretch_Blow_Molding · https://www.plasticsnews.com/news/tethered-caps-mandatory-eu-summer-2024/ (EU Directive 2019/904, caps attached from July 2024, bottles up to 3 L) · https://www.beyondplastics.org/fact-sheets/tethered-bottle-caps · https://www.mjspackaging.com/blog/stretch-blow-molding-for-pet-how-preforms-become-bottles-jars/ · https://shhardapetindia.com/stretch-blow-moulding-how-pet-bottles-are-made/ (test-tube-shaped preform heated and blown)
+### 18 Dec 2026 · OBJECT · Backpack "pig snout" (lash tab)
+- status: ready
+- trend evidence: "Why Backpacks Have A Pig Snout Patch…" — @the_life_professor, Instagram, 572K views, 8.0x median (https://www.instagram.com/reel/DgxPj2sx9im); "how did I never know these?!" — @vasseurbeauty, Instagram, 1.6M, 66.2x (hidden-feature list, https://www.instagram.com/reel/DhBQLp-Epcn)
+- search phrase: why do backpacks have a pig snout
+- shape: reveal + loop (single fact; joke on line 6) · target 20–25 s · 60 words (~23.2 s)
+- script:
+  1. Why do backpacks have a pig snout?
+  2. That patch is called a lash tab.
+  3. Hikers threaded a strap through it
+  4. to tie extra gear to the outside of the pack.
+  5. Newer ones are rubber, because leather soaked up rain.
+  6. Kayak life jackets have one too, for a knife.
+  7. Your backpack has never seen a mountain.
+  8. So when your friend asks
+- loop line: "So when your friend asks" → "Why do backpacks have a pig snout?"
+- tagline: A HIKER'S HOOK
+- Nev shots: (a) Nev squints at the patch on a school backpack, pokes a finger through a slot (line 1); (b) Nev on a snowy trail threads a strap through the tab and a coiled rope swings into place on the pack (line 3–4); (c) Nev at a desk with the same backpack holding only a laptop, looks out of the window at a far-off mountain, deadpan (line 7, joke)
+- shot ideas: first frame moving — slow orbit around a backpack, the diamond patch catching the light, sonar pulse on it; cutaway of the tab's two slots with a strap weaving through and gear clipping on (glow LASH TAB, SLOTS); leather tab darkening in rain (RED "SOAKS UP") vs. rubber tab beading water (GRN "WATERPROOF"); answer shot — a kayak life jacket with a knife clicking into its lash tab
+- comment question: Did you know it had a name? Yes or no 👇
+- possible Amazon product type: backpack with a lash tab / small carabiner clips for bags
+- sources: https://www.businessinsider.com/lash-tabs-square-patch-backpacks-hiking-gear-trend-2017-1 (name "lash tab or pig snout"; outdoor packs, string passed through to fasten equipment; rubber and plastic replaced leather as weatherproof alternatives; also on personal flotation devices for knives and whistles; now added for a vintage look) · https://www.nrs.com/learn/remove-knife-from-pfd-lash-tab (knife held in a PFD lash tab) · https://www.jandd.com/Lash+Tab+Sewable+or+Squadron+2+and+6+slot/p338.html (pack maker's lash tabs)
+- note: do not claim a first year or "made for ice axes" — the only source for that (a leather-goods blog) had wrong dates.
+
+### 18 Dec 2026 · OBJECT · Why the top pin on a UK plug is longer
+- status: ready — UK topic for TikTok/Instagram (YouTube US may skip it)
+- trend evidence: plug-prong-hole Shorts breaking out on YouTube — "The Real Reason Plug Prongs Have Holes", Factonomous Facts, 15.1K, 35x (https://www.youtube.com/watch?v=XQcIm3rxJXc); "Why Do Plugs Have Holes in Their Prongs?", Electricity In Motion, 25.8K, 19x (https://www.youtube.com/watch?v=1LuB4yQOu5E); "Why Do Plug Prong Holes?", Wait, They Made That?, 79.8K, 7.6x (https://www.youtube.com/watch?v=McoFNRH-0fQ) — the US version is saturated, so this is the UK plug's own secret
+- search phrase: why is the top pin on a plug longer
+- shape: try-it, single fact with loop · target 20–25 s · 60 words (~23.2 s)
+- script:
+  1. Why is the top pin on a plug longer?
+  2. Grab your phone charger and look right now.
+  3. On lots of chargers, that top pin is plastic.
+  4. No wire, no electricity.
+  5. It's a key.
+  6. UK sockets hide their holes behind little shutters,
+  7. and the longest pin pushes them open first.
+  8. Your wall has a bouncer.
+  9. So next time someone asks you
+- loop line: "So next time someone asks you" → "Why is the top pin on a plug longer?"
+- tagline: THE PIN IS A KEY
+- Nev shots: (a) Nev pulls a white phone charger off the wall and holds it up to his eyes (line 2); (b) Nev taps the plastic top pin — a hollow plastic "tok" (foley click), tilts his head (line 3–4); (c) a tiny bouncer-style shutter "arms crossed" blocking Nev's finger-sized toy key until the long pin arrives; Nev steps aside (line 8, joke — never show a finger or object going into a socket)
+- shot ideas: first frame moving — a UK plug sliding toward a socket in slow motion, side view showing the top pin is longer; X-RAY of the socket: the long pin presses a ramp, the two shutters slide apart, then the short pins slide in (glow SHUTTER, EARTH PIN); cutaway of a phone-charger plug showing the top pin is solid plastic with no wire (YEL "PLASTIC"); `counter` 22.3 mm vs 17.7 mm pin length (BLU); answer shot — shutters closing again as the plug comes out
+- comment question: Is your charger's top pin plastic? Yes or no 👇
+- possible Amazon product type: UK USB-C wall charger (plastic top pin) or a UK extension lead — never socket covers (they can open the shutters)
+- sources: https://en.wikipedia.org/wiki/BS_1363 (earth pin 22.3 mm vs line/neutral 17.7 mm; longer earth pin opens the shutters on many sockets; double-insulated appliances may use a plastic "insulated shutter opening device" the same size as an earth pin; sockets must have shutters; shutters make socket covers unnecessary) · https://electrical.theiet.org/media/1500/counterfeit-plugs-and-chargers.pdf (IET: plastic earth pin / ISOD "for shutter opening") · https://www.plugsocketmuseum.nl/AdapPlugs.html (ISOD instead of a brass earth pin)
+- note: keep "on lots of chargers" — not every charger's top pin is plastic. Safety framing only; no demo of opening shutters.
+
+### 18 Dec 2026 · HISTORY · Why traffic lights are red, yellow and green
+- status: ready
+- trend evidence: design-history "why is it this way" Shorts are breaking out — "Why Is EVERYTHING Made in a Rectangle?", JuzKun, 2.8M, 3.3x (https://www.youtube.com/watch?v=gDl-zHh3t34); "Why American Toilet Doors Don't Reach the Floor", Yago, 21.9K, 8.9x (https://www.youtube.com/watch?v=YQEV0AC49lU); "you build it" chain is the house rotation shape (Production v14). Topic picked to suit both audiences (London origin for TikTok UK, cars + US cities for YouTube US)
+- search phrase: why are traffic lights red yellow and green
+- shape: chain ("you build it") · target 30–45 s · 114 words (~44.1 s)
+- script:
+  1. Why are traffic lights red, yellow and green?
+  2. Let's build one.
+  3. It's 1868, outside Parliament in London.
+  4. You want to move the carriages without a policeman waving his arms.
+  5. A railway engineer, John Peake Knight, borrows the railway's trick:
+  6. swinging signal arms by day,
+  7. and a red or green gas lamp at night.
+  8. A policeman works it with a lever.
+  9. Less than a month later, a gas leak blows it up and injures him.
+  10. Version one: cancelled.
+  11. 1914, Cleveland. You swap the gas for electric lights.
+  12. But drivers get no warning before the red.
+  13. 1920, Detroit: policeman William Potts adds a third light in the middle, amber.
+  14. Congratulations, you just built the traffic light.
+- loop line: none (chain ends on the punchline; the last shot can cut back to the 1868 lamp glowing to make a soft visual loop)
+- tagline: BORROWED FROM TRAINS
+- Nev shots: (a) Nev as a Victorian policeman in a tall helmet, frantically waving at carriages outside Parliament (line 4); (b) Nev pulls the lever, the lamp flickers red, a puff of gas, BOOM — Nev left soot-black and blinking (line 9–10, joke; cartoon soot only, no injury shown); (c) Nev in a 1920s Detroit traffic tower clicks the new amber light on and gives a thumbs-up (line 13)
+- shot ideas: hud YEAR 1868 → 1914 → 1920 → TODAY; first frame moving — a modern light flicking red→amber→green, then rewinding into a gas-lit iron pillar; railway signal arm morphing into the street signal (glow SEMAPHORE ARM, GAS LAMP); X-RAY of the hollow pillar filling with gas (`air` arrows) before the pop; `counter` 1868, 1914, 1920; answer shot — the three-lens head with the amber lens sliding in between (glow AMBER)
+- comment question: Did you know the first one exploded? Yes or no 👇
+- possible Amazon product type: — (history topic; optional traffic-light desk lamp)
+- sources: https://en.wikipedia.org/wiki/History_of_traffic_lights (9 Dec 1868 outside the Houses of Parliament; semaphore arms + gas lantern showing red or green at night; exploded 2 Jan 1869 from a gas leak, injuring the policeman operating it) · https://www.bbc.co.uk/nottingham/content/articles/2009/07/16/john_peake_knight_traffic_lights_feature.shtml (BBC: Knight, installed 9 Dec 1868 at Great George St / Bridge St) · https://www.standard.co.uk/news/transport/the-worlds-first-traffic-light-was-installed-in-london-150-years-ago-but-it-soon-claimed-its-first-casualty-a4012031.html · https://en.wikipedia.org/wiki/Traffic_light (Knight a railway engineer; police constable operated it with a lever; Aug 1914 electric red/green light in Cleveland; 1920 William Potts, Detroit police, first light with amber) · https://www.trafficcontrolcorp.com/feeds/blog/first-traffic-light (5 Aug 1914 Cleveland red-and-green electric signal) · https://www.travelextra.ie/detroit-the-worlds-first-ever-set-of-traffic-lights/ (Potts added amber because red/green-only signals caused abrupt stops)
+- note: don't name the 1914 inventor (sources disagree: Lester Wire vs James Hoge). Don't say which colour meant stop in 1868 (sources differ on which way round it was shown).
+
+### 18 Dec 2026 · WHAT-IF/BODY · Why fingers wrinkle in water
+- status: ready
+- trend evidence: body explainers breaking out — "How Many Holes Does a Human Have?", @dennisdawg0, TikTok, 108.5K, 31.7x median (https://www.tiktok.com/@dennisdawg0/video/7715823435477290262); myth-busting framing ("Buttons That Do Nothing", @rachy.ofc, Instagram, 78.3K, 156x — https://www.instagram.com/reel/DgyZIpjBwhx); bath/personal-care angle for TikTok's UK women 18–34
+- search phrase: why do your fingers wrinkle in water
+- shape: myth-flip opener → what-if question ending (with a try-it beat on line 7) · target 30–45 s · 110 words (~42.6 s)
+- script:
+  1. Why do your fingers wrinkle in water?
+  2. Most people think the skin soaks it up and swells.
+  3. Your body is doing it on purpose.
+  4. Water seeps into your fingertips and upsets their salt balance.
+  5. Your nerves notice, and tighten the tiny blood vessels underneath.
+  6. Less blood means less volume, so the skin folds into wrinkles.
+  7. Next bath, watch: your fingertips go pale first.
+  8. So why bother?
+  9. In 2013, Newcastle University tested it.
+  10. People moved wet marbles between tubs,
+  11. and wrinkly fingers did it faster.
+  12. The grooves push water away, like the tread on a tyre.
+  13. So what if your fingers stayed wrinkly all the time?
+  14. Would you take the grip?
+- loop line: none (what-if ends on a one-line question)
+- tagline: BUILT-IN TYRE TREAD
+- Nev shots: (a) Nev in a bubble bath, holds up his teal mitten hands, they crinkle like a raisin — "Huh?" (line 1); (b) Nev races a smooth-handed twin moving marbles between two tubs; Nev's wrinkly hands win, marbles plinking (line 10–11); (c) Nev at a desk with permanently wrinkly hands trying to turn a page, shrugs at camera (line 13)
+- shot ideas: first frame moving — a fingertip lowering into water, ripples, skin starting to pucker; CROSS-SECTION of a fingertip: water seeping in, a nerve fibre firing (glow NERVE), blood vessels narrowing (glow BLOOD VESSELS) and the surface folding (RED "NOT SWELLING" over the myth, GRN "SHRINKING" for the real answer); split screen car tyre tread channelling rain vs. wrinkled fingertip channelling water (arrows, `drops`); `counter` 2013; keep it a body fact only, no medical framing
+- comment question: Do your fingers go pale first? Yes or no 👇
+- possible Amazon product type: — (body topic, no product)
+- sources: https://www.bbc.com/future/article/20220620-why-humans-evolved-to-have-fingers-that-wrinkle-in-the-bath (nerve-controlled vasoconstriction; salt balance change triggers nerve fibres; finger pads go pale; Newcastle 2013 marbles study; wrinkles channel water away) · https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/ (Kareklas et al. 2013, Biology Letters: wrinkles improve handling of submerged objects; caused by reduced pulp volume via vasoconstriction) · https://www.utmb.edu/mdnews/welcome/episode/why-do-we-prune-in-water (salt imbalance → nerves constrict blood vessels → less volume → wrinkles)
+
+### 18 Dec 2026 · LIST · 3 buttons that do nothing
+- status: ready
+- trend evidence: "Fl crashed… (Buttons That Do Nothing)", @rachy.ofc, Instagram, 78.3K views, 156.2x median (https://www.instagram.com/reel/DgyZIpjBwhx); myth/"the real reason" framing across this week's YouTube outliers (plug prongs, manhole covers)
+- search phrase: buttons that do nothing
+- shape: list of 3 (number 1 most surprising) · target ≤35 s · 89 words (~34.5 s)
+- script:
+  1. Three buttons that do nothing, and number one might be in your office.
+  2. Number three. The door buttons on some London Tube trains.
+  3. They only work once the driver switches them on.
+  4. Number two. The door close button in American lifts.
+  5. Since a 1990 disability law, doors must stay open long enough for someone on crutches or in a wheelchair.
+  6. So in many lifts, it does nothing.
+  7. Pressing harder doesn't help.
+  8. Number one. The office thermostat.
+  9. In some buildings it's a dummy,
+  10. fitted by heating engineers to cut complaints.
+- loop line: none (list ends on the visual punchline: the thermostat's back opens and there are no wires)
+- tagline: PRESS ALL YOU LIKE
+- Nev shots: (a) Nev on a Tube train jabbing the glowing door button, doors stay shut, then open on their own when the driver's light comes on (line 2–3); (b) Nev in a lift hammering DOOR CLOSE faster and faster, doors keep calmly waiting (line 7, joke — foley rapid clicks); (c) Nev in an office cranking the thermostat to max, then peeking behind it: no wires — he slowly turns to camera (line 9–10)
+- shot ideas: opening motion — a finger pressing a big glowing button with a satisfying click, then a wire behind it unplugging; Tube door cutaway showing the cab switch that "arms" the buttons (glow DRIVER SWITCH); lift door sensor timer counting down regardless of presses (BLU timer); `counter` 1990; answer shot — X-RAY of the wall thermostat with nothing connected (RED "NOT CONNECTED"), the real control hidden in the ceiling duct (glow REAL CONTROL)
+- comment question: Which one surprised you, 1, 2 or 3? 👇
+- possible Amazon product type: — (list; optional desk fan / heated desk pad for the "cold office" angle)
+- sources: https://en.wikipedia.org/wiki/Placebo_button (Tube door buttons work only when the driver hands control to passengers; office thermostats in many US buildings are non-functional or limited) · https://www.popularmechanics.com/technology/design/g2802/common-placebo-buttons/ (Tube door buttons from 1938, later stripped of function; WSJ 2003 on dummy thermostats installed by HVAC technicians; elevator door-close buttons often don't work) · https://www.thecut.com/2016/10/the-soothing-futility-of-the-elevator-door-close-button.html (via NYT 2016: 1990 Americans With Disabilities Act requires doors to stay open "long enough for anyone who uses crutches, a cane or wheelchair"; 2003 survey — dummy thermostats "cut down the number of service calls") · https://www.nytimes.com/2016/10/28/us/placebo-buttons-elevators-crosswalks.html
+- note: no numbers for how many buttons are dead — sources disagree (NYC walk buttons: 120 vs 750). Keep "some" / "many".
