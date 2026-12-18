@@ -152,3 +152,11 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
 - From the first run after the renewal (17 Jan): 7 main videos with 4–5 pictures and TWO clips (hook + answer), 7 remixes restart, spare credits to a third clip on the strongest scripts.
 - Remix check: after 3 weeks of remixes, if they average under a third of a main Short's YouTube views, recommend stopping them and moving the credits into clips.
 - Why: the hook clip (first frame already moving) was common to all 30 viral videos and feeds all four platforms; remixes only add YouTube posts.
+
+## Openers and tone (18 Dec 2026, approved by Aakarsh)
+- 14 of the first 18 scripts opened "statement → Most people think… → The real reason is…". Never again as a default:
+  - No video opens with "Did you know" / "Do you know".
+  - "Most people think…" at most once a week; "The real reason is…" at most once a week; no sentence in more than two videos a week.
+  - Open in the shape's own way: chain "You want X. But…", myth-flip "Your coin's ridges aren't for grip.", try-it "Run your thumb over F and J. Feel that?", list "Three things on every plane…", what-if "What if pencils were round?", cold open "1912. A tailor in Nevada…".
+- Tone follows the shape (vidIQ audio tags): chain → playful ([curious], [excited], [amused] at the fix that backfires); myth-flip → confident ([confident] or [dramatic] on the flip); try-it → direct and warm ([curious], [warm]); history → storyteller ([calm], [mysterious] on the turn); list → building ([intrigued] per item, [dramatic] for number one). [whispers] only for a genuinely dark history beat, never by default.
+- Episodes 16, 17, 19–22 (21–27 Dec) were re-cut on 18 Dec with new lines 1–2 (build_q.NEWLINES) and main renders at VO_TEMPO 0.95 (files *_s.mp4); TikTok cuts re-rendered as *_tt.mp4.
