@@ -14,8 +14,8 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 ## Voice
 - vidIQ voiceover, voice **Brian - Deep, Resonant** (`nPczCjzI2devNBz1zQrb`), generated with `scriptLines` (one file per line) so captions line up.
 - Direction tags (see `vo_tags.py`): hook `[intrigued]` (or `[curious]` for a question, `[excited]` for a list), twist line `[mysterious]` (`[whispers]` only for dark stories), answer `[dramatic]`, last line `[calm]` or `[amazed]`; list items `[intrigued]`, a safety item `[serious]`. Tags are not in the captions.
-- vidIQ audio is on assets.vidiq.com, which a cloud workspace cannot download; it has to be downloaded on Aakarsh's Mac (~/Movies/Never Noticed/vo/<video>/) and staged in.
-- Fallback when that is not possible: local Kokoro voice `am_onyx` with `voicefx.py` (pitch −1.5 to −3 semitones by line role, tone chain).
+- vidIQ audio is on assets.vidiq.com. Since 18 Dec 2026 the cloud workspace can download it directly with curl (tested: HTTP 200, valid MP3), so download each line's audioUrl straight into vo/<video>/l<i>.mp3; no Mac needed. Only if that fails: download on Aakarsh's Mac (~/Movies/Never Noticed/vo/<video>/) and stage it in, if the Mac is reachable.
+- Fallback when neither works: local Kokoro voice `am_onyx` with `voicefx.py` (pitch −1.5 to −3 semitones by line role, tone chain).
 - Loudness ends around −14 LUFS.
 
 ## Scripts
