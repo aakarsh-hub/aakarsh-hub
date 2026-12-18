@@ -1,6 +1,6 @@
 # Never Noticed — ideas backlog
 
-Written by the weekly trend scout (Fridays); the Sunday "Never Noticed weekly batch" picks its topics from here.
+Written by the weekly trend scout (Thursdays); the Sunday "Never Noticed weekly batch" picks its topics from here.
 Format: one `###` section per script — `### <date written> · <pillar> · <topic>` — with status, trend evidence,
 search phrase, shape/length/word count, numbered script lines (one line = one caption line), loop line, tagline,
 Nev shots, shot ideas, comment question, Amazon product type (objects only, no links) and sources.
