@@ -145,3 +145,10 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
 - SEAMLESS LOOP on every v14+ video: build_q's V14_CARD now sets loop=True. The engine crossfades the last 0.5 s into frame 0 (test: last frame vs first differs ~0.6%), the music tail crossfades into the music's own start and the end no longer dips in volume. Script side: the last spoken line runs straight back into the first (e.g. "…and that's exactly why" → "Why do coins have ridges?"). Every single-fact video ends this way; chains/lists may end on a visual punchline instead.
 - SINGLE-FACT videos 20–25 s (50–62 words at ~155 wpm). Finishing and replaying beats length. Chains, history and what-ifs stay 30–45 s.
 - COMMENT QUESTION is two-sided and answerable in a word: "Did you know this? Yes or no 👇", "Team round or team hex? 👇", "Which one surprised you, 1, 2 or 3? 👇". Same question in the TikTok caption, Instagram first comment and YouTube description. The daily reply task answers the first comments.
+
+## Budget plan to 11 Jan (approved by Aakarsh, 18 Dec 2026)
+- Balance 18 Dec: 2,355 credits; runs on 20 Dec, 27 Dec, 3 Jan, 10 Jan share it (~550 each after a 150 reserve). vidIQ Max renews 11 Jan (6,000).
+- Until the renewal: NO remixes. Every main video still gets ALL v14 + v15 changes. Spend order: Liam voice (~28) → ONE 5 s hook clip (30, never cut) → TWO new pictures (12 each): A = Nev with the object (also the hook clip's start frame), B = the answer cutaway; other beats reuse A/B with camera moves, subshots and overlays → 3rd/4th picture only if budget remains.
+- From the first run after the renewal (17 Jan): 7 main videos with 4–5 pictures and TWO clips (hook + answer), 7 remixes restart, spare credits to a third clip on the strongest scripts.
+- Remix check: after 3 weeks of remixes, if they average under a third of a main Short's YouTube views, recommend stopping them and moving the credits into clips.
+- Why: the hook clip (first frame already moving) was common to all 30 viral videos and feeds all four platforms; remixes only add YouTube posts.
