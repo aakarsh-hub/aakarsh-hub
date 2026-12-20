@@ -161,3 +161,21 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
 - Tone follows the shape (vidIQ audio tags): chain → playful ([curious], [excited], [amused] at the fix that backfires); myth-flip → confident ([confident] or [dramatic] on the flip); try-it → direct and warm ([curious], [warm]); history → storyteller ([calm], [mysterious] on the turn); list → building ([intrigued] per item, [dramatic] for number one). [whispers] only for a genuinely dark history beat, never by default.
 - Episodes 16, 17, 19–22 (21–27 Dec) were re-cut on 18 Dec with new lines 1–2 (build_q.NEWLINES) and main renders at VO_TEMPO 0.95 (files *_s.mp4); TikTok cuts re-rendered as *_tt.mp4.
 - Swapped on 18 Dec: Instagram/TikTok (Buffer assets), Facebook (Metricool media; also gained the link-page line). YouTube re-uploaded at the same 15:00Z slots: plane sP3E7UfqgAE, keyboard -AtQZ0eQ9ZI, coin i-UCij_mia0, mirror f1UTEvT8oGM, pencil rGtmW7rI10U, tape LD8NjbdGQpA. The old uploads (53RmyaJ_r5Y, SqVAa_oOGXo, uoIOdisvJdU, 5yOewn9gv34, ILxqngYNgiU, OQyr0XVUQoQ) are private with no publish time — never republish them.
+
+## Weekly design-psychology slot (approved by Aakarsh, 20 Dec 2026)
+- From the 27 Dec run: exactly 1 of the 7 main videos each week is DESIGN PSYCHOLOGY — a hidden trick built into an
+  everyday place or object to steer what people do. Still the "Never Noticed" angle: an object or place first, the trick second.
+- Good topics: prices ending in .99; milk and bread at the back of the supermarket; lift "close door" buttons that often do
+  nothing; pedestrian-crossing buttons that do nothing at some junctions; no clocks or windows in casinos; sweets at checkout
+  height; scented air in shops; red and yellow in fast-food logos; IKEA's one-way maze; "only 2 left" labels; the free gift
+  that's the cheapest item; decoy middle sizes (popcorn, coffee); restaurant menus without currency signs.
+- Only claims with a solid source (a study, the company itself, or a regulator). No pop-psych about brains, personality,
+  body language or "X% of people". If a well-known claim turns out to be a myth, the myth-flip IS the video
+  ("The close button works… sometimes").
+- Shape: myth-flip or try-it opener; tone confident and a little conspiratorial ([confident], [mysterious] on the reveal, no whispers).
+  Comment question two-sided ("Fell for this? Yes or no 👇"). Nev may play the shopper being tricked; never a health or medical role.
+- Spread it: not on the same weekday two weeks running; never two psychology videos in a row.
+- Tracking: record each one in the approval message as "PSYCH SLOT" with its date. In the 17 Jan run, compare the three
+  psychology videos (27 Dec, 3 Jan, 10 Jan batches) with the week's object videos on 7-day views and follows per platform.
+  If they beat the object average → recommend 2 slots a week; if clearly below → recommend dropping it. Report, don't decide.
+- Not added (decided 20 Dec): unsolved mysteries, standalone random facts, general pop psychology.
