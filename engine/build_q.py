@@ -30,7 +30,7 @@ NEWLINES = {
 
 import liam18
 # 21 Dec: Nev hook shot for the queued 22-28 Dec videos: (target x, y in photo px) for the object the narrator names
-NEV_PT = {"b3_02_keyboard": [(430, 1210), (840, 1180)], "b4_01_plane_list": [(330, 1130), (720, 420)],
+NEV_PT = {"b3_02_keyboard": [(430, 1210), (840, 1180)], "b4_01_plane_list": [(330, 1130)],
           "b3_03_coin_ridges": [(830, 880)], "b3_06_side_mirror": [(770, 1150)], "b3_05_pencil": [(800, 1520)],
           "b3_04_tape_measure": [(830, 1110)], "b3_07_kitchen_features": [(800, 1030)]}
 LIAM_TEMPO = float(os.environ.get("LIAM_TEMPO", "1.0"))
@@ -41,8 +41,8 @@ def _nevify(l, base, first):
     if first:
         t = 0.0
         for j, (x, y) in enumerate(pts):
-            ov.append(dict(k="circle", x=x, y=y, r=80, span=2, at=t)); t += 1.2
-        ov.append(dict(k="arrow", x=pts[0][0], y=pts[0][1], ang=-45, gap=100, span=2))
+            ov.append(dict(k="circle", x=x, y=y, r=80, span=1, at=t)); t += 1.2
+        ov.append(dict(k="arrow", x=pts[0][0], y=pts[0][1], ang=-45, gap=100, span=1))
     l["ov"] = ov
     x, y = pts[0]
     l["cam"] = (1.15 if first else 1.3, min(max(x, 480), 672), min(max(y, 840), 1208))
