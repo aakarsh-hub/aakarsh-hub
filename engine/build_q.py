@@ -28,6 +28,26 @@ NEWLINES = {
     "b3_04_tape_measure": {1: ("Give it a wiggle. That's not wear and tear.", "NOT BROKEN"), 2: ("That wobble is on purpose.", None)},
 }
 
+import liam18
+# 21 Dec: Nev hook shot for the queued 22-28 Dec videos: (target x, y in photo px) for the object the narrator names
+NEV_PT = {"b3_02_keyboard": [(430, 1210), (840, 1180)], "b4_01_plane_list": [(330, 1130), (720, 420)],
+          "b3_03_coin_ridges": [(830, 880)], "b3_06_side_mirror": [(770, 1150)], "b3_05_pencil": [(800, 1520)],
+          "b3_04_tape_measure": [(830, 1110)], "b3_07_kitchen_features": [(800, 1030)]}
+LIAM_TEMPO = float(os.environ.get("LIAM_TEMPO", "1.0"))
+
+def _nevify(l, base, first):
+    pts = NEV_PT[base]
+    ov = [o for o in l.get("ov", []) if o.get("k") in ("stamp", "label")]   # screen-placed text stays
+    if first:
+        t = 0.0
+        for j, (x, y) in enumerate(pts):
+            ov.append(dict(k="circle", x=x, y=y, r=80, span=2, at=t)); t += 1.2
+        ov.append(dict(k="arrow", x=pts[0][0], y=pts[0][1], ang=-45, gap=100, span=2))
+    l["ov"] = ov
+    x, y = pts[0]
+    l["cam"] = (1.15 if first else 1.3, min(max(x, 480), 672), min(max(y, 840), 1208))
+    return l
+
 def spec(base, suffix, up=False):
     s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
     if EP[base] >= V14_FROM:
@@ -52,19 +72,30 @@ def spec(base, suffix, up=False):
             l["ov"] = [dict(o, span=max(1, sum(1 for j in range(i, i + o.get("span", 1)) if j not in drop)))
                        for o in l["ov"]]
         lines.append(l)
+    liam = base in liam18.LIAM and os.environ.get("LIAM") == "1"
+    if liam:                                  # Liam voice, loop ending, v14 card, Nev shot A as the hook picture
+        s.update(V14_CARD); s["vo_tempo"] = LIAM_TEMPO
+        nev = liam18.NEV[base]
+        for k, l in enumerate(lines):
+            l["say"] = liam18.plain(liam18.LIAM[base][k])
+            if k == 0 and l.get("img"):
+                l["img"] = nev; _nevify(l, base, True)
+            elif l.get("img") is None:
+                _nevify(l, base, k == 0)
+        s["img"] = nev
     s["lines"] = lines
     if up:
         upgrades.apply(s, base, [l["vo_i"] for l in lines])
-    clip = os.path.join("clips", CLIPS.get(base, "_none") + ".mp4")
+    clip = os.path.join("clips", (liam18.NEV[base] if liam else CLIPS.get(base, "_none")) + ".mp4")
     if os.path.exists(clip):
         s["clip"] = os.path.abspath(clip)
     pc = os.path.join("clips", "p_" + base + ".mp4")
     if os.path.exists(pc):
         s["pclip"] = os.path.abspath(pc)
-    vd = os.path.abspath(os.path.join("vo", base))
+    vd = os.path.abspath(os.path.join("vo_liam" if liam else "vo", base))
     if os.path.isdir(vd):
         s["vo"] = vd
-        s["vo_whisper"] = (2,) if base in WHISPER and base not in NEWLINES else ()
+        s["vo_whisper"] = (2,) if base in WHISPER and base not in NEWLINES and not liam else ()
     return s
 
 if __name__ == "__main__":
