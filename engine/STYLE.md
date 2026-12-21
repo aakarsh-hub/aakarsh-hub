@@ -125,6 +125,13 @@ LIAM — "Energetic, Social Media Creator", young American male (voiceId TX3LPax
 (nPczCjzI2devNBz1zQrb, used until 28 Dec). Reason: the viral explainers studied mostly use a young, conversational
 American male; Brian is middle-aged and deep. Liam reads faster than Brian: measure words per minute on the first render
 and set VO_TEMPO in build_q.py between 0.88 and 1.0 so speech lands at 150–170 wpm; record the chosen value here.
+- Values used so far: 0.98 for the 20 Dec batch (episodes 24–30, 29 Dec – 4 Jan); 0.95 (LIAM_TEMPO) for the 21 Dec re-cut
+  of episodes 17–23 (≈162 wpm; Liam reads ≈171 wpm at 1.0).
+- Brian was last heard on 21 Dec (plane window). Episodes 17–23 (22–28 Dec) were re-voiced with Liam on 21 Dec, so every
+  video from 22 Dec on is Liam. See "Liam/Nev re-cut of 22–28 Dec" below.
+- Voice files: download them straight from assets.vidiq.com with curl in the cloud workspace (works since 21 Dec); the Mac is
+  only the fallback. Commit them to engine/vo/<base>/ (the 21 Dec re-cut's are in engine/vo_liam/<base>/) so a later
+  compilation or remix can rebuild the video.
 
 ## Amazon affiliate (17 Dec 2026)
 Aakarsh's own Amazon UK Associates tag: nevernotice03-21 (account in his name, payments set up). Never use nevernotice0a-21
@@ -146,10 +153,15 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
 - SINGLE-FACT videos 20–25 s (50–62 words at ~155 wpm). Finishing and replaying beats length. Chains, history and what-ifs stay 30–45 s.
 - COMMENT QUESTION is two-sided and answerable in a word: "Did you know this? Yes or no 👇", "Team round or team hex? 👇", "Which one surprised you, 1, 2 or 3? 👇". Same question in the TikTok caption, Instagram first comment and YouTube description. The daily reply task answers the first comments.
 
-## Budget plan to 11 Jan (approved by Aakarsh, 18 Dec 2026)
+## Budget plan to 11 Jan (approved by Aakarsh, 18 Dec 2026; changed 21 Dec)
 - Balance 18 Dec: 2,355 credits; runs on 20 Dec, 27 Dec, 3 Jan, 10 Jan share it (~550 each after a 150 reserve). vidIQ Max renews 11 Jan (6,000).
-- Until the renewal: NO remixes. Every main video still gets ALL v14 + v15 changes. Spend order: Liam voice (~28) → ONE 5 s hook clip (30, never cut) → TWO new pictures (12 each): A = Nev with the object (also the hook clip's start frame), B = the answer cutaway; other beats reuse A/B with camera moves, subshots and overlays → 3rd/4th picture only if budget remains.
-- From the first run after the renewal (17 Jan): 7 main videos with 4–5 pictures and TWO clips (hook + answer), 7 remixes restart, spare credits to a third clip on the strongest scripts.
+- CHANGED 21 Dec (approved by Aakarsh): the Sunday 10 Jan run is SKIPPED and replaced by a one-off run on Mon 11 Jan at
+  13:41 London, just after the renewal (12:41 UTC), so the credits left before the renewal went into upgrading 22–28 Dec
+  (~411 credits) instead of a third pre-renewal batch. Balance after the upgrade: 1,327 (1,127 monthly + 200 add-on),
+  shared by the 27 Dec and 3 Jan runs (~590 each after the 150 reserve). Monthly credits left at the renewal are lost;
+  add-on credits stay. Aakarsh offered a top-up of up to £8 this month if a run can't cover its essentials.
+- Until the renewal: NO remixes. Every main video still gets ALL v14 + v15 changes. Spend order: Liam voice (~14–28) → ONE 5 s hook clip (30, never cut) → TWO new pictures (12 each): A = Nev with the object (also the hook clip's start frame), B = the answer cutaway; other beats reuse A/B with camera moves, subshots and overlays → 3rd/4th picture only if budget remains.
+- From the first run after the renewal (the 11 Jan one-off): 7 main videos with 4–5 pictures and TWO clips (hook + answer), 7 remixes restart, spare credits to a third clip on the strongest scripts. Runs on 11, 17, 24 and 31 Jan and 7 Feb share the 11 Jan refill (~1,170 each); the next renewal is 11 Feb.
 - Remix check: after 3 weeks of remixes, if they average under a third of a main Short's YouTube views, recommend stopping them and moving the credits into clips.
 - Why: the hook clip (first frame already moving) was common to all 30 viral videos and feeds all four platforms; remixes only add YouTube posts.
 
@@ -175,7 +187,45 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
 - Shape: myth-flip or try-it opener; tone confident and a little conspiratorial ([confident], [mysterious] on the reveal, no whispers).
   Comment question two-sided ("Fell for this? Yes or no 👇"). Nev may play the shopper being tricked; never a health or medical role.
 - Spread it: not on the same weekday two weeks running; never two psychology videos in a row.
-- Tracking: record each one in the approval message as "PSYCH SLOT" with its date. In the 17 Jan run, compare the three
-  psychology videos (27 Dec, 3 Jan, 10 Jan batches) with the week's object videos on 7-day views and follows per platform.
+- Tracking: record each one in the approval message as "PSYCH SLOT" with its date. In the 31 Jan run (moved from 17 Jan on
+  21 Dec: the third one only goes out 19–25 Jan), compare the three psychology videos (27 Dec, 3 Jan and 11 Jan batches)
+  with the same weeks' object videos on 7-day views and follows per platform.
   If they beat the object average → recommend 2 slots a week; if clearly below → recommend dropping it. Report, don't decide.
 - Not added (decided 20 Dec): unsolved mysteries, standalone random facts, general pop psychology.
+
+## Liam/Nev re-cut of 22–28 Dec (21 Dec 2026, approved by Aakarsh)
+- Episodes 17–23 (keyboard 22 Dec, plane list 23, coin 24, side mirror 25, pencil 26, tape measure 27, kitchen 28) were
+  re-made with the full v14/v15 look: Liam voice at LIAM_TEMPO 0.95 (new scripts in engine/liam18.py, one per caption line,
+  no "Did you know" openers), a Nev picture with the object as the first shot (engine/img/nev_<topic>.jpg) and a 5 s Nev hook
+  clip from frame 0 (engine/clips/nev_<topic>.mp4), the value card (no badge) and the seamless loop.
+- Rebuild (from engine/): `LIAM=1 LIAM_TEMPO=0.95 UP=1 python3 build_q.py _l <bases>` and
+  `LIAM=1 LIAM_TEMPO=0.95 UP=1 python3 build_tt.py <bases>`; voice files in vo_liam/<base>/l<i>.mp3 (vidIQ job
+  job_1ae793ab-5f7f-4ba5-bc1a-2b9285f10e33). Hosted files: videos3/<base>_l.mp4 (main) and videos3/<base>_l_tt.mp4 (TikTok cut).
+- Swapped on 21 Dec on every platform: Buffer Instagram/TikTok assets, Metricool Facebook media (posts got new ids), and
+  YouTube re-uploaded at the same 15:00Z slots: keyboard 46wniCw4G_4, plane list Q-TgR4PFrYc, coin hPkI4p-RaiU, side mirror
+  6iGp1kdZl0w, pencil Vf5pDO2MEUQ, tape measure tLIbDDs5ojE, kitchen 8MpQHNePA1Q. Plane window (21 Dec) stays sP3E7UfqgAE.
+- PRIVATE OLD COPIES — never republish them, never count them in analytics: 53RmyaJ_r5Y, SqVAa_oOGXo, uoIOdisvJdU,
+  5yOewn9gv34, ILxqngYNgiU, OQyr0XVUQoQ (replaced 18 Dec); -AtQZ0eQ9ZI, XL3U4jK2_ow, i-UCij_mia0, f1UTEvT8oGM,
+  rGtmW7rI10U, LD8NjbdGQpA, 7Qw4EvPxdYI (replaced 21 Dec). PhPmqt0L4ZQ is an unrelated private long video from Jan 2026.
+- Credits: ~411 (7 Nev pictures 84, Liam voice 42, 7 hook clips 210, YouTube un-scheduling and checks ~75).
+- What's still older about these seven: their scripts and most pictures predate v14 (only the hook shot is new), so judge
+  "v14/v15 vs earlier" mainly on 29 Dec onwards.
+
+## Buffer queue (free plan: 10 scheduled posts per channel)
+- Approved Instagram/TikTok posts that don't fit stay as DRAFTS that already carry their date. Each weekly run first moves
+  waiting drafts into the free slots (date order, edit_post with mode customScheduled, the draft's own dueAt at 18:00 London,
+  saveToDraft false), then schedules its own approved batch as far as slots allow and leaves the rest as dated drafts.
+- 21 Dec: scheduled through 31 Dec on Instagram and 30 Dec on TikTok; waiting drafts: TikTok 31 Dec and both channels 1–4 Jan.
+
+## Files from the 20 Dec batch (episodes 24–30, 29 Dec – 4 Jan)
+- That run pushed nothing to the repo (no specs5.py, pictures, clips or voice files), so those videos can't be re-rendered.
+  The finished files were recovered from Buffer on 21 Dec: videos_2026-12-29/ep24_goosebumps.mp4, ep25_milk_jug,
+  ep26_ball_drop, ep27_soda_list, ep28_wrinkly_fingers, ep29_traffic_lights, ep30_sink_overflow (main renders) and
+  videos_tt/<same name>_tt.mp4 (TikTok cuts, used for compilations).
+- YouTube: B8O3-CSLQUU (29 Dec), 0_H5j8-A3Js (30), bZAbqR3Jqj0 (31), XUF7BiG__aQ (1 Jan), jLTWXXIR66w (2), XQbruANVEEs (3),
+  zrKLK6-lwuM (4). Facebook: all seven scheduled in Metricool at 12:00.
+- Rule since 21 Dec: every run commits its specs, build_q.py changes, pictures (engine/img/), clips (engine/clips/), voice
+  files (engine/vo/<base>/) and renders before asking for approval, and checks the push landed.
+
+## Scheduled-task prompt mirror
+- engine/weekly_batch_prompt.md is a copy of the "Never Noticed weekly batch" scheduled task prompt (updated 21 Dec 2026). Change both together, and never edit the task from a scheduled run.
