@@ -5,6 +5,9 @@ VO_TEMPO = 0.95   # 16 Dec: was 1.18 (~185-195 wpm). 30 viral AI explainers read
 # v14 (episode 24 / 29 Dec onwards): no running "NEVER NOTICED #N" badge, no numbered card; a 3 s value card over the last line.
 V14_FROM = 24
 V14_CARD = dict(badge=False, loop=True, endsec=3.0, endtop="NEVER NOTICED THAT?", endline="FOLLOW FOR EVERYDAY SECRETS")
+# v16 (episode 31 / 5 Jan onwards): the title leaves after 3 s and only one text label shows at a time.
+V16_FROM = 31
+V16_TEXT = dict(title_secs=3.0, one_label=True)
 CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_top3="fuel", b2_01_chair="chair",
              b2_02_converse="converse", b2_03_towel="towel", b2_04_screws="screws", b2_05_padlock="padlock",
              b2_06_rivets="rivet", b2_07_car_features="trunk", b3_01_plane_window="window", b3_02_keyboard="keyboard",
@@ -49,9 +52,11 @@ def _nevify(l, base, first):
     return l
 
 def spec(base, suffix, up=False):
-    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=VO_TEMPO)
+    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=SPECS[base].get("vo_tempo", VO_TEMPO))
     if EP[base] >= V14_FROM:
         s.update(V14_CARD)
+    if EP[base] >= V16_FROM:
+        s.update(V16_TEXT)
     drop = DROP.get(base, ())
     lines = []
     for i, l in enumerate(s["lines"]):

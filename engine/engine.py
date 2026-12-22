@@ -375,12 +375,20 @@ class Video:
         if ova > 0:
             if ova < 1:
                 c.saveLayerAlpha(None, int(255 * ova))
+            act = []
             for j, l in enumerate(self.L):           # overlays belong to the line that starts them
                 for ov in l.get("ov", []):
                     t0 = l["start"] + ov.get("at", 0)
                     t1 = (self.L[j + ov.get("span", 1)]["start"] if j + ov.get("span", 1) < len(self.L) else self.DUR) + 0.15
                     if t0 - 0.01 <= t <= t1:
-                        self.overlay(c, t, cam, ov, t0, t1)
+                        act.append((ov, t0, t1))
+            if self.sp.get("one_label"):             # v16: only the newest text label is on screen
+                worded = [a for a in act if a[0]["k"] in ("label", "stamp", "counter") or (a[0]["k"] == "glow" and a[0].get("text"))]
+                keep = max(worded, key=lambda a: a[1])[0] if worded else None
+                act = [(ov if ov is keep or ov["k"] != "glow" else {k: v for k, v in ov.items() if k != "text"}, t0, t1)
+                       for ov, t0, t1 in act if ov is keep or ov["k"] not in ("label", "stamp", "counter")]
+            for ov, t0, t1 in act:
+                self.overlay(c, t, cam, ov, t0, t1)
             if ova < 1:
                 c.restore()
 
@@ -412,6 +420,10 @@ class Video:
     # ---- the question on screen: big for the first line, then a small title that stays
     def hook_title(self, c, t):
         l1, l2 = self.sp["title"]
+        off = self.sp.get("title_secs")               # v16: the title leaves after this many seconds
+        ta = 1 - prog(t, off, off + 0.25) if off else 1
+        if ta <= 0:
+            return
         e0 = self.L[0]["end"]
         k = ease(prog(t, e0 + 0.05, e0 + 0.45))
         y0 = lerp(380, 250, k)
@@ -427,7 +439,7 @@ class Video:
             c.save()
             c.translate(0, j * sz * 1.12)
             c.scale(zz, zz)
-            text_c(c, line, 0, 0, sz, col, "black", stroke=sz * 0.2)
+            text_c(c, line, 0, 0, sz, col, "black", a=ta, stroke=sz * 0.2)
             c.restore()
         c.restore()
 

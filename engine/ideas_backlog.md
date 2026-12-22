@@ -268,3 +268,36 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - possible Amazon product type: — (list; optional desk fan / heated desk pad for the "cold office" angle)
 - sources: https://en.wikipedia.org/wiki/Placebo_button (Tube door buttons work only when the driver hands control to passengers; office thermostats in many US buildings are non-functional or limited) · https://www.popularmechanics.com/technology/design/g2802/common-placebo-buttons/ (Tube door buttons from 1938, later stripped of function; WSJ 2003 on dummy thermostats installed by HVAC technicians; elevator door-close buttons often don't work) · https://www.thecut.com/2016/10/the-soothing-futility-of-the-elevator-door-close-button.html (via NYT 2016: 1990 Americans With Disabilities Act requires doors to stay open "long enough for anyone who uses crutches, a cane or wheelchair"; 2003 survey — dummy thermostats "cut down the number of service calls") · https://www.nytimes.com/2016/10/28/us/placebo-buttons-elevators-crosswalks.html
 - note: no numbers for how many buttons are dead — sources disagree (NYC walk buttons: 120 vs 750). Keep "some" / "many".
+
+### 22 Dec 2026 · OBJECT · Why wooden floors have a hidden gap (Nev story)
+- status: ready: STORY PILOT (27 Dec run only)
+- trend evidence: "Why he…" animated stories from small channels, Dec 2026 (You Change History 15M, INNER DETOUR 4.8M, Why Though? 4.4M). Format only; the topic and script are ours. Before making it, search once to check none of them has done this topic.
+- search phrase: why do wooden floors have a gap
+- shape: Nev story, ~50–55 s at 175–185 wpm
+- on-screen title: WHY HE LEFT A GAP / IN HIS NEW FLOOR · YouTube title: Why He Left a Gap in His Brand-New Floor
+- script (one line per caption line):
+  1. He lays a brand-new wooden floor, then stops a finger's width short of the wall.
+  2. His neighbour takes one look, and laughs.
+  3. "You ran out of wood."
+  4. So next door, the neighbour fits his floor perfectly tight. Wall to wall. No gap at all.
+  5. All winter, it looks flawless. He won't stop mentioning it.
+  6. Then comes a hot, sticky summer.
+  7. One board creaks. Then another.
+  8. By August, there's a hill in his living room.
+  9. The sofa has started to slide.
+  10. He bangs on the door. "Why is yours still flat?"
+  11. Because wood soaks up moisture from the air, and every board swells a little wider.
+  12. Like a sponge, just very, very slowly.
+  13. One board barely changes. But push forty of them together, and the floor needs somewhere to go.
+  14. Leave a gap, and it slides in quietly.
+  15. Leave none, and the only way out is up.
+  16. So why have you never noticed it? It's hiding under the trim along your wall.
+  17. The neighbour buys new wood, lays it, and stops a finger's width short of the wall.
+- loop: line 17 → line 1. Tagline: LET IT BREATHE
+- clips (about 9 × 5 s, one action each): (1) Nev sets the last board and stops, a clear gap to the wall; (2) Bo leans in at the door, points, shoulders shaking; (3) Bo hammers his last board in tight, pats the wall; (4) Bo polishes a perfect floor, snow outside the window; (5) summer sun, boards creak and begin to lift; (6) the floor is a hill and the sofa slides down it, Bo holding on; (7) CUTAWAY side view: boards swelling, sliding under the skirting board into the gap; (8) CUTAWAY side view: no gap, boards push the wall and tent upwards; (9) Bo lays new boards and stops short, Nev nods.
+- text: captions, plus GAP (GRN) on clip 7 and NO GAP (RED) on clip 8, never together
+- foley: hammer thuds, creak, wood pop, sofa slide, one "Huh?" from Bo
+- comment question: Did you know your floor needs a gap? Yes or no 👇
+- facts to keep exact: "forty boards", the neighbours and "August" are the story, not claims. The gap is typically 10–15 mm in the UK and about 3/4 inch in US advice, so say "a finger's width", no number. Applies to solid and engineered wood floors in general; don't say every floor buckles.
+- possible Amazon product type: flooring spacers / fitting kit
+- sources: https://ifcii.org/how-flooring-inspectors-evaluate-hardwood-floor-expansion-gaps/ (gap lets the floor move with humidity; without it pressure can lead to buckling; hidden behind baseboards) · https://nwfa.org/wp-content/uploads/2026/02/NWFA-Installation-Guidelines.pdf (definition of expansion space) · https://flooring365.co.uk/help-centre/do-i-need-expansion-gaps-when-fitting-wood-flooring (10–15 mm)

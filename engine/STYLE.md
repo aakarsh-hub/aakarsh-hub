@@ -222,10 +222,29 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
   The finished files were recovered from Buffer on 21 Dec: videos_2026-12-29/ep24_goosebumps.mp4, ep25_milk_jug,
   ep26_ball_drop, ep27_soda_list, ep28_wrinkly_fingers, ep29_traffic_lights, ep30_sink_overflow (main renders) and
   videos_tt/<same name>_tt.mp4 (TikTok cuts, used for compilations).
-- YouTube: B8O3-CSLQUU (29 Dec), 0_H5j8-A3Js (30), bZAbqR3Jqj0 (31), XUF7BiG__aQ (1 Jan), jLTWXXIR66w (2), XQbruANVEEs (3),
+- YouTube: E6lCvuCWX7M (29 Dec), 0_H5j8-A3Js (30), bZAbqR3Jqj0 (31), sL3yy9lradw (1 Jan), H33gYx0OPCQ (2), XQbruANVEEs (3),
   zrKLK6-lwuM (4). Facebook: all seven scheduled in Metricool at 12:00.
 - Rule since 21 Dec: every run commits its specs, build_q.py changes, pictures (engine/img/), clips (engine/clips/), voice
   files (engine/vo/<base>/) and renders before asking for approval, and checks the push landed.
 
+## v16 and the Nev story pilot (22 Dec 2026, approved by Aakarsh)
+- Year fix: ep24, ep27 and ep28 showed years with a comma ("2,020", "2,024", "2,013"). Their sources are lost, so
+  engine/fix_years.py covers the number with a plate in the finished files. Swapped on Instagram, TikTok, Facebook and YouTube.
+  Old private YouTube copies, never republish: B8O3-CSLQUU, XUF7BiG__aQ, jLTWXXIR66w. The engine no longer puts commas in years.
+- Text (episode >= 31, build_q.V16_TEXT): the title leaves after 3 s (`title_secs`); only the newest text label shows (`one_label`).
+- Sound-off picture test for every new picture and clip: what would a stranger say it shows?
+- Why (research 22 Dec): median views of recent Shorts on small channels: The Last Shim 60K (440 subs), Hidden Mechanic 61K, You Change
+  History 34K, INNER DETOUR 24K, wricy 11K, Why Though? 5K; ours ~1.3K. Their hits are fully animated stories with captions as almost
+  the only text and ~170–205 wpm. Big hits are rare even there (Why Though?: 2 of its last 48 passed 100K).
+- NEV STORY FORMAT (one pilot in the 27 Dec run; more only if Aakarsh approves):
+  - Shape: Nev does something odd to an everyday object (no question first) → a rival laughs → the rival does it the "sensible" way →
+    it goes wrong, getting worse → one cutaway, one or two sentences and one everyday comparison → the rival copies Nev, looping to line 1.
+  - 45–55 s, ~165–180 words, 175–185 wpm, every shot moving, one action per clip. Captions are the main text; labels only in the cutaway.
+  - Title "Why He…" on screen and on YouTube; the search question goes in the description, tags and TikTok caption.
+  - The rival is our own character: "Bo, a small stylized 3D clay character with a smooth round matte orange head, two glossy black dot
+    eyes, no mouth, blue dungarees over a white T-shirt, orange mitten hands and brown boots". Make one reference picture of Bo with Nev
+    (nev_ref.jpg as reference), save it as engine/img/bo_ref.jpg, and give both references to every clip so they stay the same.
+  - Never copy another channel's story, wording or shots. Nobody gets hurt; the rival is embarrassed, never humiliated.
+
 ## Scheduled-task prompt mirror
-- engine/weekly_batch_prompt.md is a copy of the "Never Noticed weekly batch" scheduled task prompt (updated 21 Dec 2026). Change both together, and never edit the task from a scheduled run.
+- engine/weekly_batch_prompt.md is a copy of the "Never Noticed weekly batch" scheduled task prompt (updated 22 Dec 2026). Change both together, and never edit the task from a scheduled run.
