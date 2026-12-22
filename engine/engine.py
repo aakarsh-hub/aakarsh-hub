@@ -715,7 +715,9 @@ class Video:
             kk = e_out(prog(t, t0, t0 + ov.get("dur", 1.2)))
             v = ov.get("from", 0) + (ov["to"] - ov.get("from", 0)) * kk
             dec = ov.get("dec", 0)
-            txt = ov.get("pre", "") + (f"{v:,.{dec}f}") + ov.get("suf", "")
+            # years never get a thousands comma ("2020", not "2,020"); "comma": True/False overrides the guess
+            year = not dec and not ov.get("pre") and not ov.get("suf") and 1000 <= ov["to"] <= 2100
+            txt = ov.get("pre", "") + (f"{v:,.{dec}f}" if ov.get("comma", not year) else f"{v:.{dec}f}") + ov.get("suf", "")
             sc = lerp(0.6, 1.0, e_back(prog(t, t0, t0 + 0.3)))
             c.save()
             c.translate(ov.get("sx", W / 2), ov.get("sy", 620))
