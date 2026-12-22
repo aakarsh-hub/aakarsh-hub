@@ -1,7 +1,18 @@
-import json, html
-I = json.load(open('/home/claude/bio/imgs.json'))
+# Writes index.html next to this file. Pictures live in imgs.json (webp data URIs, 560x700).
+import json, html, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+I = json.load(open(os.path.join(HERE, 'imgs.json')))
 TAG = 'nevernotice03-21'
 cards = [
+ ('milk', 'Why do milk jugs have a dent?',
+  "It's not a spoil alarm. The dent stiffens the thin plastic wall, and its size lets the dairy fine-tune how much each jug holds.",
+  'HEFTMAN glass milk bottles, 1 litre, set of 3', 'B0DB2BMRWV'),
+ ('soda', 'Why do soda bottles have bumps on the bottom?',
+  "Fizz pushes out in every direction, so the strongest bottom is round. A round bottom rolls, so the bumps turn it into five little feet.",
+  'SodaStream reusable bottles, 1 litre, pack of 2', 'B0B88HVF3Y'),
+ ('sink', 'Why does your sink have a second hole?',
+  "It's the overflow. Leave the tap running and the water slips down a hidden channel instead of onto your floor. It also lets air in, so the basin drains more easily.",
+  'AUMUA sink overflow cleaning brushes, pack of 2', 'B08NWTZH9R'),
  ('ws_dots', 'Why does your windscreen have black dots?',
   "It's a baked-on ceramic called frit. It gives the glue something to grip, blocks the UV that would destroy that glue, and the dots fade the edge so the glass heats evenly.",
   'EcoNour windscreen frost cover', 'B07K6YKZBK'),
@@ -39,7 +50,7 @@ card_html = ''.join(f'''
  <div class="ans" hidden>
   <p>{e(a)}</p>
   <a class="buy" href="https://www.amazon.co.uk/dp/{asin}?tag={TAG}" rel="sponsored nofollow noopener" target="_blank">
-   <span class="lbl">From the video</span><span class="pn">{e(p)}</span><span class="go">See it on Amazon</span></a>
+   <span class="lbl">Ad · Amazon UK</span><span class="pn">{e(p)}</span><span class="go">See it on Amazon</span></a>
  </div>
 </article>''' for k, q, a, p, asin in cards)
 fol = ''.join(f'<a class="f" href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in follow)
@@ -98,7 +109,7 @@ footer{{max-width:1040px;margin:0 auto;padding:0 20px 40px;color:var(--dim);font
 </style>
 <main class="shop">
  <h2>Tap a card, learn the secret</h2>
- <p class="note">Each card links to the everyday thing from that video. As an Amazon Associate I earn from qualifying purchases.</p>
+ <p class="note">Behind each card is the answer, and a product that goes with it. Those links are adverts: as an Amazon Associate I earn from qualifying purchases.</p>
  <div class="grid">{card_html}
  </div>
 </main>
@@ -113,5 +124,5 @@ footer{{max-width:1040px;margin:0 auto;padding:0 20px 40px;color:var(--dim);font
 }}
 </script>
 </body></html>'''
-open('/home/claude/bio/index.html', 'w').write(page)
+open(os.path.join(HERE, 'index.html'), 'w').write(page)
 print(len(page)//1024, 'KB')

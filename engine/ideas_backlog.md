@@ -7,6 +7,11 @@ Nev shots, shot ideas, comment question, Amazon product type (objects only, no l
 Status values: `ready` (not yet produced) → `used <date / episode>` once the batch makes it. The scout never edits
 entries marked "used …". Word counts are measured at ~155 wpm (vidIQ length check).
 
+Topic rules since 22 Dec 2026 (STYLE.md "v17"): at least four of every five new scripts are about something people can touch or
+look at the same day (kitchen, bathroom, clothes, tools, desk, bag, phone, car, home); at most one plane topic every second week;
+prefer follow-ups of what already worked (padlock, screws, plastic chair, towel, jeans rivets, car features). Give each script five
+possible first lines of at least three kinds and mark the strongest.
+
 ## This week's trends
 _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 4–18 Dec)._
 - **"Why does X have a hole/dent" is still the strongest hook.** Plug-prong holes now have 4+ breakouts (7.6–35x), plus pen-cap hole (458K), plastic-chair hole (219K), lollipop-stick hole (8.7x), sink second hole; the milk-jug dent is at 2.5M on magnify (37K VPH) and 1.6M on @vasseurbeauty (66x).

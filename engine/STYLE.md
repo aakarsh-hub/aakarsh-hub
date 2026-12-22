@@ -137,16 +137,23 @@ and set VO_TEMPO in build_q.py between 0.88 and 1.0 so speech lands at 150–170
 Aakarsh's own Amazon UK Associates tag: nevernotice03-21 (account in his name, payments set up). Never use nevernotice0a-21
 (a different person's account). Links: https://www.amazon.co.uk/dp/<ASIN>?tag=nevernotice03-21 — real, in-stock products
 found on amazon.co.uk, no third-party link shorteners, never show prices, always the disclosure
-"As an Amazon Associate I earn from qualifying purchases." Links go where they are clickable: YouTube descriptions and
-Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio link page exists.
+"As an Amazon Associate I earn from qualifying purchases."
+- CORRECTED 22 Dec: links in YouTube Shorts descriptions and comments can't be tapped (support.google.com/youtube/answer/13748639).
+  Links work in the channel profile, in long-video descriptions, in the Instagram bio and in Facebook captions. So Shorts point to
+  the link page in the channel profile, compilations carry the full list, Facebook captions carry the link.
+- Every line with a link, or pointing to one, starts with "Ad ·" (UK advertising rules: the label comes before the tap).
+- Say what the product is ("Glass milk bottles for your fridge"); "the one from the video" only when it is the same kind of thing.
+- 22 Dec: the three queued videos with a product (milk jug 30 Dec, soda bottles 1 Jan, sink 4 Jan) were re-captioned this way on
+  YouTube, Facebook and Instagram.
 
 ## Link page (17 Dec 2026)
 - Public link-in-bio page: https://nevernoticed.netlify.app (Netlify project "nevernoticed", site id dfecd469-fb64-48f3-b816-db58c10875f5, Aakarsh's Netlify account). Source: engine/linkpage/build.py → index.html. To update: rebuild, zip index.html, and drop the zip on app.netlify.com/projects/nevernoticed/deploys (the cloud and Mac shells can't reach Netlify's deploy API; Chrome drag-and-drop works).
 - Moved off claude.ai/artifact/... on 17 Dec because Amazon Associates refused that address ("appears popular and may not be owned by you"); nevernoticed.netlify.app IS in the Associates website list.
 - Contents: Nev hero, follow buttons (YouTube, TikTok, Instagram, Facebook), one tap-to-reveal card per object video (question → one-line secret → Amazon UK link with tag nevernotice03-21), Associates disclosure, no prices.
 - Set as: YouTube channel link "Things from our videos", Facebook Page link "Things from our videos". Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
-- Captions: Instagram object videos with an approved product: "🛒 The one from the video is linked in our bio". YouTube descriptions and Facebook captions: "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags (added to all 12 live Shorts on 17 Dec). Never a raw URL in Instagram/TikTok captions.
-- Scheduled runs can't deploy the page: they list each approved product under "Add to link page" and Aakarsh has it added in chat.
+- Captions: exact wording per platform is in the batch prompt, step 7 ("Ad · 🛒 <what it is>…"). YouTube descriptions and Facebook captions also carry "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags. Never a raw URL in Instagram/TikTok captions. A caption may point to the bio only when that product's card is live.
+- Scheduled runs prepare the page (build.py reads imgs.json next to it since 22 Dec; run it, look at phone width, commit) but can't put it online: they list the new cards under "Add to link page" and Aakarsh has it uploaded in chat.
+- 22 Dec: three cards added (milk jug, soda bottles, sink) and every product link labelled "Ad · Amazon UK". Committed; has to be online before 30 Dec, when the first caption points to it.
 
 ## v15 (17 Dec 2026, approved by Aakarsh) — loops, shorter singles, two-sided questions
 - SEAMLESS LOOP on every v14+ video: build_q's V14_CARD now sets loop=True. The engine crossfades the last 0.5 s into frame 0 (test: last frame vs first differs ~0.6%), the music tail crossfades into the music's own start and the end no longer dips in volume. Script side: the last spoken line runs straight back into the first (e.g. "…and that's exactly why" → "Why do coins have ridges?"). Every single-fact video ends this way; chains/lists may end on a visual punchline instead.
@@ -245,6 +252,41 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
     eyes, no mouth, blue dungarees over a white T-shirt, orange mitten hands and brown boots". Make one reference picture of Bo with Nev
     (nev_ref.jpg as reference), save it as engine/img/bo_ref.jpg, and give both references to every clip so they stay the same.
   - Never copy another channel's story, wording or shots. Nobody gets hurt; the rival is embarrassed, never humiliated.
+
+## v17 — what our own numbers say (22 Dec 2026, asked for by Aakarsh)
+On 22 Dec Aakarsh had a course written from this channel ("Never On Camera") and asked for its strategies to be applied here too. Most
+were already in place (hook clip, loops, sound-off test, one label at a time, TikTok cut, two-sided question, slower voice, AI label,
+native YouTube scheduling, daily replies, outreach comments). These were not, and start with the 27 Dec run:
+- TRACKER: engine/tracker.csv, one row per main video; `python3 engine/tracker.py` prints medians, verdicts and which kinds do best.
+- TOUCHABLE FIRST. 22 Dec, 17 videos: things people can touch or look at the same day lost 39% of Instagram viewers in three seconds
+  (14 videos), planes 61% (3 videos). Lowest losses: plastic chair 24%, padlock 26%, Converse 30%, screws 32%. At least 6 of 7 videos a
+  week are touchable; planes at most one every second week.
+- REPEAT / TRY AGAIN / DROP by number of platforms at twice our own median (2+ = make two more, 1 = one more try there, under half
+  everywhere = drop). Winners so far: cabin lights, 3 tiny details, plastic chair, screws, padlock, towel, jeans rivets, car features.
+- FIVE OPENINGS per script, at least three kinds, ten words or fewer, chosen next to the first frame with the sound off. Log the kind
+  as `opening` in the tracker. Kinds, with a padlock as the example:
+  - contradiction: "The second hole in your padlock isn't a keyhole."
+  - question people type: "Why does your padlock have a second hole?"
+  - reassure and tease: "There's a hole in the bottom of your padlock. Relax."
+  - try-it: "Turn your padlock upside down. See that hole?"
+  - start in the middle: "It's raining, and your padlock is quietly drinking it."
+  - odd behaviour: "Somebody drilled a hole in this lock on purpose."
+  - choice: "One of these two padlocks will rust shut. Which one?"
+  - list: "Three holes in your house that aren't mistakes."
+  Until now nearly all of ours were plain statements, so there is nothing to compare yet. After about ten videos of two or more kinds,
+  compare their three-second loss and say which to use more.
+- ONE CHANGE A WEEK, chosen from the weakest of: stayed past 3 seconds; average watched; shares, saves and comments per 1,000 views;
+  follows per 1,000 views. Never change voice, length and look in the same week.
+- NAMED SERIES in the captions and as YouTube playlists: "Made That Way" (objects, history, body), "Hidden In…" (lists: Hidden in Your
+  Kitchen…), "Tricked by Design" (design psychology), "You Asked" (a real viewer question). Not on screen, no part numbers.
+  Playlist ids: not created yet (needs YouTube Studio); once they exist write them here, then new videos can be added with the
+  Windsor.ai action youtube_add_video_to_playlist (account 214543).
+- YOU ASKED: only real questions from comments, their words on screen, never their handle.
+- OPEN DOOR: only tease videos that are already made.
+- REMAKE, NEVER RE-UPLOAD: new opening, new pictures, after 4 weeks at the earliest.
+- COMPILATIONS get a two-sentence spoken introduction and a short connecting line between parts: build_long.py --lines vo/<name>
+  (lines.txt plus l0.mp3, l1.mp3 …; tested 22 Dec). Then set the compilation as "Related video" on its five best Shorts: that is the
+  one link in a Short people can tap.
 
 ## Scheduled-task instructions
 - Since 22 Dec 2026 the "Never Noticed weekly batch" scheduled task holds a short prompt that points to one exact commit of
