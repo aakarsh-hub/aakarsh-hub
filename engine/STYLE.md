@@ -246,5 +246,7 @@ Facebook captions. Instagram/TikTok captions only say "link in bio" once a bio l
     (nev_ref.jpg as reference), save it as engine/img/bo_ref.jpg, and give both references to every clip so they stay the same.
   - Never copy another channel's story, wording or shots. Nobody gets hurt; the rival is embarrassed, never humiliated.
 
-## Scheduled-task prompt mirror
-- engine/weekly_batch_prompt.md is a copy of the "Never Noticed weekly batch" scheduled task prompt (updated 22 Dec 2026). Change both together, and never edit the task from a scheduled run.
+## Scheduled-task instructions
+- Since 22 Dec 2026 the "Never Noticed weekly batch" scheduled task holds a short prompt that points to one exact commit of
+  engine/weekly_batch_prompt.md (commit id + SHA-256). To change the instructions: edit that file, commit and push, then update
+  the commit id and hash in the task. Only do this when Aakarsh approves a change in chat, never from a scheduled run.

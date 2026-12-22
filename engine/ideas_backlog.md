@@ -279,8 +279,8 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
   1. He lays a brand-new wooden floor, then stops a finger's width short of the wall.
   2. His neighbour takes one look, and laughs.
   3. "You ran out of wood."
-  4. So next door, the neighbour fits his floor perfectly tight. Wall to wall. No gap at all.
-  5. All winter, it looks flawless. He won't stop mentioning it.
+  4. So next door, he fits his own floor tight. Wall to wall. No gap.
+  5. All winter, it looks flawless. He mentions it daily.
   6. Then comes a hot, sticky summer.
   7. One board creaks. Then another.
   8. By August, there's a hill in his living room.
@@ -288,11 +288,11 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
   10. He bangs on the door. "Why is yours still flat?"
   11. Because wood soaks up moisture from the air, and every board swells a little wider.
   12. Like a sponge, just very, very slowly.
-  13. One board barely changes. But push forty of them together, and the floor needs somewhere to go.
+  13. One board barely changes. But line up forty, and the floor needs somewhere to go.
   14. Leave a gap, and it slides in quietly.
   15. Leave none, and the only way out is up.
-  16. So why have you never noticed it? It's hiding under the trim along your wall.
-  17. The neighbour buys new wood, lays it, and stops a finger's width short of the wall.
+  16. Never noticed it? It's hiding under the trim along your wall.
+  17. So the neighbour buys new wood. And this time…
 - loop: line 17 → line 1. Tagline: LET IT BREATHE
 - clips (about 9 × 5 s, one action each): (1) Nev sets the last board and stops, a clear gap to the wall; (2) Bo leans in at the door, points, shoulders shaking; (3) Bo hammers his last board in tight, pats the wall; (4) Bo polishes a perfect floor, snow outside the window; (5) summer sun, boards creak and begin to lift; (6) the floor is a hill and the sofa slides down it, Bo holding on; (7) CUTAWAY side view: boards swelling, sliding under the skirting board into the gap; (8) CUTAWAY side view: no gap, boards push the wall and tent upwards; (9) Bo lays new boards and stops short, Nev nods.
 - text: captions, plus GAP (GRN) on clip 7 and NO GAP (RED) on clip 8, never together
