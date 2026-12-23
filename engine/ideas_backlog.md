@@ -12,6 +12,10 @@ look at the same day (kitchen, bathroom, clothes, tools, desk, bag, phone, car, 
 prefer follow-ups of what already worked (padlock, screws, plastic chair, towel, jeans rivets, car features). Give each script five
 possible first lines of at least three kinds and mark the strongest.
 
+3D TEST (STYLE.md "v18", since 23 Dec 2026): the 3 Jan batch needs three topics with something hidden inside that moves, holds, blocks or lets go
+(click pen, light switch, door lock, kettle switch, pump bottle, stapler, tap…). Mark such scripts "good in 3D", give the answer in the first line and
+keep them to 65–85 words. Zipper, seat belt and toilet are taken.
+
 ## This week's trends
 _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 4–18 Dec)._
 - **"Why does X have a hole/dent" is still the strongest hook.** Plug-prong holes now have 4+ breakouts (7.6–35x), plus pen-cap hole (458K), plastic-chair hole (219K), lollipop-stick hole (8.7x), sink second hole; the milk-jug dent is at 2.5M on magnify (37K VPH) and 1.6M on @vasseurbeauty (66x).
@@ -306,3 +310,21 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - facts to keep exact: "forty boards", the neighbours and "August" are the story, not claims. The gap is typically 10–15 mm in the UK and about 3/4 inch in US advice, so say "a finger's width", no number. Applies to solid and engineered wood floors in general; don't say every floor buckles.
 - possible Amazon product type: flooring spacers / fitting kit
 - sources: https://ifcii.org/how-flooring-inspectors-evaluate-hardwood-floor-expansion-gaps/ (gap lets the floor move with humidity; without it pressure can lead to buckling; hidden behind baseboards) · https://nwfa.org/wp-content/uploads/2026/02/NWFA-Installation-Guidelines.pdf (definition of expansion space) · https://flooring365.co.uk/help-centre/do-i-need-expansion-gaps-when-fitting-wood-flooring (10–15 mm)
+
+### 23 Dec 2026 · OBJECT · The hidden lock in a jeans zipper (3D)
+- status: ready: 3D TEST (27 Dec run) — finished scene, only Liam's voice is missing: engine/kit3d/scenes/zipper.json and .js (script, sounds, sources inside)
+- search phrase: why does my zipper keep falling down · title: Your Zipper Has a Hidden Lock · follow-up of the jeans rivets
+- comment question: Did you know the tab was a lock? Yes or no 👇 · possible Amazon product type: replacement zip slider kit
+- caption note: "If it still slips with the tab flat, the slider is worn."
+
+### 23 Dec 2026 · OBJECT · The steel ball that locks your seat belt (3D)
+- status: ready: 3D TEST (27 Dec run) — finished scene, only Liam's voice is missing: engine/kit3d/scenes/seatbelt.json and .js
+- search phrase: why does my seat belt lock · title: A Steel Ball Locks Your Seat Belt · follow-up of the car features
+- comment question: Has yours ever locked when you were parked? Yes or no 👇 · Amazon product type: none (safety part)
+- note: designs differ (some use a small pendulum instead of a ball), so keep "in many cars" in the script and the caption
+
+### 23 Dec 2026 · HISTORY · The water plug in every toilet (3D)
+- status: ready: 3D TEST (27 Dec run) — finished scene, only Liam's voice is missing: engine/kit3d/scenes/toilet.json and .js
+- search phrase: why is there always water in the toilet · title: The Water in Your Toilet Is a Plug · bathroom, follow-up of the towel
+- comment question: Did you know it was a plug? Yes or no 👇 · possible Amazon product type: toilet brush set, or none
+- caption note: the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in

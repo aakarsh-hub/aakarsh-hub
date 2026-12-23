@@ -1,0 +1,410 @@
+{
+ "title": "The Water in Your Toilet Is a Plug",
+ "search": "why is there always water in the toilet",
+ "sources": [
+  "https://www.bbc.com/news/business-41188465",
+  "https://en.wikipedia.org/wiki/Alexander_Cumming",
+  "https://en.wikipedia.org/wiki/Trap_(plumbing)"
+ ],
+ "say": [
+  "The water in your toilet is a plug.",
+  "Right below it is the sewer.",
+  "Early toilets let the stink come right back up the pipe.",
+  "Then, in 1775, a Scottish watchmaker bent it.",
+  "Now water always sits in the dip, and the smell can't get past.",
+  "Flush, and the wave drags everything over the bend.",
+  "But the last bit stays behind. Plugged again.",
+  "Smelly guest bathroom? The plug may have dried out. Flush it."
+ ],
+ "gap": [
+  0.1,
+  0.08,
+  0.1,
+  0.1,
+  0.1,
+  0.08,
+  0.12,
+  0.1
+ ],
+ "hot": [
+  "plug",
+  "sewer",
+  "stink",
+  "1775",
+  "bent",
+  "water",
+  "smell",
+  "flush",
+  "plugged"
+ ],
+ "answer": [
+  0,
+  "plug"
+ ],
+ "wpm": 195,
+ "music": {
+  "bpm": 110,
+  "prog": 3
+ },
+ "ambience": [
+  [
+   "room",
+   -48
+  ],
+  [
+   "rain",
+   -34,
+   [
+    5,
+    "Flush",
+    0
+   ],
+   [
+    6,
+    "last",
+    0.2
+   ]
+  ],
+  [
+   "rain",
+   -38,
+   [
+    4,
+    "water",
+    -0.2
+   ],
+   [
+    4,
+    "dip",
+    0.2
+   ]
+  ],
+  [
+   "rain",
+   -37,
+   [
+    7,
+    "Flush",
+    0
+   ],
+   [
+    7,
+    "it",
+    0.6
+   ]
+  ]
+ ],
+ "fx": [
+  {
+   "k": "drip",
+   "at": 0.05,
+   "g": 0.5
+  },
+  {
+   "k": "pop",
+   "at": [
+    0,
+    "plug",
+    0
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "ding",
+   "at": [
+    0,
+    "plug",
+    0.05
+   ],
+   "g": 0.35
+  },
+  {
+   "k": "swish",
+   "at": [
+    1,
+    "Right",
+    -0.05
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "drip",
+   "at": [
+    1,
+    "sewer",
+    0.1
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "swish",
+   "at": [
+    2,
+    "Early",
+    -0.05
+   ],
+   "g": 0.55
+  },
+  {
+   "k": "drip",
+   "at": [
+    2,
+    "toilets",
+    0.1
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "hiss",
+   "at": [
+    2,
+    "stink",
+    -0.1
+   ],
+   "g": 0.55
+  },
+  {
+   "k": "hiss",
+   "at": [
+    2,
+    "up",
+    -0.15
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "gasp",
+   "at": [
+    2,
+    "pipe",
+    0.2
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "swish",
+   "at": [
+    3,
+    "1775",
+    -0.05
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "ding",
+   "at": [
+    3,
+    "1775",
+    0.45
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "click",
+   "at": [
+    3,
+    "1775",
+    0.9
+   ],
+   "g": 0.22
+  },
+  {
+   "k": "click",
+   "at": [
+    3,
+    "1775",
+    1.35
+   ],
+   "g": 0.22
+  },
+  {
+   "k": "click",
+   "at": [
+    3,
+    "1775",
+    1.8
+   ],
+   "g": 0.22
+  },
+  {
+   "k": "click",
+   "at": [
+    3,
+    "1775",
+    2.25
+   ],
+   "g": 0.22
+  },
+  {
+   "k": "click",
+   "at": [
+    3,
+    "1775",
+    2.7
+   ],
+   "g": 0.22
+  },
+  {
+   "k": "creak",
+   "at": [
+    3,
+    "bent",
+    -0.3
+   ],
+   "g": 0.9
+  },
+  {
+   "k": "boing",
+   "at": [
+    3,
+    "bent",
+    0.1
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "drip",
+   "at": [
+    4,
+    "water",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "pop",
+   "at": [
+    4,
+    "dip",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "hiss",
+   "at": [
+    4,
+    "smell",
+    0
+   ],
+   "g": 0.3
+  },
+  {
+   "k": "thud",
+   "at": [
+    4,
+    "can't",
+    0
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "click",
+   "at": [
+    5,
+    "Flush",
+    -0.05
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "swish",
+   "at": [
+    5,
+    "wave",
+    0
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "swish",
+   "at": [
+    5,
+    "everything",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "drip",
+   "at": [
+    6,
+    "last",
+    0
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "drip",
+   "at": [
+    6,
+    "behind",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "pop",
+   "at": [
+    6,
+    "Plugged",
+    0
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "ding",
+   "at": [
+    6,
+    "Plugged",
+    0.05
+   ],
+   "g": 0.35
+  },
+  {
+   "k": "swish",
+   "at": [
+    7,
+    "Smelly",
+    -0.05
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "hiss",
+   "at": [
+    7,
+    "dried",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "gasp",
+   "at": [
+    7,
+    "out",
+    0.15
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "click",
+   "at": [
+    7,
+    "Flush",
+    -0.05
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "swish",
+   "at": [
+    7,
+    "Flush",
+    0.02
+   ],
+   "g": 0.7
+  }
+ ]
+}

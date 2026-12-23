@@ -1,0 +1,281 @@
+{
+ "title": "Your Zipper Has a Hidden Lock",
+ "search": "why does my zipper keep falling down",
+ "sources": [
+  "https://www.ykk.com/sp/english/ykk/tech/03.html",
+  "https://www.familyhandyman.com/article/zipper-locks/",
+  "https://ykkkorea.com/eng/product/dict/zipper_slider/slider_type"
+ ],
+ "say": [
+  "Your zipper keeps falling down because you never lock it.",
+  "That little tab is the lock.",
+  "Leave it sticking out, and nothing holds the slider.",
+  "So you sit, the teeth spread, and down it goes.",
+  "Now press the tab flat.",
+  "A hidden pin drops between the teeth, and the slider can't budge.",
+  "Pull it. Sit on it. Jump.",
+  "Lift the tab, the pin pops out, and it slides again.",
+  "Go on, look down."
+ ],
+ "gap": [
+  0.1,
+  0.08,
+  0.07,
+  0.1,
+  0.07,
+  0.08,
+  0.08,
+  0.07,
+  0.1
+ ],
+ "hot": [
+  "lock",
+  "slider",
+  "down",
+  "flat",
+  "pin",
+  "budge",
+  "jump",
+  "slides"
+ ],
+ "answer": [
+  0,
+  "lock"
+ ],
+ "wpm": 195,
+ "music": {
+  "bpm": 112,
+  "prog": 1
+ },
+ "ambience": [
+  [
+   "room",
+   -47
+  ]
+ ],
+ "fx": [
+  {
+   "k": "zip",
+   "at": 0.05,
+   "g": 0.55
+  },
+  {
+   "k": "zip",
+   "at": 0.95,
+   "g": 0.5
+  },
+  {
+   "k": "zip",
+   "at": 1.75,
+   "g": 0.6
+  },
+  {
+   "k": "swish",
+   "at": [
+    1,
+    "That",
+    -0.25
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "ding",
+   "at": [
+    1,
+    "lock",
+    0.02
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "swish",
+   "at": [
+    2,
+    "Leave",
+    -0.05
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "zip",
+   "at": [
+    2,
+    "nothing",
+    0
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "zip",
+   "at": [
+    2,
+    "slider",
+    0
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "swish",
+   "at": [
+    3,
+    "So",
+    -0.1
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "creak",
+   "at": [
+    3,
+    "sit",
+    0.05
+   ],
+   "g": 0.75
+  },
+  {
+   "k": "zip",
+   "at": [
+    3,
+    "down",
+    -0.05
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "gasp",
+   "at": [
+    3,
+    "goes",
+    0.12
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "zip",
+   "at": [
+    4,
+    "Now",
+    -0.12
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "click",
+   "at": [
+    5,
+    "drops",
+    0.06
+   ],
+   "g": 1.0
+  },
+  {
+   "k": "metal",
+   "at": [
+    5,
+    "drops",
+    0.08
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "rattle",
+   "at": [
+    5,
+    "budge",
+    -0.25
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "thud",
+   "at": [
+    6,
+    "Pull",
+    0.05
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "creak",
+   "at": [
+    6,
+    "Sit",
+    0.02
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "boing",
+   "at": [
+    6,
+    "Jump",
+    -0.02
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "thud",
+   "at": [
+    6,
+    "Jump",
+    0.46
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "click",
+   "at": [
+    7,
+    "tab",
+    0.0
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "pop",
+   "at": [
+    7,
+    "pops",
+    0.0
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "zip",
+   "at": [
+    7,
+    "slides",
+    -0.05
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "swish",
+   "at": [
+    8,
+    "Go",
+    -0.05
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "click",
+   "at": [
+    4,
+    "flat",
+    0.0
+   ],
+   "g": 0.9
+  },
+  {
+   "k": "swish",
+   "at": [
+    5,
+    "A",
+    -0.05
+   ],
+   "g": 0.35
+  }
+ ],
+ "note": "Caption adds: if it still slips with the tab flat, the slider is worn."
+}

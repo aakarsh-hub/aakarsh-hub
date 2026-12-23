@@ -1,0 +1,316 @@
+{
+ "title": "A Steel Ball Locks Your Seat Belt",
+ "search": "why does my seat belt lock",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Seat_belt",
+  "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5544838",
+  "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5390874",
+  "https://thecalibertech.com/seat-belt-retractor/"
+ ],
+ "say": [
+  "In many cars, a steel ball locks your seat belt.",
+  "Most of the time it sits in a cup, and the belt runs free.",
+  "But slam the brakes, and the ball keeps going.",
+  "It climbs the cup, lifts a lever into the gear, and the belt can't move.",
+  "So why does it lock when you're parked?",
+  "Second trap. Pull too fast, and a weight on the reel swings out and jams it.",
+  "Slow is fine. Fast is not.",
+  "Stuck? Let it back in, then pull slowly."
+ ],
+ "gap": [
+  0.1,
+  0.1,
+  0.08,
+  0.12,
+  0.1,
+  0.1,
+  0.1,
+  0.1
+ ],
+ "hot": [
+  "steel",
+  "ball",
+  "brakes",
+  "lever",
+  "gear",
+  "weight",
+  "jams",
+  "fast",
+  "slowly"
+ ],
+ "answer": [
+  0,
+  "locks"
+ ],
+ "wpm": 195,
+ "music": {
+  "bpm": 112,
+  "prog": 2
+ },
+ "ambience": [
+  [
+   "room",
+   -48
+  ]
+ ],
+ "fx": [
+  {
+   "k": "zip",
+   "at": 0.04,
+   "g": 0.5
+  },
+  {
+   "k": "thud",
+   "at": [
+    0,
+    "locks",
+    0
+   ],
+   "g": 0.9
+  },
+  {
+   "k": "metal",
+   "at": [
+    0,
+    "locks",
+    0.02
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "swish",
+   "at": [
+    1,
+    "Most",
+    -0.05
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "zip",
+   "at": [
+    1,
+    "cup",
+    -0.4
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "zip",
+   "at": [
+    1,
+    "belt",
+    0
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "zip",
+   "at": [
+    1,
+    "runs",
+    0.1
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "creak",
+   "at": [
+    2,
+    "brakes",
+    0
+   ],
+   "g": 0.7
+  },
+  {
+   "k": "thud",
+   "at": [
+    2,
+    "brakes",
+    0.06
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "rattle",
+   "at": [
+    2,
+    "keeps",
+    0
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "click",
+   "at": [
+    3,
+    "lever",
+    0.05
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "metal",
+   "at": [
+    3,
+    "gear",
+    0
+   ],
+   "g": 1.0
+  },
+  {
+   "k": "thud",
+   "at": [
+    3,
+    "gear",
+    0.02
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "creak",
+   "at": [
+    3,
+    "can't",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "zip",
+   "at": [
+    4,
+    "lock",
+    -0.26
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "thud",
+   "at": [
+    4,
+    "lock",
+    0
+   ],
+   "g": 0.9
+  },
+  {
+   "k": "vox",
+   "at": [
+    4,
+    "parked",
+    0.25
+   ],
+   "g": 0.35
+  },
+  {
+   "k": "swish",
+   "at": [
+    5,
+    "Second",
+    -0.05
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "zip",
+   "at": [
+    5,
+    "Pull",
+    0
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "zip",
+   "at": [
+    5,
+    "fast",
+    0.05
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "swish",
+   "at": [
+    5,
+    "swings",
+    0
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "metal",
+   "at": [
+    5,
+    "jams",
+    0
+   ],
+   "g": 1.0
+  },
+  {
+   "k": "thud",
+   "at": [
+    5,
+    "jams",
+    0.02
+   ],
+   "g": 0.8
+  },
+  {
+   "k": "zip",
+   "at": [
+    6,
+    "Slow",
+    0.05
+   ],
+   "g": 0.3
+  },
+  {
+   "k": "zip",
+   "at": [
+    6,
+    "Fast",
+    -0.05
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "metal",
+   "at": [
+    6,
+    "Fast",
+    0.17
+   ],
+   "g": 0.9
+  },
+  {
+   "k": "zip",
+   "at": [
+    7,
+    "back",
+    -0.02
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "zip",
+   "at": [
+    7,
+    "pull",
+    0
+   ],
+   "g": 0.3
+  },
+  {
+   "k": "zip",
+   "at": [
+    7,
+    "slowly",
+    0.45
+   ],
+   "g": 0.5
+  }
+ ],
+ "note": "Some cars use a small pendulum instead of a ball, so keep \"in many cars\"."
+}

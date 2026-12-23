@@ -292,6 +292,37 @@ native YouTube scheduling, daily replies, outreach comments). These were not, an
   (lines.txt plus l0.mp3, l1.mp3 …; tested 22 Dec). Then set the compilation as "Related video" on its five best Shorts: that is the
   one link in a Short people can tap.
 
+## v18 — 3D cut-open test, and plainer openings for the rest (23 Dec 2026, approved by Aakarsh)
+Why. On 23 Dec we compared our videos with the AI explainers that are pulling millions now (You Made It: about 142M views from 42 Shorts since
+16 Oct; OddFrame's pipe filled with sand: 10.75M in 7 days). Theirs are simple 3D models, often cut open, in one shot that never stops moving; ours
+are mostly still pictures with a slow zoom. Measured change in the picture (48x84 frames, 4 a second): ours about 3 with 8 cuts, theirs 12 to 30 with
+0 to 2 cuts per 10 seconds. On TikTok 28% of our viewers leave in the first second, 53% by second 3. We get 0 to 3 shares or saves a video.
+What stays uncertain: the proof is mostly on YouTube (You Made It has 92 TikTok followers), and hits are rare (one small channel: 141,000 views, then
+2,000 and 2,000). So it is a TEST: 3 of the 7 videos in the 27 Dec batch and 3 of the 7 in the 3 Jan batch. More only if Aakarsh approves it.
+
+THE THREE 3D VIDEOS (tag "3D TEST"; tool and full how-to: engine/kit3d/README.md)
+- Only for things with something hidden inside: locks, latches, plugs, taps, switches, pens, zips. Pictures for everything else.
+- One continuous shot. The first frame shows the object and the hidden part, already moving. Cut it open, show it fail, then show the fix.
+- No title on screen, no end card, no tagline, no counter, no badge, no Nev, no hook clip, no pictures. Captions of one to three words, key words yellow.
+- The answer by second 3, then why, then a late surprise, then how to use it today. Story chain: "You do this. But that breaks. So…".
+- Liam at about 195 words a minute (the median of the recent hits is 214; the older 30 were nearer 145), 17 to 32 s, last line runs into the first.
+- The same file on all four platforms (no separate TikTok cut). AI labels on, as always.
+- 27 Dec batch: zipper, seatbelt and toilet, finished on 23 Dec except for Liam's voice. 3 Jan batch: three new ones. Ideas: click pen, light switch
+  that snaps, door lock and key, kettle that switches itself off, pump bottle, stapler, tape measure lock, ballpoint tip, bike bell, tap washer,
+  UK plug's long top pin (UK, so not first choice for YouTube). A padlock remake not before 14 Jan (posted 17 Dec; V17 "remake").
+
+THE OTHER FOUR (and every video after the test, until Aakarsh decides otherwise)
+- The odd detail is on screen and in the first words within one second.
+- The answer in one plain sentence by second 3 ("It's a drain."), then why, then how to use it, with one more surprise near the end. A list says what
+  its best item does by second 3. The Nev story keeps its own shape.
+- Captions say "Send this to someone who…", not "Tag someone who…": Instagram's head says sends matter more than comments.
+- YouTube titles state the fact plainly. Never "Terrifying", "Genius", "Shocking", "The Real Reason", "You Won't Believe".
+- Everything else stays (title for 3 s, value card, Liam at 150 to 170 words a minute), so the 3D look can be judged on its own.
+
+COMPARE in the 11 Jan and 17 Jan runs, 3D against that batch's picture videos, each at the same age: TikTok watching at 1 s and 3 s, Instagram
+three-second loss, YouTube views and average percentage viewed, shares and saves per 1,000 views, follows per 1,000 views. Six videos are few: say so,
+report the numbers, recommend, don't decide.
+
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
   never as him ("I", "me"). Nev only makes short sounds (`vox`: "Ow!", "Huh?", "Nope.").

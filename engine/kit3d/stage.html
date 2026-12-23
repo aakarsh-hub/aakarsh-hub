@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Never Noticed 3D stage</title>
+<style>@font-face{font-family:Cap;src:url(cap.ttf);font-weight:100 900}body{margin:0;background:#000;font-family:Cap}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+import {start} from './kit.js';
+const q=new URLSearchParams(location.search); start(q.get('scene'),q.get('data')).catch(e=>{console.error(String(e&&e.stack||e));window.failed=String(e&&e.message||e)});
+</script>

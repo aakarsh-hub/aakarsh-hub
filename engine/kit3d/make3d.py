@@ -1,0 +1,224 @@
+"""Never Noticed 3D videos, start to finish.   python3 make3d.py <step> <scene> [options]
+  voice  <scene> [--vo DIR] [--standin]  Liam's files (vo/<scene>/l0.mp3 ...) -> one track at ~195 words a minute + the time of every word
+  stills <scene> [t,t,t...]              contact sheet to look at (no times given = one a second)
+  draft  <scene>                         a quick rough version (10 frames a second, half size, with the voice) to judge the movement: about 2 minutes
+  render <scene>                         every frame, in pieces, on all processor cores. Safe to stop and start again: finished pieces are kept
+  sound  <scene>                         voice + the channel's music + ambience + effects, at -14 LUFS
+  finish <scene> [OUT.mp4]               join, add the sound, run every check
+  all    <scene> [OUT.mp4]               voice, render, sound, finish
+A scene is two files: scenes/<scene>.json (words, sounds) and scenes/<scene>.js (the 3D). README.md explains both."""
+import concurrent.futures as cf, difflib, hashlib, json, math, os, re, subprocess, sys
+import numpy as np
+ROOT = os.path.dirname(os.path.abspath(__file__)); ENGINE = os.path.dirname(ROOT)
+sys.path[:0] = [ROOT, ENGINE]
+SR, FPS, SEG = 48000, 30, 75
+PASS = dict(length=(17, 32), wpm=(175, 212), speech=95, move=8, first=8, cuts=1, loop=9, answer=3.6, lufs=(-15.2, -12.8), peak=-0.9)
+norm = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('-', ' ')).replace("'", '').split()
+P = lambda n, *a: os.path.join(ROOT, 'out', n, *a)
+spec = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json')))
+data = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json')))
+run = lambda *a: subprocess.run(a, check=True)
+
+
+# ------------------------------------------------------------------ voice and word times
+def standin(lines, wpm):
+    """A free stand-in voice for building the scene before Liam is paid for: Kokoro if its files are here, else silence of the right length."""
+    import engine as E
+    try:
+        return [E.tts(s, 1.04, 'am_michael') for s in lines], 'Kokoro stand-in'
+    except Exception:
+        return [(np.zeros(int(24000 * (len(s.split()) * 60 / wpm + .05)), np.float32), 24000) for s in lines], 'silent stand-in'
+
+
+def spread(line, a, b):
+    """Word times by length of the word, used when speech recognition isn't available or misses a word."""
+    w = line.split(); k = [sum(c.isalnum() for c in x) + 1.5 + (2.5 if x[-1] in ',.?!:' else 0) for x in w]; t = sum(k); out = []; q = 0
+    for x, y in zip(w, k):
+        out.append(dict(w=x, s=round(a + (b - a) * q / t, 3), e=round(a + (b - a) * (q + y) / t, 3))); q += y
+    return out
+
+
+def hear(path):
+    """Recognised words with times: [(word, start, end)], or None when the recogniser can't be loaded."""
+    try:
+        import soundfile as sf
+        from faster_whisper import WhisperModel
+        from scipy.signal import resample_poly
+        x, sr = sf.read(path, dtype='float32', always_2d=True); g = math.gcd(sr, 16000)        # samples, not the path: its own file reader breaks with some PyAV versions
+        m = WhisperModel('small.en', device='cpu', compute_type='int8')
+        seg, _ = m.transcribe(resample_poly(x.mean(1), 16000 // g, sr // g).astype('float32'), beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+        return [(x.word.strip(), x.start, x.end) for s in seg for x in s.words]
+    except Exception as e:
+        print('speech recognition not available:', str(e)[:120]); return None
+
+
+def voice(n, vo=None, stand=False):
+    import engine as E, soundfile as sf
+    s = spec(n); L = s['say']; target = s.get('wpm', 195); vo = vo or os.path.join(ENGINE, 'vo', n); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
+    have = all(os.path.exists(os.path.join(vo, f'l{i}.mp3')) for i in range(len(L)))
+    if have and not stand:
+        raw = [E.vo_line(vo, i) for i in range(len(L))]; words = sum(len(x.split()) for x in L); talk = sum(len(a) / sr for a, sr in raw)
+        gaps = sum(s.get('gap', [.07] * len(L))[:-1]); tempo = float(np.clip(talk / max(.1, words * 60 / target - gaps), .9, 1.28)); clips = [E.vo_line(vo, i, tempo=tempo) for i in range(len(L))]; who = f'Liam at tempo {tempo:.2f}'
+    else:
+        if not stand:
+            print(f'No voice files l0.mp3 to l{len(L) - 1}.mp3 in {vo}: using a stand-in. Not for publishing.')
+        clips, who = standin(L, target)
+    sr = clips[0][1]; gap = s.get('gap', [.07] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
+    for i, (a, _) in enumerate(clips):
+        t = sum(map(len, sig)) / sr; out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); sig += [a, np.zeros(int(gap[i] * sr), np.float32)]
+    v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .12)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
+    heard = None if 'silent' in who else hear(P(n, 'voice.wav')); same = 0
+    for l in out:
+        l['words'] = spread(l['say'], l['start'], l['end'])
+    if heard:
+        A = [(i, j, norm(w['w'])) for i, l in enumerate(out) for j, w in enumerate(l['words'])]; a = [''.join(x[2]) for x in A]; b = [''.join(norm(w)) for w, _, _ in heard]
+        for i, j, k in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+            for q in range(k):
+                li, wi, _ = A[i + q]; w = out[li]['words'][wi]; w['s'], w['e'], w['ok'] = round(float(heard[j + q][1]), 3), round(float(heard[j + q][2]), 3), 1; same += 1
+        for l in out:                                         # words the recogniser missed share the time between their neighbours; keep everything in order and inside its line
+            W = l['words']; i = 0
+            while i < len(W):
+                if W[i].get('ok'):
+                    i += 1; continue
+                j = i
+                while j < len(W) and not W[j].get('ok'):
+                    j += 1
+                a0 = W[i - 1]['e'] if i else l['start']; b0 = W[j]['s'] if j < len(W) else l['end']
+                for q, x in enumerate(spread(' '.join(w['w'] for w in W[i:j]), a0, max(b0, a0 + .08 * (j - i)))):
+                    W[i + q].update(s=x['s'], e=x['e'])
+                i = j
+            for q, w in enumerate(W):
+                w.pop('ok', None); w['s'] = round(max(w['s'], l['start'] - .02 if q == 0 else W[q - 1]['s'] + .04), 3); w['e'] = round(max(w['e'], w['s'] + .05), 3)
+    nw = sum(len(x.split()) for x in L)
+    json.dump(dict(name=n, dur=round(dur, 4), voice=who, lines=out, hot=s.get('hot', [])), open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1)
+    print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute' + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
+    for i, l in enumerate(out):
+        print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['words']))
+
+
+def at(d, a):
+    """A time in the spec: seconds, or [line, "word", offset]."""
+    if isinstance(a, (int, float)):
+        return float(a)
+    li, w = a[0], ''.join(norm(a[1])); hit = [x for x in d['lines'][li]['words'] if ''.join(norm(x['w'])) == w]
+    if not hit:
+        raise SystemExit(f'line {li} has no word "{a[1]}"')
+    return hit[0]['s'] + (a[2] if len(a) > 2 else 0)
+
+
+# ------------------------------------------------------------------ pictures
+def stamp(n):
+    h = hashlib.sha256()
+    for f in ('kit.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json'):
+        h.update(open(os.path.join(ROOT, f), 'rb').read())
+    return h.hexdigest()
+
+
+def render(n):
+    N = round(data(n)['dur'] * FPS); d = P(n, 'seg'); os.makedirs(d, exist_ok=True); st = os.path.join(d, 'stamp.txt')
+    if not os.path.exists(st) or open(st).read() != stamp(n):
+        for f in os.listdir(d):
+            os.remove(os.path.join(d, f))
+        open(st, 'w').write(stamp(n))
+    todo = [(a, min(N, a + SEG)) for a in range(0, N, SEG)]; f = lambda a: os.path.join(d, f's{a:05d}.mp4'); left = [x for x in todo if not os.path.exists(f(x[0]))]
+    print(f'{n}: {N} frames, {len(left)} of {len(todo)} pieces to draw', flush=True)
+    work = lambda x: subprocess.run([sys.executable, os.path.join(ROOT, 'shoot.py'), n, str(x[0]), str(x[1]), f(x[0])]).returncode
+    with cf.ThreadPoolExecutor(max(1, os.cpu_count() or 1)) as ex:
+        for x, r in zip(left, ex.map(work, left)):
+            print(f'  frames {x[0]}-{x[1]}', 'done' if r == 0 else 'FAILED', flush=True)
+    miss = [x for x in todo if not os.path.exists(f(x[0]))]
+    if miss:
+        raise SystemExit(f'{len(miss)} pieces missing: run render again')
+    open(P(n, 'list.txt'), 'w').write(''.join(f"file 'seg/s{a:05d}.mp4'\n" for a, _ in todo)); run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', P(n, 'list.txt'), '-c', 'copy', P(n, 'silent.mp4')); print('all pieces drawn')
+
+
+def draft(n):
+    N = round(data(n)['dur'] * 10); cores = max(1, os.cpu_count() or 1); cut = [round(i * N / cores) for i in range(cores + 1)]; f = [P(n, f'draft{i}.mp4') for i in range(cores)]
+    jobs = [subprocess.Popen([sys.executable, os.path.join(ROOT, 'shoot.py'), n, '--draft', str(cut[i]), str(cut[i + 1]), f[i]]) for i in range(cores)]
+    if any(j.wait() for j in jobs):
+        raise SystemExit('the draft failed')
+    open(P(n, 'draft.txt'), 'w').write(''.join(f"file '{os.path.basename(x)}'\n" for x in f)); out = P(n, 'draft.mp4')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', P(n, 'draft.txt'), '-i', P(n, 'voice.wav'), '-map', '0:v', '-map', '1:a', '-vf', 'scale=540:960', '-c:v', 'libx264', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', out)
+    D, med, first, cuts, _ = movement(out); print(f'{n}: {out}  movement {med:.1f}, first second {first:.1f}, cuts {cuts}')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', out, '-vf', f'fps=5,scale=160:-1,tile=15x{-(-(N // 2) // 15)}', '-frames:v', '1', '-q:v', '3', P(n, 'draft.jpg')); print('  strip, 5 a second:', P(n, 'draft.jpg'))
+
+
+# ------------------------------------------------------------------ sound
+def lufs(x):
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
+    return float(p.split('Integrated loudness:')[1].split('I:')[1].split('LUFS')[0])
+
+
+def sound(n):
+    import engine as E, soundfile as sf
+    from scipy.signal import resample_poly
+    s, d = spec(n), data(n); N = round(d['dur'] * FPS) * SR // FPS; v, sr = sf.read(P(n, 'voice.wav')); v = resample_poly(v, SR // sr, 1); v = np.pad(v, (0, max(0, N - len(v))))[:N]; quiet = np.abs(v).max() < 1e-4; V = np.stack([v, v], 1); lvl = lambda x, t: x * 10 ** ((t - lufs(x)) / 20)
+    if not quiet:
+        V = lvl(V, -16)
+    m = s.get('music', {}); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=at(d, s['answer'])); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
+    talk = np.convolve((np.abs(v) > .01).astype(float), np.ones(9600) / 9600, 'same') > .04; duck = np.convolve(talk.astype(float), np.ones(7200) / 7200, 'same'); mus *= (1.6 - .6 * duck)[:, None]
+    F = np.zeros((N, 2)); R = np.random.default_rng(11)
+    for q in s.get('fx', []):
+        i = int(at(d, q['at']) * SR)
+        if 0 <= i < N:
+            x = E.FOLEY[q['k']](R, *q.get('args', [])); x = (x / (np.abs(x).max() + 1e-9) * q.get('g', .5) * .30)[:N - i]; pan = .15 * math.sin(i); F[i:i + len(x), 0] += x * (1 - pan); F[i:i + len(x), 1] += x * (1 + pan)
+    F = np.tanh(F * 1.2) / 1.2; A = np.zeros((N, 2))
+    for q in s.get('ambience', []):                           # ["rain", -41] for the whole video, or ["wind", -39, from, to]
+        x = np.asarray(E.AMBIENCE[q[0]](R, N / SR))[:N]; x = np.pad(x, (0, N - len(x))); x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * 10 ** (q[1] / 20); t = np.arange(N) / SR
+        if len(q) > 2:
+            a, b = at(d, q[2]), at(d, q[3]); x = x * np.clip((t - a) / .5, 0, 1) * np.clip((b - t) / .5, 0, 1)
+        A += np.stack([x, x], 1)
+    mix = V + mus + F + A; tmp = P(n, 'mix.wav'); sf.write(tmp, np.clip(mix, -1.5, 1.5).astype(np.float32), SR, subtype='FLOAT')
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', '-c:a', 'pcm_s16le', P(n, 'sound.wav'))
+    k = duck > .6; q = lambda x: 20 * np.log10(np.sqrt((x[k] ** 2).mean()) + 1e-9) if k.any() else 0
+    print(f'{n}: voice is {q(V) - q(mus):.0f} dB above the music and {q(V) - q(F):.0f} dB above the effects' if not quiet else f'{n}: no voice in this track (stand-in)')
+
+
+# ------------------------------------------------------------------ finish and check
+def movement(f):
+    D = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'fps=4,scale=48:84:flags=bilinear', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    a = np.frombuffer(r, np.uint8).reshape(-1, 84, 48, 3).astype(int); d = np.abs(a[1:] - a[:-1]).mean((1, 2, 3)); med = np.median(d); cuts = [(i + 1) / 4 for i, x in enumerate(d) if x > 22 and x > 3 * med]
+    return D, float(med), float(d[:4].mean()), cuts, float(np.abs(a[0] - a[-1]).mean())
+
+
+def check(n, f):
+    d = data(n); D, med, first, cuts, _ = movement(f); g = lambda ss: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *ss, '-i', f, '-frames:v', '1', '-vf', 'scale=108:192', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).astype(int)
+    loop = float(np.abs(g([]) - g(['-sseof', '-0.05'])).mean()); p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
+    said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, said, norm(' '.join(w for w, _, _ in heard)), autojunk=False).ratio()) if heard else None
+    fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
+    rows = [('voice', d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
+            ('answer said by', ans <= r['answer'], f'{ans:.1f} s'), ('movement', med >= r['move'], f'{med:.1f} (our picture videos score about 3, the hits 12 to 30)'), ('movement, first second', first >= r['first'], f'{first:.1f}'),
+            ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}'), ('loop join', loop <= r['loop'], f'{loop:.1f} difference between last and first frame'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
+            ('peak', float(j['input_tp']) <= r['peak'], f"{j['input_tp']} dB"), ('speech understood', match is None or match >= r['speech'], 'not checked' if match is None else f'{match}%'), ('file', size < 95, f'{size:.0f} MB')]
+    for a, ok, b in rows:
+        print(f"  {'ok  ' if ok else 'LOOK'} {a}: {b}")
+    k = max(1, round(D)); run('ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-vf', f'fps=1,scale=216:384,tile=11x{-(-k // 11)}', '-frames:v', '1', '-q:v', '3', P(n, 'sheet.jpg')); print('  contact sheet:', P(n, 'sheet.jpg'), '(look at it with the sound off: is every second clear?)'); return all(x[1] for x in rows)
+
+
+def finish(n, out=None):
+    out = out or P(n, n + '.mp4'); run('ffmpeg', '-loglevel', 'error', '-y', '-i', P(n, 'silent.mp4'), '-i', P(n, 'sound.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
+    print(f'{n}: {out}'); print('all checks passed' if check(n, out) else 'look at the lines marked LOOK')
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if len(a) < 2:
+        raise SystemExit(__doc__)
+    step, n, rest = a[0], a[1], a[2:]; opt = {'--vo': None}; stand = '--standin' in rest; rest = [x for x in rest if x != '--standin']
+    if '--vo' in rest:
+        i = rest.index('--vo'); opt['--vo'] = rest[i + 1]; del rest[i:i + 2]
+    if step in ('voice', 'all'):
+        voice(n, opt['--vo'], stand)
+    if step == 'stills':
+        import shoot
+        shoot.stills(n, [float(x) for x in rest[0].split(',')] if rest else [i + .5 for i in range(int(data(n)['dur']))], cols=int(rest[1]) if len(rest) > 1 else 8)
+    if step == 'draft':
+        draft(n)
+    if step in ('render', 'all'):
+        render(n)
+    if step in ('sound', 'all'):
+        sound(n)
+    if step in ('finish', 'all'):
+        finish(n, rest[0] if rest else None)
