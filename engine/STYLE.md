@@ -153,7 +153,7 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
 - Set as: YouTube channel link "Things from our videos", Facebook Page link "Things from our videos". Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
 - Captions: exact wording per platform is in the batch prompt, step 7 ("Ad · 🛒 <what it is>…"). YouTube descriptions and Facebook captions also carry "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags. Never a raw URL in Instagram/TikTok captions. A caption may point to the bio only when that product's card is live.
 - Scheduled runs prepare the page (build.py reads imgs.json next to it since 22 Dec; run it, look at phone width, commit) but can't put it online: they list the new cards under "Add to link page" and Aakarsh has it uploaded in chat.
-- 22 Dec: three cards added (milk jug, soda bottles, sink) and every product link labelled "Ad · Amazon UK". Committed; has to be online before 30 Dec, when the first caption points to it.
+- 22 Dec: three cards added (milk jug, soda bottles, sink) and every product link labelled "Ad · Amazon UK". Online since 23 Dec (11 cards, checked live).
 
 ## v15 (17 Dec 2026, approved by Aakarsh) — loops, shorter singles, two-sided questions
 - SEAMLESS LOOP on every v14+ video: build_q's V14_CARD now sets loop=True. The engine crossfades the last 0.5 s into frame 0 (test: last frame vs first differs ~0.6%), the music tail crossfades into the music's own start and the end no longer dips in volume. Script side: the last spoken line runs straight back into the first (e.g. "…and that's exactly why" → "Why do coins have ridges?"). Every single-fact video ends this way; chains/lists may end on a visual punchline instead.
@@ -279,8 +279,12 @@ native YouTube scheduling, daily replies, outreach comments). These were not, an
   follows per 1,000 views. Never change voice, length and look in the same week.
 - NAMED SERIES in the captions and as YouTube playlists: "Made That Way" (objects, history, body), "Hidden In…" (lists: Hidden in Your
   Kitchen…), "Tricked by Design" (design psychology), "You Asked" (a real viewer question). Not on screen, no part numbers.
-  Playlist ids: not created yet (needs YouTube Studio); once they exist write them here, then new videos can be added with the
-  Windsor.ai action youtube_add_video_to_playlist (account 214543).
+  Playlist ids (created 23 Dec 2026, public, newest first): Made That Way PLJdGLH70XmUg, Hidden In… PLYgh5gsVve74,
+  Tricked by Design PLPjA40DZ3Vm4 (empty until the first design-psychology video is scheduled). Every video from 6 Dec to 4 Jan is
+  already in one of the first two. Add each new one with the Windsor.ai for Social Media action youtube_add_video_to_playlist
+  (account "214543", playlist_id, video_id; tested, works on scheduled videos too). There is no playlist for "You Asked" yet: put
+  those in Made That Way.
+- YOUTUBE AUTOMATIC DUBBING is on since 23 Dec 2026 (Studio, Settings, Channel, Advanced settings; dubs go live without review).
 - YOU ASKED: only real questions from comments, their words on screen, never their handle.
 - OPEN DOOR: only tease videos that are already made.
 - REMAKE, NEVER RE-UPLOAD: new opening, new pictures, after 4 weeks at the earliest.
