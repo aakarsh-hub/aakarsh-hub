@@ -3,7 +3,7 @@
 //   const nev=Nev(K,group,{scale:.7});                    he stands on y = 0 and looks towards the camera (+z). His head has radius 1 before scaling, he is 4.2 tall
 //   in frame(t): nev.pose(t,{x,y,z,yaw,lean,tip,sq,head:[yaw,pitch,roll],L:[x,y,z],R:[x,y,z],wide,shut})       everything is optional
 //     yaw turns him, lean tilts him sideways, tip tilts him forwards (+) or back (-), all in radians.  sq: + squashed, - stretched.  L / R: where the hands are, in his own units (rest: [-1.04,1.09,.12], [1.04,1.09,.12])
-//     legs:[left,right] swings them forwards, 0 = standing, 1.45 = straight out (sitting: put him at y = seat height - .88 * scale).  wide 0..1 eyes wide open.  shut 0..1 eyes closed.  He breathes and blinks by himself.
+//     legs:[left,right] swings them forwards, 0 = standing, 1.45 = straight out (sitting: put him at y = seat height - .88 * scale).  wide 0..1 eyes wide open.  shut 0..1 eyes closed.  He breathes and blinks by himself (never while his eyes are wide).
 //   nev.wear(mesh or group, 'head'|'neck')                put something on him: it moves with that part.  nev.top = the height of the top of his head above the head's centre
 import {cl} from './kit.js';
 export const Nev=(K,parent,{scale=1,teal='#36a595',yellow='#f6c913'}={})=>{
@@ -30,7 +30,7 @@ export const Nev=(K,parent,{scale=1,teal='#36a595',yellow='#f6c913'}={})=>{
     a.sl.geometry.bend([[A.x,A.y,A.z],[mx,my,mz],[e.x,e.y,e.z]]); a.hand.position.copy(B); a.hand.quaternion.setFromUnitVectors(Y,dir)};
   const nev={root,head,chest,top:.955,wear(o,part='head'){(part==='head'?head:chest).add(o);return o},
     pose(t,{x=0,y=0,z=0,yaw=0,lean=0,tip=0,sq=0,head:h=[0,0,0],L=rest.L,R=rest.R,legs:lg=[0,0],wide=0,shut=0,show=true}={}){root.visible=show;if(!show)return;const b=.012*Math.sin(t*2.7), q=sq+b; root.position.set(x,y,z); root.rotation.set(tip,yaw,lean,'YXZ'); body.scale.set(1+.55*q,1-q,1+.55*q); legs.forEach((l,i)=>l.rotation.x=-lg[i]);
-      neck.rotation.set(h[1]||0,h[0]||0,(h[2]||0)+.02*Math.sin(t*1.9),'YXZ'); head.scale.setScalar(1); const k=Math.floor(t/2.9), bl=(t-k*2.9-.5-1.9*hash(k+3))/.075, blink=bl>-1&&bl<1?1-Math.abs(bl):0, o=(1+.34*wide)*(1-Math.max(blink,shut)*.92); eyes.forEach(e=>e.scale.set(1+.22*wide+.10*Math.max(blink,shut),o,1)); reach(arms[0],L); reach(arms[1],R)}};
+      neck.rotation.set(h[1]||0,h[0]||0,(h[2]||0)+.02*Math.sin(t*1.9),'YXZ'); head.scale.setScalar(1); const k=Math.floor(t/2.9), bl=(t-k*2.9-.5-1.9*hash(k+3))/.075, blink=bl>-1&&bl<1?1-Math.abs(bl):0, lid=Math.max(blink*(1-cl(wide*1.5)),shut), o=(1+.34*wide)*(1-lid*.92); eyes.forEach(e=>e.scale.set(1+.22*wide+.10*lid,o,1)); reach(arms[0],L); reach(arms[1],R)}};
   return nev};
 // the 1590s in one piece of clothing: a white pleated collar.  nev.wear(ruff(K),'neck')
 export const ruff=(K,{r0=.50,r1=1.12,waves=20,amp=.085}={})=>{const {T}=K,g=new T.PlaneGeometry(1,1,320,5),p=g.attributes.position,u=g.attributes.uv; for(let i=0;i<p.count;i++){const a=u.getX(i)*2*Math.PI,v=u.getY(i),r=r0+(r1-r0)*v; p.setXYZ(i,Math.cos(a)*r,amp*(.35+v)*Math.sin(a*waves)-.10*v,Math.sin(a)*r)} g.computeVertexNormals(); const m=new T.Mesh(g,new T.MeshStandardMaterial({color:'#ffffff',roughness:.75,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;m.position.y=2.42;return m};
