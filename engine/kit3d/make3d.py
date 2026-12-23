@@ -12,7 +12,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); ENGINE = os.path.dirname(ROOT)
 sys.path[:0] = [ROOT, ENGINE]
 SR, FPS, SEG = 48000, 30, 75
-PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, speech=95, move=8, first=8, cuts=1, loop=9, answer=5.0, calm=.35, lufs=(-15.2, -12.8), peak=-0.9)
+PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, speech=95, move=8, first=8, cuts=1, loop=9, answer=5.2, calm=.35, lufs=(-15.2, -12.8), peak=-0.9)
 norm = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('-', ' ')).replace("'", '').split()
 P = lambda n, *a: os.path.join(ROOT, 'out', n, *a)
 spec = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json')))
@@ -201,7 +201,14 @@ def sound(n):
 def movement(f):
     D = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'fps=4,scale=48:84:flags=bilinear', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
-    a = np.frombuffer(r, np.uint8).reshape(-1, 84, 48, 3).astype(int); d = np.abs(a[1:] - a[:-1]).mean((1, 2, 3)); med = np.median(d); cuts = [(i + 1) / 4 for i, x in enumerate(d) if x > 22 and x > 3 * med]
+    a = np.frombuffer(r, np.uint8).reshape(-1, 84, 48, 3).astype(int); d = np.abs(a[1:] - a[:-1]).mean((1, 2, 3)); med = np.median(d)
+    # a cut is ONE frame that jumps while its neighbours move calmly; a fast swing of the camera changes many frames in a row and is fine
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=48:84:flags=bilinear', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    b = np.frombuffer(r, np.uint8).reshape(-1, 84, 48, 3).astype(np.int16); e = np.array([np.abs(b[k + 1] - b[k]).mean() for k in range(len(b) - 1)]); cuts = []
+    for k in range(len(e)):
+        near = np.r_[e[max(0, k - 4):k], e[k + 1:k + 5]]
+        if e[k] > 14 and e[k] > 2.5 * near.max():
+            cuts.append(round((k + 1) / FPS, 1))
     return D, float(med), float(d[:4].mean()), cuts, float(np.abs(a[0] - a[-1]).mean())
 
 

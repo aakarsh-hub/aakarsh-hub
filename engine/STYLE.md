@@ -355,6 +355,10 @@ FINISHED LAST LINES (every new video, picture or 3D; replaces the open "last lin
 - So: a whole sentence with a small payoff, then about half a second of calm. "So next time a kid asks, you'll have the answer." "So next time someone asks,
   blame the thieves." "So yes, it lies. For your own good." The picture and the music still run into the start, so replays stay smooth.
 - Best last pictures: Nev back on screen, relieved or pleased, in the pose of the first frame.
+- Four videos that were already scheduled ended open: coin ridges (24 Dec), side mirror (25 Dec), pencil (26 Dec), sink (4 Jan). Versions with finished last lines were made on
+  23 Dec: videos3/<base>_l2.mp4 and videos3/<base>_l2_tt.mp4 (rebuild: LIAM=1 LIAM_TEMPO=0.95 UP=1, build_q.py _l2 / build_tt.py, last lines in liam18.py END), and
+  videos_2026-12-29/ep30_sink_overflow_l2.mp4 with videos_tt/ep30_sink_overflow_l2_tt.mp4 (the old file, ended half a second after its last full sentence).
+  They replace the scheduled ones only after Aakarsh's yes; the result is noted here.
 
 LENGTH (checked 23 Dec, because he found 35 seconds a little long: "if other AI reels are that long, then it's fine")
 - Zack D. Films on Instagram (narrated 3D, closest to ours): the 12 latest reels last 26 to 59 s, median 35 s, 0.2M to 3.3M plays.
