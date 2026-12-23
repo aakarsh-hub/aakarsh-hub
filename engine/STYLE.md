@@ -292,6 +292,14 @@ native YouTube scheduling, daily replies, outreach comments). These were not, an
   (lines.txt plus l0.mp3, l1.mp3 …; tested 22 Dec). Then set the compilation as "Related video" on its five best Shorts: that is the
   one link in a Short people can tap.
 
+## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
+- The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
+  never as him ("I", "me"). Nev only makes short sounds (`vox`: "Ow!", "Huh?", "Nope.").
+- Keep the narrator an adult and a little dry. No childlike voice, no words aimed at children, no nursery music: a toy-like character plus
+  child-directed language is what gets a video treated as "made for kids" on YouTube (https://support.google.com/youtube/answer/9528076).
+- CHECK in the 17 Jan run: videos with Nev and Liam (from 22 Dec) against the 16 before them, on Instagram three-second loss, average
+  percentage viewed, comments that mention the voice or Nev, and follows per 1,000 plays. Report it and recommend: keep, or change one thing.
+
 ## Scheduled-task instructions
 - Since 22 Dec 2026 the "Never Noticed weekly batch" scheduled task holds a short prompt that points to one exact commit of
   engine/weekly_batch_prompt.md (commit id + SHA-256). To change the instructions: edit that file, commit and push, then update
