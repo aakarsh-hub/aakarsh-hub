@@ -2,8 +2,10 @@
 
 Written by the weekly trend scout (Thursdays); the Sunday "Never Noticed weekly batch" picks its topics from here.
 Format: one `###` section per script — `### <date written> · <pillar> · <topic>` — with status, trend evidence,
-search phrase, shape/length/word count, numbered script lines (one line = one caption line), loop line, tagline,
+search phrase, shape/length/word count, numbered script lines (one line = one caption line), last line, tagline,
 Nev shots, shot ideas, comment question, Amazon product type (objects only, no links) and sources.
+LAST LINE (since 23 Dec 2026, STYLE.md "v19"): a finished sentence with a small payoff ("So next time a kid asks, you'll have the answer."), never an open half that
+only a replay completes ("So next time someone asks…"). The picture may still loop.
 Status values: `ready` (not yet produced) → `used <date / episode>` once the batch makes it. The scout never edits
 entries marked "used …". Word counts are measured at ~155 wpm (vidIQ length check).
 
@@ -162,8 +164,8 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
   5. Newer ones are rubber, because leather soaked up rain.
   6. Kayak life jackets have one too, for a knife.
   7. Your backpack has never seen a mountain.
-  8. So when your friend asks
-- loop line: "So when your friend asks" → "Why do backpacks have a pig snout?"
+  8. So when your friend asks, it's a hook, not a pig.
+- last line: line 8, finished on 23 Dec (it used to stop after "asks")
 - tagline: A HIKER'S HOOK
 - Nev shots: (a) Nev squints at the patch on a school backpack, pokes a finger through a slot (line 1); (b) Nev on a snowy trail threads a strap through the tab and a coiled rope swings into place on the pack (line 3–4); (c) Nev at a desk with the same backpack holding only a laptop, looks out of the window at a far-off mountain, deadpan (line 7, joke)
 - shot ideas: first frame moving — slow orbit around a backpack, the diamond patch catching the light, sonar pulse on it; cutaway of the tab's two slots with a strap weaving through and gear clipping on (glow LASH TAB, SLOTS); leather tab darkening in rain (RED "SOAKS UP") vs. rubber tab beading water (GRN "WATERPROOF"); answer shot — a kayak life jacket with a knife clicking into its lash tab
@@ -186,8 +188,8 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
   6. UK sockets hide their holes behind little shutters,
   7. and the longest pin pushes them open first.
   8. Your wall has a bouncer.
-  9. So next time someone asks you
-- loop line: "So next time someone asks you" → "Why is the top pin on a plug longer?"
+  9. So next time someone asks you, the long one is the key.
+- last line: line 9, finished on 23 Dec (it used to stop after "asks you")
 - tagline: THE PIN IS A KEY
 - Nev shots: (a) Nev pulls a white phone charger off the wall and holds it up to his eyes (line 2); (b) Nev taps the plastic top pin — a hollow plastic "tok" (foley click), tilts his head (line 3–4); (c) a tiny bouncer-style shutter "arms crossed" blocking Nev's finger-sized toy key until the long pin arrives; Nev steps aside (line 8, joke — never show a finger or object going into a socket)
 - shot ideas: first frame moving — a UK plug sliding toward a socket in slow motion, side view showing the top pin is longer; X-RAY of the socket: the long pin presses a ramp, the two shutters slide apart, then the short pins slide in (glow SHUTTER, EARTH PIN); cutaway of a phone-charger plug showing the top pin is solid plastic with no wire (YEL "PLASTIC"); `counter` 22.3 mm vs 17.7 mm pin length (BLU); answer shot — shutters closing again as the plug comes out
@@ -301,8 +303,8 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
   14. Leave a gap, and it slides in quietly.
   15. Leave none, and the only way out is up.
   16. Never noticed it? It's hiding under the trim along your wall.
-  17. So the neighbour buys new wood. And this time…
-- loop: line 17 → line 1. Tagline: LET IT BREATHE
+  17. So the neighbour buys new wood. And this time, he leaves a gap.
+- last line: line 17, finished on 23 Dec (it used to stop after "this time"); the picture (he stops a finger's width short of the wall) still flows into the first shot. Tagline: LET IT BREATHE
 - clips (about 9 × 5 s, one action each): (1) Nev sets the last board and stops, a clear gap to the wall; (2) Bo leans in at the door, points, shoulders shaking; (3) Bo hammers his last board in tight, pats the wall; (4) Bo polishes a perfect floor, snow outside the window; (5) summer sun, boards creak and begin to lift; (6) the floor is a hill and the sofa slides down it, Bo holding on; (7) CUTAWAY side view: boards swelling, sliding under the skirting board into the gap; (8) CUTAWAY side view: no gap, boards push the wall and tent upwards; (9) Bo lays new boards and stops short, Nev nods.
 - text: captions, plus GAP (GRN) on clip 7 and NO GAP (RED) on clip 8, never together
 - foley: hammer thuds, creak, wood pop, sofa slide, one "Huh?" from Bo
