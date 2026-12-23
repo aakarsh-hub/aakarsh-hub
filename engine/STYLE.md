@@ -295,6 +295,10 @@ native YouTube scheduling, daily replies, outreach comments). These were not, an
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
   never as him ("I", "me"). Nev only makes short sounds (`vox`: "Ow!", "Huh?", "Nope.").
+- NAME HIM ONCE (from the 27 Dec run): in every video where Nev does something, one spoken line names him in the third person, with what he is
+  doing ("Nev has been scratching his arm for ten minutes."). Never in line 1, which belongs to the object and the search phrase; line 2 to 4 is
+  best, and it must move the story on, not introduce him. It replaces a line, it isn't added on top. Not in "you build it" chains, where Nev
+  stands in for the viewer ("you"). No written label for this: the narration does it.
 - Keep the narrator an adult and a little dry. No childlike voice, no words aimed at children, no nursery music: a toy-like character plus
   child-directed language is what gets a video treated as "made for kids" on YouTube (https://support.google.com/youtube/answer/9528076).
 - CHECK in the 17 Jan run: videos with Nev and Liam (from 22 Dec) against the 16 before them, on Instagram three-second loss, average
