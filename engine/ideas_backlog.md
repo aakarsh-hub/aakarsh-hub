@@ -13,8 +13,8 @@ prefer follow-ups of what already worked (padlock, screws, plastic chair, towel,
 possible first lines of at least three kinds and mark the strongest.
 
 3D TEST (STYLE.md "v18", since 23 Dec 2026): the 3 Jan batch needs three topics with something hidden inside that moves, holds, blocks or lets go
-(click pen, light switch, door lock, kettle switch, pump bottle, stapler, tap…). Mark such scripts "good in 3D", give the answer in the first line and
-keep them to 65–85 words. Zipper, seat belt and toilet are taken.
+(click pen, light switch, door lock, kettle switch, pump bottle, stapler, tap…). Mark such scripts "good in 3D", tell them as a story (engine/kit3d/README.md:
+a person if the facts allow it, a turn, something to use tonight) and keep them to 75–90 words. Zipper, seat belt and toilet are taken.
 
 ## This week's trends
 _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 4–18 Dec)._
@@ -282,7 +282,7 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - status: ready: STORY PILOT (27 Dec run only)
 - trend evidence: "Why he…" animated stories from small channels, Dec 2026 (You Change History 15M, INNER DETOUR 4.8M, Why Though? 4.4M). Format only; the topic and script are ours. Before making it, search once to check none of them has done this topic.
 - search phrase: why do wooden floors have a gap
-- shape: Nev story, ~50–55 s at 175–185 wpm
+- shape: Nev story, ~50–58 s at 155–170 wpm with a pause before lines 3, 6, 15 and 17 (changed 23 Dec; if it runs over 58 s, cut line 12 or 16, never speed the voice up)
 - on-screen title: WHY HE LEFT A GAP / IN HIS NEW FLOOR · YouTube title: Why He Left a Gap in His Brand-New Floor
 - script (one line per caption line):
   1. He lays a brand-new wooden floor, then stops a finger's width short of the wall.
@@ -312,19 +312,19 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - sources: https://ifcii.org/how-flooring-inspectors-evaluate-hardwood-floor-expansion-gaps/ (gap lets the floor move with humidity; without it pressure can lead to buckling; hidden behind baseboards) · https://nwfa.org/wp-content/uploads/2026/02/NWFA-Installation-Guidelines.pdf (definition of expansion space) · https://flooring365.co.uk/help-centre/do-i-need-expansion-gaps-when-fitting-wood-flooring (10–15 mm)
 
 ### 23 Dec 2026 · OBJECT · The hidden lock in a jeans zipper (3D)
-- status: ready: 3D TEST (27 Dec run) — finished scene, only Liam's voice is missing: engine/kit3d/scenes/zipper.json and .js (script, sounds, sources inside)
-- search phrase: why does my zipper keep falling down · title: Your Zipper Has a Hidden Lock · follow-up of the jeans rivets
+- status: ready: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/zipper.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/zipper.json and .js (script, sounds, sources inside)
+- search phrase: why does my zipper keep falling down · title: The Hidden Lock in Your Zipper · follow-up of the jeans rivets
 - comment question: Did you know the tab was a lock? Yes or no 👇 · possible Amazon product type: replacement zip slider kit
 - caption note: "If it still slips with the tab flat, the slider is worn."
 
 ### 23 Dec 2026 · OBJECT · The steel ball that locks your seat belt (3D)
-- status: ready: 3D TEST (27 Dec run) — finished scene, only Liam's voice is missing: engine/kit3d/scenes/seatbelt.json and .js
-- search phrase: why does my seat belt lock · title: A Steel Ball Locks Your Seat Belt · follow-up of the car features
+- status: ready: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/seatbelt.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/seatbelt.json and .js
+- search phrase: why does my seat belt lock · title: The Hidden Steel Ball in Your Seat Belt · follow-up of the car features
 - comment question: Has yours ever locked when you were parked? Yes or no 👇 · Amazon product type: none (safety part)
 - note: designs differ (some use a small pendulum instead of a ball), so keep "in many cars" in the script and the caption
 
 ### 23 Dec 2026 · HISTORY · The water plug in every toilet (3D)
-- status: ready: 3D TEST (27 Dec run) — finished scene, only Liam's voice is missing: engine/kit3d/scenes/toilet.json and .js
-- search phrase: why is there always water in the toilet · title: The Water in Your Toilet Is a Plug · bathroom, follow-up of the towel
+- status: ready: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/toilet.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/toilet.json and .js
+- search phrase: why is there always water in the toilet · title: The Hidden Plug in Your Toilet · bathroom, follow-up of the towel
 - comment question: Did you know it was a plug? Yes or no 👇 · possible Amazon product type: toilet brush set, or none
-- caption note: the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in
+- caption note: the queen's toilet was made by her godson John Harington in the 1590s and had no bend in the pipe; the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in

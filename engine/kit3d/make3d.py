@@ -1,5 +1,5 @@
 """Never Noticed 3D videos, start to finish.   python3 make3d.py <step> <scene> [options]
-  voice  <scene> [--vo DIR] [--standin]  Liam's files (vo/<scene>/l0.mp3 ...) -> one track at ~195 words a minute + the time of every word
+  voice  <scene> [--vo DIR] [--standin]  Liam's files (vo/<scene>/l0.mp3 ...) -> one track with the pauses of "gap", at his own pace + the time of every word
   stills <scene> [t,t,t...]              contact sheet to look at (no times given = one a second)
   draft  <scene>                         a quick rough version (10 frames a second, half size, with the voice) to judge the movement: about 2 minutes
   render <scene>                         every frame, in pieces, on all processor cores. Safe to stop and start again: finished pieces are kept
@@ -12,7 +12,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); ENGINE = os.path.dirname(ROOT)
 sys.path[:0] = [ROOT, ENGINE]
 SR, FPS, SEG = 48000, 30, 75
-PASS = dict(length=(17, 32), wpm=(175, 212), speech=95, move=8, first=8, cuts=1, loop=9, answer=3.6, lufs=(-15.2, -12.8), peak=-0.9)
+PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, speech=95, move=8, first=8, cuts=1, loop=9, answer=5.0, lufs=(-15.2, -12.8), peak=-0.9)
 norm = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('-', ' ')).replace("'", '').split()
 P = lambda n, *a: os.path.join(ROOT, 'out', n, *a)
 spec = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json')))
@@ -25,7 +25,7 @@ def standin(lines, wpm):
     """A free stand-in voice for building the scene before Liam is paid for: Kokoro if its files are here, else silence of the right length."""
     import engine as E
     try:
-        return [E.tts(s, 1.04, 'am_michael') for s in lines], 'Kokoro stand-in'
+        return [E.tts(s, 1.04 * wpm / 195, 'am_michael') for s in lines], 'Kokoro stand-in'
     except Exception:
         return [(np.zeros(int(24000 * (len(s.split()) * 60 / wpm + .05)), np.float32), 24000) for s in lines], 'silent stand-in'
 
@@ -54,16 +54,16 @@ def hear(path):
 
 def voice(n, vo=None, stand=False):
     import engine as E, soundfile as sf
-    s = spec(n); L = s['say']; target = s.get('wpm', 195); vo = vo or os.path.join(ENGINE, 'vo', n); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
+    s = spec(n); L = s['say']; target = s.get('wpm', 155); vo = vo or os.path.join(ENGINE, 'vo', n); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     have = all(os.path.exists(os.path.join(vo, f'l{i}.mp3')) for i in range(len(L)))
     if have and not stand:
         raw = [E.vo_line(vo, i) for i in range(len(L))]; words = sum(len(x.split()) for x in L); talk = sum(len(a) / sr for a, sr in raw)
-        gaps = sum(s.get('gap', [.07] * len(L))[:-1]); tempo = float(np.clip(talk / max(.1, words * 60 / target - gaps), .9, 1.28)); clips = [E.vo_line(vo, i, tempo=tempo) for i in range(len(L))]; who = f'Liam at tempo {tempo:.2f}'
+        gaps = sum(s.get('gap', [.3] * len(L))[:-1]); tempo = s.get('tempo') or float(np.clip(talk / max(.1, words * 60 / target - gaps), .95, 1.06)); clips = [E.vo_line(vo, i, tempo=tempo) for i in range(len(L))]; who = f'Liam at tempo {tempo:.2f}'
     else:
         if not stand:
             print(f'No voice files l0.mp3 to l{len(L) - 1}.mp3 in {vo}: using a stand-in. Not for publishing.')
         clips, who = standin(L, target)
-    sr = clips[0][1]; gap = s.get('gap', [.07] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
+    sr = clips[0][1]; gap = s.get('gap', [.3] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
     for i, (a, _) in enumerate(clips):
         t = sum(map(len, sig)) / sr; out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); sig += [a, np.zeros(int(gap[i] * sr), np.float32)]
     v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .12)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
@@ -91,9 +91,31 @@ def voice(n, vo=None, stand=False):
                 w.pop('ok', None); w['s'] = round(max(w['s'], l['start'] - .02 if q == 0 else W[q - 1]['s'] + .04), 3); w['e'] = round(max(w['e'], w['s'] + .05), 3)
     nw = sum(len(x.split()) for x in L)
     json.dump(dict(name=n, dur=round(dur, 4), voice=who, lines=out, hot=s.get('hot', [])), open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1)
-    print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute' + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
+    q = delivery(P(n, 'voice.wav')); print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence' + (f', voice moves {q[2]:.0f} semitones' if q[2] else '') + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
     for i, l in enumerate(out):
         print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['words']))
+
+
+def delivery(path):
+    """How the narration sounds: (pauses of 0.3 s or more, share of the time that is silence, how many semitones the voice moves over), or None for the last when parselmouth is missing.
+    Our picture videos with Liam, which Aakarsh prefers: 11-13% silence and 17-18 semitones. The flat stand-in voice: 10 semitones."""
+    import soundfile as sf
+    x, sr = sf.read(path); x = x if x.ndim == 1 else x.mean(1); h = int(.01 * sr); e = np.array([np.sqrt((x[i:i + 2 * h] ** 2).mean()) for i in range(0, len(x) - 2 * h, h)]); on = e > max(1e-4, np.percentile(e, 95) * .06); i = np.where(on)[0]
+    if not len(i):
+        return 0, 0, None
+    run_, runs = 0, []
+    for q in on[i[0]:i[-1] + 1]:
+        if q:
+            runs.append(run_ * .01); run_ = 0
+        else:
+            run_ += 1
+    tune = None
+    try:
+        import parselmouth
+        f = parselmouth.Sound(x, sr).to_pitch_ac(time_step=.01, pitch_floor=70, pitch_ceiling=350).selected_array['frequency']; f = f[f > 0]; st = 12 * np.log2(f / np.median(f)); st = st[np.abs(st) < 14]; tune = float(np.percentile(st, 95) - np.percentile(st, 5))
+    except Exception:
+        pass
+    return sum(r >= .3 for r in runs), 100 * sum(r for r in runs if r >= .15) / (len(x) / sr), tune
 
 
 def at(d, a):
@@ -109,7 +131,7 @@ def at(d, a):
 # ------------------------------------------------------------------ pictures
 def stamp(n):
     h = hashlib.sha256()
-    for f in ('kit.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json'):
+    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json'):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
     return h.hexdigest()
 
@@ -155,7 +177,7 @@ def sound(n):
     s, d = spec(n), data(n); N = round(d['dur'] * FPS) * SR // FPS; v, sr = sf.read(P(n, 'voice.wav')); v = resample_poly(v, SR // sr, 1); v = np.pad(v, (0, max(0, N - len(v))))[:N]; quiet = np.abs(v).max() < 1e-4; V = np.stack([v, v], 1); lvl = lambda x, t: x * 10 ** ((t - lufs(x)) / 20)
     if not quiet:
         V = lvl(V, -16)
-    m = s.get('music', {}); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=at(d, s['answer'])); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
+    m = s.get('music', {}); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=at(d, m.get('drop', s['answer']))); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
     talk = np.convolve((np.abs(v) > .01).astype(float), np.ones(9600) / 9600, 'same') > .04; duck = np.convolve(talk.astype(float), np.ones(7200) / 7200, 'same'); mus *= (1.6 - .6 * duck)[:, None]
     F = np.zeros((N, 2)); R = np.random.default_rng(11)
     for q in s.get('fx', []):
@@ -187,8 +209,9 @@ def check(n, f):
     d = data(n); D, med, first, cuts, _ = movement(f); g = lambda ss: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *ss, '-i', f, '-frames:v', '1', '-vf', 'scale=108:192', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).astype(int)
     loop = float(np.abs(g([]) - g(['-sseof', '-0.05'])).mean()); p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
     said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, said, norm(' '.join(w for w, _, _ in heard)), autojunk=False).ratio()) if heard else None
-    fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
+    rests, quiet, tune = delivery(P(n, 'voice.wav')); fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
     rows = [('voice', d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
+            ('pauses', rests >= r['pauses'] and r['rest'][0] <= quiet <= r['rest'][1], f'{rests} of 0.3 s or more, {quiet:.0f}% of the time silent'), ('voice movement', tune is None or tune >= r['tune'], 'not checked (pip install praat-parselmouth)' if tune is None else f'{tune:.0f} semitones (our picture videos 17-18, a flat voice 10)'),
             ('answer said by', ans <= r['answer'], f'{ans:.1f} s'), ('movement', med >= r['move'], f'{med:.1f} (our picture videos score about 3, the hits 12 to 30)'), ('movement, first second', first >= r['first'], f'{first:.1f}'),
             ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}'), ('loop join', loop <= r['loop'], f'{loop:.1f} difference between last and first frame'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
             ('peak', float(j['input_tp']) <= r['peak'], f"{j['input_tp']} dB"), ('speech understood', match is None or match >= r['speech'], 'not checked' if match is None else f'{match}%'), ('file', size < 95, f'{size:.0f} MB')]

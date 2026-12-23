@@ -246,7 +246,7 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
 - NEV STORY FORMAT (one pilot in the 27 Dec run; more only if Aakarsh approves):
   - Shape: Nev does something odd to an everyday object (no question first) → a rival laughs → the rival does it the "sensible" way →
     it goes wrong, getting worse → one cutaway, one or two sentences and one everyday comparison → the rival copies Nev, looping to line 1.
-  - 45–55 s, ~165–180 words, 175–185 wpm, every shot moving, one action per clip. Captions are the main text; labels only in the cutaway.
+  - 45–58 s, ~140–155 words, 155–170 wpm with a pause before each punchline (was 175–185; changed 23 Dec, Aakarsh prefers the calmer voice), every shot moving, one action per clip. Captions are the main text; labels only in the cutaway.
   - Title "Why He…" on screen and on YouTube; the search question goes in the description, tags and TikTok caption.
   - The rival is our own character: "Bo, a small stylized 3D clay character with a smooth round matte orange head, two glossy black dot
     eyes, no mouth, blue dungarees over a white T-shirt, orange mitten hands and brown boots". Make one reference picture of Bo with Nev
@@ -303,21 +303,45 @@ What stays uncertain: the proof is mostly on YouTube (You Made It has 92 TikTok 
 THE THREE 3D VIDEOS (tag "3D TEST"; tool and full how-to: engine/kit3d/README.md)
 - Only for things with something hidden inside: locks, latches, plugs, taps, switches, pens, zips. Pictures for everything else.
 - One continuous shot. The first frame shows the object and the hidden part, already moving. Cut it open, show it fail, then show the fix.
-- No title on screen, no end card, no tagline, no counter, no badge, no Nev, no hook clip, no pictures. Captions of one to three words, key words yellow.
-- The answer by second 3, then why, then a late surprise, then how to use it today. Story chain: "You do this. But that breaks. So…".
-- Liam at about 195 words a minute (the median of the recent hits is 214; the older 30 were nearer 145), 17 to 32 s, last line runs into the first.
+- KEPT FROM THE PICTURE VIDEOS (Aakarsh asked on 23 Dec in the evening to compare both batches and keep what the older one did better): Nev, in real 3D
+  (engine/kit3d/nev.js), as the person in the story, from the first frame; labels on the part being named, one at a time; a year stamp in history videos;
+  capital captions with the spoken word in yellow and key words in cyan; the follow line, small, over the last sentence.
+- LEFT OUT: the big title for 3 seconds (it covers the object while the captions already show the question), end card, tagline, badge, hook clip, red
+  stamps, circles and ticks, still pictures.
+- Nev isn't named in these three scripts: he plays the person the narrator talks about (the queen, you). In later 3D videos name him once, if the line needs him.
+- VOICE AND STORY, changed the same evening. Aakarsh watched the first previews (free stand-in voice, 182 to 217 words a minute, pauses of 0.1 s):
+  "the 3D explanation and graphics are all good but the voice modulation, storytelling etc was better in the previous videos". Measured, he was right:
+  the picture videos with Liam run at 143 to 165 words a minute with 11 to 13% silence and a voice that moves over 17 to 18 semitones; the previews had
+  half the pauses and moved over 10. So the speed of the hits (214) is NOT copied. Liam reads directed lines (voice tags) at his own pace, 135 to 178
+  words a minute, with real pauses: 0.2 to 0.3 s between ordinary lines, 0.4 to 0.55 s before a turn and after a joke. 20 to 37 s.
+- A story, not an explanation: the viewer's own thing and something odd → a first piece of the answer within 5 seconds, as a secret or a threat → who had
+  the problem and how it went wrong → the turn → how it works → something to use tonight → a last line that runs into the first. How to write and
+  direct it: engine/kit3d/README.md. Model: the toilet (a queen, a stink, a watchmaker).
+- Never send Aakarsh a preview with a stand-in voice.
 - The same file on all four platforms (no separate TikTok cut). AI labels on, as always.
-- 27 Dec batch: zipper, seatbelt and toilet, finished on 23 Dec except for Liam's voice. 3 Jan batch: three new ones. Ideas: click pen, light switch
+- Titles follow one pattern: "The Hidden Plug in Your Toilet", "The Hidden Lock in Your Zipper".
+- 27 Dec batch: zipper, seatbelt and toilet (stories rewritten and Nev added on 23 Dec in the evening: he is the queen on the toilet, he rides the zip tab like a swing,
+  he wears the belt on top of its reel). 3 Jan batch: three new ones. Ideas: click pen, light switch
   that snaps, door lock and key, kettle that switches itself off, pump bottle, stapler, tape measure lock, ballpoint tip, bike bell, tap washer,
   UK plug's long top pin (UK, so not first choice for YouTube). A padlock remake not before 14 Jan (posted 17 Dec; V17 "remake").
 
 THE OTHER FOUR (and every video after the test, until Aakarsh decides otherwise)
 - The odd detail is on screen and in the first words within one second.
-- The answer in one plain sentence by second 3 ("It's a drain."), then why, then how to use it, with one more surprise near the end. A list says what
-  its best item does by second 3. The Nev story keeps its own shape.
+- Keep the storytelling of the earlier videos (Aakarsh, 23 Dec, evening): directed voice, pauses, the turn, a person where the facts allow it. The first
+  piece of the answer comes within 5 seconds in plain words ("It's a drain."); the full reason waits for the turn, then how to use it, with one more surprise
+  near the end. A list says what its best item does within 5 seconds. The Nev story keeps its own shape.
 - Captions say "Send this to someone who…", not "Tag someone who…": Instagram's head says sends matter more than comments.
 - YouTube titles state the fact plainly. Never "Terrifying", "Genius", "Shocking", "The Real Reason", "You Won't Believe".
 - Everything else stays (title for 3 s, value card, Liam at 150 to 170 words a minute), so the 3D look can be judged on its own.
+
+WHAT SIMILAR CHANNELS SHOW (checked 23 Dec, evening; facts for later runs, not rules)
+- Our reactions per view are normal, our reach is not. Followers per 1,000 plays: ours 0.5 on Facebook; mildly.elsewhere (TikTok, 109,000 followers) at
+  most 1.2 on its ten biggest videos. Likes per 1,000 plays on Instagram: ours 8.1; xrayslice (35,600 followers, same topics as ours) 4.8.
+- Those channels post two or three a day; we post one.
+- Five of mildly.elsewhere's ten biggest videos share one title pattern ("How a hole … becomes a …": 34.5M plays together). Its biggest (20.4M) and its best of
+  23 Dec (97,000 against 12,000 and 3,600 the same day) are about one person's odd decision.
+- Our lists do best on Instagram: 1,128, 1,730 and 1,720 plays against a median of 602 for the other videos since 11 Dec. The plane list of 23 Dec, the first list with
+  Liam, was watched for 19.3 s on average there, the longest of all 18 videos (it is also the longest video). On Facebook and TikTok lists are not ahead.
 
 COMPARE in the 11 Jan and 17 Jan runs, 3D against that batch's picture videos, each at the same age: TikTok watching at 1 s and 3 s, Instagram
 three-second loss, YouTube views and average percentage viewed, shares and saves per 1,000 views, follows per 1,000 views. Six videos are few: say so,

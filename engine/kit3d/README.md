@@ -3,20 +3,20 @@
 Made on 23 Dec 2026 for the 3D TEST (why and rules: engine/STYLE.md "v18"). It draws real 3D with three.js in a headless browser.
 Everything is free; the only cost is Liam's voice, about 14 vidIQ credits a video.
 
-Three scenes are finished and checked with a stand-in voice: `zipper`, `seatbelt`, `toilet`. They are also the worked examples:
-- `zipper`: a mechanism seen from the side, cut opened and closed with a wipe, one part driven by another (tab -> cam -> pin).
-- `seatbelt`: turning parts that must stop at exactly the right tooth, exact contact between parts, a world outside the window.
-- `toilet`: water and gas, a pipe that bends, before and after, a small character that reacts (the plant).
+Three scenes are finished: `zipper`, `seatbelt`, `toilet`. They are also the worked examples (`toilet` is the model for voice, story and Nev):
+- `zipper`: a mechanism seen from the side, cut opened and closed with a wipe, one part driven by another (tab -> cam -> pin). Nev rides on a part that moves.
+- `seatbelt`: turning parts that must stop at exactly the right tooth, exact contact between parts, a world outside the window. Nev wears a belt: a ribbon that follows his body when he leans.
+- `toilet`: water and gas, a pipe that bends, before and after, a year stamp that counts, Nev as the person in the story.
 
 ## Set up a new session (2 minutes)
-    pip install --break-system-packages playwright faster-whisper soundfile numpy scipy skia-python pillow
+    pip install --break-system-packages playwright faster-whisper soundfile numpy scipy skia-python pillow praat-parselmouth
 Chromium is normally already there (/opt/pw-browsers). If not: `python3 -m playwright install chromium`.
 
 ## Turn a finished scene into the video to post
     cd engine/kit3d
-    # 1. Liam reads the "say" lines of scenes/<name>.json: one vidiq_voiceover_generate call with scriptLines = those lines, no voice tags.
-    #    Save the files as engine/vo/<name>/l0.mp3, l1.mp3, ... (curl each audioUrl)
-    python3 make3d.py voice  <name>          # sets the speed to ~195 words a minute and finds the time of every word
+    # 1. Liam reads the "direct" lines of scenes/<name>.json (the same words as "say", with voice tags and "..." for hesitation):
+    #    one vidiq_voiceover_generate call with scriptLines = those lines. Save the files as engine/vo/<name>/l0.mp3, l1.mp3, ... (curl each audioUrl)
+    python3 make3d.py voice  <name>          # puts the pauses of "gap" between the lines, keeps his own pace, finds the time of every word, measures pauses and voice movement
     python3 make3d.py draft  <name>          # 2 minutes: rough version + a strip of pictures. The timing has moved with the new voice: look at it
     python3 make3d.py render <name>          # 15-20 minutes: longer than one foreground command may take, so run it in the background. If it stops, run it again and it carries on
     python3 make3d.py sound  <name>
@@ -26,14 +26,34 @@ Render one video at a time: each uses every processor core.
 
 ## Make a new scene
 **Pick** an ordinary object with something hidden inside that moves, holds, blocks or lets go. If nothing is hidden, make a picture video.
-**Write** 65 to 85 words, eight or nine short lines:
-1. The answer, in the first line, with the odd thing in the first second ("A steel ball locks your seat belt.").
-2. What it normally does. 3. What goes wrong without it, or when it fails. 4. How it works, one step per line.
-5. The late surprise: a second thing hardly anyone knows. 6. How to use it today, and a last line that runs back into the first.
-Every fact needs two reliable sources, listed in the .json.
+**Write a story, not an explanation** (Aakarsh, 23 Dec: the first 3D previews were good to look at, but the voice was flat, had no pauses, and the
+storytelling of the picture videos was better). 75 to 90 words, nine or ten short lines:
+1. A question or a claim about the viewer's own thing, with something odd in the picture that isn't explained yet (a crown on a toilet).
+2. The first piece of the answer, as a threat or a secret ("Because it's holding back... the sewer."). Within 5 seconds.
+3. Before: who had the problem, and how it went wrong. A person if the facts allow it (a queen, a tailor, you on the sofa). Explain the odd thing here.
+4. The turn: someone does one simple thing. Put a pause before it and a joke or a beat after it ("...took the pipe" / "and bent it.").
+5. How it works now, one step per line, each step seen. 6. The late surprise you can use tonight. 7. A last line that runs back into the first.
+One line should sound wrong but be true ("Queen Elizabeth the First had a flushing toilet"): it is what people argue about. Every fact needs two reliable sources, listed in the .json.
+Read it aloud. If a line only names parts, give it a reason or cut it. No strings of three-word sentences.
 
-**scenes/<name>.json**: `title`, `search` (the phrase people type), `sources`, `say` (the lines), `gap` (seconds after each line), `hot` (yellow words),
-`answer` ([line, "word"] where the answer is said, by 3.6 s), `wpm` 195, `music`, `ambience`, `fx`. A sound is `{"k": "click", "at": [3, "gear", 0.05], "g": 0.8}`:
+**Direct the voice** in `direct`, one tag per line, changing with the story: [curious] question, [mysterious] secret, [calm] before, [amused] when it goes wrong,
+[intrigued] the turn, [amazed] or [dramatic] the fix, [confident] how it works, [warm] the advice. Never the same tag three lines in a row, never [whispers] by default.
+**Leave gaps** in `gap`: 0.2 to 0.3 s between ordinary lines, 0.4 to 0.55 s before a turn and after a joke. Something must happen in the picture during every long pause.
+**Never show Aakarsh a preview with the stand-in voice.** It is for building only: he judges a video by its voice.
+
+**Keep what the picture videos did well** (Aakarsh, 23 Dec, after comparing both batches). Every 3D video has:
+- **Nev, in real 3D** (`nev.js`; how to move him is at the top of that file). He is in the first frame, doing something odd with the object, he has the problem, he reacts to it
+  (looks at it, eyes wide, thrown off), he is relieved when it is fixed, and his last pose is his first. He plays the person in the story: the queen on her toilet, you on your zipper.
+  He never speaks and is never the narrator, and never in a medical, health or advice role. Keep him out of the way of the part that explains: he may leave the frame in close-ups.
+- **Labels**: the part that is being named, one at a time, in capitals: `K.tag([x,y,z],'S-BEND',from,to,{dx,dy,color})`. Two to four in a video. Keep the label and its line above the captions.
+- **A year stamp** when the story jumps in time: `K.year([[t,'1590s'],[t0,1590,t1,1775],[t,'TODAY'],[t,'']])`. Four values = it counts.
+- **Captions** as in the picture videos: capitals, the spoken word lights up yellow, key words (`hot`) are cyan. The kit does it.
+- **The follow line** ("FOLLOW FOR EVERYDAY SECRETS"), small, over the last sentence only. The kit does it.
+Left out on purpose: the big title (it would cover the object in the seconds that count; the captions show the question), red stamps, circles and ticks, zoomed still pictures.
+
+**scenes/<name>.json**: `title` ("The Hidden Plug in Your Toilet"), `search` (the phrase people type), `sources`, `say` (the lines as captions), `direct` (the same lines for Liam),
+`gap` (seconds after each line), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
+`music` (`drop` = the word where the beat comes in: the turn), `ambience`, `fx`. A sound is `{"k": "click", "at": [3, "gear", 0.05], "g": 0.8}`:
 0.05 s after line 3 says "gear". Sounds: boing gasp pop riser vox click thud metal hiss drip ding buzz drill rattle typing swish crinkle zip creak.
 Ambience: rain wind night room city cabin kitchen, as `["rain", -34, from, to]`.
 
@@ -58,13 +78,14 @@ Then: `voice <name> --standin` (free voice) -> `stills <name>` -> fix -> `draft 
 - Let the parts really touch: work out positions from each other (lever from ball, pin from cam). Look at each contact at full size.
 - Camera: a new position every 1 to 1.5 s, close on what is being said, back out when the subject changes. The last key equals the first.
 - Keep the subject above the captions (they sit at two thirds of the height). Show a failure before the fix. Something should react (a plant wilts, a bag falls).
-- Leave out: text labels except one short `K.tag` at a time, logos, real brands, faces, Nev.
+- Leave out: logos, real brands, real people's faces.
 
 ## Parts
 Time: `ss(t,a,b)` 0->1 softly · `on(t,a,b,fade)` 1 between a and b · `back` overshoots · `ring(t,a,hz,damp)` a shiver after a hit · `key(t,[[time,value],...])` · `K.DUR` the length.
 Shapes: `K.box(w,h,d,r)` `K.cyl(r,h,{axis})` `K.ball(r)` `K.rrect(x0,y0,x1,y1,r)` `K.shape(points)` `K.hole(shape,...holes)` `K.ext(shape,depth,bevel)` `K.lathe([[r,y],...])` (start and end at r = 0)
 `K.gear(n,r,tooth,{lean})` `K.spring(len,r,turns)` `K.pipe(points,r)` (`geo.bend(points)` moves it) `K.tube`.
 Materials: `mat.metal(color) brushed steel dark brass copper plastic(color) rubber flat glass wood cloth tiles`, or `K.tex(w,h,draw)` to paint one.
+Nev: `const nev=Nev(K,g,{scale:.6})`, `nev.pose(t,{x,y,z,yaw,head,L,R,legs,wide,shut,...})`, `nev.wear(crown(K))`. Sitting: y = seat height - .88 x scale, legs [1.45,1.45] = straight out.
 Many or special: `K.swarm(parent,n,geo,mat,(i,t,o)=>{o.x..;o.s=size})` · `K.rain K.snow K.burst` · `K.arrow(parent).set(at,dir,size)` · `K.tag(at,'PIN',from,to)` · `K.shake=[[from,to,size]]`.
 Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: `K.orbit([[time,{at,yaw,pitch,dist,roll}],...])`; yaw 0 = from the front, 90 = from the right.
 
@@ -78,8 +99,9 @@ Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: 
 Every solid must be closed. The plane must pass through the hollow, not just through the wall in front of it. Two parts that overlap: the one added later wins.
 
 ## Checks (in make3d.py, `PASS`)
-Voice is Liam · 1080x1920 at 30 · 17-32 s · 175-212 words a minute · answer by 3.6 s · movement 8+ (ours were ~3, the hits 12-30, these three 24-26) · first second 8+ ·
+Voice is Liam · 1080x1920 at 30 · 20-37 s · 135-178 words a minute · at least 4 pauses of 0.3 s and 10-24% of the time silent · the voice moves over 14+ semitones
+(our picture videos with Liam: 17-18; the flat stand-in: 10) · first piece of the answer by 5 s · movement 8+ (ours were ~3, the hits 12-30, these three 24-26) · first second 8+ ·
 at most 1 cut · loop join 9 or less · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
 No speech recognition in the session? It says "not checked" and estimates the word times: then check the captions against the sound in the draft.
 
-Files: kit.js (the 3D), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.
+Files: kit.js (the 3D), nev.js (Nev), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.

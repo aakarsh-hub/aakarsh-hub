@@ -1,5 +1,5 @@
 {
- "title": "Your Zipper Has a Hidden Lock",
+ "title": "The Hidden Lock in Your Zipper",
  "search": "why does my zipper keep falling down",
  "sources": [
   "https://www.ykk.com/sp/english/ykk/tech/03.html",
@@ -7,28 +7,44 @@
   "https://ykkkorea.com/eng/product/dict/zipper_slider/slider_type"
  ],
  "say": [
-  "Your zipper keeps falling down because you never lock it.",
-  "That little tab is the lock.",
-  "Leave it sticking out, and nothing holds the slider.",
+  "Why does your zipper keep falling down?",
+  "Don't blame the jeans.",
+  "There's a lock hidden in that little tab, and nobody told you.",
+  "Leave the tab sticking out, and nothing holds the slider.",
   "So you sit, the teeth spread, and down it goes.",
-  "Now press the tab flat.",
-  "A hidden pin drops between the teeth, and the slider can't budge.",
-  "Pull it. Sit on it. Jump.",
+  "But press the tab flat,",
+  "and a tiny pin drops between the teeth.",
+  "Now it can't budge. Pull it. Sit on it. Jump.",
   "Lift the tab, the pin pops out, and it slides again.",
   "Go on, look down."
  ],
- "gap": [
-  0.1,
-  0.08,
-  0.07,
-  0.1,
-  0.07,
-  0.08,
-  0.08,
-  0.07,
-  0.1
+ "direct": [
+  "[curious] Why does your zipper keep falling down?",
+  "[amused] Don't blame the jeans.",
+  "[mysterious] There's a lock hidden in that little tab... and nobody told you.",
+  "[calm] Leave the tab sticking out, and nothing holds the slider.",
+  "[amused] So you sit, the teeth spread... and down it goes.",
+  "[intrigued] But press the tab flat...",
+  "[dramatic] and a tiny pin drops between the teeth.",
+  "[confident] Now it can't budge. Pull it. Sit on it. Jump!",
+  "[warm] Lift the tab, the pin pops out, and it slides again.",
+  "[amused] Go on... look down."
  ],
+ "gap": [
+  0.25,
+  0.35,
+  0.38,
+  0.2,
+  0.45,
+  0.4,
+  0.3,
+  0.4,
+  0.35,
+  0
+ ],
+ "tail": 0.1,
  "hot": [
+  "zipper",
   "lock",
   "slider",
   "down",
@@ -39,13 +55,16 @@
   "slides"
  ],
  "answer": [
-  0,
+  2,
   "lock"
  ],
- "wpm": 195,
  "music": {
-  "bpm": 112,
-  "prog": 1
+  "bpm": 106,
+  "prog": 1,
+  "drop": [
+   6,
+   "drops"
+  ]
  },
  "ambience": [
   [
@@ -70,19 +89,46 @@
    "g": 0.6
   },
   {
-   "k": "swish",
+   "k": "zip",
    "at": [
     1,
-    "That",
-    -0.25
+    "Don't",
+    0.05
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "zip",
+   "at": [
+    1,
+    "jeans",
+    0.25
+   ],
+   "g": 0.6
+  },
+  {
+   "k": "gasp",
+   "at": [
+    1,
+    "jeans",
+    0.55
+   ],
+   "g": 0.35
+  },
+  {
+   "k": "swish",
+   "at": [
+    2,
+    "little",
+    -0.2
    ],
    "g": 0.5
   },
   {
    "k": "ding",
    "at": [
-    1,
-    "lock",
+    2,
+    "tab",
     0.02
    ],
    "g": 0.45
@@ -90,7 +136,7 @@
   {
    "k": "swish",
    "at": [
-    2,
+    3,
     "Leave",
     -0.05
    ],
@@ -99,7 +145,7 @@
   {
    "k": "zip",
    "at": [
-    2,
+    3,
     "nothing",
     0
    ],
@@ -108,7 +154,7 @@
   {
    "k": "zip",
    "at": [
-    2,
+    3,
     "slider",
     0
    ],
@@ -117,7 +163,7 @@
   {
    "k": "swish",
    "at": [
-    3,
+    4,
     "So",
     -0.1
    ],
@@ -126,7 +172,7 @@
   {
    "k": "creak",
    "at": [
-    3,
+    4,
     "sit",
     0.05
    ],
@@ -135,7 +181,7 @@
   {
    "k": "zip",
    "at": [
-    3,
+    4,
     "down",
     -0.05
    ],
@@ -144,7 +190,7 @@
   {
    "k": "gasp",
    "at": [
-    3,
+    4,
     "goes",
     0.12
    ],
@@ -153,8 +199,8 @@
   {
    "k": "zip",
    "at": [
-    4,
-    "Now",
+    5,
+    "But",
     -0.12
    ],
    "g": 0.7
@@ -163,6 +209,24 @@
    "k": "click",
    "at": [
     5,
+    "flat",
+    0
+   ],
+   "g": 0.9
+  },
+  {
+   "k": "swish",
+   "at": [
+    6,
+    "and",
+    -0.05
+   ],
+   "g": 0.35
+  },
+  {
+   "k": "click",
+   "at": [
+    6,
     "drops",
     0.06
    ],
@@ -171,7 +235,7 @@
   {
    "k": "metal",
    "at": [
-    5,
+    6,
     "drops",
     0.08
    ],
@@ -180,7 +244,7 @@
   {
    "k": "rattle",
    "at": [
-    5,
+    7,
     "budge",
     -0.25
    ],
@@ -189,7 +253,7 @@
   {
    "k": "thud",
    "at": [
-    6,
+    7,
     "Pull",
     0.05
    ],
@@ -198,7 +262,7 @@
   {
    "k": "creak",
    "at": [
-    6,
+    7,
     "Sit",
     0.02
    ],
@@ -207,7 +271,7 @@
   {
    "k": "boing",
    "at": [
-    6,
+    7,
     "Jump",
     -0.02
    ],
@@ -216,7 +280,7 @@
   {
    "k": "thud",
    "at": [
-    6,
+    7,
     "Jump",
     0.46
    ],
@@ -225,25 +289,25 @@
   {
    "k": "click",
    "at": [
-    7,
+    8,
     "tab",
-    0.0
+    0
    ],
    "g": 0.5
   },
   {
    "k": "pop",
    "at": [
-    7,
+    8,
     "pops",
-    0.0
+    0
    ],
    "g": 0.7
   },
   {
    "k": "zip",
    "at": [
-    7,
+    8,
     "slides",
     -0.05
    ],
@@ -252,30 +316,50 @@
   {
    "k": "swish",
    "at": [
-    8,
+    9,
     "Go",
     -0.05
    ],
    "g": 0.45
   },
   {
-   "k": "click",
+   "k": "vox",
    "at": [
     4,
-    "flat",
-    0.0
+    "goes",
+    0.22
    ],
-   "g": 0.9
+   "g": 0.4,
+   "args": [
+    "Ow!"
+   ]
   },
   {
    "k": "swish",
    "at": [
     5,
-    "A",
-    -0.05
+    "flat",
+    -0.22
    ],
-   "g": 0.35
+   "g": 0.5
+  },
+  {
+   "k": "swish",
+   "at": [
+    7,
+    "Sit",
+    -0.22
+   ],
+   "g": 0.5
+  },
+  {
+   "k": "pop",
+   "at": [
+    9,
+    "Go",
+    0
+   ],
+   "g": 0.45
   }
- ],
- "note": "Caption adds: if it still slips with the tab flat, the slider is worn."
+ ]
 }

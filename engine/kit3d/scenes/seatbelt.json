@@ -1,5 +1,5 @@
 {
- "title": "A Steel Ball Locks Your Seat Belt",
+ "title": "The Hidden Steel Ball in Your Seat Belt",
  "search": "why does my seat belt lock",
  "sources": [
   "https://en.wikipedia.org/wiki/Seat_belt",
@@ -8,44 +8,67 @@
   "https://thecalibertech.com/seat-belt-retractor/"
  ],
  "say": [
-  "In many cars, a steel ball locks your seat belt.",
-  "Most of the time it sits in a cup, and the belt runs free.",
+  "Why does your seat belt lock?",
+  "In many cars, there's a steel ball hidden beside you.",
+  "Usually it sits in a cup, and the belt runs free.",
   "But slam the brakes, and the ball keeps going.",
-  "It climbs the cup, lifts a lever into the gear, and the belt can't move.",
+  "It climbs the cup, lifts a lever into the gear,",
+  "and the belt can't move.",
   "So why does it lock when you're parked?",
-  "Second trap. Pull too fast, and a weight on the reel swings out and jams it.",
-  "Slow is fine. Fast is not.",
-  "Stuck? Let it back in, then pull slowly."
+  "There's a second trap.",
+  "Pull too fast, and a weight swings out and jams the reel.",
+  "So don't fight it. Let it back in, then pull slowly."
+ ],
+ "direct": [
+  "[curious] Why does your seat belt lock?",
+  "[mysterious] In many cars... there's a steel ball hidden beside you.",
+  "[calm] Usually it sits in a cup, and the belt runs free.",
+  "[serious] But slam the brakes... and the ball keeps going.",
+  "[dramatic] It climbs the cup, lifts a lever into the gear...",
+  "[confident] and the belt can't move.",
+  "[curious] So why does it lock when you're parked?",
+  "[mysterious] There's a second trap.",
+  "[intrigued] Pull too fast... and a weight swings out and jams the reel.",
+  "[warm] So don't fight it. Let it back in... then pull slowly."
  ],
  "gap": [
-  0.1,
-  0.1,
-  0.08,
+  0.35,
+  0.35,
+  0.3,
+  0.22,
   0.12,
-  0.1,
-  0.1,
-  0.1,
-  0.1
+  0.45,
+  0.45,
+  0.4,
+  0.45,
+  0
  ],
+ "tail": 0.7,
  "hot": [
+  "seat",
+  "belt",
   "steel",
   "ball",
   "brakes",
   "lever",
   "gear",
+  "trap",
   "weight",
   "jams",
   "fast",
   "slowly"
  ],
  "answer": [
-  0,
-  "locks"
+  1,
+  "ball"
  ],
- "wpm": 195,
  "music": {
-  "bpm": 112,
-  "prog": 2
+  "bpm": 106,
+  "prog": 2,
+  "drop": [
+   8,
+   "jams"
+  ]
  },
  "ambience": [
   [
@@ -63,7 +86,7 @@
    "k": "thud",
    "at": [
     0,
-    "locks",
+    "lock",
     0
    ],
    "g": 0.9
@@ -72,7 +95,7 @@
    "k": "metal",
    "at": [
     0,
-    "locks",
+    "lock",
     0.02
    ],
    "g": 0.8
@@ -81,15 +104,33 @@
    "k": "swish",
    "at": [
     1,
-    "Most",
+    "In",
     -0.05
    ],
    "g": 0.45
   },
   {
-   "k": "zip",
+   "k": "ding",
    "at": [
     1,
+    "ball",
+    0
+   ],
+   "g": 0.45
+  },
+  {
+   "k": "swish",
+   "at": [
+    2,
+    "Usually",
+    -0.05
+   ],
+   "g": 0.4
+  },
+  {
+   "k": "zip",
+   "at": [
+    2,
     "cup",
     -0.4
    ],
@@ -98,7 +139,7 @@
   {
    "k": "zip",
    "at": [
-    1,
+    2,
     "belt",
     0
    ],
@@ -107,7 +148,7 @@
   {
    "k": "zip",
    "at": [
-    1,
+    2,
     "runs",
     0.1
    ],
@@ -116,7 +157,7 @@
   {
    "k": "creak",
    "at": [
-    2,
+    3,
     "brakes",
     0
    ],
@@ -125,7 +166,7 @@
   {
    "k": "thud",
    "at": [
-    2,
+    3,
     "brakes",
     0.06
    ],
@@ -134,7 +175,7 @@
   {
    "k": "rattle",
    "at": [
-    2,
+    3,
     "keeps",
     0
    ],
@@ -143,7 +184,7 @@
   {
    "k": "click",
    "at": [
-    3,
+    4,
     "lever",
     0.05
    ],
@@ -152,7 +193,7 @@
   {
    "k": "metal",
    "at": [
-    3,
+    4,
     "gear",
     0
    ],
@@ -161,7 +202,7 @@
   {
    "k": "thud",
    "at": [
-    3,
+    4,
     "gear",
     0.02
    ],
@@ -170,7 +211,7 @@
   {
    "k": "creak",
    "at": [
-    3,
+    5,
     "can't",
     0
    ],
@@ -179,7 +220,7 @@
   {
    "k": "zip",
    "at": [
-    4,
+    6,
     "lock",
     -0.26
    ],
@@ -188,7 +229,7 @@
   {
    "k": "thud",
    "at": [
-    4,
+    6,
     "lock",
     0
    ],
@@ -197,17 +238,17 @@
   {
    "k": "vox",
    "at": [
-    4,
+    6,
     "parked",
-    0.25
+    0.35
    ],
    "g": 0.35
   },
   {
    "k": "swish",
    "at": [
-    5,
-    "Second",
+    7,
+    "There's",
     -0.05
    ],
    "g": 0.5
@@ -215,7 +256,7 @@
   {
    "k": "zip",
    "at": [
-    5,
+    8,
     "Pull",
     0
    ],
@@ -224,7 +265,7 @@
   {
    "k": "zip",
    "at": [
-    5,
+    8,
     "fast",
     0.05
    ],
@@ -233,7 +274,7 @@
   {
    "k": "swish",
    "at": [
-    5,
+    8,
     "swings",
     0
    ],
@@ -242,7 +283,7 @@
   {
    "k": "metal",
    "at": [
-    5,
+    8,
     "jams",
     0
    ],
@@ -251,43 +292,25 @@
   {
    "k": "thud",
    "at": [
-    5,
+    8,
     "jams",
     0.02
    ],
    "g": 0.8
   },
   {
-   "k": "zip",
+   "k": "rattle",
    "at": [
-    6,
-    "Slow",
-    0.05
+    9,
+    "fight",
+    0
    ],
-   "g": 0.3
+   "g": 0.5
   },
   {
    "k": "zip",
    "at": [
-    6,
-    "Fast",
-    -0.05
-   ],
-   "g": 0.6
-  },
-  {
-   "k": "metal",
-   "at": [
-    6,
-    "Fast",
-    0.17
-   ],
-   "g": 0.9
-  },
-  {
-   "k": "zip",
-   "at": [
-    7,
+    9,
     "back",
     -0.02
    ],
@@ -296,7 +319,7 @@
   {
    "k": "zip",
    "at": [
-    7,
+    9,
     "pull",
     0
    ],
@@ -305,12 +328,11 @@
   {
    "k": "zip",
    "at": [
-    7,
+    9,
     "slowly",
     0.45
    ],
    "g": 0.5
   }
- ],
- "note": "Some cars use a small pendulum instead of a ball, so keep \"in many cars\"."
+ ]
 }
