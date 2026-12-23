@@ -328,3 +328,12 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - search phrase: why is there always water in the toilet · title: The Hidden Plug in Your Toilet · bathroom, follow-up of the towel
 - comment question: Did you know it was a plug? Yes or no 👇 · possible Amazon product type: toilet brush set, or none
 - caption note: the queen's toilet was made by her godson John Harington in the 1590s and had no bend in the pipe; the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in
+
+## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
+Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.
+- TOILET (first video 8 Jan, so from 15 Jan): "Why does your toilet water move on a windy night?" Wind across the vent pipe on the roof lowers the pressure in the pipes, and the
+  plug of water rocks. Opening: a dark bathroom, a storm outside, the water moves by itself and Nev freezes on the seat. Start: madsci.org/posts/archives/apr2002/1018033195.En.r.html
+- ZIPPER (first video 5 Jan, so from 12 Jan): "Why does your zipper split open behind the slider?" The slider's plates have spread with wear and no longer press the teeth together; a gentle
+  squeeze with pliers helps. Opening: the teeth open behind the slider while it still goes up. Start: muqadaszipper.com/vislon-zipper-separation-jamming-causes-prevention/
+- SEAT BELT (first video 10 Jan, so from 17 Jan): "What is the little button on your seat belt for?" It stops the metal tongue from sliding down to the floor. Opening: without the button the
+  tongue drops out of Nev's reach. Start: ibexgroup.com/do-you-know-what-that-little-button-on-your-seat-belt-is-for/

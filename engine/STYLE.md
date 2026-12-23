@@ -73,7 +73,7 @@ Studied: doctorhaw cow what-if (40.9M), greyboltsbody eyelash (13.5M), inplainmo
 - **Numbers:** `counter` (from, to, pre, suf, sub, col) for any verified number (years, counts, %). Never invent a number.
 - **Colour meaning:** `label` with col GRN = good/works, RED = bad/fails (white text), YEL = neutral fact, BLU = measurement.
 - **Sound:** a quiet `ambience` bed that sets the scene (rain, wind, night, room, city, cabin, kitchen; or a list of [name, gain]); character reactions via foley `vox` (args: text, e.g. "Ow!", "Huh?", "Nope."), plus `boing`, `gasp`, `pop`, `riser`. Never use another creator's original audio (Instagram now detects AI copies that reuse it).
-- **Script shapes (rotate):** chain of fixes (problem → fix → new problem → fix, ends on irony); "thief/attacker tries X and fails" escalation; multi-question hook ("Why 6? Why not 4? Or 0?"); historical-irony or absurd deadpan ending; mid-sentence loop ending that runs into the hook ("…so next time you wonder" → "Where does…").
+- **Script shapes (rotate):** chain of fixes (problem → fix → new problem → fix, ends on irony); "thief/attacker tries X and fails" escalation; multi-question hook ("Why 6? Why not 4? Or 0?"); historical-irony or absurd deadpan ending; a short finished payoff that sends you back to the hook (open mid-sentence endings are out since 23 Dec: "v19").
 - **Personal-relevance hooks:** "Check yours right now", "Try this right now", "If your … has this", numbered list episodes that invite "do mine next" comments.
 - **Length:** objects 18–25 s; history chains and what-ifs may run 30–45 s when every 2 s has new information.
 
@@ -93,7 +93,7 @@ Rules from v14:
 - No episode numbers in captions either.
 - The first motion clip plays from frame 0 of the hook (the first thing on screen moves).
 - Length 30–45 s for chains and what-ifs, 20–30 s for single-fact objects, lists up to 35 s; every ~2–3 s brings a new beat.
-- End on a punchline or a loop line; what-ifs may end on a one-line question to the viewer. No spoken "follow".
+- End on a punchline or a short finished payoff ("v19"); what-ifs may end on a one-line question to the viewer. No spoken "follow".
 v14 additions (16 Dec, approved):
 - NEV, the recurring character: engine/img/nev_ref.jpg (raw: https://raw.githubusercontent.com/aakarsh-hub/aakarsh-hub/media/engine/img/nev_ref.jpg).
   A small original stylized 3D clay figure: smooth round matte teal head, two glossy black dot eyes, no mouth/nose/hair,
@@ -156,7 +156,7 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
 - 22 Dec: three cards added (milk jug, soda bottles, sink) and every product link labelled "Ad · Amazon UK". Online since 23 Dec (11 cards, checked live).
 
 ## v15 (17 Dec 2026, approved by Aakarsh) — loops, shorter singles, two-sided questions
-- SEAMLESS LOOP on every v14+ video: build_q's V14_CARD now sets loop=True. The engine crossfades the last 0.5 s into frame 0 (test: last frame vs first differs ~0.6%), the music tail crossfades into the music's own start and the end no longer dips in volume. Script side: the last spoken line runs straight back into the first (e.g. "…and that's exactly why" → "Why do coins have ridges?"). Every single-fact video ends this way; chains/lists may end on a visual punchline instead.
+- SEAMLESS LOOP on every v14+ video: build_q's V14_CARD now sets loop=True. The engine crossfades the last 0.5 s into frame 0 (test: last frame vs first differs ~0.6%), the music tail crossfades into the music's own start and the end no longer dips in volume. Script side, CHANGED 23 Dec ("v19"): the last spoken line is a finished sentence; only the picture and the music loop.
 - SINGLE-FACT videos 20–25 s (50–62 words at ~155 wpm). Finishing and replaying beats length. Chains, history and what-ifs stay 30–45 s.
 - COMMENT QUESTION is two-sided and answerable in a word: "Did you know this? Yes or no 👇", "Team round or team hex? 👇", "Which one surprised you, 1, 2 or 3? 👇". Same question in the TikTok caption, Instagram first comment and YouTube description. The daily reply task answers the first comments.
 
@@ -315,7 +315,7 @@ THE THREE 3D VIDEOS (tag "3D TEST"; tool and full how-to: engine/kit3d/README.md
   half the pauses and moved over 10. So the speed of the hits (214) is NOT copied. Liam reads directed lines (voice tags) at his own pace, 135 to 178
   words a minute, with real pauses: 0.2 to 0.3 s between ordinary lines, 0.4 to 0.55 s before a turn and after a joke. 20 to 37 s.
 - A story, not an explanation: the viewer's own thing and something odd → a first piece of the answer within 5 seconds, as a secret or a threat → who had
-  the problem and how it went wrong → the turn → how it works → something to use tonight → a last line that runs into the first. How to write and
+  the problem and how it went wrong → the turn → how it works → something to use tonight → a finished last line with a small payoff ("v19"). How to write and
   direct it: engine/kit3d/README.md. Model: the toilet (a queen, a stink, a watchmaker).
 - Never send Aakarsh a preview with a stand-in voice.
 - The same file on all four platforms (no separate TikTok cut). AI labels on, as always.
@@ -346,6 +346,38 @@ WHAT SIMILAR CHANNELS SHOW (checked 23 Dec, evening; facts for later runs, not r
 COMPARE in the 11 Jan and 17 Jan runs, 3D against that batch's picture videos, each at the same age: TikTok watching at 1 s and 3 s, Instagram
 three-second loss, YouTube views and average percentage viewed, shares and saves per 1,000 views, follows per 1,000 views. Six videos are few: say so,
 report the numbers, recommend, don't decide.
+
+## v19 (23 Dec 2026, late evening, approved by Aakarsh) — finished last lines, length, two posts a day
+
+FINISHED LAST LINES (every new video, picture or 3D; replaces the open "last line runs into the first" of v15 and v18)
+- He watched the toilet video, which ended "So next time a kid asks…", and heard a mistake: "The end of the video has been ended abruptly." A sentence that
+  only the replay completes sounds cut off to everyone who watches once. Of the 30 viral videos studied on 16 Dec, 13 ended on a punchline and 8 on an open loop.
+- So: a whole sentence with a small payoff, then about half a second of calm. "So next time a kid asks, you'll have the answer." "So next time someone asks,
+  blame the thieves." "So yes, it lies. For your own good." The picture and the music still run into the start, so replays stay smooth.
+- Best last pictures: Nev back on screen, relieved or pleased, in the pose of the first frame.
+
+LENGTH (checked 23 Dec, because he found 35 seconds a little long: "if other AI reels are that long, then it's fine")
+- Zack D. Films on Instagram (narrated 3D, closest to ours): the 12 latest reels last 26 to 59 s, median 35 s, 0.2M to 3.3M plays.
+- mildly.elsewhere, ten biggest on TikTok: 61 to 75 s (4.7M to 20.4M plays). trialandeureka, ten biggest: 68 to 82 s (1.6M to 11.2M).
+- Big YouTube Shorts on everyday objects in December: 25, 54, 57 and 58 s (1M to 4.8M views). Short wordless cutaways (xrayslice): 9 to 20 s.
+- So 30 to 37 s stays for our 3D stories. Never stretch or cut a story to reach a number: cut a line only when it adds nothing.
+
+TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first made in the 11 Jan run, right after the credit renewal)
+- Why: our reactions per view are as good as those of similar channels, our reach is not ("v18"), and those channels post two or three a day. Buffer's data:
+  on TikTok 11 or more posts a week bring about 34% more views per post than one a week; on Instagram 10 or more a week bring the fastest follower growth
+  (https://buffer.com/resources/how-often-should-you-post-on-tiktok/, https://buffer.com/library/how-often-to-post-on-instagram/). Averages over many accounts, not a promise.
+- The second slot replaces the YouTube-only remix Shorts, which never restarted. A new video on four platforms is worth more than a re-cut on one.
+- What fills it each week (target 7, never fewer than 4 good ones, a weak idea leaves the slot empty): the week's second LIST; up to 3 NEW 3D scenes; the rest
+  SECOND QUESTIONS, a finished 3D scene used for another question with a new story, opening, camera path and labels. Ideas: toilet, why its water moves on a windy night;
+  zipper, why it splits open behind the slider (a worn slider, squeezed gently with pliers); seat belt, what the little plastic button on the belt is for.
+- Times (Metricool, share of the best hour, week of 11 Jan): TikTok 12:00 (93%), Instagram 12:00 (no data yet), Facebook 18:00 (79%), YouTube 20:00 (50%; the old remix
+  hour 23:00 has 24%). The main slot stays: Facebook 12:00, YouTube 15:00, TikTok and Instagram 18:00.
+- Posting: Buffer's free plan holds 10 scheduled posts per channel, so the second slot goes through vidIQ (YouTube, Instagram, TikTok) and Metricool (Facebook).
+- Cost: about 220 credits a week (the list about 134, six 3D voices about 84). The main seven then have about 860 a week, about 123 each.
+- Risks we accepted: 14 videos a week to check and approve, twice the drawing time, and sameness (YouTube's "repetitive content" rule): that is why a second question
+  must have a new story, opening and camera, and why a slot may stay empty.
+- CHECK in the 31 Jan run: total weekly views and the median per video, per platform and per slot, against 29 Dec to 11 Jan, plus followers. Suggest going back to one a day
+  on a platform when its total views are not at least 40% higher or the main slot's median fell by more than 30%. Report it; Aakarsh decides.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),

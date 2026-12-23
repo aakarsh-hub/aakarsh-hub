@@ -32,7 +32,8 @@ storytelling of the picture videos was better). 75 to 90 words, nine or ten shor
 2. The first piece of the answer, as a threat or a secret ("Because it's holding back... the sewer."). Within 5 seconds.
 3. Before: who had the problem, and how it went wrong. A person if the facts allow it (a queen, a tailor, you on the sofa). Explain the odd thing here.
 4. The turn: someone does one simple thing. Put a pause before it and a joke or a beat after it ("...took the pipe" / "and bent it.").
-5. How it works now, one step per line, each step seen. 6. The late surprise you can use tonight. 7. A last line that runs back into the first.
+5. How it works now, one step per line, each step seen. 6. The late surprise you can use tonight. 7. A last line that is a finished sentence with a small payoff ("So next time a kid asks, you'll have the answer."),
+then half a second of calm (`tail` 0.4 to 0.7). Never an open half that only the replay completes: Aakarsh heard "So next time a kid asks..." as a mistake. The picture and the music still run into the start.
 One line should sound wrong but be true ("Queen Elizabeth the First had a flushing toilet"): it is what people argue about. Every fact needs two reliable sources, listed in the .json.
 Read it aloud. If a line only names parts, give it a reason or cut it. No strings of three-word sentences.
 
@@ -52,7 +53,7 @@ Read it aloud. If a line only names parts, give it a reason or cut it. No string
 Left out on purpose: the big title (it would cover the object in the seconds that count; the captions show the question), red stamps, circles and ticks, zoomed still pictures.
 
 **scenes/<name>.json**: `title` ("The Hidden Plug in Your Toilet"), `search` (the phrase people type), `sources`, `say` (the lines as captions), `direct` (the same lines for Liam),
-`gap` (seconds after each line), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
+`gap` (seconds after each line), `tail` (calm after the last word), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
 `music` (`drop` = the word where the beat comes in: the turn), `ambience`, `fx`. A sound is `{"k": "click", "at": [3, "gear", 0.05], "g": 0.8}`:
 0.05 s after line 3 says "gear". Sounds: boing gasp pop riser vox click thud metal hiss drip ding buzz drill rattle typing swish crinkle zip creak.
 Ambience: rain wind night room city cabin kitchen, as `["rain", -34, from, to]`.
@@ -101,7 +102,7 @@ Every solid must be closed. The plane must pass through the hollow, not just thr
 ## Checks (in make3d.py, `PASS`)
 Voice is Liam · 1080x1920 at 30 · 20-37 s · 135-178 words a minute · at least 4 pauses of 0.3 s and 10-24% of the time silent · the voice moves over 14+ semitones
 (our picture videos with Liam: 17-18; the flat stand-in: 10) · first piece of the answer by 5 s · movement 8+ (ours were ~3, the hits 12-30, these three 24-26) · first second 8+ ·
-at most 1 cut · loop join 9 or less · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
+at most 1 cut · loop join 9 or less · a finished last sentence with 0.35 s or more after it · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
 No speech recognition in the session? It says "not checked" and estimates the word times: then check the captions against the sound in the draft.
 
 Files: kit.js (the 3D), nev.js (Nev), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.

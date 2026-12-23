@@ -25,7 +25,7 @@ LIAM = {
   "so people shaved slivers off the edges and kept the metal.",
   "It got so bad, Isaac Newton hunted the shavers down himself.",
   "[dramatic] Ridges made any shaving instantly obvious.",
-  "[amazed] A US dime still has one hundred eighteen of them. So next time someone asks"],
+  "[amazed] A US dime still has one hundred eighteen of them."],
  "b3_06_side_mirror": [
   "[confident] Your side mirror is lying to you.",
   "Read the bottom line. Objects are closer than they appear.",
@@ -33,7 +33,7 @@ LIAM = {
   "[dramatic] The curve shows you more of the road,",
   "including your blind spot.",
   "But it shrinks everything, so that car is much closer than it looks.",
-  "[amazed] In the US, the driver's side mirror is flat, with no warning at all. So yes,"],
+  "[amazed] In the US, the driver's side mirror is flat, with no warning at all."],
  "b3_05_pencil": [
   "[curious] Why does every pencil have six sides? Why not four? Or zero?",
   "[confident] Tradition? Not even close.",
@@ -41,7 +41,7 @@ LIAM = {
   "A round pencil rolls right off your desk.",
   "[dramatic] Six flat sides stop it rolling,",
   "and your three gripping fingers each get a flat spot to hold.",
-  "[amazed] And hexagons pack with zero gaps, so factories get more pencils from the same wood. So when someone asks"],
+  "[amazed] And hexagons pack with zero gaps, so factories get more pencils from the same wood."],
  "b3_04_tape_measure": [
   "[curious] Your tape measure hook is loose.",
   "[warm] Give it a wiggle. That's not wear and tear.",
@@ -58,6 +58,13 @@ LIAM = {
   "[intrigued] Number two. A takeout box unfolds into a plate.",
   "[dramatic] Number one. The tiny hole in your pot lid lets steam out,",
   "so the lid doesn't rattle and the pot is less likely to boil over."],
+}
+# 23 Dec: Aakarsh heard the open last lines ("So next time someone asks...") as cut off. These three now finish the sentence, with Nev back on
+# screen; the picture and the music still flow into the start. Voice: vidIQ job_d3b5a068-3676-4844-bd78-cb780f45e977, saved as the next l<i>.mp3.
+END = {
+ "b3_03_coin_ridges": "So next time someone asks, blame the thieves.",
+ "b3_06_side_mirror": "So yes, it lies. For your own good.",
+ "b3_05_pencil": "So when someone asks, you've got three answers.",
 }
 ORDER = ["b3_02_keyboard", "b4_01_plane_list", "b3_03_coin_ridges", "b3_06_side_mirror", "b3_05_pencil", "b3_04_tape_measure", "b3_07_kitchen_features"]
 NEV = {b: "nev_" + b.split("_", 2)[2] for b in ORDER}   # img/nev_<topic>.jpg, clips/nev_<topic>.mp4

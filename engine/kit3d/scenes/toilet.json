@@ -19,7 +19,7 @@
   "Now water sits in the dip, and the smell can't get past.",
   "Every flush pushes the old water out, and leaves a fresh plug behind.",
   "Spare bathroom smells? Its plug may have dried out. One flush puts it back.",
-  "So next time a kid asks"
+  "So next time a kid asks, you'll have the answer."
  ],
  "direct": [
   "[curious] Why is there always water in your toilet?",
@@ -31,7 +31,7 @@
   "[amazed] Now water sits in the dip, and the smell can't get past.",
   "[confident] Every flush pushes the old water out... and leaves a fresh plug behind.",
   "[curious] Spare bathroom smells? [warm] Its plug may have dried out. One flush puts it back.",
-  "[amused] So next time a kid asks..."
+  "[warm] So next time a kid asks... you'll have the answer."
  ],
  "gap": [
   0.22,
@@ -46,8 +46,9 @@
   0
  ],
  "tempo": 1.03,
- "tail": 0.06,
+ "tail": 0.45,
  "hot": [
+  "answer",
   "water",
   "sewer",
   "queen",

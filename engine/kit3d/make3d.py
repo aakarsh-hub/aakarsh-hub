@@ -12,7 +12,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); ENGINE = os.path.dirname(ROOT)
 sys.path[:0] = [ROOT, ENGINE]
 SR, FPS, SEG = 48000, 30, 75
-PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, speech=95, move=8, first=8, cuts=1, loop=9, answer=5.0, lufs=(-15.2, -12.8), peak=-0.9)
+PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, speech=95, move=8, first=8, cuts=1, loop=9, answer=5.0, calm=.35, lufs=(-15.2, -12.8), peak=-0.9)
 norm = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('-', ' ')).replace("'", '').split()
 P = lambda n, *a: os.path.join(ROOT, 'out', n, *a)
 spec = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json')))
@@ -66,7 +66,7 @@ def voice(n, vo=None, stand=False):
     sr = clips[0][1]; gap = s.get('gap', [.3] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
     for i, (a, _) in enumerate(clips):
         t = sum(map(len, sig)) / sr; out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); sig += [a, np.zeros(int(gap[i] * sr), np.float32)]
-    v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .12)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
+    v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .5)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
     heard = None if 'silent' in who else hear(P(n, 'voice.wav')); same = 0
     for l in out:
         l['words'] = spread(l['say'], l['start'], l['end'])
@@ -210,10 +210,13 @@ def check(n, f):
     loop = float(np.abs(g([]) - g(['-sseof', '-0.05'])).mean()); p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
     said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, said, norm(' '.join(w for w, _, _ in heard)), autojunk=False).ratio()) if heard else None
     rests, quiet, tune = delivery(P(n, 'voice.wav')); fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
+    import re, soundfile as sf
+    x, sr = sf.read(P(n, 'voice.wav')); calm = (len(x) - np.where(np.abs(x) > .02)[0][-1]) / sr; end = d['lines'][-1]['say'].strip()        # a last line that only the replay completes sounds cut off (Aakarsh, 23 Dec)
+    whole = end[-1] in '.!?' and not re.search(r"\b(ask|asks|wonder|wonders|why|and|to|because|that|time)[.!?]*$", end, re.I)
     rows = [('voice', d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
             ('pauses', rests >= r['pauses'] and r['rest'][0] <= quiet <= r['rest'][1], f'{rests} of 0.3 s or more, {quiet:.0f}% of the time silent'), ('voice movement', tune is None or tune >= r['tune'], 'not checked (pip install praat-parselmouth)' if tune is None else f'{tune:.0f} semitones (our picture videos 17-18, a flat voice 10)'),
             ('answer said by', ans <= r['answer'], f'{ans:.1f} s'), ('movement', med >= r['move'], f'{med:.1f} (our picture videos score about 3, the hits 12 to 30)'), ('movement, first second', first >= r['first'], f'{first:.1f}'),
-            ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}'), ('loop join', loop <= r['loop'], f'{loop:.1f} difference between last and first frame'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
+            ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}'), ('loop join', loop <= r['loop'], f'{loop:.1f} difference between last and first frame'), ('ending', whole and calm >= r['calm'], f'"{end}" and then {calm:.1f} s (a finished sentence, then {r["calm"]} s or more)'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
             ('peak', float(j['input_tp']) <= r['peak'], f"{j['input_tp']} dB"), ('speech understood', match is None or match >= r['speech'], 'not checked' if match is None else f'{match}%'), ('file', size < 95, f'{size:.0f} MB')]
     for a, ok, b in rows:
         print(f"  {'ok  ' if ok else 'LOOK'} {a}: {b}")

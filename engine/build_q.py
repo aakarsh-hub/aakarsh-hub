@@ -88,6 +88,9 @@ def spec(base, suffix, up=False):
             elif l.get("img") is None:
                 _nevify(l, base, k == 0)
         s["img"] = nev
+        if base in liam18.END:                # 23 Dec: a finished last sentence over Nev's picture
+            x, y = NEV_PT[base][0]
+            lines.append(dict(say=liam18.END[base], fl="NP", vo_i=lines[-1]["vo_i"] + 1, ov=[], cam=(1.12, min(max(x, 480), 672), min(max(y, 840), 1208))))
     s["lines"] = lines
     if up:
         upgrades.apply(s, base, [l["vo_i"] for l in lines])
