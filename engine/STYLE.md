@@ -290,7 +290,8 @@ native YouTube scheduling, daily replies, outreach comments). These were not, an
 - REMAKE, NEVER RE-UPLOAD: new opening, new pictures, after 4 weeks at the earliest.
 - COMPILATIONS get a two-sentence spoken introduction and a short connecting line between parts: build_long.py --lines vo/<name>
   (lines.txt plus l0.mp3, l1.mp3 …; tested 22 Dec). Then set the compilation as "Related video" on its five best Shorts: that is the
-  one link in a Short people can tap.
+  one link in a Short people can tap. On 24 Dec the chooser in YouTube Studio (computer) listed none of our Shorts, although YouTube's help page says
+  Shorts can be linked; every feature level is switched on for the channel. So the plane list waits for the compilation of 30 Dec.
 
 ## v18 — 3D cut-open test, and plainer openings for the rest (23 Dec 2026, approved by Aakarsh)
 Why. On 23 Dec we compared our videos with the AI explainers that are pulling millions now (You Made It: about 142M views from 42 Shorts since
@@ -358,7 +359,9 @@ FINISHED LAST LINES (every new video, picture or 3D; replaces the open "last lin
 - Four videos that were already scheduled ended open: coin ridges (24 Dec), side mirror (25 Dec), pencil (26 Dec), sink (4 Jan). Versions with finished last lines were made on
   23 Dec: videos3/<base>_l2.mp4 and videos3/<base>_l2_tt.mp4 (rebuild: LIAM=1 LIAM_TEMPO=0.95 UP=1, build_q.py _l2 / build_tt.py, last lines in liam18.py END), and
   videos_2026-12-29/ep30_sink_overflow_l2.mp4 with videos_tt/ep30_sink_overflow_l2_tt.mp4 (the old file, ended half a second after its last full sentence).
-  They replace the scheduled ones only after Aakarsh's yes; the result is noted here.
+  SWAPPED on all four platforms on 24 Dec after his yes. YouTube ids now: coin nvKr0jN5MVs (24 Dec), side mirror bCI_ODpSAko (25 Dec), pencil DJ2UyV2Uz-k (26 Dec), sink
+  FfO0u_BG3DA (4 Jan), all 15:00, AI answer on, in the playlist Made That Way. The old copies hPkI4p-RaiU, 6iGp1kdZl0w, Vf5pDO2MEUQ and zrKLK6-lwuM are private without a
+  publish time and out of the playlist: never publish them.
 
 LENGTH (checked 23 Dec, because he found 35 seconds a little long: "if other AI reels are that long, then it's fine")
 - Zack D. Films on Instagram (narrated 3D, closest to ours): the 12 latest reels last 26 to 59 s, median 35 s, 0.2M to 3.3M plays.
@@ -380,6 +383,11 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
 - Cost: about 220 credits a week (the list about 134, six 3D voices about 84). The main seven then have about 860 a week, about 123 each.
 - Risks we accepted: 14 videos a week to check and approve, twice the drawing time, and sameness (YouTube's "repetitive content" rule): that is why a second question
   must have a new story, opening and camera, and why a slot may stay empty.
+- WHY LISTS (24 Dec). First plane list, YouTube, 14 hours: 21,600 views (usual 1,250), 30 subscribers by then (18 the day before), 77.4% stayed to watch, 31 of 35 seconds watched on average, 95% from the
+  Shorts feed. "Stayed to watch" of the others: chair 71, padlock 71, Converse 70, 3 tiny details 68, keys F and J 63, cabin lights 59, screws 59, windscreen 58, towel 57, car features 55, round windows 54, plane
+  hole 46, fuel arrow 43, toothpaste 43, pen cap 41, jeans pocket 40. Lists against a usual single fact: YouTube 6,531 / 1,118 / 21,600 against 1,250; Instagram 1,128 / 1,732 / 2,113 against 184; Facebook 318 / 5,441 / 961
+  against 330; TikTok 204 / 240 / 645 against 630, so TikTok doesn't care yet. The one four-item list was the weakest: three items. Holiday travel helped too (the FAA expected 23 Dec to be the busiest day of the season).
+- SECOND PLANE LIST for Sunday 3 January and BABY GEAR LIST for the week 12–18 January: his yes of 24 Dec; scripts in ideas_backlog.md, dates and steps in weekly_batch_prompt.md V18.
 - CHECK in the 31 Jan run: total weekly views and the median per video, per platform and per slot, against 29 Dec to 11 Jan, plus followers. Suggest going back to one a day
   on a platform when its total views are not at least 40% higher or the main slot's median fell by more than 30%. Report it; Aakarsh decides.
 
@@ -392,6 +400,10 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   stands in for the viewer ("you"). No written label for this: the narration does it.
 - Keep the narrator an adult and a little dry. No childlike voice, no words aimed at children, no nursery music: a toy-like character plus
   child-directed language is what gets a video treated as "made for kids" on YouTube (https://support.google.com/youtube/answer/9528076).
+- ASKED AGAIN ON 24 DEC (a kid's voice for Nev, to win children and new parents?): no, keep Liam and a silent Nev. Reasons given: our YouTube viewers are already the parents (last 28 days: 13–17 20%, 18–24 9%, 25–34 25%,
+  35–44 27%, 45–54 12%, 55 and over 8%; 24% of the watch time is on TVs with 1.5 people in front of each); cartoon characters and language for children are on YouTube's made-for-kids list, and such videos lose
+  comments, notifications and personalised ads; the other three apps start at 13; ElevenLabs, which makes vidIQ's voices, allows no child-like voices, and all 21 English voices are adults. New parents are reached by
+  topic: the baby gear list.
 - CHECK in the 17 Jan run: videos with Nev and Liam (from 22 Dec) against the 16 before them, on Instagram three-second loss, average
   percentage viewed, comments that mention the voice or Nev, and follows per 1,000 plays. Report it and recommend: keep, or change one thing.
 

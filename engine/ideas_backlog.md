@@ -331,6 +331,79 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - comment question: Did you know it was a plug? Yes or no 👇 · possible Amazon product type: toilet brush set, or none
 - caption note: the queen's toilet was made by her godson John Harington in the 1590s and had no bend in the pipe; the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in
 
+### 24 Dec 2026 · LIST · 3 more hidden things on planes
+- status: ready: 27 DEC RUN, for Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
+  3 January is one of the busiest travel days of the season and the first plane list is our best YouTube video so far)
+- trend evidence: our own "3 hidden things on every plane" (23 Dec): 21,600 YouTube views in 14 hours against a usual 1,250, 77.4% stayed to watch (best of all our videos)
+- search phrase: hidden things on planes
+- shape: list of 3 (number 1 most surprising) · target ≤35 s · 89 words (~34.5 s)
+- on-screen title: 3 MORE HIDDEN THINGS / ON PLANES · YouTube title: 3 More Hidden Things On Planes ✈️
+- script:
+  1. Three more hidden things on planes. One is a bedroom.
+  2. Number three. The white spiral in the engine.
+  3. When it blurs, the ground crew knows it's running. Stay back.
+  4. Number two. The yellow hooks on the wing.
+  5. After a landing on water, a rope clips onto them,
+  6. so people can hold on while they wait on a wet wing.
+  7. Number one. Nev thinks this door is the toilet.
+  8. On some long-haul planes it hides stairs, and beds for the crew.
+  9. So somebody may be asleep right above your head.
+- last line: line 9, finished; the picture (the narrow door in the aisle) flows into the first shot. Tagline: NOT THE TOILET
+- five openings (line 1 is the strongest because it says what the best item is and carries the search phrase): "Three more hidden things on planes. One is a bedroom." (list) ·
+  "This door on your plane is not a toilet." (contradiction) · "Where does the crew sleep on a long flight?" (question) · "Someone is asleep above your seat right now."
+  (start in the middle) · "On your next flight, count the toilet doors. One's lying." (try it)
+- Nev shots: (a) Nev in the aisle in front of a narrow door between two toilet doors, knees together, waiting; the door opens a crack: warm light, a narrow staircase, a row of
+  beds at the top. This is shot A, the hook clip and the punchline (line 7: he realises); (b) Nev in a hi-vis vest and ear defenders takes a step back from the engine (line 3); (c) Nev
+  stands calmly on the wing above flat water, holding the rope (line 6). Calm pictures only: no panic, no crash, nobody in the water.
+- shot ideas (4 pictures): the door and stairs (A); the engine from the front, white spiral on the nose, blades blurred, red air arrows going in (glow SPIRAL); the wing with the yellow
+  hook, the rope running from the open exit to it (glow HOOK); CUTAWAY of the rear of the plane: rows of seats below, the narrow stairs, beds above the ceiling (answer shot, glow
+  CREW BEDS). If credits are short, drop the cutaway and use a wider crop of A for line 8. No airline names, logos or liveries.
+- foley: engine whine rising and falling, carabiner click, soft water, door latch, one snore from above; Nev `vox` "Huh?" on line 7
+- comment question: Which one surprised you, 1, 2 or 3? 👇
+- tomorrow line: "Tomorrow: why your sink has a second hole" (the sink video on 4 January is already scheduled)
+- facts to keep exact: the spiral warns people on the ground; that it scares birds away is unproven (Boeing and Rolls-Royce say it doesn't), so never say it. The hooks are for the life lines at the
+  wing exits (Airbus A320 and similar), not for tying the plane down. The beds are above the cabin on the 787, the A350 and many 777s; on some A330s they are downstairs and on the
+  767 there are only curtained seats, so keep "some long-haul planes" and "may". CNN: passengers do mistake the door for the toilet.
+- Amazon product type: none
+- sources: https://aerosavvy.com/aircraft-engine-spirals/ (quotes Rolls-Royce and Boeing) · https://blog.klm.com/whats-that-comma-doing-in-that-engine/ ·
+  https://flightsafety.org/asw-article/survival-on-the-hudson-expanded-version/ (life lines are anchored to a point on top of each wing and keep people safe on it) ·
+  https://simpleflying.com/why-do-airliner-wings-have-little-yellow-hooks/ · https://www.cathaypacific.com/cx/en_GB/inspiration/cathay-stories/cabin-crew-sleep-long-haul-flights.html
+  (the airline itself: made to look like a toilet door, above the back of economy, eight bunks on the 777-300ER) · https://amp.cnn.com/cnn/travel/article/airplane-crew-sleeping-quarters-cmd
+
+### 24 Dec 2026 · LIST · 3 hidden things on baby gear
+- status: ready: 3 JAN RUN, the weekly list of the week 12–18 January (approved by Aakarsh on 24 Dec, to reach new parents)
+- why: 51% of our YouTube views come from people aged 25 to 44 (24 Dec, last 28 days). New parents follow topics, not a childlike voice, so the video speaks to adults.
+- search phrase: why do baby bodysuits have flaps on the shoulders
+- shape: list of 3 (number 1 most surprising, answered within 5 seconds) · target ≤35 s · 86 words (~33 s)
+- on-screen title: WHY BABY BODYSUITS / HAVE SHOULDER FLAPS · YouTube title: Why Baby Bodysuits Have Flaps On The Shoulders
+- script:
+  1. Why do baby bodysuits have flaps on the shoulders?
+  2. They're an emergency exit, and they're number one.
+  3. Number three. The yellow line on many diapers.
+  4. It turns blue when it's wet. No sniffing needed.
+  5. Number two. The holes in a pacifier.
+  6. American rules demand at least two, so air can get through.
+  7. Number one. When a diaper explodes, don't pull the bodysuit up.
+  8. The flaps open wide, so it comes off downwards, over the legs.
+  9. So at three in the morning, you'll know the way out.
+- last line: line 9, finished. Tagline: EMERGENCY EXIT
+- five openings: "Why do baby bodysuits have flaps on the shoulders?" (question, strongest: search phrase and first frame say the same) · "Those shoulder flaps are an emergency exit."
+  (contradiction) · "It's 3 a.m. The diaper has failed." (start in the middle) · "Three things on baby gear nobody explains to new parents." (list) · "Pull a baby bodysuit down, not up." (try it)
+- FOR ADULTS, so YouTube can't read it as made for kids (STYLE.md "Nev and the narrator"): the narrator talks to parents, no baby talk, no lullaby or nursery music, no toys, audience stays "not made for
+  kids". Never show a baby: only the clothes and the things. Nev is the tired parent (line 9), never the baby. No care, health or sleep advice, and never say a product is "safe" or "safer".
+- Nev shots: (a) Nev at a changing table at night, a small bodysuit held at arm's length, both flaps stretched wide (hook clip and punchline); (b) Nev sniffs a folded clean diaper, then sees the line
+  turn blue and drops it (line 4, the joke)
+- shot ideas (4 pictures): the bodysuit with its overlapping flaps, opening (A); a folded diaper with the line going from yellow to blue (`label` BLU "WET"); a pacifier shield from the front, air arrows through
+  the two holes (glow HOLES); CUTAWAY steps of the empty bodysuit sliding down off a simple grey form, arrows pointing down, a green tick (answer shot)
+- words: Liam says diaper and pacifier; the labels add the UK words once each, NAPPY and DUMMY. TikTok caption uses the UK words.
+- foley: fabric stretch, a soft splat, one Nev "Ugh", popper clicks
+- comment question: Did you know about the flaps? Yes or no 👇 · "Send this to someone with a new baby"
+- facts to keep exact: "many diapers", not all; the line goes yellow to blue or blue-green; the holes rule is US federal law (16 CFR 1511.3: at least two holes, 5 mm or more); don't describe an accident.
+- Amazon product type: none (rule: never on things aimed at children)
+- sources: https://www2.hm.com/en_asia1/baby/hm-baby/4107a-life-with-baby-landing-page/4107c-comfort-and-quality.html (the maker: shoulder flaps let you roll the whole bodysuit down) ·
+  https://www.patpat.com/blogs/age-and-stage/baby-onesies-by-stage · https://www.thegrocer.co.uk/news/huggies-rolls-out-colour-change-nappy/229646.article (yellow to blue-green when damp) ·
+  https://uk.news.yahoo.com/parents-left-mind-blown-realising-070645838.html (not every nappy has it) · https://www.law.cornell.edu/cfr/text/16/1511.3 · https://www.cpsc.gov/node/42483
+
 ## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
 Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.
 - TOILET (first video 8 Jan, so from 15 Jan): "Why does your toilet water move on a windy night?" Wind across the vent pipe on the roof lowers the pressure in the pipes, and the
