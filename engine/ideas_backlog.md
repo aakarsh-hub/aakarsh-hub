@@ -19,15 +19,15 @@ possible first lines of at least three kinds and mark the strongest.
 a person if the facts allow it, a turn, something to use tonight) and keep them to 75–90 words. Zipper, seat belt and toilet are taken.
 
 ## This week's trends
-_Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 4–18 Dec)._
-- **"Why does X have a hole/dent" is still the strongest hook.** Plug-prong holes now have 4+ breakouts (7.6–35x), plus pen-cap hole (458K), plastic-chair hole (219K), lollipop-stick hole (8.7x), sink second hole; the milk-jug dent is at 2.5M on magnify (37K VPH) and 1.6M on @vasseurbeauty (66x).
-- **"Why does my bag/kit have this patch" works on Instagram:** "Why Backpacks Have A Pig Snout Patch…" 572K (8x the creator's median) — a travel object that suits both audiences.
-- **Myth-busting "it does nothing" framing:** "Buttons That Do Nothing" (placebo buttons) 78K at 156x median; titles lean on "the real reason…", "not what you think".
-- **Shape/geometry design questions:** manhole covers are round (two breakouts this week, up to 22x), "Why is everything made in a rectangle?" 2.8M, buckle middle prong 4.5x, "why US toilet doors don't reach the floor" 8.9x.
-- **3D animation with a cutaway + a character beats live-action:** 3D donut-hole reel 649K (3,048x median), 3D plane-window-hole TikTok 332K (77x, looped), 3D bottle-cap ring 86K (20x); physics demos travel too (liquid-hammer toy 343K, 270x).
-- **Seasonal / calendar hooks:** "February 2027 is a perfect calendar month" 790K on TikTok; festive drinks (champagne 175K). New Year angles stay open for 29 Dec–1 Jan.
-- **Lists still pull** ("things you never noticed had a hidden feature" 1.6M on IG; long listicle montages).
-- The YouTube trending feed for "everyday objects you never noticed" was thin this run (2 matches: hidden chess sets 65K / 6.5K VPH, Pocky's bare handle 27.6K), and vidIQ rising keywords for "everyday object facts" again returned no data.
+_Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 10–24 Dec; 25 credits)._
+- **Cut an everyday thing open in 3D.** The strongest pattern this week, mostly from tiny accounts: "How do the stripes stay in toothpaste?" 357K at 390x (38 followers), chocolate orange 274K at 18x, music box 37K at 180x, steam under a New York street 271K at 35x, the chained bank pen 1M on TikTok. The first frame is already the cut or the tap.
+- **Hooks put the viewer or a person in the middle of an action:** "You slice a tube open", "If your friend taps a chocolate orange", "An engineer drilled a hole straight through the window" (563K, 69x), "He pushed five bumps into a bottle" (84K).
+- **"You build it" chains keep working:** "How You Invented the Zip Tie" 140K at 2.5x (51 s); the music box is told the same way, one problem and one part at a time.
+- **Shops and prices are hot (sales season):** "Costco's Shopping Trick" 758K at 16x and 13,000 views an hour, "3 MORE Tricks Stores Use" 355K, "How Supermarkets Trick You" 129K, "Why Is Everything $4.99" 19K at 136x from 24 subscribers, "Bus Seats Are Designed to Look Ugly" 478K (a second bus-seat video: 28K at 14x).
+- **"Why does X have a hole/dent" is still alive but crowded:** soda-can dent 71K at 8x, plug prongs 109K at 8x, plastic chair 102K, tape-measure hook 28K at 24x, pencils 12K at 877x. We have done most of these, so go one object further.
+- **Hidden-feature lists still pull:** @vasseurbeauty grew from 1.6M to 3.6M (125x). Our own plane list was the third result in the YouTube trending search: 30K views, 1,179 an hour.
+- **Lengths:** the 3D explainers run 46–92 s, the YouTube breakouts 20–60 s. Seasonal: festive drinks 255K; cold-weather and January-sales angles are open now.
+- Thin data: the YouTube trending search gave only 3 matches and rising keywords for "everyday object facts" again gave none (not charged).
 
 ---
 
@@ -403,6 +403,180 @@ _Updated 18 Dec 2026, second scout run (vidIQ: YouTube Shorts trending + outlier
 - sources: https://www2.hm.com/en_asia1/baby/hm-baby/4107a-life-with-baby-landing-page/4107c-comfort-and-quality.html (the maker: shoulder flaps let you roll the whole bodysuit down) ·
   https://www.patpat.com/blogs/age-and-stage/baby-onesies-by-stage · https://www.thegrocer.co.uk/news/huggies-rolls-out-colour-change-nappy/229646.article (yellow to blue-green when damp) ·
   https://uk.news.yahoo.com/parents-left-mind-blown-realising-070645838.html (not every nappy has it) · https://www.law.cornell.edu/cfr/text/16/1511.3 · https://www.cpsc.gov/node/42483
+
+### 24 Dec 2026 · OBJECT · Why keys have teeth (3D)
+- status: ready — good in 3D (3 Jan run, one of the two 3D objects; follow-up of the padlock)
+- trend evidence: "How does metal remember a song?" (music box: pins at set places, the same idea as a key), @next.chapters.studios, Instagram, 36.8K views, 179.7x median (https://www.instagram.com/reel/DhRK01QNAW1); the bank pen cut open in 3D, @trialandeureka, TikTok, 1M, 4.7x (https://www.tiktok.com/@trialandeureka/video/7720613660934049076). Own evidence: the padlock reached twice our median on two platforms or more
+- search phrase: why do keys have teeth · title: The Hidden Code on Your House Key
+- shape: myth-flip, single fact · target 20–25 s · 62 words (~24.0 s); 3D story version 85 words (~32.9 s)
+- script (picture version):
+  1. Why do keys have teeth? Not for grip.
+  2. They're a code.
+  3. Inside your lock are pins on springs.
+  4. Each notch lifts one pin to its own height.
+  5. Nev's key is one notch off. He lives outside now.
+  6. Get every pin level, and it opens.
+  7. In 2008, scientists copied one from a photo taken 195 feet away.
+  8. So no keys in your selfies.
+- script (3D story version, 75–90 words):
+  1. Why do keys have teeth? Not for grip.
+  2. They're a code.
+  3. About four thousand years ago, Egyptians locked their doors with wooden pins.
+  4. Yours still does it, with five or six little pins, on springs.
+  5. Each notch lifts one pin to its own exact height.
+  6. Nev's key is one notch off. He lives outside now.
+  7. Get every pin level, and the lock lets go.
+  8. In 2008, scientists copied a key from a photo taken 195 feet away.
+  9. So keep your keys out of your selfies.
+- last line: finished ("v19"); the picture (the key sliding into the cut-open lock) runs into the first frame. Tagline: IT'S A CODE
+- five openings: "Why do keys have teeth? Not for grip." (question + flip, strongest: the search phrase, and the frame shows the teeth) · "Your front door key is a number." (contradiction) · "Look at your key. Those notches are a code." (try-it) · "Somebody just read your key from a rooftop." (start in the middle) · "One of these two keys opens the door. Spot it." (choice)
+- Nev shots: (a) Nev outside a front door in the rain pushes at a key that won't turn, looks at it, looks at the door (joke line); (b) Nev rides on top of one lock pin and is lifted to exactly the right line; (c) Nev holds his keys up next to his face for a selfie, stops, and slides them into his hoodie pocket (last line)
+- shot ideas: first frame moving: a lock cut open lengthwise, the key sliding in, the pins hopping over the teeth; answer shot (X-RAY): five pins at different heights, then all the joints level on one glowing line and the barrel turns; glow labels PINS, NOTCH, LEVEL LINE; a wrong key leaves one pin sticking out (RED "TOO HIGH"); the photo: a café table seen from a roof, `counter` 0 to 195 with "FEET" (BLU, "about 59 m")
+- comment question: Ever posted a photo of your keys? Yes or no 👇
+- possible Amazon product type: key organiser / key cover caps
+- facts to keep exact: true for the common pin lock ("Yale" type), not for every lock, so "your lock" in the script and "most front-door locks work like this" in the caption. The researchers worked at UC San Diego (2008); 195 feet is the distance of the photo they decoded. The Egyptian locks are "as far back as about 2000 BC" for the principle: keep "about". Never show or explain how to open a lock without its key, or how to copy one. No oil tip (locksmiths disagree about it).
+- sources: https://jacobsschool.ucsd.edu/news/release/791 (the university itself: the bumps and valleys are a numeric code, 5 or 6 cuts, key decoded from 195 feet, "treat your keys like your credit card") · https://www.nbcsandiego.com/news/local/spying_on_your_keys/1842535/ · https://en.wikipedia.org/wiki/Pin_tumbler_lock · https://www.scienceabc.com/innovation/pick-door-locks-pin-tumbler-sherlock-doors-open (pins, springs, shear line, about 4,000-year-old wooden locks) · https://www.yaledws.co.uk/uk/en/about-us/history-of-yale/the-yale-pin-tumbler-invention
+- note: another account posted "Never post a photo of your house keys" this week (https://www.instagram.com/reel/DhQprhHAfae/). Ours starts from the teeth; keep our own words and pictures.
+
+### 24 Dec 2026 · OBJECT · How stripes stay in toothpaste (3D)
+- status: ready — good in 3D (3 Jan run, one of the two 3D objects; bathroom, suits both audiences)
+- trend evidence: "How do the stripes stay in toothpaste? 🪥", @brain_sparkproject, Instagram, 357.3K views, 389.7x median, an account with 38 followers (https://www.instagram.com/reel/DhLgPRmDN3O); "Why does a chocolate orange break into 20 slices?", @cutaway.labs, Instagram, 273.6K, 18.1x (https://www.instagram.com/reel/DhIujn_x-ZI)
+- search phrase: how do stripes stay in toothpaste · title: What's Hidden Inside Striped Toothpaste
+- shape: story of one odd experiment, single fact · target 20–25 s · 62 words (~24.0 s); 3D story version 87 words (~33.7 s)
+- script (picture version):
+  1. How do stripes stay in toothpaste?
+  2. In many tubes, they're already in there, side by side.
+  3. From above, it's a pizza.
+  4. In 2021, a man cut his tube open and stirred it grey.
+  5. He squeezed. Stripes.
+  6. The paste is so thick, the edges slide out first,
+  7. and his knife never reached them all.
+  8. So squash it all you like. The stripes win.
+- script (3D story version, 75–90 words):
+  1. How do stripes stay in toothpaste?
+  2. In many tubes, they're already in there, side by side.
+  3. From above, it's a pizza.
+  4. So surely you can mix them up?
+  5. In 2021, a man cut his tube open and stirred it grey with a knife.
+  6. He squeezed. Out came perfect stripes.
+  7. The paste is so thick, the edges slide out first,
+  8. and his knife never reached them all.
+  9. Nev is still squashing his. He's been at it since breakfast.
+  10. So squash the tube all you like. The stripes win.
+- last line: finished; the picture (a fresh stripe landing on the brush) runs into the first frame. Tagline: THE STRIPES WIN
+- five openings: "How do stripes stay in toothpaste?" (question, strongest: the search phrase over a tube cut open) · "He stirred his toothpaste with a knife. It didn't work." (start in the middle) · "You can't mix this. A man really tried." (contradiction) · "Squash your toothpaste tonight. Then look at the stripes." (try-it) · "Somebody put a pizza in your toothpaste." (odd)
+- Nev shots: (a) Nev at the sink squashes a tube with both mittens, squeezes: perfect stripes, he freezes; (b) Nev (as the man of 2021) stirs a cut-open tube until it's grey, very pleased with himself; (c) Nev sits on the tube, stripes shoot onto the brush, he gives up
+- shot ideas: first frame moving: a clear tube cut open lengthwise, two colours lying side by side; answer shot (CUTAWAY): the grey stirred patch stays in the middle while striped paste slides out along the walls (glow EDGES, MIDDLE; year stamp 2021); the tube seen from above as pizza slices; use invented colours and a blank tube, no brand
+- comment question: Ever tried to mix them? Yes or no 👇
+- possible Amazon product type: toothpaste squeezer / tube roller
+- facts to keep exact: "in many tubes": this is how Colgate says it fills its own. Some other tubes add the stripe at the nozzle through small holes, so never say "every". The man really did mix part of the paste; the stripes came from the edges his knife missed, and it would have come out grey in the end. No advice about teeth or which paste is better (topic only: the stripes).
+- sources: https://www.aip.org/inside-science/how-the-toothpaste-got-its-stripes (American Institute of Physics with Colgate's head of research: loaded like pizza slices, edges come out first, the knife experiment of November 2021) · https://www.colgatepalmolive.com/en-us/news/toothpaste-stripes-innovation-explained (the maker; more than 20 million views)
+- note: different item from our "coloured square on toothpaste" (8 Dec). Don't mention the square.
+
+### 24 Dec 2026 · HISTORY · Why the tab stays on a can (3D)
+- status: ready — good in 3D (3 Jan run, the 3D history video)
+- trend evidence: "How You Invented the Zip Tie 🔗", Hidden Mechanic, YouTube Short, 140.1K views, 2.5x, same chain shape (https://www.youtube.com/watch?v=S7fAxlIMDdk); "Why Is the Bottom of a Soda Can Dented?", korushikii, YouTube Short, 71K, 8.1x (https://www.youtube.com/watch?v=qr4LhK5VVN4)
+- search phrase: why does the tab stay on a can · title: Why the Tab Stays on Your Can
+- shape: chain ("you build it") · target 30–45 s · 91 words (~35.2 s)
+- script:
+  1. Why does the tab stay on a can?
+  2. Because the old one drew blood.
+  3. It's 1959. You're at a picnic with no opener.
+  4. So you use the car.
+  5. You want a can that opens itself, so you rivet on a ring.
+  6. It works! But now you're holding sharp metal.
+  7. So you drop it on the beach. Everybody does.
+  8. Now people are cutting their feet.
+  9. So in 1976, an engineer patents one that never comes off.
+  10. It pushes a little door in, and stays put.
+  11. Congratulations, you just built the can tab.
+- last line: finished (the chain's punchline); the picture (the tab folding back and staying put) runs into the first frame. Tagline: IT USED TO BITE
+- five openings: "Why does the tab stay on a can?" (question, strongest: the search phrase, answered in the next line) · "This little ring used to cut people's feet." (contradiction) · "You're at a picnic. Nobody brought an opener." (start in the middle) · "Open a can. Now try to lose the tab." (try-it) · "A man opened his drink with his car. You use his idea." (odd)
+- Nev shots (he is the "you", so he isn't named): (a) Nev at a 1959 picnic holds a sealed can, pats his empty pockets, slowly turns to the car; (b) Nev pulls the ring off, proud, then looks at the sharp strip in his mitten and drops it on the sand; (c) Nev hops on one foot past a beach full of rings (cartoon hop: no blood, no wound), then opens a modern can and tugs at a tab that won't leave
+- shot ideas: first frame moving: a can lid cut open from the side, the tab lifting and the little door swinging in; year stamp 1959 → 1976 → TODAY; answer shot (CUTAWAY): rivet, scored line, the door bending inwards and staying attached (glow RIVET, SCORE LINE, DOOR); RED "SHARP" on the old strip, GRN "STAYS ON" on the new tab; blank can, no brand
+- comment question: Do you remember pull-off rings? Yes or no 👇
+- possible Amazon product type: can opener ring for stiff tabs / reusable can lids
+- facts to keep exact: the picnic is told "as the story goes" by the museum in Dayton: Ermal Fraze opened his drink on his car (fin or bumper, sources differ, so "use the car"). It was beer: say "drink", show a blank can. Fraze's ring was sold from the early 1960s. 1976 is the year of the stay-on tab's patent (Daniel Cudzik, Reynolds Metals). These are American dates. Swallowed rings are documented too, but leave them out (injury story). The tab as "two levers in one" is disputed: left out.
+- sources: https://www.smithsonianmag.com/innovation/how-popping-open-a-can-became-the-sound-of-summer-180982527/ (picnic 1959, rivet, litter, cuts, stay-on tab patented 6 July 1976) · https://tedium.co/2023/07/05/aluminum-beverage-can-opener-history/ (car bumper, litter, sharp metal, Cudzik) · https://patents.google.com/patent/US3967752A/en · https://soda.sou.edu/cans/ANTH02m_schr.xx.02.pdf (thrown-away tabs had cut feet and hands)
+- note: the soda bottle list (1 Jan) is about bottles; keep at least a week between them.
+
+### 24 Dec 2026 · WHAT-IF/BODY · Why you can see your breath in the cold
+- status: ready — SEASONAL: best in January. Fits the free what-if/body place of the 27 DEC RUN (6 January)
+- trend evidence: "How a Hole in the Street Becomes a Steam Chimney ♨️", @insidesciencestories, Instagram, 270.8K views, 34.9x median, two days old (https://www.instagram.com/reel/DhQokHQRpJZ); physics you can see also travels on TikTok: "The Liquid Hammer Toy", @vynoxlife, 419.6K, 287.5x (https://www.tiktok.com/@vynoxlife/video/7719417652195675422)
+- search phrase: why can you see your breath in the cold · title: Why You Can See Your Breath in the Cold
+- shape: what-if with a "try it right now" moment · target 30–45 s · 115 words (~44.5 s); if it runs over 45 s, cut line 9 to 11 as a block, never speed the voice up
+- script:
+  1. Why can you see your breath in the cold?
+  2. You're making a cloud. A real one.
+  3. Your breath is warm, and full of water you can't see.
+  4. Cold air chills it into tiny floating drops.
+  5. Nev thinks he's a dragon. He's weather.
+  6. Now try this. Breathe on your hand with your mouth wide open. Warm.
+  7. Now blow through tight lips. Cold.
+  8. Same breath. The fast one just drags cooler air along.
+  9. And tonight, look at the kettle.
+  10. Right at the spout, there's a gap with nothing in it.
+  11. That gap is the real steam. It's invisible.
+  12. So what if you could see every breath, all year?
+  13. Would you still sit that close on the bus?
+- last line: a finished one-line question (what-if); the picture (Nev's breath cloud on a cold street) runs into the first frame. Tagline: YOU MAKE CLOUDS
+- five openings: "Why can you see your breath in the cold?" (question, strongest) · "You made a cloud on your way to work." (contradiction) · "Breathe on your hand. Now blow on it." (try-it) · "It's freezing, and Nev thinks he's a dragon." (start in the middle) · "That white stuff from your kettle isn't steam." (myth-flip, runner-up)
+- Nev shots: (a) Nev on a frosty street puffs a big cloud, spreads his arms like a dragon; a tiny rain cloud settles over his head (joke line); (b) Nev breathes on his mitten, then blows on it, two different reactions; (c) Nev on a bus where every passenger has a visible cloud, he slides one seat away (last line). Nev has no mouth: the cloud appears in front of his face
+- shot ideas: first frame moving: a warm cloud rolling out into blue cold air; answer shot (CLOSE-UP): invisible vapour arrows leave warm, hit cold air and turn into tiny round drops (glow WATER DROPS); split screen open/tight with RED "WARM" and BLU "COLD" and the cooler air pulled along by `air` arrows; the kettle spout from the side, the clear gap marked by a pulse (glow REAL STEAM). On the kettle shot always the label "LOOK, DON'T TOUCH"
+- comment question: Did you try it? Warm or cold? 👇
+- possible Amazon product type: — (body topic, no product)
+- facts to keep exact: everyday physics only, nothing about lungs, colds or health. The kettle is for looking at: steam burns, so nobody, Nev included, puts a hand near it. The tight-lips breath feels cold because it is fast and pulls in the room's cooler air; don't say the breath itself cools down. Not used: "you can't see your breath in Antarctica" (no two solid sources).
+- sources: https://www.loc.gov/everyday-mysteries/browse-all-questions/item/why-do-i-see-my-breath-when-its-cold-outside/ (Library of Congress: droplets, a small misty cloud) · https://www.nsta.org/science-and-children/science-and-children-january-2020/q-why-can-i-see-my-breath-cold-days (science teachers' association: vapour is invisible, the gap at the kettle spout) · https://indianapublicmedia.org/amomentofscience/clouds-kitchen.php (Indiana University: the clear gap is the actual steam) · https://www.scienceabc.com/eyeopeners/why-breath-feels-warm-open-mouth-cool-pursed-lips · https://physics.stackexchange.com/questions/7868/why-does-the-air-we-blow-exhale-out-from-our-mouths-change-from-hot-to-cold-depe (warm and cold breath)
+
+### 24 Dec 2026 · design psychology · Why prices end in 99
+- status: ready — SEASONAL: January sales. For the 3 JAN RUN (PSYCH SLOT, week 12–18 January, not on a Saturday if the buttons list ran on one)
+- trend evidence: "Why Is Everything $4.99 and Not $5?", Rungwell, YouTube Short, 18.7K views, 136x, a channel with 24 subscribers (https://www.youtube.com/watch?v=NFucAXOOqcQ); "Costco's Shopping Trick", FameFiles, YouTube Short, 758.2K, 16x, 13K views an hour (https://www.youtube.com/watch?v=wj5h3ieALkA); "3 MORE Tricks Stores Use to Make You Spend More", ricshortz, YouTube Short, 354.6K, 5.6x (https://www.youtube.com/watch?v=m6OkpG5aANA)
+- search phrase: why do prices end in 99 · title: Why Prices End in 99
+- shape: surprise from one experiment (contradiction in line 2), single fact · target 20–25 s · 59 words (~22.8 s)
+- script:
+  1. Why do prices end in 99?
+  2. Because a nine can outsell a cheaper price.
+  3. One catalogue tested the same dress at three prices.
+  4. At 34 dollars, 16 people bought it.
+  5. At 44, 17 did.
+  6. And at 39? 21.
+  7. Nev paid five dollars more, and thinks he won.
+  8. So next time you see a nine, round it up. Then decide.
+- last line: finished; the picture (three identical dresses, three tags) runs into the first frame. Tagline: ROUND IT UP
+- five openings: "Why do prices end in 99?" (question, strongest: the search phrase, and the tag is the first frame) · "The dearer dress sold better." (contradiction, runner-up) · "Same dress, three prices. Which one sold most?" (choice) · "Find the nearest price tag. Look at the last number." (try-it) · "Nev just paid five dollars extra. He's thrilled." (start in the middle)
+- Nev shots: (a) Nev in a shop looks along three identical dresses with the tags $34, $44 and $39 and walks straight to the $39 one; (b) Nev at the till, arms up like a champion, while a five-dollar note flutters out of his hoodie pocket (joke line); (c) Nev takes a marker and turns 39 into 40 on a tag, nods (last line)
+- shot ideas: first frame moving: a price tag swinging, the last 9 lights up; three dresses with stacks of parcels growing to 16, 17 and 21 (`counter`, one at a time; GRN on 21); answer shot: the $39 stack passes the cheaper one; no shop names or logos
+- comment question: Fell for this? Yes or no 👇
+- possible Amazon product type: — (psychology topic; none)
+- facts to keep exact: field test in an American mail-order clothing catalogue by Eric Anderson and Duncan Simester, published 2003. This dress: 16 sold at $34, 17 at $44, 21 at $39. All four dresses together: 46 (5 dollars lower), 45 (5 dollars higher), 66 with the 9 ending. The test was about prices ending in 9 dollars, so say "a nine", never "99 cents sells X% more". "Can outsell", not "always": the effect was weaker when the item already carried a "Sale" sign. Not used: "it was invented to stop cashiers stealing" (nobody can show it). Nothing about brains.
+- sources: https://www.researchgate.net/publication/225849046_Effects_of_9_Price_Endings_on_Retail_Sales_Evidence_from_Field_Experiments (the study, table 1) · https://ideas.repec.org/a/kap/qmktec/v1y2003i1p93-110.html (its entry in the economics index) · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=232542 (the same authors, 2000) · https://en.wikipedia.org/wiki/Psychological_pricing (origin unknown, competing stories)
+- note: two other accounts posted this dress test this week (https://www.instagram.com/reel/DhQbXPfsqRo/, https://www.instagram.com/reel/DhSI98UI49-/): keep our own words, order and pictures. If the 27 Dec run hasn't used its design-psychology place, the buttons list stays first.
+
+### 24 Dec 2026 · LIST · 3 hidden things on your shirt
+- status: ready — for the 11 JAN RUN (one of its two lists; the 3 Jan list is fixed, baby gear). Follow-up of the jeans rivets and the plane list
+- trend evidence: "how did I never know these?!" (hidden features of things you use every day), @vasseurbeauty, Instagram, 3.6M views, 124.8x median (https://www.instagram.com/reel/DhBQLp-Epcn); our own "3 Hidden Things On Every Plane", YouTube Short, 30.2K views and 1,179 an hour after one day (https://www.youtube.com/watch?v=Q-TgR4PFrYc)
+- search phrase: hidden things on your shirt · title: 3 Hidden Things On Your Shirt
+- shape: list of 3 (number 1 most surprising, teased in line 1) · target ≤35 s · 90 words (~34.8 s)
+- script:
+  1. Three hidden things on your shirt. One is there because of horses.
+  2. Number three. The loop on the back.
+  3. It's for hanging it in a locker. No hanger needed.
+  4. Number two. Look at your bottom buttonhole.
+  5. On many shirts it's sideways,
+  6. so the button can slide when you twist, not pop open.
+  7. Number one. The tiny buttons on some collars.
+  8. In the 1890s, an American watched polo in England.
+  9. The players had fastened their collars down, to stop them flapping.
+  10. Nev has never met a horse. His collar is ready.
+- last line: finished (the joke); the picture (Nev on a toy horse, collar buttoned) runs into the first frame. Tagline: BLAME THE HORSES
+- five openings: "Three hidden things on your shirt. One is there because of horses." (list, strongest: search phrase and best item together) · "Your collar has buttons because of horses." (contradiction, runner-up) · "Look down. Find your last buttonhole." (try-it) · "Why is there a loop on the back of your shirt?" (question) · "It's 1896, and a man is staring at a stranger's collar." (start in the middle)
+- Nev shots: (a) Nev rides a wooden toy horse, a huge collar flapping over his eyes, then buttoned down and calm (hook clip and punchline); (b) Nev hangs a shirt on a locker hook by its loop, the hanger he brought won't fit; (c) Nev twists left and right, a normal button pops open, the sideways one slides and holds
+- shot ideas (4 pictures): Nev on the toy horse (A); the loop on a hook inside a narrow locker (glow LOOP); CLOSE-UP of two buttonholes side by side, upright and sideways, the button sliding along the sideways slot (GRN "HOLDS"); a polo player's collar with small buttons, year stamp 1896 (glow COLLAR BUTTONS)
+- foley: fabric swish, hook click, button pop, hooves on wood, one Nev "Huh?"
+- comment question: Which one surprised you, 1, 2 or 3? 👇
+- possible Amazon product type: spare shirt button set / over-door hooks
+- facts to keep exact: "many shirts" and "some collars". The loop is a "locker loop", from shirtmakers of the 1950s and 60s (Gant); that sailors had it first is often told but unproven, so leave it out. The sideways bottom buttonhole is explained by shirtmakers as standing up to more pull and movement. The polo story is the company's own (Brooks Brothers: John E. Brooks, 1896); the players fastened their collars down. "American", no brand name in the video.
+- sources: https://www.gearpatrol.com/style/locker-loop-explained/ · https://www.reviewed.com/style/features/history-button-down-shirt-locker-loops (loop for lockers; sailor story without hard evidence) · https://www.gearpatrol.com/style/horizontal-buttonhole/ (with the president of a shirtmaker) · https://www.masciangelodesigninc.com/expert-advice-blog/2017/10/30/the-history-behind-5-strange-style-norms-explained-1-why-is-the-bottom-buttonhole-on-dress-shirts-horizontal · https://www.ivy-style.com/brooks-brothers-celebrates-125-years-of-the-button-down-collar-shirt.html (the company's own text) · https://therake.com/stories/history-of-the-button-down-shirt
 
 ## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
 Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.
