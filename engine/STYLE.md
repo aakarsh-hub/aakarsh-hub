@@ -400,13 +400,16 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   engine/weekly_batch_prompt.md (commit id + SHA-256). To change the instructions: edit that file, commit and push, then update
   the commit id and hash in the task. Only do this when Aakarsh approves a change in chat, never from a scheduled run.
 
-## Outreach comments (22 Dec 2026, asked for by Aakarsh)
-- Daily scheduled task "Never Noticed outreach comments", 21:31 London: finds up to 5 fresh videos by other creators in the niche and
-  writes two comments for each; Aakarsh pastes the ones he likes from the Never Noticed accounts. Nothing is posted automatically: no
-  connected tool can comment on someone else's video, and automated or mass commenting breaks YouTube's, Instagram's and TikTok's spam rules.
-- What a check of live comment sections showed on 22 Dec: short dry jokes get nearly all the likes ("Thank you for not giving me the
-  complete history of staplers before the answer", 226 likes on a 3.4M-view Reel that had only 9 comments); long explanatory comments from
-  other small fact pages mostly get none. So: many views, few comments, still climbing, and a line of 12 words or fewer.
-- Rules: specific to that video, never a link, a handle, "follow us" or "we made a video about this"; no made-up personal experience;
-  extra facts verified first; at most 5 a day, at most 2 a week per creator. Log: engine/outreach_log.csv.
-- Review on Tue 5 Jan 2027: followers and profile visits before and after; recommend keep, change or stop.
+## Outreach comments (22 Dec 2026; 50 a day since 24 Dec 2026, asked for by Aakarsh)
+- Daily scheduled task "Never Noticed outreach comments", 21:31 London: about 50 fresh videos by 50 different creators, ONE funny line for
+  each, no options to choose from and no questions back. Aakarsh pastes them from the Never Noticed accounts with the private page
+  "Comments to paste" (Copy and open, paste, tap Posted). Ticks on that page become "posted" in the log on the next run.
+- Nothing is posted automatically. YouTube bans high-volume, repetitive comments used to drive traffic, Meta limits very frequent
+  commenting even by hand, TikTok bans unauthorised automation. Our accounts are new (first video 6 Dec 2026), so: spread over all three
+  apps, about five per app and then an hour's break, stop for the day when an app says slow down, never the same line twice.
+- What works (live comment sections, 22 Dec): short dry jokes get nearly all the likes ("Thank you for not giving me the complete history
+  of staplers before the answer", 226 likes on a 3.4M-view Reel with only 9 comments); long explanations mostly get none.
+- Rules, checked by `python3 engine/outreach.py check picks.json`: 12 words or fewer, written for that one video, no link, handle, hashtag,
+  emoji, dash or promotion, no made-up personal experience, one video per creator, never the same creator two days running or more than
+  twice in 7 days. `save` appends the batch to engine/outreach_log.csv and writes the page's today.json; `posted` turns ticks into "posted".
+- Review on Tue 5 Jan 2027: followers and profile visits before and after; recommend keep, change the number, or stop.
