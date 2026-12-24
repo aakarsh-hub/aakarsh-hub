@@ -60,7 +60,7 @@ Reference videos: `videos2/*_v4.mp4` and `videos3/*_v8.mp4` on this branch.
 ## Production v12 (from 14 Dec 2026)
 Applied with `UP=1 python3 build_q.py <suffix> <names>` (per-video settings in `upgrades.py`); new videos put the same keys straight in their spec.
 - `subshots: True`, `shot_len: 1.6` — long lines are split into punch-in reframes, so there is a new shot every ~1.6 s (competitors cut 4–12 times per 10 s). Each cut gets a light whoosh.
-- `foley_on: True` + `foley: [{line, kind, at, args?, g?}]` — object-matched sounds synthesised by the engine (`FOLEY`: click, thud, metal, hiss, drip, ding, buzz, drill, rattle, typing, swish, crinkle, zip, creak). Stamps thud, ✓ dings, ✗ buzzes, `air` hisses, `drops` drip automatically. vidIQ sound effects cannot be downloaded, so do not use them.
+- `foley_on: True` + `foley: [{line, kind, at, args?, g?}]` — object-matched sounds. Since 24 Dec real things use REAL recordings by name (`zip_up`, `flush`, `coin_drop` …, see "v20"); the engine's own made-up sounds (`FOLEY`: click, thud, metal, hiss, drip, ding, buzz, drill, rattle, typing, swish, crinkle, zip, creak) are for what makes no sound in real life. Stamps thud, ✓ dings, ✗ buzzes, `air` hisses, `drops` drip automatically. Don't use vidIQ's sound effects: they can be downloaded, but its terms don't clearly allow them in monetised videos.
 - `pulse` overlay (sonar rings) is added under every circle so the point that matters keeps moving; use `arrow`, `air`, `drops`, `heat` to show the mechanism.
 - `tagline` — 2–4 words shown big at y≈800 in the last ~1.7 s, above the follow end card; line overlays fade out when it appears. In new videos it is also the last spoken line and loops into the hook.
 - Deadpan joke: one dry on-screen line (`joke` in upgrades.py → a white label at y 1215) or spoken, where it fits. Never on a line that has a stamp.
@@ -72,7 +72,7 @@ Studied: doctorhaw cow what-if (40.9M), greyboltsbody eyelash (13.5M), inplainmo
 - **Glow labels:** when the narrator names a part, `glow` it (green outline + CAPITAL label, `x,y,r` or `x,y,w,h` in image px, `text`). Prefer `glow` to `circle` for named parts.
 - **Numbers:** `counter` (from, to, pre, suf, sub, col) for any verified number (years, counts, %). Never invent a number.
 - **Colour meaning:** `label` with col GRN = good/works, RED = bad/fails (white text), YEL = neutral fact, BLU = measurement.
-- **Sound:** a quiet `ambience` bed that sets the scene (rain, wind, night, room, city, cabin, kitchen; or a list of [name, gain]); character reactions via foley `vox` (args: text, e.g. "Ow!", "Huh?", "Nope."), plus `boing`, `gasp`, `pop`, `riser`. Never use another creator's original audio (Instagram now detects AI copies that reuse it).
+- **Sound:** a quiet `ambience` bed that sets the scene (rain, wind, night, room, city, cabin, kitchen; or a list of [name, gain]; any recording from engine/sounds works as a bed too, e.g. ["rain_real", 0.12]); character reactions via foley `vox` (args: text, e.g. "Ow!", "Huh?", "Nope."), plus `boing`, `gasp`, `pop`, `riser`. Never use another creator's original audio (Instagram now detects AI copies that reuse it).
 - **Script shapes (rotate):** chain of fixes (problem → fix → new problem → fix, ends on irony); "thief/attacker tries X and fails" escalation; multi-question hook ("Why 6? Why not 4? Or 0?"); historical-irony or absurd deadpan ending; a short finished payoff that sends you back to the hook (open mid-sentence endings are out since 23 Dec: "v19").
 - **Personal-relevance hooks:** "Check yours right now", "Try this right now", "If your … has this", numbered list episodes that invite "do mine next" comments.
 - **Length:** objects 18–25 s; history chains and what-ifs may run 30–45 s when every 2 s has new information.
@@ -139,8 +139,8 @@ Aakarsh's own Amazon UK Associates tag: nevernotice03-21 (account in his name, p
 found on amazon.co.uk, no third-party link shorteners, never show prices, always the disclosure
 "As an Amazon Associate I earn from qualifying purchases."
 - CORRECTED 22 Dec: links in YouTube Shorts descriptions and comments can't be tapped (support.google.com/youtube/answer/13748639).
-  Links work in the channel profile, in long-video descriptions, in the Instagram bio and in Facebook captions. So Shorts point to
-  the link page in the channel profile, compilations carry the full list, Facebook captions carry the link.
+  Links work in the channel profile, in long-video descriptions, in the Instagram bio, in Facebook captions and in Facebook comments. So Shorts point to
+  the link page in the channel profile, compilations carry the full list, and on Facebook the link is in the FIRST COMMENT (since 24 Dec, see "v20").
 - Every line with a link, or pointing to one, starts with "Ad ·" (UK advertising rules: the label comes before the tap).
 - Say what the product is ("Glass milk bottles for your fridge"); "the one from the video" only when it is the same kind of thing.
 - 22 Dec: the three queued videos with a product (milk jug 30 Dec, soda bottles 1 Jan, sink 4 Jan) were re-captioned this way on
@@ -151,7 +151,7 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
 - Moved off claude.ai/artifact/... on 17 Dec because Amazon Associates refused that address ("appears popular and may not be owned by you"); nevernoticed.netlify.app IS in the Associates website list.
 - Contents: Nev hero, follow buttons (YouTube, TikTok, Instagram, Facebook), one tap-to-reveal card per object video (question → one-line secret → Amazon UK link with tag nevernotice03-21), Associates disclosure, no prices.
 - Set as: YouTube channel link "Things from our videos", Facebook Page link "Things from our videos". Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
-- Captions: exact wording per platform is in the batch prompt, step 7 ("Ad · 🛒 <what it is>…"). YouTube descriptions and Facebook captions also carry "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags. Never a raw URL in Instagram/TikTok captions. A caption may point to the bio only when that product's card is live.
+- Captions: exact wording per platform is in the batch prompt, step 7 ("Ad · 🛒 <what it is>…"). YouTube descriptions carry "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags; on Facebook that line is the first comment ("v20"). Never a raw URL in Instagram/TikTok captions. A caption may point to the bio only when that product's card is live.
 - Scheduled runs prepare the page (build.py reads imgs.json next to it since 22 Dec; run it, look at phone width, commit) but can't put it online: they list the new cards under "Add to link page" and Aakarsh has it uploaded in chat.
 - 22 Dec: three cards added (milk jug, soda bottles, sink) and every product link labelled "Ad · Amazon UK". Online since 23 Dec (11 cards, checked live).
 
@@ -390,6 +390,26 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
 - SECOND PLANE LIST for Sunday 3 January and BABY GEAR LIST for the week 12–18 January: his yes of 24 Dec; scripts in ideas_backlog.md, dates and steps in weekly_batch_prompt.md V18.
 - CHECK in the 31 Jan run: total weekly views and the median per video, per platform and per slot, against 29 Dec to 11 Jan, plus followers. Suggest going back to one a day
   on a platform when its total views are not at least 40% higher or the main slot's median fell by more than 30%. Report it; Aakarsh decides.
+
+## v20 — real sounds, links in Facebook's first comment, Facebook's AI label (24 Dec 2026, approved by Aakarsh)
+- REAL SOUNDS. Until 24 Dec every object sound was made by the engine (the toilet video had no flush you could recognise). engine/sounds now holds 88 cuts from real recordings and
+  find.py, which searches 20,740 more: Freesound clips marked CC0 (public domain) in the FSD50K and ESC-50 collections. No credit is needed; library.json still names title, author and page of each.
+  `-add` checks the clip's own page and refuses it when it doesn't say CC0 or is gone (two were gone). Choosing: a sound recogniser (YAMNet) names what it hears; take the clip where it names the
+  object with the highest score, that starts at once and has a quiet floor. The recogniser doesn't know every object ("seat belt", "tape measure"): then trust title, start and floor.
+- HOW THEY SOUND IN THE MIX: rec() in engine.py makes all recordings about equally loud (the loudest 60 ms sit at one level, single hard peaks are rounded off) and plays every use up to 3% faster
+  or slower, so repeats don't sound copied. Checked on toilet, zipper and seat belt: voice 10–11 dB above the effects, 14–15 dB above the music; speech understood 96%, 100%, 100%.
+  Two lessons: a flush that starts on the word "flush" makes it "flesh" for the recogniser, so start it 0.2–0.3 s later; a creak over a short word ("and") swallows it.
+- NO LINK IN FACEBOOK CAPTIONS. Facebook itself tells Page managers to put links in the first comment instead of the caption, and since September 2026 it limits more unpaid Pages to two link posts
+  a month; links in comments don't count (socialmediatoday.com/news/facebook-advice-suggests-adding-links-in-comments-not-post-caption/750754/ and
+  .../facebook-pages-get-charged-for-link-posts/830743/). Our Reels: 12–20 Dec without a link 83 to 16,000 plays (7 of 11 above 1,600), 21–23 Dec with the link 303, 205 and 1,084: newer and
+  only three, so a hint, not proof. The 12 Reels of 24 Dec to 4 Jan were changed on 24 Dec before they went out (Metricool, `firstCommentText`). It works: the coin Reel went out on 24 Dec at 12:06
+  and Metricool posted the link line as our own first comment within a minute, with a tappable link and a preview card (seen on the Reel's page).
+- FACEBOOK'S AI LABEL. There is no "always on" setting (Reels, Posts and Page settings read on 24 Dec) and Metricool can't set it. The label can be switched on by hand after posting (edit the Reel,
+  "Add AI label", Save); the Reels up to 24 December have it. TEST on 25 Dec: the side mirror Reel (videos3/b3_06_side_mirror_l2_ai.mp4) carries a marker inside the file (engine/ai_mark.py:
+  IPTC "trainedAlgorithmicMedia" plus a signed C2PA manifest). RESULT: not known yet. Look at the Reel after
+  12:10 on 25 Dec, before anyone switches the label on by hand, and write here whether "AI content" shows by itself.
+  * If YES: every Facebook file gets the marker with `python3 engine/ai_mark.py <video> <video>_ai.mp4` before it goes to Metricool, and nobody has to label anything.
+  * If NO: Reels need the label by hand, or are scheduled in Facebook's own form (facebook.com/reels/create as the Page, "Add AI label" on, files under 10 MB), in chat with Aakarsh's computer on.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),

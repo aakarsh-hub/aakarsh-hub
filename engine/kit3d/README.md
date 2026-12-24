@@ -55,8 +55,10 @@ Left out on purpose: the big title (it would cover the object in the seconds tha
 **scenes/<name>.json**: `title` ("The Hidden Plug in Your Toilet"), `search` (the phrase people type), `sources`, `say` (the lines as captions), `direct` (the same lines for Liam),
 `gap` (seconds after each line), `tail` (calm after the last word), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
 `music` (`drop` = the word where the beat comes in: the turn), `ambience`, `fx`. A sound is `{"k": "click", "at": [3, "gear", 0.05], "g": 0.8}`:
-0.05 s after line 3 says "gear". Sounds: boing gasp pop riser vox click thud metal hiss drip ding buzz drill rattle typing swish crinkle zip creak.
-Ambience: rain wind night room city cabin kitchen, as `["rain", -34, from, to]`.
+0.05 s after line 3 says "gear". Real things get REAL recordings, by their name: `{"k": "flush", "at": [7, "flush", 0.3], "g": 1.0, "args": [2.9]}` (args: seconds, from second, speed);
+`python3 ../sounds/find.py -list` shows the 88 that are here, `find.py <words>` finds more (how: STYLE.md "v20"). Start a long or loud one 0.2 to 0.3 s after the word that names it.
+Made by the engine, for what has no sound in real life: boing gasp pop riser vox click thud metal hiss drip ding buzz drill rattle typing swish crinkle zip creak.
+Ambience: rain wind night room city cabin kitchen, or a recording (`rain_real`, `plane_jet`), as `["rain", -34, from, to]`.
 
 **scenes/<name>.js**:
 ```js

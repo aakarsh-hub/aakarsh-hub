@@ -1246,5 +1246,44 @@ def amb_kitchen(rng, dur):
 
 AMBIENCE = dict(rain=amb_rain, wind=amb_wind, night=amb_night, room=amb_room, city=amb_city, cabin=amb_cabin, kitchen=amb_kitchen)
 
-FOLEY = dict(boing=f_boing, gasp=f_gasp, pop=f_pop, riser=f_riser, vox=f_vox, click=f_click, thud=f_thud, metal=f_metal, hiss=f_hiss, drip=f_drip, ding=f_ding, buzz=f_buzz,
-             drill=f_drill, rattle=f_rattle, typing=f_typing, swish=f_swish, crinkle=f_crinkle, zip=f_zip, creak=f_creak)
+# ---------------------------------------------------------------- real recordings (engine/sounds, public domain, see sounds/find.py)
+_REC = {}
+
+
+def rec(name):
+    """one recording at 48 kHz, made about as loud as the others: the loudest 60 ms sit at the same level and single hard peaks are rounded off"""
+    if name not in _REC:
+        f = os.path.join(ROOT, "sounds", name + ".ogg")
+        if not os.path.exists(f):
+            raise KeyError(f"no sound called {name}: neither made by the engine nor in engine/sounds (python3 sounds/find.py -list)")
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
+        X = np.fft.rfft(x); X[np.fft.rfftfreq(len(x), 1 / SR) < 70] = 0; x = np.fft.irfft(X, len(x)); w = int(.06 * SR)
+        loud = math.sqrt(max(np.convolve(x ** 2, np.ones(w) / w, "same").max(), 1e-12)); _REC[name] = np.tanh(x / loud / 3.0)
+    return _REC[name]
+
+
+def f_rec(rng, name, dur=None, at=0.0, speed=1.0):
+    """a real recording; dur and at cut it shorter, speed 0.9 is lower and slower. Every use is up to 3 % faster or slower, so repeats don't sound copied"""
+    x = rec(name)[int(at * SR):]; v = speed * (1 + rng.uniform(-.03, .03)); x = np.interp(np.arange(0, len(x) - 1, v), np.arange(len(x)), x)
+    if dur: x = x[:int(dur * SR)]
+    x = x.copy(); a, b = min(len(x) // 4, int(.004 * SR)), min(len(x) // 2, int((.25 if dur or len(x) > SR else .03) * SR)); x[:a] *= np.linspace(0, 1, a); x[-b:] *= np.linspace(1, 0, b) ** 1.5
+    return x
+
+
+def amb_rec(name):
+    """a recording as a background for any length: loops with a soft join"""
+    def bed(rng, dur):
+        x = rec(name); n = int(dur * SR); k = min(len(x) // 4, int(.6 * SR)); r = np.linspace(0, 1, k); loop = x[k:].copy(); loop[-k:] = loop[-k:] * np.sqrt(1 - r) + x[:k] * np.sqrt(r)
+        return np.tile(loop, n // len(loop) + 1)[:n]
+    return bed
+
+
+class _Kinds(dict):
+    """the engine's own sounds by name; any other name is looked up in engine/sounds"""
+    def __init__(self, own, real): super().__init__(own); self.real = real
+    def __missing__(self, name): rec(name); return self.real(name)
+
+
+AMBIENCE = _Kinds(AMBIENCE, amb_rec)
+FOLEY = _Kinds(dict(boing=f_boing, gasp=f_gasp, pop=f_pop, riser=f_riser, vox=f_vox, click=f_click, thud=f_thud, metal=f_metal, hiss=f_hiss, drip=f_drip, ding=f_ding, buzz=f_buzz,
+                    drill=f_drill, rattle=f_rattle, typing=f_typing, swish=f_swish, crinkle=f_crinkle, zip=f_zip, creak=f_creak), lambda name: lambda rng, *a: f_rec(rng, name, *a))
