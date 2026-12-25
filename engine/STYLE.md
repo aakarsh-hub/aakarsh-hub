@@ -363,6 +363,17 @@ FINISHED LAST LINES (every new video, picture or 3D; replaces the open "last lin
   FfO0u_BG3DA (4 Jan), all 15:00, AI answer on, in the playlist Made That Way. The old copies hPkI4p-RaiU, 6iGp1kdZl0w, Vf5pDO2MEUQ and zrKLK6-lwuM are private without a
   publish time and out of the playlist: never publish them.
 
+- ASKED AGAIN ON 24 DEC (does a script loop bring more views and followers than an ending?): no, keep the finished last line. What was found on 24 and 25 Dec:
+  * Best comparison available: Hidden Mechanic (YouTube, "How You Invented …", 16.3K subscribers), one maker, one format, one Short a day. From 3 Nov to 23 Dec, 31 Shorts ended on an open
+    loop ("All because", "And sure,") and 21 on a finished line. Typical (median) views 65K against 56K; in the weeks when he mixed both, 7 to 23 Dec, 52.5K against 52K. A random open one beats a
+    random finished one 53% of the time: a coin toss (p = 0.38). Within one kind of ending the views run from 10K to 790K and from 13K to 7.4M: topic and opening decide, not the ending.
+  * You Change History (same size, 18.4K) ends every script we read (8 of 8): 38.8M views with 77 Shorts, 8 above a million. Zack D. Films (30M): 12 of 12 end on a finished sentence.
+  * Our own first five videos (6–10 Dec) had an open loop. Against 11–21 Dec: 22% against 51% still there in the last seconds on YouTube, 0.7 against 1.9 new subscribers per 1,000 engaged views,
+    and fewer replays, not more. Not a clean test (other voice, a spoken follow request).
+  * Counting: YouTube's engaged views, which partner earnings are based on, leave loops out (https://support.google.com/youtube/answer/12220281). In 10,110 Facebook Reels of brands seamless loops helped
+    videos of up to 7 seconds; the longer the video, the less (https://emplifi.io/resources/facebook-reels-data/). Ours run 20 to 35.
+  * A last line that is finished AND happens to lead into the first one ("That's the real reason." → "Your tape measure hook is loose") is fine, but not a goal.
+
 LENGTH (checked 23 Dec, because he found 35 seconds a little long: "if other AI reels are that long, then it's fine")
 - Zack D. Films on Instagram (narrated 3D, closest to ours): the 12 latest reels last 26 to 59 s, median 35 s, 0.2M to 3.3M plays.
 - mildly.elsewhere, ten biggest on TikTok: 61 to 75 s (4.7M to 20.4M plays). trialandeureka, ten biggest: 68 to 82 s (1.6M to 11.2M).
@@ -412,8 +423,11 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   * So every Facebook file (main videos, lists, 3D, second slot, long compilation) gets the marker with `python3 engine/ai_mark.py <video> <video>_ai.mp4` before it goes to Metricool.
     It must print "Valid" and "True". Nobody has to label anything, and the report no longer asks for it.
   * The ten Reels of 26 Dec to 4 Jan were swapped for marked copies on 25 Dec, same text, first comment and time; Metricool's own copies are byte for byte the marked files.
-  * HOSTING THE MARKED COPIES: put them on a throwaway branch (one commit, only these files), give Metricool the raw links, check that `media` in getScheduledPosts points to
-    static.metricool.com and that this copy has the same md5, then delete the throwaway branch. This way no video is stored twice in branch media (3.9 GB on 25 Dec).
+  * HOSTING THE MARKED COPIES: commit them to branch media in the run's own folder, next to the originals (<name>_ai.mp4), give Metricool the raw links, then check that `media` in
+    getScheduledPosts points to static.metricool.com and that this copy has the same md5. Don't use a throwaway branch: a session may not delete branches (403 on 25 Dec), so fb-ai-tmp
+    with the ten copies of 25 Dec is still there. It does no harm; Aakarsh can delete it on GitHub, never build on it.
+  * STORAGE: branch media held 3.9 GB on 25 Dec; GitHub recommends at most 10 GB per repository and allows 100 MB per file and 2 GB per push
+    (https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits). When it passes 8 GB, say so in the report and propose what to remove; delete nothing without his yes.
   * If a Reel ever goes out without the label: edit the Reel as the Page, "Add AI label", Save, in chat with Aakarsh's computer on.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
