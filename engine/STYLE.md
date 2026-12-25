@@ -406,10 +406,15 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   and Metricool posted the link line as our own first comment within a minute, with a tappable link and a preview card (seen on the Reel's page).
 - FACEBOOK'S AI LABEL. There is no "always on" setting (Reels, Posts and Page settings read on 24 Dec) and Metricool can't set it. The label can be switched on by hand after posting (edit the Reel,
   "Add AI label", Save); the Reels up to 24 December have it. TEST on 25 Dec: the side mirror Reel (videos3/b3_06_side_mirror_l2_ai.mp4) carries a marker inside the file (engine/ai_mark.py:
-  IPTC "trainedAlgorithmicMedia" plus a signed C2PA manifest). RESULT: not known yet. Look at the Reel after
-  12:10 on 25 Dec, before anyone switches the label on by hand, and write here whether "AI content" shows by itself.
-  * If YES: every Facebook file gets the marker with `python3 engine/ai_mark.py <video> <video>_ai.mp4` before it goes to Metricool, and nobody has to label anything.
-  * If NO: Reels need the label by hand, or are scheduled in Facebook's own form (facebook.com/reels/create as the Page, "Add AI label" on, files under 10 MB), in chat with Aakarsh's computer on.
+  IPTC "trainedAlgorithmicMedia" plus a signed C2PA manifest). RESULT: YES, IT WORKS. The Reel (facebook.com/reel/1668483157824116, out on 25 Dec at 12:05) shows "AI content", and
+  nobody switched it on: its pop-up says the label is based on signals from the tool that changed the file. On the coin Reel, labelled by hand, the same pop-up says "Never Noticed added
+  an AI label to this content". The first comment with the link was there too.
+  * So every Facebook file (main videos, lists, 3D, second slot, long compilation) gets the marker with `python3 engine/ai_mark.py <video> <video>_ai.mp4` before it goes to Metricool.
+    It must print "Valid" and "True". Nobody has to label anything, and the report no longer asks for it.
+  * The ten Reels of 26 Dec to 4 Jan were swapped for marked copies on 25 Dec, same text, first comment and time; Metricool's own copies are byte for byte the marked files.
+  * HOSTING THE MARKED COPIES: put them on a throwaway branch (one commit, only these files), give Metricool the raw links, check that `media` in getScheduledPosts points to
+    static.metricool.com and that this copy has the same md5, then delete the throwaway branch. This way no video is stored twice in branch media (3.9 GB on 25 Dec).
+  * If a Reel ever goes out without the label: edit the Reel as the Page, "Add AI label", Save, in chat with Aakarsh's computer on.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
