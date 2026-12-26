@@ -9,6 +9,8 @@ only a replay completes ("So next time someone asks…"). The picture may still 
 Status values: `ready` (not yet produced) → `used <date / episode>` once the batch makes it. The scout never edits
 entries marked "used …". Word counts are measured at ~155 wpm (vidIQ length check).
 
+BEFORE WRITING (since 26 Dec 2026, STYLE.md "v21"): read "FOR THE NEXT BATCH" in engine/learnings.md. Shot A of every entry: the thing fills the frame, Nev at most a quarter of it.
+
 Topic rules since 22 Dec 2026 (STYLE.md "v17"): at least four of every five new scripts are about something people can touch or
 look at the same day (kitchen, bathroom, clothes, tools, desk, bag, phone, car, home); at most one plane topic every second week;
 prefer follow-ups of what already worked (padlock, screws, plastic chair, towel, jeans rivets, car features). Give each script five
@@ -259,21 +261,23 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - status: ready
 - trend evidence: "Fl crashed… (Buttons That Do Nothing)", @rachy.ofc, Instagram, 78.3K views, 156.2x median (https://www.instagram.com/reel/DgyZIpjBwhx); myth/"the real reason" framing across this week's YouTube outliers (plug prongs, manhole covers)
 - search phrase: buttons that do nothing
-- shape: list of 3 (number 1 most surprising) · target ≤35 s · 89 words (~34.5 s)
+- shape: list of 3 (number 1 most surprising) · target ≤35 s · 88 words (~34 s)
+- changed 26 Dec (STYLE.md "v18" B and "v21"): line 1 now names the best item, "Pressing harder doesn't help." is only shown (Nev in the lift), and the list has a finished last line
 - script:
-  1. Three buttons that do nothing, and number one might be in your office.
+  1. Three buttons that do nothing. One may be your office thermostat.
   2. Number three. The door buttons on some London Tube trains.
   3. They only work once the driver switches them on.
   4. Number two. The door close button in American lifts.
   5. Since a 1990 disability law, doors must stay open long enough for someone on crutches or in a wheelchair.
   6. So in many lifts, it does nothing.
-  7. Pressing harder doesn't help.
-  8. Number one. The office thermostat.
-  9. In some buildings it's a dummy,
-  10. fitted by heating engineers to cut complaints.
-- loop line: none (list ends on the visual punchline: the thermostat's back opens and there are no wires)
+  7. Number one. That thermostat.
+  8. In some buildings it's a dummy,
+  9. fitted by heating engineers to cut complaints.
+  10. And it worked. Fewer people called.
+- last line: line 10, finished, over the visual punchline: the thermostat's back opens and there are no wires
+- first frame (v21 A): the thermostat fills the picture, a teal mitten turns the dial, its open back shows no wires; no Nev face yet
 - tagline: PRESS ALL YOU LIKE
-- Nev shots: (a) Nev on a Tube train jabbing the glowing door button, doors stay shut, then open on their own when the driver's light comes on (line 2–3); (b) Nev in a lift hammering DOOR CLOSE faster and faster, doors keep calmly waiting (line 7, joke — foley rapid clicks); (c) Nev in an office cranking the thermostat to max, then peeking behind it: no wires — he slowly turns to camera (line 9–10)
+- Nev shots: (a) Nev on a Tube train jabbing the glowing door button, doors stay shut, then open on their own when the driver's light comes on (line 2–3); (b) Nev in a lift hammering DOOR CLOSE faster and faster, doors keep calmly waiting (line 6, joke — foley rapid clicks); (c) Nev in an office cranking the thermostat to max, then peeking behind it: no wires — he slowly turns to camera (line 8–10)
 - shot ideas: opening motion — a finger pressing a big glowing button with a satisfying click, then a wire behind it unplugging; Tube door cutaway showing the cab switch that "arms" the buttons (glow DRIVER SWITCH); lift door sensor timer counting down regardless of presses (BLU timer); `counter` 1990; answer shot — X-RAY of the wall thermostat with nothing connected (RED "NOT CONNECTED"), the real control hidden in the ceiling duct (glow REAL CONTROL)
 - comment question: Which one surprised you, 1, 2 or 3? 👇
 - possible Amazon product type: — (list; optional desk fan / heated desk pad for the "cold office" angle)
@@ -355,6 +359,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - Nev shots: (a) Nev in the aisle in front of a narrow door between two toilet doors, knees together, waiting; the door opens a crack: warm light, a narrow staircase, a row of
   beds at the top. This is shot A, the hook clip and the punchline (line 7: he realises); (b) Nev in a hi-vis vest and ear defenders takes a step back from the engine (line 3); (c) Nev
   stands calmly on the wing above flat water, holding the rope (line 6). Calm pictures only: no panic, no crash, nobody in the water.
+- first frame (v21 A, 26 Dec): the door already half open, the lit stairs and beds fill most of the picture; Nev small in a lower corner, seen from behind
 - shot ideas (4 pictures): the door and stairs (A); the engine from the front, white spiral on the nose, blades blurred, red air arrows going in (glow SPIRAL); the wing with the yellow
   hook, the rope running from the open exit to it (glow HOOK); CUTAWAY of the rear of the plane: rows of seats below, the narrow stairs, beds above the ceiling (answer shot, glow
   CREW BEDS). If credits are short, drop the cutaway and use a wider crop of A for line 8. No airline names, logos or liveries.
@@ -393,6 +398,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   kids". Never show a baby: only the clothes and the things. Nev is the tired parent (line 9), never the baby. No care, health or sleep advice, and never say a product is "safe" or "safer".
 - Nev shots: (a) Nev at a changing table at night, a small bodysuit held at arm's length, both flaps stretched wide (hook clip and punchline); (b) Nev sniffs a folded clean diaper, then sees the line
   turn blue and drops it (line 4, the joke)
+- first frame (v21 A, 26 Dec): the bodysuit fills the picture, two teal mittens pull both flaps wide open; Nev's face comes later
 - shot ideas (4 pictures): the bodysuit with its overlapping flaps, opening (A); a folded diaper with the line going from yellow to blue (`label` BLU "WET"); a pacifier shield from the front, air arrows through
   the two holes (glow HOLES); CUTAWAY steps of the empty bodysuit sliding down off a simple grey form, arrows pointing down, a green tick (answer shot)
 - words: Liam says diaper and pacifier; the labels add the UK words once each, NAPPY and DUMMY. TikTok caption uses the UK words.
@@ -477,7 +483,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - status: ready — good in 3D (3 Jan run, the 3D history video)
 - trend evidence: "How You Invented the Zip Tie 🔗", Hidden Mechanic, YouTube Short, 140.1K views, 2.5x, same chain shape (https://www.youtube.com/watch?v=S7fAxlIMDdk); "Why Is the Bottom of a Soda Can Dented?", korushikii, YouTube Short, 71K, 8.1x (https://www.youtube.com/watch?v=qr4LhK5VVN4)
 - search phrase: why does the tab stay on a can · title: Why the Tab Stays on Your Can
-- shape: chain ("you build it") · target 30–45 s · 91 words (~35.2 s)
+- shape: chain ("you build it") · target 30–45 s · 93 words (~36 s)
 - script:
   1. Why does the tab stay on a can?
   2. Because the old one drew blood.
@@ -489,7 +495,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   8. Now people are cutting their feet.
   9. So in 1976, an engineer patents one that never comes off.
   10. It pushes a little door in, and stays put.
-  11. Congratulations, you just built the can tab.
+  11. It used to bite. Now it just hangs around.
+- changed 26 Dec (STYLE.md "v21" G): was "Congratulations, you just built the can tab.", an ending half the niche now uses
 - last line: finished (the chain's punchline); the picture (the tab folding back and staying put) runs into the first frame. Tagline: IT USED TO BITE
 - five openings: "Why does the tab stay on a can?" (question, strongest: the search phrase, answered in the next line) · "This little ring used to cut people's feet." (contradiction) · "You're at a picnic. Nobody brought an opener." (start in the middle) · "Open a can. Now try to lose the tab." (try-it) · "A man opened his drink with his car. You use his idea." (odd)
 - Nev shots (he is the "you", so he isn't named): (a) Nev at a 1959 picnic holds a sealed can, pats his empty pockets, slowly turns to the car; (b) Nev pulls the ring off, proud, then looks at the sharp strip in his mitten and drops it on the sand; (c) Nev hops on one foot past a beach full of rings (cartoon hop: no blood, no wound), then opens a modern can and tugs at a tab that won't leave
@@ -522,6 +529,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - last line: a finished one-line question (what-if); the picture (Nev's breath cloud on a cold street) runs into the first frame. Tagline: YOU MAKE CLOUDS
 - five openings: "Why can you see your breath in the cold?" (question, strongest) · "You made a cloud on your way to work." (contradiction) · "Breathe on your hand. Now blow on it." (try-it) · "It's freezing, and Nev thinks he's a dragon." (start in the middle) · "That white stuff from your kettle isn't steam." (myth-flip, runner-up)
 - Nev shots: (a) Nev on a frosty street puffs a big cloud, spreads his arms like a dragon; a tiny rain cloud settles over his head (joke line); (b) Nev breathes on his mitten, then blows on it, two different reactions; (c) Nev on a bus where every passenger has a visible cloud, he slides one seat away (last line). Nev has no mouth: the cloud appears in front of his face
+- first frame (v21 A, 26 Dec): the cloud fills the picture and rolls towards us, Nev small behind it
 - shot ideas: first frame moving: a warm cloud rolling out into blue cold air; answer shot (CLOSE-UP): invisible vapour arrows leave warm, hit cold air and turn into tiny round drops (glow WATER DROPS); split screen open/tight with RED "WARM" and BLU "COLD" and the cooler air pulled along by `air` arrows; the kettle spout from the side, the clear gap marked by a pulse (glow REAL STEAM). On the kettle shot always the label "LOOK, DON'T TOUCH"
 - comment question: Did you try it? Warm or cold? 👇
 - possible Amazon product type: — (body topic, no product)

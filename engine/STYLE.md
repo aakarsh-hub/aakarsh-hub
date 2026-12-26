@@ -430,6 +430,34 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
     (https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits). When it passes 8 GB, say so in the report and propose what to remove; delete nothing without his yes.
   * If a Reel ever goes out without the label: edit the Reel as the Page, "Add AI label", Save, in chat with Aakarsh's computer on.
 
+## v21 — learning from other people's videos, every day (asked for by Aakarsh, 26 Dec 2026: "do deep analysis everytime and learn from these videos … and apply the improvements to our videos")
+HOW IT WORKS
+- The daily outreach run (21:31) already finds about 200 fresh videos in our niche. It now also studies the best and the weakest of them (`engine/study.py`: pictures, movement, speech, likes, shares and
+  saves per 1,000 views) and writes what it saw into engine/learnings.md. The list "FOR THE NEXT BATCH" at the top of that file has at most three points.
+- THE WEEKLY BATCH AND THE THURSDAY SCOUT: read that list and the rules below before writing scripts and pictures, apply them to every new picture video they fit, and say in the approval message which ones
+  each video uses (note column of tracker.csv: "v21 A B"). In the 11 Jan and 17 Jan runs compare Instagram's three-second loss and comments per 1,000 views with the videos before; few videos, so report, don't decide.
+- ORDER WHEN THINGS CLASH: what Aakarsh decided, then our own numbers, then this section. It never changes voice, speed, length, the number of 3D videos, posting, or a video that is already made or scheduled.
+  V17's "one change a week" stays: A and B are the 27 Dec run's change (the opening), F is for the 3 Jan run.
+- A new rule needs the same thing on three different nights, or our own numbers behind it. A rule that our numbers contradict is taken out, and learnings.md says why.
+- Learn how it is built, never take it: no sentences, stories, shots, characters or sounds from anybody. Their files never go into the repo.
+
+RULES FROM THE FIRST NIGHT (26 Dec; 39 narrated TikToks read, 10 Reels measured, the best and weakest looked at picture by picture. One night: likely, not proven)
+A. THE THING FILLS THE FIRST FRAME. The odd detail is the biggest and clearest thing on screen for the first two seconds. Nev takes at most about a quarter of the picture there and never covers it.
+   Why: in the first two seconds of our milk jug video Nev's head is the biggest thing and the dent sits at the edge; in the first plane list the button is hidden under his hand. The two strongest Reels
+   (296,000 views in 7.5 hours and 126,000 in 8) show only the thing, already happening. Our 3D zipper gets it right. Check: the first three seconds as six small pictures, sound off. Can a stranger point at the detail?
+B. SAY WHAT GOES WRONG WITHOUT IT, within ten seconds. "And when it's gone, your tank is next." comes at 8.5 seconds in the Reel with 56 likes per 1,000 views (ours on Instagram: about 8). Our milk jug says what the dent does,
+   never what happens without it. Only a true, everyday consequence (it leaks, it sticks, you pay more); no injuries, no "terrifying".
+C. EVERY LINE CAUSES THE NEXT. Between two lines you must be able to think "but" or "so". Where only "and also" fits, cut or move the line. The 14 bigger videos (over 10,000 views) turn about 8 times, the 25 smaller ones 3 times.
+   Don't sprinkle the words in: fix the order. Lists do this inside each item.
+D. ONE COMPARISON FROM THE HOUSE per video: "That makes a battery." "It pushes it down like a piston." The viewer should already own the thing we compare with.
+E. A SECOND QUESTION ABOUT A THIRD OF THE WAY IN, for videos over 25 seconds: "So why isn't your tank full of holes?" It opens a new gap just when the first one closes.
+F. TEST, one video in the 3 Jan run: "DID YOU NOTICE?" One small thing in the picture changes or disappears halfway (a lace, a mug, the colour of a button). Nobody mentions it in the video; the caption and first comment ask:
+   "Something disappeared halfway. Did you notice? 👇" It is our channel's name turned into a game, and a reason to watch twice. Hint, not proof: overgineer posted one tunnel video with two endings; the one asking "Did you see where it went?"
+   had 2,817 views and 3 comments after 4 hours, the other 1,003 and none after 35. The last spoken line stays finished ("v19").
+G. LEAVE THE WORN-OUT TEMPLATE. "Congratulations, you just built …" ended 8 of the 39, and twice that night two accounts posted the same script nearly word for word (airport waterfall, water curtain for trucks). YouTube limits repetitive content.
+   Keep the chain of problems and fixes, end it in our own dry words.
+NOT A DIFFERENCE: speed (198 against 190 words a minute) and length (71 against 67 seconds) were the same in bigger and smaller videos. So Liam's calmer pace and our 20 to 37 seconds stay.
+
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
   never as him ("I", "me"). Nev only makes short sounds (`vox`: "Ow!", "Huh?", "Nope.").
@@ -464,3 +492,4 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   emoji, dash or promotion, no made-up personal experience, one video per creator, never the same creator two days running or more than
   twice in 7 days. `save` appends the batch to engine/outreach_log.csv and writes the page's today.json; `posted` turns ticks into "posted".
 - Review on Tue 5 Jan 2027: followers and profile visits before and after; recommend keep, change the number, or stop.
+- Since 26 Dec 2026 the same run also studies the videos it finds and writes engine/learnings.md: see "v21".
