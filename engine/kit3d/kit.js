@@ -130,10 +130,20 @@ K.path=(keys,{sway=.05,damp=.6}={})=>{const at=spline(keys.map(([t,p,l,r=0])=>[t
 K.orbit=(keys,opt={})=>{const last={at:[0,0,0],yaw:0,pitch:0,dist:8,roll:0};const k=keys.map(([t,o])=>{Object.assign(last,o);return [t,...last.at,last.yaw,last.pitch,last.dist,last.roll]}), at=spline(k,opt.damp??.55), sway=opt.sway??.4;
   K.shake=K.shake||[]; K.camera=t=>{const c=at(t),e=ss(t,0,.3)*(1-ss(t,DUR-.3,DUR)),s=shakeAt(t),y=(c[3]+sway*2*Math.sin(t*2.3)*e)*Math.PI/180,p=(c[4]+sway*1.3*Math.sin(t*1.7)*e)*Math.PI/180;cam.position.set(c[0]+c[5]*Math.sin(y)*Math.cos(p),c[1]+c[5]*Math.sin(p),c[2]+c[5]*Math.cos(y)*Math.cos(p));cam.up.set(Math.sin(c[6]*Math.PI/180),Math.cos(c[6]*Math.PI/180),0);cam.lookAt(c[0]+s*Math.sin(t*97),c[1]+s*Math.cos(t*83),c[2])}; K.camAt=at; return K.camera};
 
+// SOUNDS next to the movement they belong to (instead of "fx" in the .json): K.sfx(second,'iron_clang',.9) or with [seconds, from second, speed] after it.  Backgrounds: K.bed('town_morning',-38,from,to)
+K.sounds=[]; K.beds=[]; K.sfx=(t,k,g=.5,...args)=>{K.sounds.push({at:+t.toFixed(3),k,g,args});return t}; K.bed=(k,db,...span)=>{K.beds.push([k,db,...span.map(x=>+x.toFixed(3))])};
+// SEVERAL SHOTS with hard cuts (the realistic look).  K.shots([{at:0, orbit:[[second,{at,yaw,pitch,dist}],...], show:[street,car], play:(t,q)=>{...}}, {at:w(3,'turn'), keys:[[second,[camera],[looks at],roll],...], fov:30, ...}, ...])
+//   A shot runs until the next one's `at`.  show: the groups that exist in this shot (every group named in any shot is hidden in the others).  play(t,q) moves things, q = seconds since the shot began.  sway, damp and fov per shot.
+K.shots=list=>{const f0=cam.fov, all=[...new Set(list.flatMap(s=>s.show||[]))], C=list.map(s=>({...s,cam:s.orbit?K.orbit(s.orbit,s):K.path(s.keys,s)})); K.cuts=C.slice(1).map(c=>+c.at.toFixed(3));
+  K.camera=t=>{let c=C[0];for(const x of C)if(t>=x.at-1e-4)c=x;cam.fov=c.fov||f0;all.forEach(g=>g.visible=false);(c.show||[]).forEach(g=>g.visible=true);if(c.play)c.play(t,t-c.at);c.cam(t)}; return K.camera};
 // year stamp for stories that jump in time: K.year([[0,'TODAY'],[3.2,'1590s'],[8,1596,8.6,1775],[14,'TODAY'],[16,'']]).  Four values = counts from the first number to the second, '' = hide it
 K.year=(k,at=[205,330])=>{K.years=k;K.yearPos=at};
 const yearAt=t=>{const k=(K.years||[]).filter(q=>t>=q[0]).pop(); if(!k)return; const run=k.length>2, x=run?cl((t-k[0])/(k[2]-k[0])):1, s=run?String(Math.round(lerp(k[1],k[3],x*x*(3-2*x)))):k[1]; if(!s)return; const t1=run?k[2]:k[0], pop=run&&x<1?1:1+.22*(1-ss(t,t1,t1+.28));
   g2.save();g2.translate(...K.yearPos);g2.scale(pop,pop);g2.font='800 58px Cap';const w=g2.measureText(s).width;g2.fillStyle='rgba(8,12,20,.66)';g2.beginPath();g2.roundRect(-w/2-34,-46,w+68,92,46);g2.fill();g2.textAlign='center';g2.textBaseline='middle';g2.fillStyle='#ffd400';g2.fillText(s,0,3);g2.restore()};
+// the number of a list: K.count([[w(1,'three'),3],[w(5,'two'),2],[w(8,'one'),1],[l(11),0]]).  Big for a moment, then small in the corner; 0 takes it away
+K.count=(k,at=[168,338])=>{K.counts=k;K.countPos=at};
+const countAt=t=>{const L=K.counts||[], i=L.findLastIndex(q=>t>=q[0]-.05); if(i<0)return; const [t0,n]=L[i], end=i+1<L.length?L[i+1][0]-.05:DUR, q=t-t0+.05, p=back(q,0,.26)*(1-ss(t,end-.12,end)); if(!n||p<=.02)return; const b=1-ss(q,.62,.95), x=lerp(K.countPos[0],CX,b), y=lerp(K.countPos[1],520,b), s=lerp(1,2.6,b)*p;
+  g2.save();g2.translate(x,y);g2.scale(s,s);g2.rotate(-.10*b);g2.shadowColor='rgba(0,0,0,.45)';g2.shadowBlur=26;g2.shadowOffsetY=7;g2.fillStyle='#ffd21f';g2.beginPath();g2.arc(0,0,66,0,7);g2.fill();g2.shadowColor='transparent';g2.lineWidth=7;g2.strokeStyle='#fff';g2.stroke();g2.fillStyle='#10141c';g2.font='800 92px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.fillText(String(n),0,6);g2.restore()};
 // the follow line of the picture videos, small, over the last spoken line only.  K.follow='' turns it off
 K.follow='FOLLOW FOR EVERYDAY SECRETS';
 const followAt=t=>{if(!K.follow)return;const a=D.lines[D.lines.length-1].start-.05,b=DUR-.18,p=back(t,a,a+.3)*(1-ss(t,b-.14,b));if(p<=.02||t<a)return;g2.save();g2.globalAlpha=cl(p);g2.translate(CX,1282);g2.scale(p,p);g2.font='800 40px Cap';const w=g2.measureText(K.follow).width;g2.shadowColor='rgba(0,0,0,.45)';g2.shadowBlur=16;g2.fillStyle='#ffd21f';g2.beginPath();g2.roundRect(-w/2-32,-37,w+64,74,37);g2.fill();g2.shadowColor='transparent';g2.fillStyle='#10141c';g2.textAlign='center';g2.textBaseline='middle';g2.fillText(K.follow,0,2);g2.restore()};
@@ -145,14 +155,14 @@ const captions=t=>{const G=groups.find(x=>t>=x.s-.03&&t<x.x);if(!G)return;const 
 const tagsAt=t=>{const pv=new T.Vector3();K.tags.filter(q=>t>=q.t0&&t<q.t1).slice(-1).forEach(q=>{const a=typeof q.at==='function'?q.at(t):q.at;if(a.isObject3D)a.getWorldPosition(pv);else pv.set(...a);pv.project(cam);const x=(pv.x*.5+.5)*W,y=(-pv.y*.5+.5)*H,p=back(t,q.t0,q.t0+.25)*(1-ss(t,q.t1-.15,q.t1));if(p<=.02)return;const lx=cl(x+q.dx,170,900),ly=cl(y+q.dy,250,1240);g2.save();g2.globalAlpha=cl(p);g2.strokeStyle='#fff';g2.lineWidth=7;g2.shadowColor='rgba(0,0,0,.6)';g2.shadowBlur=12;g2.beginPath();g2.moveTo(x,y);g2.lineTo(lerp(x,lx,p),lerp(y,ly,p));g2.stroke();g2.beginPath();g2.arc(x,y,11,0,7);g2.fillStyle='#fff';g2.fill();g2.translate(lx,ly);g2.scale(p,p);g2.textAlign='center';text(q.text,0,ly<y?-34:34,q.size||62,q.color,14);g2.restore()})};
 
 // ---------------------------------------------------------------- one frame
-const scene=(await import(`./scenes/${name}.js`)).default(K)||{}; let f0=null;
+const scene=(await (await import(`./scenes/${name}.js`)).default(K))||{}; let f0=null;
 const draw=t=>{seed=7;if(K.camera)K.camera(t);if(scene.frame)scene.frame(t);each.forEach(f=>f(t));S.updateMatrixWorld(true);planes.forEach(p=>p.world.set(p.n,p.c).applyMatrix4(p.g.matrixWorld));
   if(K.center)cam.setViewOffset(W,H,W/2-K.center[0],H/2-K.center[1],W,H);cam.updateProjectionMatrix();R.render(S,cam);
   g2.filter=`contrast(${K.post.contrast}) saturate(${K.post.saturate})`;g2.drawImage(R.domElement,0,0,W,H);g2.filter='none';
   if(K.post.vignette){const q=g2.createRadialGradient(W/2,H*.45,H*.30,W/2,H*.5,H*.72);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,`rgba(4,8,16,${K.post.vignette})`);g2.fillStyle=q;g2.fillRect(0,0,W,H)}};
 window.frame=(t,plain)=>{if(K.loopFade&&!f0&&t>DUR-K.loopFade){draw(0);f0=document.createElement('canvas');f0.width=W;f0.height=H;f0.getContext('2d').drawImage(out,0,0)}
   draw(t); if(f0&&t>DUR-K.loopFade){g2.globalAlpha=ss(t,DUR-K.loopFade,DUR);g2.drawImage(f0,0,0);g2.globalAlpha=1}
-  if(!plain){tagsAt(t);yearAt(t);followAt(t);captions(t);g2.save();g2.globalAlpha=.55;g2.fillStyle='#fff';g2.font='600 30px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.shadowColor='rgba(0,0,0,.5)';g2.shadowBlur=8;g2.fillText('@nevernoticed.daily',W/2,1668);g2.restore()}
+  if(!plain){tagsAt(t);yearAt(t);countAt(t);followAt(t);captions(t);g2.save();g2.globalAlpha=.55;g2.fillStyle='#fff';g2.font='600 30px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.shadowColor='rgba(0,0,0,.5)';g2.shadowBlur=8;g2.fillText('@nevernoticed.daily',W/2,1668);g2.restore()}
   return out.toDataURL('image/jpeg',.93)};
 window.DUR=DUR; window.K=K; await R.compileAsync?.(S,cam); window.ready=true;
 }

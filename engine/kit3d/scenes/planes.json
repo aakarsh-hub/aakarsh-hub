@@ -1,0 +1,88 @@
+{
+ "title": "3 More Hidden Things On Planes",
+ "search": "hidden things on planes",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "The spiral shows the ground crew that an engine is running; spinning blades turn see-through like a window fan, and the crew wears hearing protection: https://aerosavvy.com/aircraft-engine-spirals/ (quotes Rolls-Royce and Boeing), https://blog.klm.com/whats-that-comma-doing-in-that-engine/ and the engine maker Safran, https://www.safran-group.com/news/all-about-comma-sign-aircraft-engines-2017-11-23",
+  "After a landing on water a life line runs from the door frame to the hook on top of the wing, so people don't slip off: https://flightsafety.org/asw-article/survival-on-the-hudson-expanded-version/, https://www.slashgear.com/1809526/yellow-hooks-airplane-wings-for/ and https://en.wikipedia.org/wiki/Overwing_exit",
+  "Crew beds behind a door made to look like a toilet door, up a set of stairs, above the back of economy; on the 777-300ER eight bunks in two rows of four: Cathay Pacific, https://www.cathaypacific.com/cx/en_MY/inspiration/cathay-stories/cabin-crew-sleep-long-haul-flights.html and Executive Traveller, https://www.executivetraveller.com/the-best-seats-on-a-boeing-777-try-the-upstairs-bunk-beds; passengers mistake it for the toilet: https://amp.cnn.com/cnn/travel/article/airplane-crew-sleeping-quarters-cmd"
+ ],
+ "say": [
+  "Three more hidden things on planes. One is a bedroom.",
+  "Number three. The white spiral in the engine.",
+  "When the blades spin, you can't see them. Like a fan.",
+  "And the ground crew wears ear protection. So how do they know it's on?",
+  "That swirl. If it's a blur, stay back.",
+  "Number two. The yellow hook on the wing.",
+  "After a landing on water, you may have to wait out here.",
+  "It's wet. It's slippery. So a rope clips on, from the door to the hook.",
+  "Number one. Nev thinks this door is the toilet.",
+  "But on some long-haul planes, there are stairs behind it.",
+  "And up there, two rows of beds for the crew.",
+  "So next time you hear snoring on a plane, look up."
+ ],
+ "direct": [
+  "[curious] Three more hidden things on planes. [mysterious] One... is a bedroom.",
+  "[intrigued] Number three. The white spiral in the engine.",
+  "[calm] When the blades spin, you can't see them. Like a fan.",
+  "And the ground crew wears ear protection. [curious] So how do they know it's on?",
+  "[dramatic] That swirl. If it's a blur... stay back.",
+  "[intrigued] Number two. The yellow hook on the wing.",
+  "[calm] After a landing on water, you may have to wait out here.",
+  "[nervous] It's wet. It's slippery... [relieved] So a rope clips on, from the door to the hook.",
+  "[amused] Number one. Nev thinks this door is the toilet.",
+  "[mysterious] But on some long-haul planes... there are stairs behind it.",
+  "[amazed] And up there, two rows of beds for the crew.",
+  "[warm] So next time you hear snoring on a plane... look up."
+ ],
+ "gap": [
+  0.25,
+  0.15,
+  0.1,
+  0.25,
+  0.35,
+  0.15,
+  0.15,
+  0.35,
+  0.3,
+  0.25,
+  0.3,
+  0.0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [
+  "planes",
+  "bedroom",
+  "spiral",
+  "blades",
+  "fan",
+  "ear",
+  "swirl",
+  "blur",
+  "hook",
+  "water",
+  "wet",
+  "slippery",
+  "rope",
+  "toilet",
+  "stairs",
+  "beds",
+  "snoring"
+ ],
+ "answer": [
+  0,
+  "bedroom"
+ ],
+ "music": {
+  "bpm": 108,
+  "prog": 2,
+  "drop": [
+   9,
+   "stairs"
+  ]
+ },
+ "ambience": [],
+ "fx": []
+}

@@ -1,4 +1,9 @@
-# 3D kit: one object, cut open, in one shot that never stops
+# 3D kit
+
+TWO LOOKS. The toy-like look (one object, cut open, in one shot that never stops: `zipper`, `seatbelt`, `toilet`) is the first part of this file. **The realistic look** (scanned surfaces, photographed places, several shots:
+`manhole`, `planes`) is the default for new lists and for the video over a minute since 26 Dec 2026: read "The realistic look" further down first, then the parts here that it uses (story, voice, Nev, sounds, checks).
+
+## The toy-like look: one object, cut open, in one shot that never stops
 
 Made on 23 Dec 2026 for the 3D TEST (why and rules: engine/STYLE.md "v18"). It draws real 3D with three.js in a headless browser.
 Everything is free; the only cost is Liam's voice, about 14 vidIQ credits a video.
@@ -56,7 +61,7 @@ Left out on purpose: the big title (it would cover the object in the seconds tha
 `gap` (seconds after each line), `tail` (calm after the last word), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
 `music` (`drop` = the word where the beat comes in: the turn), `ambience`, `fx`. A sound is `{"k": "click", "at": [3, "gear", 0.05], "g": 0.8}`:
 0.05 s after line 3 says "gear". Real things get REAL recordings, by their name: `{"k": "flush", "at": [7, "flush", 0.3], "g": 1.0, "args": [2.9]}` (args: seconds, from second, speed);
-`python3 ../sounds/find.py -list` shows the 88 that are here, `find.py <words>` finds more (how: STYLE.md "v20"). Start a long or loud one 0.2 to 0.3 s after the word that names it.
+`python3 ../sounds/find.py -list` shows the 99 that are here, `find.py <words>` finds more (how: STYLE.md "v20"). Start a long or loud one 0.2 to 0.3 s after the word that names it.
 Made by the engine, for what has no sound in real life: boing gasp pop riser vox click thud metal hiss drip ding buzz drill rattle typing swish crinkle zip creak.
 Ambience: rain wind night room city cabin kitchen, or a recording (`rain_real`, `plane_jet`), as `["rain", -34, from, to]`.
 
@@ -83,6 +88,59 @@ Then: `voice <name> --standin` (free voice) -> `stills <name>` -> fix -> `draft 
 - Keep the subject above the captions (they sit at two thirds of the height). Show a failure before the fix. Something should react (a plant wilts, a bag falls).
 - Leave out: logos, real brands, real people's faces.
 
+## The realistic look (since 26 Dec 2026; why and rules: STYLE.md "v22" and weekly_batch_prompt.md V22)
+Same steps as above (voice, stills, draft, render, sound, finish), same story, voice and Nev. What is different:
+- in the scene's .json: `"look": "real"`; for the video of 61 to 75 seconds also `"long": true`; and `"real": [...]`, the names of the models, places and surfaces it uses.
+- several shots with hard cuts, about one every 3 seconds, none longer than 7; the check counts them. Length 20 to 60 seconds, or 60.5 to 80 with `"long"`.
+- units are metres in `planes` (Nev `scale:.33` is then 1.4 m tall) and 3.28 per metre in `manhole` (Nev .50). Use metres for new scenes.
+Worked examples: `scenes/manhole.js` (one object, a street, a cut through the ground, hats and tools for Nev) and `scenes/planes.js` (a LIST: five different sets, day and night, water, a cut-open plane, K.count).
+
+**1. Fetch real things** (free, public domain, no credit needed: Poly Haven, CC0). `python3 get_real.py find model|place|surface <words>` · `look <kind> <id>` saves its picture as /tmp/real_<id>.png: open it before you choose ·
+`get <kind> <id>` puts it in real/<id>/ · `size <id>` gives a model's size and the names of its parts. Already here: `ls real`. 2 to 10 MB each: commit only what a finished scene uses. No brands, no logos, no readable names on them.
+
+**2. The scene file**
+```js
+import {ss,on,lerp,back,ring,key,cl} from '../kit.js'; import {Nev} from '../nev.js'; import {real} from '../real.js'; import {props} from '../props.js';
+export default async K=>{
+  const {T,S,w,we,l,le,DUR}=K, Q=await real(K);
+  await Q.place('urban_street_04',{height:1.65,hole:[0,0,4.4]});                 // a photographed place with its light and its sun; height = 1.65 m x your scale
+  const nev=Nev(K,S,{scale:.33}), H=props(K,nev), STREET=K.group(), CUT=K.group();   // one group for every set; Nev stands in S, so he can be in all of them
+  await Q.ground('asphalt_02',{parent:STREET,r:7.6,melt:[4.6,7.3],rep:.42,color:[1.5,1.46,1.42]});      // sharp ground near the object, melts into the photograph
+  const iron=new T.MeshStandardMaterial(await Q.surface('metal_plate',2));                              // a scanned surface; Q.again(surface,[4,2]) = the same with another repeat
+  const shots=[], shot=(at,show,cam,play)=>shots.push({at,show,...cam,play:(t,q)=>{H.clear();play(t,q)}});
+  shot(0,[STREET],{orbit:[[0,{at:[0,.8,0],yaw:-12,pitch:6,dist:4.2}],[w(1,'lift'),{yaw:4,dist:3.4}]]},t=>{Q.use('urban_street_04',.25);H.wear('hard');nev.pose(t,{x:.9,z:-.4})});
+  shot(w(1,'lift')-.1,[CUT],{keys:[[4,[0,1.2,3],[0,.4,0]],[7,[0,.9,1.4],[0,.3,0]]]},t=>{Q.room({colour:'#20242c'});nev.pose(t,{show:false})});
+  K.count([[w(1,'three'),3],[w(5,'two'),2],[w(8,'one'),1],[l(11),0]]); K.sfx(w(1,'lift'),'iron_clang',.8); K.bed('town_morning',-37); K.loopFade=0;
+  K.shots(shots); return {};
+};
+```
+- `K.shots`: every shot has `at` (second), `show` (the groups that exist in it; all others are hidden), a camera (`orbit` or `keys`), and `play(t,q)`: put EVERYTHING that moves where it belongs in every frame (light, Nev, clothes, parts),
+  because the frames are drawn in pieces, not in order. `fov`, `sway` and `damp` per shot if needed. Take the times from the words, and cut about 0.1 s before the word that names the new thing.
+- `K.count([[second,number],...])`: the number of the list, big for a moment, then small in the corner; 0 takes it away. `K.year`, `K.tag`, `K.shake` work as above.
+- `K.sfx(second,'name',loudness,[seconds, from second, speed])` and `K.bed('name',dB,from,to)`: sounds written next to the movement they belong to, instead of `fx` and `ambience` in the .json.
+- `K.loopFade=0` when the last shot really runs into the first one: make the last camera key and Nev's last pose the same as the first.
+
+**3. Light and places (real.js)**
+- `Q.place(name,{height,radius,hole:[x,z,r],floor,light,sun,bright})` loads a place. Several places: load all of them, then say in every shot where it is: `Q.use('derelict_airfield_01',.40,[0,0,1])`. The second value (0 to 1) picks what is behind the
+  object: 0 = left edge of real/<place>/view.webp, 1 = right edge, seen by a camera at yaw 0. The third moves the 12-metre patch of shadows to where the shot is.
+- Night: `Q.use(sky,u,at,{tint:[.15,.20,.40],env:'room',light:.55,sun:.34,from:[3,5,9],colour:'#cfe0ff'})`. Inside a room you built: `Q.room({colour,light,sun,from})`, no photograph at all.
+- `hole` cuts the photographed ground away so that you can build down into it or put your own ground there: its radius must be smaller than the first `melt` value of `Q.ground`, or a dark ring shows.
+- `Q.under(true)` takes the photographed ground in front of z = 0 away (a cut through the earth). `Q.where(material,'GLSL')` = a hole or a fade that knows where in the world a point is (`vWP`).
+- A clear sky has a hard sun, a cloudy one a soft sun: the kit reads it from the photograph. If Nev or the object is dark, turn the place (another `u`), don't add lamps.
+
+**4. Helpers (props.js, `H`)**: `H.clear()` first in every shot · clothes `H.wear('hard'|'ears'|'vest'|'lifejacket'|'sleepmask',...)`, new ones with `H.dress(name,group,'head'|'neck')` · `H.steps(t,hz)` walking · `H.puff(t,start,[x,y,z],{...})` dust, steam, spray ·
+`H.pool(shape,material,n)` many loose things (leaves, drops, stones) · `H.many(parent,shape,material,[[x,y,z,turn,size],...])` the same thing many times, standing still · `H.rope(parent).set(a,b,sag)` · `H.between(stick,a,b)` · `H.hand([x,y,z])` where his hand is ·
+`H.sea(parent,{y}).set(t)` water that mirrors the sky.
+
+**5. Framing**: with fov 46 the picture is 0.48 x distance wide and 0.85 x distance high; what you look at sits at 46% of the height, captions cover 70 to 77%. The thing that is explained fills the picture; Nev takes a quarter at most, and comes close for
+the joke or the reaction. Show each thing open, cut or moving. Look at every shot as a still at its first, middle and last moment before you make a draft: is Nev cut off, in front of the thing, or standing in the air?
+
+**6. What went wrong while making the first two** (so you don't repeat it): a cut sound clip at a loop · Nev hidden behind the object or half out of the picture · wood grain from a brick surface with the wrong repeat · numbers and letters mirrored on the back of a plate ·
+the shaft too dark (give a hole its own small lamp, `T.PointLight`) · colours that turn olive in the shade (add a little `emissive`) · water splashes too weak (many small fast drops, not few big ones) · `absarc` with 6.2832 draws nothing, use `2*Math.PI` ·
+don't edit kit.js, real.js, nev.js, props.js or the scene while it renders, and don't run `voice` again: the pieces would no longer match.
+
+**Time**: about two hours for a scene, one and a half when the places and props exist. 1. facts and words, 2. voice, 3. the sets one by one with stills, 4. the movements, 5. `draft`, 6. `render` (about 15 minutes for 50 seconds, 25 for 70; in the background), 7. `sound`, `finish`.
+
 ## Parts
 Time: `ss(t,a,b)` 0->1 softly · `on(t,a,b,fade)` 1 between a and b · `back` overshoots · `ring(t,a,hz,damp)` a shiver after a hit · `key(t,[[time,value],...])` · `K.DUR` the length.
 Shapes: `K.box(w,h,d,r)` `K.cyl(r,h,{axis})` `K.ball(r)` `K.rrect(x0,y0,x1,y1,r)` `K.shape(points)` `K.hole(shape,...holes)` `K.ext(shape,depth,bevel)` `K.lathe([[r,y],...])` (start and end at r = 0)
@@ -101,10 +159,10 @@ Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: 
 - Parts not given to the cutter stay whole (balls, springs, gears look better whole).
 Every solid must be closed. The plane must pass through the hollow, not just through the wall in front of it. Two parts that overlap: the one added later wins.
 
-## Checks (in make3d.py, `PASS`)
-Voice is Liam · 1080x1920 at 30 · 20-37 s · 135-178 words a minute · at least 4 pauses of 0.3 s and 10-24% of the time silent · the voice moves over 14+ semitones
+## Checks (in make3d.py, `PASS`, and `REAL` for the realistic look)
+Voice is Liam · 1080x1920 at 30 · 20-37 s (realistic: 20-60 s, or 60.5-80 with `long`) · 135-178 words a minute · at least 4 pauses of 0.3 s and 10-24% of the time silent · the voice moves over 14+ semitones
 (our picture videos with Liam: 17-18; the flat stand-in: 10) · first piece of the answer by 5 s · movement 8+ (ours were ~3, the hits 12-30, these three 24-26) · first second 8+ ·
-at most 1 cut · loop join 9 or less · a finished last sentence with 0.35 s or more after it · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
+at most 1 cut (realistic: no shot longer than 7 s) · loop join 9 or less, or not more than the picture moves there anyway · a finished last sentence with 0.35 s or more after it · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
 No speech recognition in the session? It says "not checked" and estimates the word times: then check the captions against the sound in the draft.
 
-Files: kit.js (the 3D), nev.js (Nev), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.
+Files: kit.js (the 3D), nev.js (Nev), real.js (places, light, surfaces), props.js (helpers and clothes), get_real.py (fetches real things), real/ (what we have), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.

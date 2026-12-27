@@ -16,9 +16,14 @@ look at the same day (kitchen, bathroom, clothes, tools, desk, bag, phone, car, 
 prefer follow-ups of what already worked (padlock, screws, plastic chair, towel, jeans rivets, car features). Give each script five
 possible first lines of at least three kinds and mark the strongest.
 
-3D TEST (STYLE.md "v18", since 23 Dec 2026): the 3 Jan batch needs three topics with something hidden inside that moves, holds, blocks or lets go
-(click pen, light switch, door lock, kettle switch, pump bottle, stapler, tap…). Mark such scripts "good in 3D", tell them as a story (engine/kit3d/README.md:
-a person if the facts allow it, a turn, something to use tonight) and keep them to 75–90 words. Zipper, seat belt and toilet are taken.
+LISTS FIRST (STYLE.md "v22", asked for by Aakarsh on 26 Dec 2026): from the week of 12 January four to five of the seven main videos a week are "3 hidden things" LISTS in realistic 3D, and one is a STORY OF
+61–75 SECONDS about one object. So every Thursday the scout writes FOUR OR FIVE LISTS, ONE LONG STORY and one or two others (history, what-if/body or design psychology). How a list is built: section V22 B of
+engine/weekly_batch_prompt.md. In short: 35–50 seconds, 90–125 words, exactly three things; line 1 names the place and gives away the best thing; count down 3, 2, 1 with about 11 seconds each (what you see, what goes
+wrong without it, a surprise); one story holds them together (walk, mistake, mystery, challenge or chain: write which one on the "shape" line, another one for each list of the week); a finished last line. Add to every
+list: a "3D" line that says for each thing what is opened, cut or moved and where it stands (a street, a cabin, a kitchen), and two sources for each of the three things. No two lists of a week about the same room or place, and not a
+place from the last 14 days.
+THE LONG STORY: 150–180 words, one object with a chain of problems and fixes ("But… so…"), a second question a third of the way in. Manhole covers are taken (finished, week 12–18 January).
+The topic rules above hold inside the lists too: things people can touch or check themselves. Zipper, seat belt and toilet are taken.
 
 ## This week's trends
 _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers, Instagram/TikTok outliers, posted 10–24 Dec; 25 credits)._
@@ -258,10 +263,10 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.bbc.com/future/article/20220620-why-humans-evolved-to-have-fingers-that-wrinkle-in-the-bath (nerve-controlled vasoconstriction; salt balance change triggers nerve fibres; finger pads go pale; Newcastle 2013 marbles study; wrinkles channel water away) · https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/ (Kareklas et al. 2013, Biology Letters: wrinkles improve handling of submerged objects; caused by reduced pulp volume via vasoconstriction) · https://www.utmb.edu/mdnews/welcome/episode/why-do-we-prune-in-water (salt imbalance → nerves constrict blood vessels → less volume → wrinkles)
 
 ### 18 Dec 2026 · LIST · 3 buttons that do nothing
-- status: ready
+- status: ready: 27 DEC RUN, for Saturday 9 January (if videos_3d/buttons.mp4 is there, use it as it is)
 - trend evidence: "Fl crashed… (Buttons That Do Nothing)", @rachy.ofc, Instagram, 78.3K views, 156.2x median (https://www.instagram.com/reel/DgyZIpjBwhx); myth/"the real reason" framing across this week's YouTube outliers (plug prongs, manhole covers)
 - search phrase: buttons that do nothing
-- shape: list of 3 (number 1 most surprising) · target ≤35 s · 88 words (~34 s)
+- shape: list of 3 (number 1 most surprising) · story frame: MISTAKE (Nev presses harder every time, then sees why it never helps) · 35–40 s · 88 words; up to 10 more words are fine if a step isn't clear
 - changed 26 Dec (STYLE.md "v18" B and "v21"): line 1 now names the best item, "Pressing harder doesn't help." is only shown (Nev in the lift), and the list has a finished last line
 - script:
   1. Three buttons that do nothing. One may be your office thermostat.
@@ -340,30 +345,34 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   3 January is one of the busiest travel days of the season and the first plane list is our best YouTube video so far)
 - trend evidence: our own "3 hidden things on every plane" (23 Dec): 21,600 YouTube views in 14 hours against a usual 1,250, 77.4% stayed to watch (best of all our videos)
 - search phrase: hidden things on planes
-- shape: list of 3 (number 1 most surprising) · target ≤35 s · 89 words (~34.5 s)
+- REWRITTEN on 27 Dec for realistic 3D (STYLE.md "v22"): these lines, Liam's recording (engine/vo/planes) and the 3D scene (engine/kit3d/scenes/planes.js) belong together. If videos_3d/planes.mp4 is in the repo, the video is finished: use it as it is
+- shape: list of 3 (number 1 most surprising) · story frame: MYSTERY (line 1 says "bedroom", only number 1 explains it) · 126 words, about 51 s
 - on-screen title: 3 MORE HIDDEN THINGS / ON PLANES · YouTube title: 3 More Hidden Things On Planes ✈️
 - script:
   1. Three more hidden things on planes. One is a bedroom.
   2. Number three. The white spiral in the engine.
-  3. When it blurs, the ground crew knows it's running. Stay back.
-  4. Number two. The yellow hooks on the wing.
-  5. After a landing on water, a rope clips onto them,
-  6. so people can hold on while they wait on a wet wing.
-  7. Number one. Nev thinks this door is the toilet.
-  8. On some long-haul planes it hides stairs, and beds for the crew.
-  9. So somebody may be asleep right above your head.
-- last line: line 9, finished; the picture (the narrow door in the aisle) flows into the first shot. Tagline: NOT THE TOILET
+  3. When the blades spin, you can't see them. Like a fan.
+  4. And the ground crew wears ear protection. So how do they know it's on?
+  5. That swirl. If it's a blur, stay back.
+  6. Number two. The yellow hook on the wing.
+  7. After a landing on water, you may have to wait out here.
+  8. It's wet. It's slippery. So a rope clips on, from the door to the hook.
+  9. Number one. Nev thinks this door is the toilet.
+  10. But on some long-haul planes, there are stairs behind it.
+  11. And up there, two rows of beds for the crew.
+  12. So next time you hear snoring on a plane, look up.
+- last line: line 12, finished; the picture (the cut-open plane, Nev in his seat looking up) flows into the first shot. Tagline: NOT THE TOILET
 - five openings (line 1 is the strongest because it says what the best item is and carries the search phrase): "Three more hidden things on planes. One is a bedroom." (list) ·
   "This door on your plane is not a toilet." (contradiction) · "Where does the crew sleep on a long flight?" (question) · "Someone is asleep above your seat right now."
   (start in the middle) · "On your next flight, count the toilet doors. One's lying." (try it)
 - Nev shots: (a) Nev in the aisle in front of a narrow door between two toilet doors, knees together, waiting; the door opens a crack: warm light, a narrow staircase, a row of
-  beds at the top. This is shot A, the hook clip and the punchline (line 7: he realises); (b) Nev in a hi-vis vest and ear defenders takes a step back from the engine (line 3); (c) Nev
-  stands calmly on the wing above flat water, holding the rope (line 6). Calm pictures only: no panic, no crash, nobody in the water.
+  beds at the top. This is shot A, the hook clip and the punchline (line 9: he realises); (b) Nev in a hi-vis vest and ear defenders takes a step back from the engine (line 5); (c) Nev
+  stands calmly on the wing above flat water, holding the rope (line 8). Calm pictures only: no panic, no crash, nobody in the water.
 - first frame (v21 A, 26 Dec): the door already half open, the lit stairs and beds fill most of the picture; Nev small in a lower corner, seen from behind
 - shot ideas (4 pictures): the door and stairs (A); the engine from the front, white spiral on the nose, blades blurred, red air arrows going in (glow SPIRAL); the wing with the yellow
   hook, the rope running from the open exit to it (glow HOOK); CUTAWAY of the rear of the plane: rows of seats below, the narrow stairs, beds above the ceiling (answer shot, glow
-  CREW BEDS). If credits are short, drop the cutaway and use a wider crop of A for line 8. No airline names, logos or liveries.
-- foley: engine whine rising and falling, carabiner click, soft water, door latch, one snore from above; Nev `vox` "Huh?" on line 7
+  CREW BEDS). If credits are short, drop the cutaway and use a wider crop of A for line 11. No airline names, logos or liveries.
+- foley: engine whine rising and falling, carabiner click, soft water, door latch, one snore from above; Nev `vox` "Huh?" on line 9
 - comment question: Which one surprised you, 1, 2 or 3? 👇
 - tomorrow line: "Tomorrow: why your sink has a second hole" (the sink video on 4 January is already scheduled)
 - facts to keep exact: the spiral warns people on the ground; that it scares birds away is unproven (Boeing and Rolls-Royce say it doesn't), so never say it. The hooks are for the life lines at the
@@ -376,7 +385,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   (the airline itself: made to look like a toilet door, above the back of economy, eight bunks on the 777-300ER) · https://amp.cnn.com/cnn/travel/article/airplane-crew-sleeping-quarters-cmd
 
 ### 24 Dec 2026 · LIST · 3 hidden things on baby gear
-- status: ready: 3 JAN RUN, the weekly list of the week 12–18 January (approved by Aakarsh on 24 Dec, to reach new parents)
+- status: ready: 3 JAN RUN, one of the four or five lists of the week 12–18 January (approved by Aakarsh on 24 Dec, to reach new parents)
 - why: 51% of our YouTube views come from people aged 25 to 44 (24 Dec, last 28 days). New parents follow topics, not a childlike voice, so the video speaks to adults.
 - search phrase: why do baby bodysuits have flaps on the shoulders
 - shape: list of 3 (number 1 most surprising, answered within 5 seconds) · target ≤35 s · 86 words (~33 s)
@@ -411,7 +420,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   https://uk.news.yahoo.com/parents-left-mind-blown-realising-070645838.html (not every nappy has it) · https://www.law.cornell.edu/cfr/text/16/1511.3 · https://www.cpsc.gov/node/42483
 
 ### 24 Dec 2026 · OBJECT · Why keys have teeth (3D)
-- status: ready — good in 3D (3 Jan run, one of the two 3D objects; follow-up of the padlock)
+- status: ready — good in 3D (since STYLE.md "v22" a candidate for the second daily slot or one of the one or two other videos of a week; follow-up of the padlock)
 - trend evidence: "How does metal remember a song?" (music box: pins at set places, the same idea as a key), @next.chapters.studios, Instagram, 36.8K views, 179.7x median (https://www.instagram.com/reel/DhRK01QNAW1); the bank pen cut open in 3D, @trialandeureka, TikTok, 1M, 4.7x (https://www.tiktok.com/@trialandeureka/video/7720613660934049076). Own evidence: the padlock reached twice our median on two platforms or more
 - search phrase: why do keys have teeth · title: The Hidden Code on Your House Key
 - shape: myth-flip, single fact · target 20–25 s · 62 words (~24.0 s); 3D story version 85 words (~32.9 s)
@@ -445,7 +454,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: another account posted "Never post a photo of your house keys" this week (https://www.instagram.com/reel/DhQprhHAfae/). Ours starts from the teeth; keep our own words and pictures.
 
 ### 24 Dec 2026 · OBJECT · How stripes stay in toothpaste (3D)
-- status: ready — good in 3D (3 Jan run, one of the two 3D objects; bathroom, suits both audiences)
+- status: ready — good in 3D (since STYLE.md "v22" a candidate for the second daily slot or one of the one or two other videos of a week; bathroom, suits both audiences)
 - trend evidence: "How do the stripes stay in toothpaste? 🪥", @brain_sparkproject, Instagram, 357.3K views, 389.7x median, an account with 38 followers (https://www.instagram.com/reel/DhLgPRmDN3O); "Why does a chocolate orange break into 20 slices?", @cutaway.labs, Instagram, 273.6K, 18.1x (https://www.instagram.com/reel/DhIujn_x-ZI)
 - search phrase: how do stripes stay in toothpaste · title: What's Hidden Inside Striped Toothpaste
 - shape: story of one odd experiment, single fact · target 20–25 s · 62 words (~24.0 s); 3D story version 87 words (~33.7 s)
@@ -480,7 +489,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: different item from our "coloured square on toothpaste" (8 Dec). Don't mention the square.
 
 ### 24 Dec 2026 · HISTORY · Why the tab stays on a can (3D)
-- status: ready — good in 3D (3 Jan run, the 3D history video)
+- status: ready — good in 3D (3 Jan run: the history video of the week 12–18 January, or a candidate for the second daily slot)
 - trend evidence: "How You Invented the Zip Tie 🔗", Hidden Mechanic, YouTube Short, 140.1K views, 2.5x, same chain shape (https://www.youtube.com/watch?v=S7fAxlIMDdk); "Why Is the Bottom of a Soda Can Dented?", korushikii, YouTube Short, 71K, 8.1x (https://www.youtube.com/watch?v=qr4LhK5VVN4)
 - search phrase: why does the tab stay on a can · title: Why the Tab Stays on Your Can
 - shape: chain ("you build it") · target 30–45 s · 93 words (~36 s)
@@ -585,6 +594,43 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - possible Amazon product type: spare shirt button set / over-door hooks
 - facts to keep exact: "many shirts" and "some collars". The loop is a "locker loop", from shirtmakers of the 1950s and 60s (Gant); that sailors had it first is often told but unproven, so leave it out. The sideways bottom buttonhole is explained by shirtmakers as standing up to more pull and movement. The polo story is the company's own (Brooks Brothers: John E. Brooks, 1896); the players fastened their collars down. "American", no brand name in the video.
 - sources: https://www.gearpatrol.com/style/locker-loop-explained/ · https://www.reviewed.com/style/features/history-button-down-shirt-locker-loops (loop for lockers; sailor story without hard evidence) · https://www.gearpatrol.com/style/horizontal-buttonhole/ (with the president of a shirtmaker) · https://www.masciangelodesigninc.com/expert-advice-blog/2017/10/30/the-history-behind-5-strange-style-norms-explained-1-why-is-the-bottom-buttonhole-on-dress-shirts-horizontal · https://www.ivy-style.com/brooks-brothers-celebrates-125-years-of-the-button-down-collar-shirt.html (the company's own text) · https://therake.com/stories/history-of-the-button-down-shirt
+
+### 27 Dec 2026 · LIST · 3 hidden things on your street
+- status: ready: 27 DEC RUN, for Wednesday 6 January (instead of the what-if/body video; asked for by Aakarsh on 26 Dec: more lists, STYLE.md "v22"). If videos_3d/street.mp4 is in the repo, the video is finished: use it as it is
+- why: a place everybody walks through, all three can be checked the same day, and the best one is under a button people press without ever looking below it. The three belong together: each one helps somebody who can't see
+- search phrase: hidden things on your street · title: This Cone Hides Under The Crossing Button (+2 More)
+- shape: list of 3 (number 1 most surprising) · story frame: WALK (Nev goes down the street and meets all three) · 45–50 s · 122 words
+- script:
+  1. Three hidden things on your street. One is under this button.
+  2. Number three. The bumps by the crossing.
+  3. They're not for grip. They're a message for your feet: stop, the road starts here.
+  4. A Japanese inventor made them in 1965, for a friend who was losing his sight.
+  5. Number two. A blue reflector in the middle of an American road.
+  6. It means: fire hydrant, right here. So a fire crew can find water in the dark.
+  7. Number one. At many British crossings, reach under the box.
+  8. There's a tiny cone. When it's safe to cross, it spins.
+  9. No beep. No light. Just a cone, for people who can't see the green man.
+  10. You've pressed that button a hundred times. Now you know what's under it.
+- last line: line 10, finished. Tagline: REACH UNDER IT
+- five openings: "Three hidden things on your street. One is under this button." (list, strongest) · "There's a metal cone hiding under this button." (contradiction of what you see) · "What's under the button at the crossing?" (question) ·
+  "Nev has pressed this button a hundred times." (a person) · "Next time you cross, put your finger under the box." (try it)
+- Nev shots: (a) the crossing box from below, a teal mitten feels for the cone, the cone turns, his eyes go wide (first frame, hook and punchline: the thing fills the picture, only the mitten of Nev); (b) Nev's shoes on the bumps, he stops with
+  one foot in the air (line 3); (c) Nev in a fire helmet with a torch: the beam hits the reflector and it lights up blue (line 6). Nev is curious; never make fun of anybody's sight.
+- 3D: the street of scenes/manhole.js can be used again (urban_street_04, asphalt_02). BUMPS: a slab with round studs, a shoe coming down on it, seen from the side, cut open so the sole bends over the studs. REFLECTOR: night, the road from
+  above, the torch, then the hydrant at the kerb (Poly Haven model `fire_hydrant`). CONE: the yellow box from below; cut the box open: a small motor turns the cone when the green light comes on. K.count for the numbers, K.year 1965
+- if it is made with pictures: the box from below (A), the bumps with a shoe, the reflector and the hydrant at night
+- facts to keep exact: the cone is there at many British crossings, not all, it turns while the green man is on, and it helps people who can't see the light or hear the beep; the idea came from the University of Nottingham in the 1980s.
+  Seiichi Miyake paid for the first blocks himself; they were laid in Okayama in March 1967. American cities use the blue markers where they choose to; when there is one, it shows where a hydrant is.
+- comment question: Which one surprised you, 1, 2 or 3? 👇
+- Amazon product type: none
+- sources: https://www.bbc.com/news/blogs-ouch-22706881 · https://en.wikipedia.org/wiki/Rotating_cone_tactile_device · https://sightscotland.org.uk/articles/information-and-advice/staying-safe-road-crossing-tips-blind-and-partially-sighted-people
+  (the cone) · https://en.wikipedia.org/wiki/Seiichi_Miyake · https://www.mentalfloss.com/culture/design/seiichi-miyake-and-tactile-paving-google-doodle (the bumps) · https://mutcd.fhwa.dot.gov/htm/2009/mutcd2009cl_3.htm ·
+  https://www.familyhandyman.com/article/blue-reflectors-on-the-ground/ (the blue reflector)
+
+### 26 Dec 2026 · OBJECT · Why manhole covers are round (long 3D story)
+- status: FINISHED, waiting for the week 12–18 January (3 Jan run): videos_3d/manhole.mp4, 69 seconds, realistic 3D, the first "story of 61–75 seconds" (STYLE.md "v22"). Words, sources and scene: engine/kit3d/scenes/manhole.json and
+  manhole.js; Liam: engine/vo/manhole. Don't write or make it again; the approval message shows it like any other video.
+- title: Why Manhole Covers Are Round · search phrase: why are manhole covers round · comment question: Round or square where you live? 👇
 
 ## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
 Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.

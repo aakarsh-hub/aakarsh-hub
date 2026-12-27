@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); ENGINE = os.path.dirname(ROOT
 sys.path[:0] = [ROOT, ENGINE]
 SR, FPS, SEG = 48000, 30, 75
 PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, speech=95, move=8, first=8, cuts=1, loop=9, answer=5.2, calm=.35, lufs=(-15.2, -12.8), peak=-0.9)
+REAL = dict(length=(20, 60), shot=7.0)                       # the realistic look ("look": "real" in the .json): several shots.  "long": true = just over a minute, 60.5 to 80 s
 norm = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('-', ' ')).replace("'", '').split()
 P = lambda n, *a: os.path.join(ROOT, 'out', n, *a)
 spec = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json')))
@@ -87,6 +88,12 @@ def voice(n, vo=None, stand=False):
                 for q, x in enumerate(spread(' '.join(w['w'] for w in W[i:j]), a0, max(b0, a0 + .08 * (j - i)))):
                     W[i + q].update(s=x['s'], e=x['e'])
                 i = j
+            for q, w in enumerate(W):                         # the recogniser often starts the word after a pause inside the pause: a word can't start in a silence
+                for x, y in rests_in(P(n, 'voice.wav')):
+                    if l['start'] < x and y < l['end'] and x - .10 <= w['s'] < y - .04 and (q == 0 or W[q - 1]['s'] < x - .10):
+                        w['s'], w['e'] = y, max(w['e'], y + .08)
+                        if q:
+                            W[q - 1]['e'] = min(W[q - 1]['e'], max(x + .03, W[q - 1]['s'] + .05))
             for q, w in enumerate(W):
                 w.pop('ok', None); w['s'] = round(max(w['s'], l['start'] - .02 if q == 0 else W[q - 1]['s'] + .04), 3); w['e'] = round(max(w['e'], w['s'] + .05), 3)
     nw = sum(len(x.split()) for x in L)
@@ -94,6 +101,26 @@ def voice(n, vo=None, stand=False):
     q = delivery(P(n, 'voice.wav')); print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence' + (f', voice moves {q[2]:.0f} semitones' if q[2] else '') + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
     for i, l in enumerate(out):
         print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['words']))
+
+
+_RESTS = {}
+
+
+def rests_in(path, short=.2):
+    """The silences of the narration: [(from, to)] in seconds, 0.2 s or longer"""
+    k = (path, os.path.getmtime(path))
+    if k not in _RESTS:
+        import soundfile as sf
+        x, sr = sf.read(path); x = x if x.ndim == 1 else x.mean(1); h = int(.01 * sr); e = np.array([np.sqrt((x[i:i + 2 * h] ** 2).mean()) for i in range(0, len(x) - 2 * h, h)]); off = e <= max(1e-4, np.percentile(e, 95) * .06); out, a = [], None
+        for i, q in enumerate(np.r_[off, False]):
+            if q and a is None:
+                a = i
+            elif not q and a is not None:
+                if (i - a) * .01 >= short:
+                    out.append((round(a * .01, 3), round(i * .01, 3)))
+                a = None
+        _RESTS[k] = out
+    return _RESTS[k]
 
 
 def delivery(path):
@@ -131,9 +158,23 @@ def at(d, a):
 # ------------------------------------------------------------------ pictures
 def stamp(n):
     h = hashlib.sha256()
-    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json'):
+    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json') + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
     return h.hexdigest()
+
+
+def inside(n):
+    """What the scene itself says: its sounds (K.sfx), backgrounds (K.bed) and the seconds of its cuts (K.shots)"""
+    if not re.search(r'K\.(sfx|bed|shots)\(', open(os.path.join(ROOT, 'scenes', n + '.js')).read()):
+        return dict(fx=[], beds=[], cuts=[])
+    f = P(n, 'inside.json'); st = stamp(n)
+    if not os.path.exists(f) or json.load(open(f)).get('stamp') != st:
+        import shoot
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b, pg, _ = shoot.open_scene(p, n); d = pg.evaluate('({fx:K.sounds,beds:K.beds,cuts:K.cuts||[]})'); b.close()
+        json.dump(dict(d, stamp=st), open(f, 'w'))
+    return json.load(open(f))
 
 
 def render(n):
@@ -180,12 +221,13 @@ def sound(n):
     m = s.get('music', {}); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=at(d, m.get('drop', s['answer']))); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
     talk = np.convolve((np.abs(v) > .01).astype(float), np.ones(9600) / 9600, 'same') > .04; duck = np.convolve(talk.astype(float), np.ones(7200) / 7200, 'same'); mus *= (1.6 - .6 * duck)[:, None]
     F = np.zeros((N, 2)); R = np.random.default_rng(11)
-    for q in s.get('fx', []):
+    own = inside(n)
+    for q in s.get('fx', []) + own['fx']:
         i = int(at(d, q['at']) * SR)
         if 0 <= i < N:
             x = E.FOLEY[q['k']](R, *q.get('args', [])); x = (x / (np.abs(x).max() + 1e-9) * q.get('g', .5) * .30)[:N - i]; pan = .15 * math.sin(i); F[i:i + len(x), 0] += x * (1 - pan); F[i:i + len(x), 1] += x * (1 + pan)
     F = np.tanh(F * 1.2) / 1.2; A = np.zeros((N, 2))
-    for q in s.get('ambience', []):                           # ["rain", -41] for the whole video, or ["wind", -39, from, to]
+    for q in s.get('ambience', []) + own['beds']:                           # ["rain", -41] for the whole video, or ["wind", -39, from, to]
         x = np.asarray(E.AMBIENCE[q[0]](R, N / SR))[:N]; x = np.pad(x, (0, N - len(x))); x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * 10 ** (q[1] / 20); t = np.arange(N) / SR
         if len(q) > 2:
             a, b = at(d, q[2]), at(d, q[3]); x = x * np.clip((t - a) / .5, 0, 1) * np.clip((b - t) / .5, 0, 1)
@@ -214,16 +256,20 @@ def movement(f):
 
 def check(n, f):
     d = data(n); D, med, first, cuts, _ = movement(f); g = lambda ss: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *ss, '-i', f, '-frames:v', '1', '-vf', 'scale=108:192', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).astype(int)
-    loop = float(np.abs(g([]) - g(['-sseof', '-0.05'])).mean()); p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
+    a0, a1, z0, z1 = g([]), g(['-ss', '0.034']), g(['-sseof', '-0.085']), g(['-sseof', '-0.05']); loop = float(np.abs(a0 - z1).mean()); flow = float((np.abs(a1 - a0).mean() + np.abs(z1 - z0).mean()) / 2)      # flow = how much the picture changes there anyway, from one frame to the next
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
     said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, said, norm(' '.join(w for w, _, _ in heard)), autojunk=False).ratio()) if heard else None
     rests, quiet, tune = delivery(P(n, 'voice.wav')); fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
     import re, soundfile as sf
     x, sr = sf.read(P(n, 'voice.wav')); calm = (len(x) - np.where(np.abs(x) > .02)[0][-1]) / sr; end = d['lines'][-1]['say'].strip()        # a last line that only the replay completes sounds cut off (Aakarsh, 23 Dec)
+    real = spec(n).get('look') == 'real'; plan = inside(n)['cuts'] if real else []; longest = max(b - a for a, b in zip([0] + plan, plan + [D]))
+    if real:
+        r = dict(r, length=(60.5, 80) if spec(n).get('long') else REAL['length'])
     whole = end[-1] in '.!?' and not re.search(r"\b(ask|asks|wonder|wonders|why|and|to|because|that|time)[.!?]*$", end, re.I)
     rows = [('voice', d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
             ('pauses', rests >= r['pauses'] and r['rest'][0] <= quiet <= r['rest'][1], f'{rests} of 0.3 s or more, {quiet:.0f}% of the time silent'), ('voice movement', tune is None or tune >= r['tune'], 'not checked (pip install praat-parselmouth)' if tune is None else f'{tune:.0f} semitones (our picture videos 17-18, a flat voice 10)'),
             ('answer said by', ans <= r['answer'], f'{ans:.1f} s'), ('movement', med >= r['move'], f'{med:.1f} (our picture videos score about 3, the hits 12 to 30)'), ('movement, first second', first >= r['first'], f'{first:.1f}'),
-            ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}'), ('loop join', loop <= r['loop'], f'{loop:.1f} difference between last and first frame'), ('ending', whole and calm >= r['calm'], f'"{end}" and then {calm:.1f} s (a finished sentence, then {r["calm"]} s or more)'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
+            ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}') if not real else ('shots', longest <= REAL['shot'] and len(cuts) >= .5 * len(plan), f'{len(plan) + 1} shots, {D / (len(plan) + 1):.1f} s each, the longest {longest:.1f} s; {len(cuts)} of {len(plan)} cuts seen'), ('loop join', loop <= max(r['loop'], 1.6 * flow), f'{loop:.1f} difference between last and first frame ({flow:.1f} between two frames there)'), ('ending', whole and calm >= r['calm'], f'"{end}" and then {calm:.1f} s (a finished sentence, then {r["calm"]} s or more)'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
             ('peak', float(j['input_tp']) <= r['peak'], f"{j['input_tp']} dB"), ('speech understood', match is None or match >= r['speech'], 'not checked' if match is None else f'{match}%'), ('file', size < 95, f'{size:.0f} MB')]
     for a, ok, b in rows:
         print(f"  {'ok  ' if ok else 'LOOK'} {a}: {b}")
@@ -231,7 +277,7 @@ def check(n, f):
 
 
 def finish(n, out=None):
-    out = out or P(n, n + '.mp4'); run('ffmpeg', '-loglevel', 'error', '-y', '-i', P(n, 'silent.mp4'), '-i', P(n, 'sound.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
+    out = out or P(n, n + '.mp4'); run('ffmpeg', '-loglevel', 'error', '-y', '-i', P(n, 'silent.mp4'), '-i', P(n, 'sound.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', *(['-maxrate', '9M', '-bufsize', '18M'] if spec(n).get('look') == 'real' else []), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
     print(f'{n}: {out}'); print('all checks passed' if check(n, out) else 'look at the lines marked LOOK')
 
 

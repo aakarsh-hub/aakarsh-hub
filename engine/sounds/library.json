@@ -335,6 +335,20 @@
   "hears": "Drum 0.15; Percussion 0.15",
   "what": "coin spins on a table"
  },
+ "crack_wood": {
+  "id": 164472,
+  "title": "Crack of branch 3.wav",
+  "by": "Adam_N",
+  "link": "https://freesound.org/s/164472/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   0.6
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Gunshot, gunfire 0.26; Explosion 0.15",
+  "what": "one sharp crack"
+ },
  "door_close": {
   "id": 244406,
   "title": "Close door.wav",
@@ -433,6 +447,20 @@
   "hears": "Explosion 0.96; Fireworks 0.94",
   "what": "firework bang"
  },
+ "flag_flap": {
+  "id": 244976,
+  "title": "Wing Flap (Flag Flapping) 4a",
+  "by": "ani_music",
+  "link": "https://freesound.org/s/244976/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   0.7
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Sound effect 0.26; Whack, thwack 0.20",
+  "what": "cloth flag flaps once"
+ },
  "floor_creak": {
   "id": 164494,
   "title": "Creak_floorboard 01.wav",
@@ -502,6 +530,48 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Glass 0.98; Chink, clink 0.85",
   "what": "two glasses touch"
+ },
+ "iron_clang": {
+  "id": 164561,
+  "title": "Clang metallic 2.wav",
+  "by": "Adam_N",
+  "link": "https://freesound.org/s/164561/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.24,
+   0.65
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Silence 0.33; Music 0.20",
+  "what": "heavy iron plate hits iron"
+ },
+ "iron_knock": {
+  "id": 164562,
+  "title": "Clang metallic 1.wav",
+  "by": "Adam_N",
+  "link": "https://freesound.org/s/164562/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.26,
+   1.2
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Silence 0.26; Drum 0.11",
+  "what": "iron plate set down, dull ring"
+ },
+ "iron_roll": {
+  "id": 331134,
+  "title": "Rolling coin.wav",
+  "by": "maurolupo",
+  "link": "https://freesound.org/s/331134/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.08,
+   1.9
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Coin (dropping) 0.50; Gears 0.41",
+  "what": "metal disc rolls and wobbles"
  },
  "keyboard": {
   "id": 371367,
@@ -825,6 +895,20 @@
   "hears": "Liquid 0.59; Drip 0.59",
   "what": "water poured into a glass"
  },
+ "race_pass": {
+  "id": 14832,
+  "title": "SatoBar.aif",
+  "by": "Heigh-hoo",
+  "link": "https://freesound.org/s/14832/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.3,
+   3.9
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Vehicle 0.59; Motorboat, speedboat 0.50",
+  "what": "racing car flies past"
+ },
  "rain_real": {
   "id": "1-56311-A-10",
   "title": "Rain_06.wav",
@@ -880,6 +964,20 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Typing 0.85; Computer keyboard 0.67",
   "what": "ratchet strap pulled tight"
+ },
+ "rumble": {
+  "id": 431390,
+  "title": "Short Increasing Rumble",
+  "by": "epicdude959",
+  "link": "https://freesound.org/s/431390/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   3.0
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Heart sounds, heartbeat 0.26; Eruption 0.26",
+  "what": "deep rumble that grows"
  },
  "saw": {
   "id": "4-251645-B-49",
@@ -978,6 +1076,34 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Bouncing 0.33; Basketball bounce 0.15",
   "what": "two footsteps"
+ },
+ "stone_scrape": {
+  "id": 390858,
+  "title": "RockScrape03.wav",
+  "by": "nickyg11p",
+  "link": "https://freesound.org/s/390858/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   1.7
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Domestic animals, pets 0.33; Animal 0.33",
+  "what": "stone scrapes on stone"
+ },
+ "stones_fall": {
+  "id": 204110,
+  "title": "Rocks in a bucket.wav",
+  "by": "Hortilux",
+  "link": "https://freesound.org/s/204110/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   2.6
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Crumpling, crinkling 0.67; Inside, small room 0.41",
+  "what": "loose stones rattle and fall"
  },
  "switch": {
   "id": 414763,
@@ -1091,6 +1217,20 @@
   "hears": "Inside, small room 0.33; Animal 0.11",
   "what": "door of a public toilet"
  },
+ "town_morning": {
+  "id": 405054,
+  "title": "small town early morning city haze distant rooster nearby bird chirp nice echo short Sarav",
+  "by": "kyles",
+  "link": "https://freesound.org/s/405054/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   5.0,
+   10.5
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Wild animals 0.74; Animal 0.74",
+  "what": "quiet street in the morning, birds and far traffic"
+ },
  "train_pass": {
   "id": "3-136451-A-45",
   "title": "Train passing by in the desert. Close recording. (California, USA)",
@@ -1146,6 +1286,20 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Crumpling, crinkling 0.59; Inside, small room 0.33",
   "what": "velcro opened"
+ },
+ "weld": {
+  "id": 396240,
+  "title": "Welding_Electric Sparks.wav",
+  "by": "weaveofkev",
+  "link": "https://freesound.org/s/396240/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.1,
+   3.2
+  ],
+  "page": "CC0 on its page, checked 2026-12-26",
+  "hears": "Typing 0.41; Rub 0.33",
+  "what": "electric welding, sparks"
  },
  "whoosh": {
   "id": 60030,

@@ -403,7 +403,7 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   on a platform when its total views are not at least 40% higher or the main slot's median fell by more than 30%. Report it; Aakarsh decides.
 
 ## v20 — real sounds, links in Facebook's first comment, Facebook's AI label (24 Dec 2026, approved by Aakarsh)
-- REAL SOUNDS. Until 24 Dec every object sound was made by the engine (the toilet video had no flush you could recognise). engine/sounds now holds 88 cuts from real recordings and
+- REAL SOUNDS. Until 24 Dec every object sound was made by the engine (the toilet video had no flush you could recognise). engine/sounds now holds 88 cuts (99 since 26 Dec) from real recordings and
   find.py, which searches 20,740 more: Freesound clips marked CC0 (public domain) in the FSD50K and ESC-50 collections. No credit is needed; library.json still names title, author and page of each.
   `-add` checks the clip's own page and refuses it when it doesn't say CC0 or is gone (two were gone). Choosing: a sound recogniser (YAMNet) names what it hears; take the clip where it names the
   object with the highest score, that starts at once and has a quiet floor. The recogniser doesn't know every object ("seat belt", "tape measure"): then trust title, start and floor.
@@ -457,6 +457,34 @@ F. TEST, one video in the 3 Jan run: "DID YOU NOTICE?" One small thing in the pi
 G. LEAVE THE WORN-OUT TEMPLATE. "Congratulations, you just built …" ended 8 of the 39, and twice that night two accounts posted the same script nearly word for word (airport waterfall, water curtain for trucks). YouTube limits repetitive content.
    Keep the chain of problems and fixes, end it in our own dry words.
 NOT A DIFFERENCE: speed (198 against 190 words a minute) and length (71 against 67 seconds) were the same in bigger and smaller videos. So Liam's calmer pace and our 20 to 37 seconds stay.
+
+## v22 — four to five "3 hidden things" lists a week in realistic 3D, and one video over a minute (asked for by Aakarsh, 26 Dec 2026, late evening)
+HE ASKED: "As per the data and analytics, “3 things” , 3 hidden secrets type videos got maximum response yet so put 4 or 5 videos like that only in the week with the best 3D explanation, graphics, animations,
+easy explanation & compelling story and compelling hooks". Half an hour earlier he had said yes to the realistic look for our 3D kit and to one 3D video of just over a minute. The rules for the week, for a list and
+for the 3D are in weekly_batch_prompt.md, section V22 (A the week, B a list, C the 3D, D the report); this section holds the numbers and the reasons.
+
+THE NUMBERS (26 Dec 2026, 23:55, our own; only THREE lists published so far, so it is a strong hint, not proof)
+- Median views, lists against videos about one object: YouTube 6,541 against 1,250 · Instagram 1,747 against 322 · Facebook 1,100 against 354 · TikTok 242 against 578.
+- YouTube one by one: 3 hidden things on every plane 30,489 · 3 tiny details 6,541 · the best single object, the plastic chair, 3,856 · 4 car features 1,126.
+- TikTok is the exception in views, but the plane list has the longest average watch time of all our 21 TikToks there (13.0 seconds, 24% watched to the end).
+- WHY THE PLANE LIST BEAT THE CAR LIST: three things with about 11 seconds each (the car list: four in 21 seconds); a place almost everybody knows and is curious about; the best thing teased as number 1; every single
+  thing can be checked on the next trip. So: exactly three, time for each, a place, line 1 gives away the best one.
+- Check in every run (V22 D). If the lists' median falls below the others' on YouTube and Instagram for two weeks, recommend fewer: a format wears out, and YouTube limits repetitive content.
+
+THE REALISTIC LOOK (how to: engine/kit3d/README.md, "The realistic look")
+- Aakarsh found @underground.engineer on TikTok (26 Dec): real things and places in 3D, one problem after the other, 69 videos, a median of about 62,000 views, six above a million. What we take from it is how such
+  videos are built, never his cars, scenes, scripts or speed.
+- Ours: scanned surfaces, ready-made models and photographed 360-degree places from Poly Haven (all CC0, public domain: https://polyhaven.com/license), our own cut-open parts, Nev in the same light, real sounds.
+- What works: the thing fills the frame, a new angle about every 3 seconds, every step seen, "but" and "so" between the steps, the hidden part opened or cut, a small person (Nev) to show how big it is.
+- Zipper, seat belt and toilet keep the toy-like look of the 3D TEST, so the comparison in the 11 and 17 Jan runs has three groups: realistic 3D, toy-like 3D, pictures.
+
+ONE VIDEO OF 61 TO 75 SECONDS A WEEK (approved 26 Dec)
+- TikTok's Creator Rewards programme only counts original videos of more than a minute, from accounts with 10,000 followers and 100,000 views in the last 30 days (https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program).
+  We are not there yet; this tests whether our viewers stay that long before it matters.
+- One object, one chain: a problem, a fix, the next problem that the fix causes, five or six times, and a second question a third of the way in. 150 to 180 words, about 24 pictures. Worked example: scenes/manhole.
+
+LIST IDEAS (check every fact first, two sources each): an escalator (side brushes, yellow lines, grooves) · a backpack (whistle in the chest buckle, diamond patch, top loop) · a hotel room · a supermarket · a car key ·
+your phone · a school bus or train · a shirt (script ready) · baby gear (script ready) · buttons that do nothing (script ready) · your street (script ready). Taken: planes twice, tiny details, car features, kitchen, soda bottles.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
