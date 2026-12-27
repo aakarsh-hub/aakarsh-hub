@@ -488,7 +488,7 @@ ONE VIDEO OF 61 TO 75 SECONDS A WEEK (approved 26 Dec)
 - One object, one chain: a problem, a fix, the next problem that the fix causes, five or six times, and a second question a third of the way in. 150 to 180 words, about 24 pictures. Worked example: scenes/manhole.
 
 LIST IDEAS (check every fact first, two sources each): an escalator (side brushes, yellow lines, grooves) · a backpack (whistle in the chest buckle, diamond patch, top loop) · a hotel room · a supermarket · a car key ·
-your phone · a school bus or train · a shirt (script ready) · baby gear (script ready) · buttons that do nothing (picture version for 9 January) · your street (finished in 3D: videos_3d/street.mp4). Taken: planes twice, tiny details, car features, kitchen, soda bottles.
+your phone · a school bus or train · a shirt (script ready) · baby gear (script ready). Taken: planes twice, tiny details, car features, kitchen, soda bottles, your street (6 January), buttons that do nothing (9 January).
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
@@ -532,8 +532,9 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - STORY PILOT cost 356 credits: voice 14, reference picture of Bo 12 (img/bo_ref.jpg), clips 330. The start frame was built from our own pictures (prep6*.py).
 - New files: specs6.py, prep6.py, prep6b.py, prep6c.py, captions_2027_01_03.py. The GitHub push was refused in this run; the files went to Aakarsh as a zip.
 - Tracker reading of 27 Dec: Facebook figures of older rows are left as they were, because today's report counts plays differently (lower).
-- 27 Dec, after Aakarsh's yes: everything scheduled. YouTube: compilation oCTnAMksF60 (30 Dec 17:00), planes K3LfbDCjcJg (3 Jan), zipper FgPFACbpRb0 (5), breath Dw3wG3totHc (6), floor AHVoyT_ej3Q (7), toilet tCVsb1eQNkI (8), buttons gSkk9P4uJlo (9), seat belt WCB4uWgM44Q (10); traffic lights XQbruANVEEs moved to 11 Jan. Files went straight to vidIQ (localFile) and Buffer (upload_asset file); Metricool took Buffer's asset link.
-- Buffer queue: planes and zipper are scheduled on both channels. Waiting as dated drafts for the QUEUE MOVER: breath 6 Jan, floor 7, toilet 8, buttons 9, seat belt 10, traffic lights 11 (Instagram and TikTok each).
-- Link page: cards zip (needed online 4 Jan) and floor (6 Jan) are ready in linkpage/index.html, not uploaded yet.
-- The street list was not made in that run (6 January went to the breath video). It was made the same afternoon in another session, together with the plane list, both in realistic 3D: videos_3d/planes.mp4 (for 3 January) and
-  videos_3d/street.mp4 (for 6 January). They replace the picture version and the breath video only if Aakarsh says yes: ideas_backlog.md, "SWAPS WAITING FOR HIS YES".
+- 27 Dec, after Aakarsh's yes: everything scheduled. YouTube: compilation oCTnAMksF60 (30 Dec 17:00), planes I4XQujkH8Ig (3 Jan, 3D), zipper FgPFACbpRb0 (5), street VAiVwdHpK2g (6, 3D), floor AHVoyT_ej3Q (7), toilet tCVsb1eQNkI (8), buttons OD08v4nKLzc (9, 3D), seat belt WCB4uWgM44Q (10); traffic lights XQbruANVEEs moved to 11 Jan. Files went straight to vidIQ (localFile) and Buffer (upload_asset file); Metricool took Buffer's asset link.
+- Buffer queue: planes and zipper are scheduled on both channels. Waiting as dated drafts for the QUEUE MOVER: street 6 Jan, floor 7, toilet 8, buttons 9, seat belt 10, traffic lights 11 (Instagram and TikTok each).
+- Link page: the zip and floor cards are online (checked on 27 Dec, 13:50: the live page has the same 13 product cards as linkpage/index.html).
+- SWAPPED on all four platforms on 27 Dec, 13:50, after his yes: the plane list (3 January) and the buttons list (9 January) in realistic 3D instead of the picture versions, and the street list in realistic 3D on 6 January instead of the breath
+  video. The ids above are the new ones; everything else is in ideas_backlog.md, "SWAPS DONE". Old private YouTube copies, never publish: K3LfbDCjcJg (planes), gSkk9P4uJlo (buttons).
+- The breath video (Dw3wG3totHc, private, no publish time) is finished and approved: the 3 Jan run gives it a day in the week 12–18 January. Its files are in videos_2027-01-12.

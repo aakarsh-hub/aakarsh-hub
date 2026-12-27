@@ -263,8 +263,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.bbc.com/future/article/20220620-why-humans-evolved-to-have-fingers-that-wrinkle-in-the-bath (nerve-controlled vasoconstriction; salt balance change triggers nerve fibres; finger pads go pale; Newcastle 2013 marbles study; wrinkles channel water away) · https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/ (Kareklas et al. 2013, Biology Letters: wrinkles improve handling of submerged objects; caused by reduced pulp volume via vasoconstriction) · https://www.utmb.edu/mdnews/welcome/episode/why-do-we-prune-in-water (salt imbalance → nerves constrict blood vessels → less volume → wrinkles)
 
 ### 18 Dec 2026 · LIST · 3 buttons that do nothing
-- status: used 2027-01-09 / episode 35 (picture version, approved and scheduled on 27 Dec). The REALISTIC 3D version was finished later that day with the same recording of Liam: videos_3d/buttons.mp4, 39 seconds, all checks passed. It takes the place of the
-  picture version only if Aakarsh says yes (part C of "SWAPS WAITING FOR HIS YES" at the end of this file). Don't write or make it again
+- status: used 2027-01-09 / episode 35, in REALISTIC 3D (videos_3d/buttons.mp4, 39 seconds). It took the place of the picture version on all four platforms on 27 Dec, after his yes (ids: "SWAPS DONE" at the end of this file). Don't write or make it again
 - trend evidence: "Fl crashed… (Buttons That Do Nothing)", @rachy.ofc, Instagram, 78.3K views, 156.2x median (https://www.instagram.com/reel/DgyZIpjBwhx); myth/"the real reason" framing across this week's YouTube outliers (plug prongs, manhole covers)
 - search phrase: buttons that do nothing
 - shape: list of 3 (number 1 most surprising) · story frame: MISTAKE (Nev presses harder every time, then sees why it never helps) · 35–40 s · 88 words; up to 10 more words are fine if a step isn't clear
@@ -342,8 +341,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - caption note: the queen's toilet was made by her godson John Harington in the 1590s and had no bend in the pipe; the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in
 
 ### 24 Dec 2026 · LIST · 3 more hidden things on planes
-- status: used 2027-01-03 / episode 37 (picture version, approved and scheduled on 27 Dec). The REALISTIC 3D version was finished later that day: videos_3d/planes.mp4, 51 seconds, all checks passed. It takes the place of the
-  picture version only if Aakarsh says yes (see "SWAPS WAITING FOR HIS YES" at the end of this file). First made for: 27 DEC RUN, Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
+- status: used 2027-01-03 / episode 37, in REALISTIC 3D (videos_3d/planes.mp4, 51 seconds). It took the place of the picture version on all four platforms on 27 Dec, after his yes (ids: "SWAPS DONE" at the end of this file).
+  First made for: 27 DEC RUN, Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
   3 January is one of the busiest travel days of the season and the first plane list is our best YouTube video so far)
 - trend evidence: our own "3 hidden things on every plane" (23 Dec): 21,600 YouTube views in 14 hours against a usual 1,250, 77.4% stayed to watch (best of all our videos)
 - search phrase: hidden things on planes
@@ -519,7 +518,9 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: the soda bottle list (1 Jan) is about bottles; keep at least a week between them.
 
 ### 24 Dec 2026 · WHAT-IF/BODY · Why you can see your breath in the cold
-- status: used 2027-01-06 / episode 32 (kettle lines 9-11 cut for budget) — SEASONAL: best in January. Fits the free what-if/body place of the 27 DEC RUN (6 January)
+- status: FINISHED AND APPROVED, NEEDS A DATE in the week 12–18 January (3 Jan run: it is that week's what-if/body video, don't make another one). Episode 32, kettle lines 9-11 cut. It was scheduled for 6 January; the 3D street list
+  took that day on 27 Dec, after his yes. Files: videos_2027-01-12/ep32_breath.mp4 (YouTube, Instagram; Facebook needs a copy from ai_mark.py) and videos_2027-01-12/ep32_breath_tt.mp4 (TikTok). YouTube: Dw3wG3totHc is uploaded, private, without
+  a publish time: give it one, don't upload it again. Texts: captions_2027_01_03.py (change the "Tomorrow" lines). SEASONAL: best in January
 - trend evidence: "How a Hole in the Street Becomes a Steam Chimney ♨️", @insidesciencestories, Instagram, 270.8K views, 34.9x median, two days old (https://www.instagram.com/reel/DhQokHQRpJZ); physics you can see also travels on TikTok: "The Liquid Hammer Toy", @vynoxlife, 419.6K, 287.5x (https://www.tiktok.com/@vynoxlife/video/7719417652195675422)
 - search phrase: why can you see your breath in the cold · title: Why You Can See Your Breath in the Cold
 - shape: what-if with a "try it right now" moment · target 30–45 s · 115 words (~44.5 s); if it runs over 45 s, cut line 9 to 11 as a block, never speed the voice up
@@ -598,8 +599,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.gearpatrol.com/style/locker-loop-explained/ · https://www.reviewed.com/style/features/history-button-down-shirt-locker-loops (loop for lockers; sailor story without hard evidence) · https://www.gearpatrol.com/style/horizontal-buttonhole/ (with the president of a shirtmaker) · https://www.masciangelodesigninc.com/expert-advice-blog/2017/10/30/the-history-behind-5-strange-style-norms-explained-1-why-is-the-bottom-buttonhole-on-dress-shirts-horizontal · https://www.ivy-style.com/brooks-brothers-celebrates-125-years-of-the-button-down-collar-shirt.html (the company's own text) · https://therake.com/stories/history-of-the-button-down-shirt
 
 ### 27 Dec 2026 · LIST · 3 hidden things on your street
-- status: FINISHED (27 Dec, 12:54): videos_3d/street.mp4, 51.6 seconds, realistic 3D, all checks passed. Meant for Wednesday 6 January, waiting for Aakarsh's yes ("SWAPS WAITING FOR HIS YES" at the end of this file). If he says no,
-  the 3 Jan run uses it as one of its lists. Words, sources and scene: engine/kit3d/scenes/street.json and street.js; Liam: engine/vo/street. Don't write or make it again
+- status: used 2027-01-06 / episode 38 (the next free episode number is 39), in REALISTIC 3D (videos_3d/street.mp4, 51.6 seconds), on all four platforms since 27 Dec, after his yes (ids: "SWAPS DONE" at the end of this file). Words, sources and scene: engine/kit3d/scenes/street.json and street.js; Liam: engine/vo/street. Don't write or make it again
 - why: a place everybody walks through, all three can be checked the same day, and the best one is under a button people press without ever looking below it. The three belong together: each one helps somebody who can't see
 - search phrase: hidden things on your street · title: This Cone Hides Under The Crossing Button (+2 More)
 - shape: list of 3 (number 1 most surprising) · story frame: WALK (Nev goes down the street and meets all three) · 45–50 s · 122 words
@@ -651,20 +651,13 @@ Status: idea. Only first look-ups were done: check each fact against two reliabl
 - SEAT BELT (first video 10 Jan, so from 17 Jan): "What is the little button on your seat belt for?" It stops the metal tongue from sliding down to the floor. Opening: without the button the
   tongue drops out of Nev's reach. Start: ibexgroup.com/do-you-know-what-that-little-button-on-your-seat-belt-is-for/
 
-## SWAPS WAITING FOR HIS YES (27 Dec 2026, afternoon)
-Why: on 26 Dec Aakarsh asked for four to five lists a week in the best 3D. That morning's batch still followed the old plan; he approved it at about 11:30 and it is scheduled. Two lists in realistic 3D were made for it afterwards.
-Nothing below is done until he says yes in chat. Whoever does it writes DONE and the new ids here. If he says no: the street list goes into the 3 Jan run's week (12–18 January); planes.mp4 stays unused until March.
-- A. SUNDAY 3 JANUARY: videos_3d/planes.mp4 instead of the picture version. Same title, captions, tags and times.
-  · YouTube: vidiq_video_upload (localFile), a new post with the texts of K3LfbDCjcJg (vidIQ post 281f0985-f3a2-4bf4-8546-9314fe58fd25), publishAt 2027-01-03T15:00:00Z, category 27, synthetic media true. When the new one is scheduled and read back,
-    take the publish time off K3LfbDCjcJg (stays private, never publish it later) and change the playlist entry (Hidden In… PLYgh5gsVve74).
-  · Facebook: Metricool uuid -1632609605196624287: ai_mark.py copy, Buffer upload_asset, updateScheduledPost with the new media and everything else sent back unchanged, first comment too.
-  · Instagram 6b30f7917b4f623d9264d184, TikTok 6b30f791cd21efd262869853: Buffer edit_post with the new asset, thumbnailOffset 1000.
-- B. WEDNESDAY 6 JANUARY: videos_3d/street.mp4 instead of "Why You Can See Your Breath in the Cold" (texts: "captions" in its entry above).
-  · YouTube: new post, publishAt 2027-01-06T15:00:00Z; then the publish time off Dw3wG3totHc. · Facebook: uuid -3196596683063408748 gets the new media, text and first comment.
-  · Buffer: the dated drafts 6b30f814e1a66c0620b96606 (Instagram) and 6b30f815099bea9d03fc10dd (TikTok) get the street video and texts.
-  · Zipper, 5 January: "Tomorrow: why you can see your breath in the cold" becomes "Tomorrow: 3 hidden things on your street" on YouTube FgPFACbpRb0, Facebook uuid 9140413277807660318 and Instagram 6b30f8137b4f623d9264f9d7.
-  · The breath video is finished and approved: the 3 Jan run gives it a day in the week of 12–18 January as that week's what-if/body video (new Tomorrow lines; on YouTube Dw3wG3totHc only needs a new publish time).
-- C. SATURDAY 9 JANUARY: videos_3d/buttons.mp4 instead of the picture version of "3 buttons that do nothing". Same title, captions, tags and times.
-  · YouTube: vidiq_video_upload (localFile), a new post with the texts of gSkk9P4uJlo (vidIQ post fea6c6b2-0d94-4657-ae3a-53c9414af465), publishAt 2027-01-09T15:00:00Z, category 27, synthetic media true; then take the publish time off gSkk9P4uJlo
-    (stays private, never publish it later) and change its playlist entry. · Facebook: Metricool uuid 8761866910309895348 gets the marked copy, everything else sent back unchanged.
-  · Buffer: the dated drafts 6b30f8187ef1858d8510bb1e (Instagram) and 6b30f818099bea9d03fc18eb (TikTok) get the new file, thumbnailOffset 1000; they stay drafts for the QUEUE MOVER.
+## SWAPS DONE (27 Dec 2026, 13:30 to 13:50, after Aakarsh's yes at 13:32)
+Three lists in realistic 3D took their places on 3, 6 and 9 January: YouTube 15:00, Facebook 12:00, Instagram and TikTok 18:00. Read back afterwards: every date has exactly one YouTube video with a time, and every post has the right file, text and AI label.
+- 3 JANUARY, planes: YouTube I4XQujkH8Ig (vidIQ post 35afafd1-767e-4116-8afe-2baf8f1862d3), Facebook uuid -1632609605196624287, Instagram 6b30f7917b4f623d9264d184 and TikTok 6b30f791cd21efd262869853 (both scheduled). Old picture copy K3LfbDCjcJg: NEVER publish.
+- 6 JANUARY, street: YouTube VAiVwdHpK2g (vidIQ post 6f6d857c-b8a8-4300-a88a-d25158ba5913), Facebook uuid -3196596683063408748, Instagram 6b30f814e1a66c0620b96606 and TikTok 6b30f815099bea9d03fc10dd (dated drafts for the QUEUE MOVER).
+  The breath video Dw3wG3totHc had this day; it has no publish time now and gets a day in the week 12–18 January (its entry above). The zipper (5 January) now ends with "Tomorrow: 3 hidden things on your street" on YouTube, Facebook and Instagram.
+- 9 JANUARY, buttons: YouTube OD08v4nKLzc (vidIQ post 586b275b-309c-4316-91ef-324dd72edb8d), Facebook uuid 8761866910309895348, Instagram 6b30f8187ef1858d8510bb1e and TikTok 6b30f818099bea9d03fc18eb (dated drafts). Old picture copy gSkk9P4uJlo: NEVER publish.
+- Playlists: planes and street in Hidden In…, buttons in Tricked by Design; the two old copies are out.
+- TRACKER: put "3d" in the shape column for these three days and "3d list" in the note, so that lists in 3D can be compared with lists made of pictures.
+- HOW TO TAKE A TIME OFF A YOUTUBE VIDEO: Windsor youtube_update_video_details with only privacy_status "private" does NOT do it (it answers "updated", the time stays). vidiq_social_post_draft_update with replaceScheduled true, privacyStatus "private" and
+  publishAt null does it, although it answers "YouTube kept its video's publish time": read it back with vidiq_user_videos (5 credits) before you believe either answer. It costs nothing itself.

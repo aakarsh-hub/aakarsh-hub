@@ -1,4 +1,6 @@
 # Captions of the 27 Dec run (3, 5-10 Jan + compilation 30 Dec). python3 captions_2027_01_03.py OUT.md
+# 27 Dec, afternoon: 6 January went to the 3D street list (texts in ideas_backlog.md); the breath video below gets a day in the week 12-18 January
+# with new "Tomorrow" lines. The zipper's "Tomorrow" line is now "3 hidden things on your street" on YouTube, Facebook and Instagram.
 import sys
 LP="More everyday secrets: https://nevernoticed.netlify.app"; TAG="?tag=nevernotice03-21"
 AM="As an Amazon Associate I earn from qualifying purchases."
