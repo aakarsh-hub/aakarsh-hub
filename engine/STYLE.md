@@ -402,6 +402,10 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
 - CHECK in the 31 Jan run: total weekly views and the median per video, per platform and per slot, against 29 Dec to 11 Jan, plus followers. Suggest going back to one a day
   on a platform when its total views are not at least 40% higher or the main slot's median fell by more than 30%. Report it; Aakarsh decides.
 
+## vidIQ's free daily credits (27 Dec 2026, asked for by Aakarsh)
+- A scheduled task ("Claim daily vidIQ credits", every day 06:37 London) claims them with vidiq_daily_credits_claim: free, once per UTC day. Aakarsh says it is 100 a day; the add-on balance was 300 on 27 Dec. vidIQ can change or end it.
+- They go into the add-on balance: not reset on the 11th, and used only after the plan's own credits (support.vidiq.com/en/articles/13928456). So plan a month with 6,000 plus what vidiq_balance shows as addOnCredits, and never count on days that haven't come yet.
+
 ## v20 — real sounds, links in Facebook's first comment, Facebook's AI label (24 Dec 2026, approved by Aakarsh)
 - REAL SOUNDS. Until 24 Dec every object sound was made by the engine (the toilet video had no flush you could recognise). engine/sounds now holds 88 cuts (99 since 26 Dec) from real recordings and
   find.py, which searches 20,740 more: Freesound clips marked CC0 (public domain) in the FSD50K and ESC-50 collections. No credit is needed; library.json still names title, author and page of each.
