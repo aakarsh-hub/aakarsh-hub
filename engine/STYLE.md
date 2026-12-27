@@ -521,3 +521,10 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
   twice in 7 days. `save` appends the batch to engine/outreach_log.csv and writes the page's today.json; `posted` turns ticks into "posted".
 - Review on Tue 5 Jan 2027: followers and profile visits before and after; recommend keep, change the number, or stop.
 - Since 26 Dec 2026 the same run also studies the videos it finds and writes engine/learnings.md: see "v21".
+
+## 27 Dec 2026 run (3 and 5-10 January, compilation 30 December)
+- Made with instructions commit 69522b3 (the version the task points to), so the plane and buttons lists are picture videos, not the realistic 3D of "v22".
+- VO_TEMPO 1.0 for Liam in this batch. Pace: planes 151, breath 152, floor story 157, buttons 141 words a minute (pauses).
+- STORY PILOT cost 356 credits: voice 14, reference picture of Bo 12 (img/bo_ref.jpg), clips 330. The start frame was built from our own pictures (prep6*.py).
+- New files: specs6.py, prep6.py, prep6b.py, prep6c.py, captions_2027_01_03.py. The GitHub push was refused in this run; the files went to Aakarsh as a zip.
+- Tracker reading of 27 Dec: Facebook figures of older rows are left as they were, because today's report counts plays differently (lower).
