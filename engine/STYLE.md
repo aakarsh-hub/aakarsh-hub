@@ -528,3 +528,6 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - STORY PILOT cost 356 credits: voice 14, reference picture of Bo 12 (img/bo_ref.jpg), clips 330. The start frame was built from our own pictures (prep6*.py).
 - New files: specs6.py, prep6.py, prep6b.py, prep6c.py, captions_2027_01_03.py. The GitHub push was refused in this run; the files went to Aakarsh as a zip.
 - Tracker reading of 27 Dec: Facebook figures of older rows are left as they were, because today's report counts plays differently (lower).
+- 27 Dec, after Aakarsh's yes: everything scheduled. YouTube: compilation oCTnAMksF60 (30 Dec 17:00), planes K3LfbDCjcJg (3 Jan), zipper FgPFACbpRb0 (5), breath Dw3wG3totHc (6), floor AHVoyT_ej3Q (7), toilet tCVsb1eQNkI (8), buttons gSkk9P4uJlo (9), seat belt WCB4uWgM44Q (10); traffic lights XQbruANVEEs moved to 11 Jan. Files went straight to vidIQ (localFile) and Buffer (upload_asset file); Metricool took Buffer's asset link.
+- Buffer queue: planes and zipper are scheduled on both channels. Waiting as dated drafts for the QUEUE MOVER: breath 6 Jan, floor 7, toilet 8, buttons 9, seat belt 10, traffic lights 11 (Instagram and TikTok each).
+- Link page: cards zip (needed online 4 Jan) and floor (6 Jan) are ready in linkpage/index.html, not uploaded yet.
