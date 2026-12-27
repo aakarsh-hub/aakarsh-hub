@@ -531,3 +531,4 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - 27 Dec, after Aakarsh's yes: everything scheduled. YouTube: compilation oCTnAMksF60 (30 Dec 17:00), planes K3LfbDCjcJg (3 Jan), zipper FgPFACbpRb0 (5), breath Dw3wG3totHc (6), floor AHVoyT_ej3Q (7), toilet tCVsb1eQNkI (8), buttons gSkk9P4uJlo (9), seat belt WCB4uWgM44Q (10); traffic lights XQbruANVEEs moved to 11 Jan. Files went straight to vidIQ (localFile) and Buffer (upload_asset file); Metricool took Buffer's asset link.
 - Buffer queue: planes and zipper are scheduled on both channels. Waiting as dated drafts for the QUEUE MOVER: breath 6 Jan, floor 7, toilet 8, buttons 9, seat belt 10, traffic lights 11 (Instagram and TikTok each).
 - Link page: cards zip (needed online 4 Jan) and floor (6 Jan) are ready in linkpage/index.html, not uploaded yet.
+- The street list was not made on 27 Dec (6 January went to the breath video), so its script is still ready in the backlog.
