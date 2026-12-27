@@ -389,18 +389,20 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - status: ready: 3 JAN RUN, one of the four or five lists of the week 12–18 January (approved by Aakarsh on 24 Dec, to reach new parents)
 - why: 51% of our YouTube views come from people aged 25 to 44 (24 Dec, last 28 days). New parents follow topics, not a childlike voice, so the video speaks to adults.
 - search phrase: why do baby bodysuits have flaps on the shoulders
-- shape: list of 3 (number 1 most surprising, answered within 5 seconds) · target ≤35 s · 86 words (~33 s)
+- shape: list of 3 (number 1 most surprising, answered within 5 seconds) · target 35–40 s (STYLE.md "v22": 90–125 words) · 94 words (~36 s; was 86)
 - on-screen title: WHY BABY BODYSUITS / HAVE SHOULDER FLAPS · YouTube title: Why Baby Bodysuits Have Flaps On The Shoulders
 - script:
   1. Why do baby bodysuits have flaps on the shoulders?
-  2. They're an emergency exit, and they're number one.
+  2. They're an emergency exit, for the worst diaper of your life.
   3. Number three. The yellow line on many diapers.
   4. It turns blue when it's wet. No sniffing needed.
   5. Number two. The holes in a pacifier.
   6. American rules demand at least two, so air can get through.
-  7. Number one. When a diaper explodes, don't pull the bodysuit up.
-  8. The flaps open wide, so it comes off downwards, over the legs.
+  7. Number one. A diaper explodes. Pull the bodysuit up, and the mess meets the hair.
+  8. So the flaps open wide, and it comes off downwards, over the legs.
   9. So at three in the morning, you'll know the way out.
+- changed 27 Dec (STYLE.md "v21" B and C: what goes wrong comes in line 2 instead of line 7, and line 8 follows from line 7): line 2 was "They're an emergency exit, and they're number one."; line 7 was
+  "Number one. When a diaper explodes, don't pull the bodysuit up."; line 8 was "The flaps open wide, so it comes off downwards, over the legs." No new facts.
 - last line: line 9, finished. Tagline: EMERGENCY EXIT
 - five openings: "Why do baby bodysuits have flaps on the shoulders?" (question, strongest: search phrase and first frame say the same) · "Those shoulder flaps are an emergency exit."
   (contradiction) · "It's 3 a.m. The diaper has failed." (start in the middle) · "Three things on baby gear nobody explains to new parents." (list) · "Pull a baby bodysuit down, not up." (try it)
@@ -408,7 +410,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   kids". Never show a baby: only the clothes and the things. Nev is the tired parent (line 9), never the baby. No care, health or sleep advice, and never say a product is "safe" or "safer".
 - Nev shots: (a) Nev at a changing table at night, a small bodysuit held at arm's length, both flaps stretched wide (hook clip and punchline); (b) Nev sniffs a folded clean diaper, then sees the line
   turn blue and drops it (line 4, the joke)
-- first frame (v21 A, 26 Dec): the bodysuit fills the picture, two teal mittens pull both flaps wide open; Nev's face comes later
+- first frame (changed 27 Dec): the bodysuit fills the picture on a simple grey form, two teal mittens pull both flaps wide open, and by second 3 the whole bodysuit has slid down and off in one go; Nev's face comes
+  later. Was: "the bodysuit fills the picture, two teal mittens pull both flaps wide open". Why: in the strongest videos of 27 Dec the thing itself changes within three seconds (learnings.md)
 - shot ideas (4 pictures): the bodysuit with its overlapping flaps, opening (A); a folded diaper with the line going from yellow to blue (`label` BLU "WET"); a pacifier shield from the front, air arrows through
   the two holes (glow HOLES); CUTAWAY steps of the empty bodysuit sliding down off a simple grey form, arrows pointing down, a green tick (answer shot)
 - words: Liam says diaper and pacifier; the labels add the UK words once each, NAPPY and DUMMY. TikTok caption uses the UK words.
@@ -428,22 +431,25 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - script (picture version):
   1. Why do keys have teeth? Not for grip.
   2. They're a code.
-  3. Inside your lock are pins on springs.
-  4. Each notch lifts one pin to its own height.
-  5. Nev's key is one notch off. He lives outside now.
+  3. Nev's is one notch off. He lives outside now.
+  4. Because your lock hides pins on springs,
+  5. and each notch lifts one to its own height.
   6. Get every pin level, and it opens.
-  7. In 2008, scientists copied one from a photo taken 195 feet away.
+  7. But in 2008, scientists copied a key from a photo, 195 feet away.
   8. So no keys in your selfies.
 - script (3D story version, 75–90 words):
   1. Why do keys have teeth? Not for grip.
   2. They're a code.
-  3. About four thousand years ago, Egyptians locked their doors with wooden pins.
-  4. Yours still does it, with five or six little pins, on springs.
+  3. Nev's key is one notch off. He lives outside now.
+  4. Because inside your lock sit five or six little pins, on springs.
   5. Each notch lifts one pin to its own exact height.
-  6. Nev's key is one notch off. He lives outside now.
-  7. Get every pin level, and the lock lets go.
-  8. In 2008, scientists copied a key from a photo taken 195 feet away.
+  6. Get every pin level, and the lock lets go.
+  7. Egyptians did it with wooden pins, about four thousand years ago.
+  8. But in 2008, scientists copied a key from a photo taken 195 feet away.
   9. So keep your keys out of your selfies.
+- changed 27 Dec (STYLE.md "v21" B and C: what goes wrong now comes in line 3, and the pins explain why). Picture version was: 3 "Inside your lock are pins on springs." 4 "Each notch lifts one pin to its own height."
+  5 "Nev's key is one notch off. He lives outside now." 7 "In 2008, scientists copied one from a photo taken 195 feet away." 3D version was: 3 "About four thousand years ago, Egyptians locked their doors with wooden
+  pins." 4 "Yours still does it, with five or six little pins, on springs." 6 Nev's line, 8 without "But". No new facts.
 - last line: finished ("v19"); the picture (the key sliding into the cut-open lock) runs into the first frame. Tagline: IT'S A CODE
 - five openings: "Why do keys have teeth? Not for grip." (question + flip, strongest: the search phrase, and the frame shows the teeth) · "Your front door key is a number." (contradiction) · "Look at your key. Those notches are a code." (try-it) · "Somebody just read your key from a rooftop." (start in the middle) · "One of these two keys opens the door. Spot it." (choice)
 - Nev shots: (a) Nev outside a front door in the rain pushes at a key that won't turn, looks at it, looks at the door (joke line); (b) Nev rides on top of one lock pin and is lifted to exactly the right line; (c) Nev holds his keys up next to his face for a selfie, stops, and slides them into his hoodie pocket (last line)
@@ -565,7 +571,9 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - last line: finished; the picture (three identical dresses, three tags) runs into the first frame. Tagline: ROUND IT UP
 - five openings: "Why do prices end in 99?" (question, strongest: the search phrase, and the tag is the first frame) · "The dearer dress sold better." (contradiction, runner-up) · "Same dress, three prices. Which one sold most?" (choice) · "Find the nearest price tag. Look at the last number." (try-it) · "Nev just paid five dollars extra. He's thrilled." (start in the middle)
 - Nev shots: (a) Nev in a shop looks along three identical dresses with the tags $34, $44 and $39 and walks straight to the $39 one; (b) Nev at the till, arms up like a champion, while a five-dollar note flutters out of his hoodie pocket (joke line); (c) Nev takes a marker and turns 39 into 40 on a tag, nods (last line)
-- shot ideas: first frame moving: a price tag swinging, the last 9 lights up; three dresses with stacks of parcels growing to 16, 17 and 21 (`counter`, one at a time; GRN on 21); answer shot: the $39 stack passes the cheaper one; no shop names or logos
+- shot ideas: first frame moving (changed 27 Dec): three identical dresses fill the frame, tags $34, $39 and $44, and in the first three seconds parcels drop under all three until the $39 pile is the tallest, so the odd
+  result is visible with the sound off (piles in the true proportion 16, 21 and 17). Was: "a price tag swinging, the last 9 lights up". Later the same piles with the numbers (`counter`, one at a time; GRN on 21); answer
+  shot: the last 9 on the $39 tag lights up; no shop names or logos
 - comment question: Fell for this? Yes or no 👇
 - possible Amazon product type: — (psychology topic; none)
 - facts to keep exact: field test in an American mail-order clothing catalogue by Eric Anderson and Duncan Simester, published 2003. This dress: 16 sold at $34, 17 at $44, 21 at $39. All four dresses together: 46 (5 dollars lower), 45 (5 dollars higher), 66 with the 9 ending. The test was about prices ending in 9 dollars, so say "a nine", never "99 cents sells X% more". "Can outsell", not "always": the effect was weaker when the item already carried a "Sale" sign. Not used: "it was invented to stop cashiers stealing" (nobody can show it). Nothing about brains.
@@ -641,6 +649,16 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - status: FINISHED, waiting for the week 12–18 January (3 Jan run): videos_3d/manhole.mp4, 69 seconds, realistic 3D, the first "story of 61–75 seconds" (STYLE.md "v22"). Words, sources and scene: engine/kit3d/scenes/manhole.json and
   manhole.js; Liam: engine/vo/manhole. Don't write or make it again; the approval message shows it like any other video.
 - title: Why Manhole Covers Are Round · search phrase: why are manhole covers round · comment question: Round or square where you live? 👇
+
+### 27 Dec 2026 · OBJECT · Why you shouldn't rinse plates before the dishwasher
+- status: idea (one look-up only: read at least two of the sources below, best a dishwasher maker's own page, before writing a line)
+- the idea: many dishwashers shine a light through the dirty water and choose how hard to wash from how cloudy it is, so spotless plates can earn a weaker wash. Our story: the machine has an eye, and Nev has been lying to it.
+- trend evidence: @cutaway.labs, Instagram, the same subject on 3 November: 4,523,931 views, 28,394 likes, against a median of 1,191 for its nine Reels of 23 to 27 December (https://www.instagram.com/reel/DfSRzwTjLeh/). Own story,
+  words and pictures only; nothing of theirs.
+- fits: something in most kitchens, can be tried the same evening, looks wrong and isn't. Also usable as one of three in a kitchen or dishwasher list.
+- facts to keep exact: "many", never "all": only machines with a soil (turbidity) sensor. Don't promise cleaner plates; scraping off the food stays.
+- first look-ups: https://www.searshomeservices.com/blog/what-is-a-dishwasher-turbidity-sensor · https://patents.google.com/patent/US5586567 (dishwasher with turbidity sensing) ·
+  https://www.consumerreports.org/dishwashers/dont-bother-pre-rinsing-your-dishes · https://www.home-connect.com/global/inspiration/sustainability/pre-rinsing (found by search on 27 Dec, not read yet)
 
 ## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
 Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.

@@ -4,7 +4,8 @@ Written every evening by the outreach run (STYLE.md "v21"). The weekly batch and
 Keep the list at three points at most: the newest point that is proven best pushes out the weakest. Each night adds one short entry, newest first; entries older than 30 days can be merged.
 
 ## FOR THE NEXT BATCH
-1. The thing fills the first frame, Nev at most a quarter of it, never in front of the detail. (v21 A)
+1. The thing fills the first frame AND something happens to it within three seconds: it opens, bends, comes apart, falls. Turning it or flying around it is not enough. Nev at most a quarter of the
+   picture, never in front of the detail. (v21 A; the change within three seconds was added on 27 Dec after one night: likely, not proven)
 2. Within ten seconds, say what goes wrong without it. (v21 B)
 3. Every line causes the next: "but" or "so" must fit between them. (v21 C)
 
@@ -13,7 +14,25 @@ Keep the list at three points at most: the newest point that is proven best push
 - Open with a job description that sounds wrong: "its only job is to rot". Fits our objects: a part made to break, wear out or get in the way. (1)
 - Give the object the blame or the brains: "The computer hears go and stop at once, and it only trusts one pedal." (1)
 - End on what nobody told you: "And you'd never know to look, because nobody ever told you." That is our channel's idea; say it our own way. (1)
-- Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first. (1)
+- One place for the whole video, every fix stays visible, almost no labels: for the 61–75-second story and for a list told as a WALK. (1)
+- One fix that is a joke, owned up to at once, in the middle of a real chain (a giant air freshener against the smell, "I'm just kidding"). In our words, once per video at most, never where it could pass for a fact. (1)
+- One true detail that sounds absurd, said flat in a row of normal ones: "a dentist" at a truck stop became the top comment ("A DENTIST?", 7,435 likes). Gives viewers their joke. (1)
+- Something at home that looks broken or wrong and isn't, plus what to do about it: red chicken bones, rinsing plates, a washer that barely fills. (1)
+- Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first.
+  27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
+
+## 27 December 2026
+Looked at: 61 narrated TikToks from 61 creators (speech), 42 videos measured (first three seconds of 6 strong and 2 weak ones as pictures, 4 strong and the 2 weak ones from start to end), 4 of our own. Best: blueprintjake, Markthal, TikTok, 2,581,899 views in 22 hours,
+52 likes per 1,000 (https://www.tiktok.com/@blueprintjake/video/7723769013825817887); funzy277, truck stop, 1,049,217 in 12 hours, 120 likes per 1,000 (https://www.tiktok.com/@funzy277/video/7723915701013974302).
+- THE FIRST THREE SECONDS: a tower bends to the ground, a bike hub puts itself together, a crowd wears the grass brown. Movement there: 16.4 in the 11 videos over 100,000 views, 8.1 in the 26 under 10,000 (medians; camera moves count too).
+  Weak: a pen cap turning on a table (756 views in 24 hours, 7.1), a plane drifting (520, 2.1). Ours: zipper 22.6, street 20.8, buttons 11.9, breath 8.2: in the breath video the third second looks like the first.
+- ONE PLACE THAT CHANGES: the four strong ones stay in one place (the tower, the field, the driveway, the stadium) and every fix stays in the picture. The two weak ones jump between empty backgrounds, with two to four text boxes.
+- LUCK IS BIG: two accounts of the same size (10,640 and 12,478 followers) posted the same waterfall script nearly word for word, hours apart: 197,371 and 6,362 views. planet.assembly's stadium and bullet train both turn 16 times, same speed: 137,504 (29 h) and 5,671 (9 h).
+- WHAT TO TALK ABOUT: cutaway.labs, Instagram: three older Reels have 2.8 to 6.2 million (red chicken bones, rinsing makes it worse, one flip of the fries), its nine of 23 to 27 December a median of 1,191. The brand comparisons with numbers got 495 to 1,191,
+  white chocolate 6,735 (https://www.instagram.com/reel/DfSRzwTjLeh/). The big ones are weeks older, so only a hint.
+- COMMENTS on the 2.6 million video: "I'm a genius" (in ruder words, 23,687 likes) and "I did it again" (14,058): "you build it" makes the viewer the hero. Our can tab chain already does that.
+- Over 10,000 views (11) against under (50), medians: turns 9 against 4 (second night, but see LUCK), likes 50 against 26 per 1,000. NOT a difference: "you" in the opening (7 of 11, 27 of 50; last night it looked like one), length 63 against 65 seconds, speed 199 against 184.
+- Changed in ideas_backlog.md: baby gear (lines 2, 7, 8, first frame), prices ending in 99 (first frame), keys (order). New idea: rinsing plates. Next: the shirt list opens on Nev on a toy horse; the collar should fill that frame (v21 A).
 
 ## 26 December 2026
 Looked at: 39 narrated TikToks (speech and timing), 10 Reels measured (4 looked at picture by picture), 7 of our own next to them. Best: altordo, water heater rod, Instagram, 295,861 views in 7.5 hours, 56 likes per 1,000
