@@ -2,7 +2,7 @@
  "title": "3 More Hidden Things On Planes",
  "search": "hidden things on planes",
  "look": "real",
- "real": [],
+ "real": ["derelict_airfield_01", "kloofendal_48d_partly_cloudy_puresky", "asphalt_02", "jersey_melange", "caban", "leather_white"],
  "sources": [
   "The spiral shows the ground crew that an engine is running; spinning blades turn see-through like a window fan, and the crew wears hearing protection: https://aerosavvy.com/aircraft-engine-spirals/ (quotes Rolls-Royce and Boeing), https://blog.klm.com/whats-that-comma-doing-in-that-engine/ and the engine maker Safran, https://www.safran-group.com/news/all-about-comma-sign-aircraft-engines-2017-11-23",
   "After a landing on water a life line runs from the door frame to the hook on top of the wing, so people don't slip off: https://flightsafety.org/asw-article/survival-on-the-hudson-expanded-version/, https://www.slashgear.com/1809526/yellow-hooks-airplane-wings-for/ and https://en.wikipedia.org/wiki/Overwing_exit",
