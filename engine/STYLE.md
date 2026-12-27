@@ -484,7 +484,7 @@ ONE VIDEO OF 61 TO 75 SECONDS A WEEK (approved 26 Dec)
 - One object, one chain: a problem, a fix, the next problem that the fix causes, five or six times, and a second question a third of the way in. 150 to 180 words, about 24 pictures. Worked example: scenes/manhole.
 
 LIST IDEAS (check every fact first, two sources each): an escalator (side brushes, yellow lines, grooves) · a backpack (whistle in the chest buckle, diamond patch, top loop) · a hotel room · a supermarket · a car key ·
-your phone · a school bus or train · a shirt (script ready) · baby gear (script ready) · buttons that do nothing (script ready) · your street (script ready). Taken: planes twice, tiny details, car features, kitchen, soda bottles.
+your phone · a school bus or train · a shirt (script ready) · baby gear (script ready) · buttons that do nothing (picture version for 9 January) · your street (finished in 3D: videos_3d/street.mp4). Taken: planes twice, tiny details, car features, kitchen, soda bottles.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
@@ -531,4 +531,5 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - 27 Dec, after Aakarsh's yes: everything scheduled. YouTube: compilation oCTnAMksF60 (30 Dec 17:00), planes K3LfbDCjcJg (3 Jan), zipper FgPFACbpRb0 (5), breath Dw3wG3totHc (6), floor AHVoyT_ej3Q (7), toilet tCVsb1eQNkI (8), buttons gSkk9P4uJlo (9), seat belt WCB4uWgM44Q (10); traffic lights XQbruANVEEs moved to 11 Jan. Files went straight to vidIQ (localFile) and Buffer (upload_asset file); Metricool took Buffer's asset link.
 - Buffer queue: planes and zipper are scheduled on both channels. Waiting as dated drafts for the QUEUE MOVER: breath 6 Jan, floor 7, toilet 8, buttons 9, seat belt 10, traffic lights 11 (Instagram and TikTok each).
 - Link page: cards zip (needed online 4 Jan) and floor (6 Jan) are ready in linkpage/index.html, not uploaded yet.
-- The street list was not made on 27 Dec (6 January went to the breath video), so its script is still ready in the backlog.
+- The street list was not made in that run (6 January went to the breath video). It was made the same afternoon in another session, together with the plane list, both in realistic 3D: videos_3d/planes.mp4 (for 3 January) and
+  videos_3d/street.mp4 (for 6 January). They replace the picture version and the breath video only if Aakarsh says yes: ideas_backlog.md, "SWAPS WAITING FOR HIS YES".

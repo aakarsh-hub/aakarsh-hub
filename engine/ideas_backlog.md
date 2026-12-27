@@ -341,7 +341,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - caption note: the queen's toilet was made by her godson John Harington in the 1590s and had no bend in the pipe; the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in
 
 ### 24 Dec 2026 · LIST · 3 more hidden things on planes
-- status: used 2027-01-03 / episode 37 (picture version): 27 DEC RUN, for Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
+- status: used 2027-01-03 / episode 37 (picture version, approved and scheduled on 27 Dec). The REALISTIC 3D version was finished later that day: videos_3d/planes.mp4, 51 seconds, all checks passed. It takes the place of the
+  picture version only if Aakarsh says yes (see "SWAPS WAITING FOR HIS YES" at the end of this file). First made for: 27 DEC RUN, Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
   3 January is one of the busiest travel days of the season and the first plane list is our best YouTube video so far)
 - trend evidence: our own "3 hidden things on every plane" (23 Dec): 21,600 YouTube views in 14 hours against a usual 1,250, 77.4% stayed to watch (best of all our videos)
 - search phrase: hidden things on planes
@@ -596,7 +597,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.gearpatrol.com/style/locker-loop-explained/ · https://www.reviewed.com/style/features/history-button-down-shirt-locker-loops (loop for lockers; sailor story without hard evidence) · https://www.gearpatrol.com/style/horizontal-buttonhole/ (with the president of a shirtmaker) · https://www.masciangelodesigninc.com/expert-advice-blog/2017/10/30/the-history-behind-5-strange-style-norms-explained-1-why-is-the-bottom-buttonhole-on-dress-shirts-horizontal · https://www.ivy-style.com/brooks-brothers-celebrates-125-years-of-the-button-down-collar-shirt.html (the company's own text) · https://therake.com/stories/history-of-the-button-down-shirt
 
 ### 27 Dec 2026 · LIST · 3 hidden things on your street
-- status: ready: 27 DEC RUN, for Wednesday 6 January (instead of the what-if/body video; asked for by Aakarsh on 26 Dec: more lists, STYLE.md "v22"). If videos_3d/street.mp4 is in the repo, the video is finished: use it as it is
+- status: FINISHED (27 Dec, 12:54): videos_3d/street.mp4, 51.6 seconds, realistic 3D, all checks passed. Meant for Wednesday 6 January, waiting for Aakarsh's yes ("SWAPS WAITING FOR HIS YES" at the end of this file). If he says no,
+  the 3 Jan run uses it as one of its lists. Words, sources and scene: engine/kit3d/scenes/street.json and street.js; Liam: engine/vo/street. Don't write or make it again
 - why: a place everybody walks through, all three can be checked the same day, and the best one is under a button people press without ever looking below it. The three belong together: each one helps somebody who can't see
 - search phrase: hidden things on your street · title: This Cone Hides Under The Crossing Button (+2 More)
 - shape: list of 3 (number 1 most surprising) · story frame: WALK (Nev goes down the street and meets all three) · 45–50 s · 122 words
@@ -623,6 +625,13 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   Seiichi Miyake paid for the first blocks himself; they were laid in Okayama in March 1967. American cities use the blue markers where they choose to; when there is one, it shows where a hydrant is.
 - comment question: Which one surprised you, 1, 2 or 3? 👇
 - Amazon product type: none
+- captions (27 Dec, ready to use; the "Tomorrow" line is for 6 January, change it for another day):
+  · YouTube title: This Cone Hides Under The Crossing Button (+2 More) · tags: hidden things on your street, cone under crossing button, tactile paving bumps, blue reflector on road, spinning cone at crossing · playlist Hidden In…
+  · Instagram: "There's something under the button you press every day. 🚦" / "The bumps tell your feet where the road starts. The blue reflector marks a fire hydrant. And at many British crossings, a tiny cone under the box spins when it's safe to
+    cross, for people who can't see the green man." / question / "Send this to someone who walks past one every day." / "Never Noticed · Hidden In… · a new everyday secret every night" / "Tomorrow: why he left a gap in his brand-new floor" /
+    #nevernoticed #street #london #hiddenthings #accessibility
+  · TikTok: "3 hidden things on your street 🚦 next time you cross, reach under the box. Which one surprised you, 1, 2 or 3? 👇" #london #street #hiddenthings #didyouknow #learnontiktok
+  · YouTube description: the middle sentences, question, series line with "every day", Tomorrow line, link page, #shorts #nevernoticed #street #hiddenthings #accessibility · Facebook: like Instagram with "every day"; link page in the first comment
 - sources: https://www.bbc.com/news/blogs-ouch-22706881 · https://en.wikipedia.org/wiki/Rotating_cone_tactile_device · https://sightscotland.org.uk/articles/information-and-advice/staying-safe-road-crossing-tips-blind-and-partially-sighted-people
   (the cone) · https://en.wikipedia.org/wiki/Seiichi_Miyake · https://www.mentalfloss.com/culture/design/seiichi-miyake-and-tactile-paving-google-doodle (the bumps) · https://mutcd.fhwa.dot.gov/htm/2009/mutcd2009cl_3.htm ·
   https://www.familyhandyman.com/article/blue-reflectors-on-the-ground/ (the blue reflector)
@@ -640,3 +649,17 @@ Status: idea. Only first look-ups were done: check each fact against two reliabl
   squeeze with pliers helps. Opening: the teeth open behind the slider while it still goes up. Start: muqadaszipper.com/vislon-zipper-separation-jamming-causes-prevention/
 - SEAT BELT (first video 10 Jan, so from 17 Jan): "What is the little button on your seat belt for?" It stops the metal tongue from sliding down to the floor. Opening: without the button the
   tongue drops out of Nev's reach. Start: ibexgroup.com/do-you-know-what-that-little-button-on-your-seat-belt-is-for/
+
+## SWAPS WAITING FOR HIS YES (27 Dec 2026, afternoon)
+Why: on 26 Dec Aakarsh asked for four to five lists a week in the best 3D. That morning's batch still followed the old plan; he approved it at about 11:30 and it is scheduled. Two lists in realistic 3D were made for it afterwards.
+Nothing below is done until he says yes in chat. Whoever does it writes DONE and the new ids here. If he says no: the street list goes into the 3 Jan run's week (12–18 January); planes.mp4 stays unused until March.
+- A. SUNDAY 3 JANUARY: videos_3d/planes.mp4 instead of the picture version. Same title, captions, tags and times.
+  · YouTube: vidiq_video_upload (localFile), a new post with the texts of K3LfbDCjcJg (vidIQ post 281f0985-f3a2-4bf4-8546-9314fe58fd25), publishAt 2027-01-03T15:00:00Z, category 27, synthetic media true. When the new one is scheduled and read back,
+    take the publish time off K3LfbDCjcJg (stays private, never publish it later) and change the playlist entry (Hidden In… PLYgh5gsVve74).
+  · Facebook: Metricool uuid -1632609605196624287: ai_mark.py copy, Buffer upload_asset, updateScheduledPost with the new media and everything else sent back unchanged, first comment too.
+  · Instagram 6b30f7917b4f623d9264d184, TikTok 6b30f791cd21efd262869853: Buffer edit_post with the new asset, thumbnailOffset 1000.
+- B. WEDNESDAY 6 JANUARY: videos_3d/street.mp4 instead of "Why You Can See Your Breath in the Cold" (texts: "captions" in its entry above).
+  · YouTube: new post, publishAt 2027-01-06T15:00:00Z; then the publish time off Dw3wG3totHc. · Facebook: uuid -3196596683063408748 gets the new media, text and first comment.
+  · Buffer: the dated drafts 6b30f814e1a66c0620b96606 (Instagram) and 6b30f815099bea9d03fc10dd (TikTok) get the street video and texts.
+  · Zipper, 5 January: "Tomorrow: why you can see your breath in the cold" becomes "Tomorrow: 3 hidden things on your street" on YouTube FgPFACbpRb0, Facebook uuid 9140413277807660318 and Instagram 6b30f8137b4f623d9264f9d7.
+  · The breath video is finished and approved: the 3 Jan run gives it a day in the week of 12–18 January as that week's what-if/body video (new Tomorrow lines; on YouTube Dw3wG3totHc only needs a new publish time).

@@ -1,0 +1,91 @@
+{
+ "title": "This Cone Hides Under The Crossing Button",
+ "search": "hidden things on your street",
+ "look": "real",
+ "real": [
+  "urban_street_04",
+  "street_lamp",
+  "derelict_airfield_01",
+  "asphalt_02",
+  "concrete_pavement_02",
+  "wood_table_worn",
+  "fire_hydrant"
+ ],
+ "sources": [
+  "The cone: a small metal cone under the box of many British push-button crossings that turns while the green man shows, for people who can't see the light; developed at the University of Nottingham in the 1980s: https://www.bbc.com/news/blogs-ouch-22706881, https://en.wikipedia.org/wiki/Rotating_cone_tactile_device and https://sightscotland.org.uk/articles/information-and-advice/staying-safe-road-crossing-tips-blind-and-partially-sighted-people",
+  "The bumps: tactile blocks, invented in 1965 by Seiichi Miyake for a friend who was losing his sight; studs mean stop, first laid in Okayama in 1967: https://en.wikipedia.org/wiki/Seiichi_Miyake and https://www.mentalfloss.com/culture/design/seiichi-miyake-and-tactile-paving-google-doodle",
+  "The blue reflector: marks where a fire hydrant is, so fire crews find it at night: US road sign manual, https://mutcd.fhwa.dot.gov/htm/2009/mutcd2009cl_3.htm and https://www.familyhandyman.com/article/blue-reflectors-on-the-ground/"
+ ],
+ "say": [
+  "Three hidden things on your street. One is under this button.",
+  "Number three. The bumps by the crossing.",
+  "They're not for grip. They're a message for your feet: stop, the road starts here.",
+  "A Japanese inventor made them in 1965, for a friend who was losing his sight.",
+  "Number two. A blue reflector in the middle of an American road.",
+  "It means: fire hydrant, right here. So a fire crew can find water in the dark.",
+  "Number one. At many British crossings, reach under the box.",
+  "There's a tiny cone. When it's safe to cross, it spins.",
+  "No beep. No light. Just a cone, for people who can't see the green man.",
+  "You've pressed that button a hundred times. Now you know what's under it."
+ ],
+ "direct": [
+  "[curious] Three hidden things on your street. [mysterious] One... is under this button.",
+  "[intrigued] Number three. The bumps by the crossing.",
+  "[calm] They're not for grip. [mysterious] They're a message for your feet... stop, the road starts here.",
+  "[warm] A Japanese inventor made them in 1965, for a friend who was losing his sight.",
+  "[intrigued] Number two. A blue reflector in the middle of an American road.",
+  "[dramatic] It means... fire hydrant, right here. [calm] So a fire crew can find water in the dark.",
+  "[mysterious] Number one. At many British crossings... reach under the box.",
+  "[amazed] There's a tiny cone. When it's safe to cross... it spins.",
+  "[calm] No beep. No light. [warm] Just a cone, for people who can't see the green man.",
+  "[amused] You've pressed that button a hundred times. [warm] Now you know what's under it."
+ ],
+ "gap": [
+  0.15,
+  0.05,
+  0.2,
+  0.25,
+  0.05,
+  0.25,
+  0.1,
+  0.25,
+  0.35,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [
+  "street",
+  "button",
+  "bumps",
+  "feet",
+  "stop",
+  "1965",
+  "friend",
+  "sight",
+  "blue",
+  "reflector",
+  "hydrant",
+  "water",
+  "dark",
+  "box",
+  "cone",
+  "spins",
+  "green",
+  "hundred"
+ ],
+ "answer": [
+  0,
+  "button"
+ ],
+ "music": {
+  "bpm": 110,
+  "prog": 1,
+  "drop": [
+   7,
+   "cone"
+  ]
+ },
+ "ambience": [],
+ "fx": []
+}

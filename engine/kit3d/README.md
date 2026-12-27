@@ -93,7 +93,8 @@ Same steps as above (voice, stills, draft, render, sound, finish), same story, v
 - in the scene's .json: `"look": "real"`; for the video of 61 to 75 seconds also `"long": true`; and `"real": [...]`, the names of the models, places and surfaces it uses.
 - several shots with hard cuts, about one every 3 seconds, none longer than 7; the check counts them. Length 20 to 60 seconds, or 60.5 to 80 with `"long"`.
 - units are metres in `planes` (Nev `scale:.33` is then 1.4 m tall) and 3.28 per metre in `manhole` (Nev .50). Use metres for new scenes.
-Worked examples: `scenes/manhole.js` (one object, a street, a cut through the ground, hats and tools for Nev) and `scenes/planes.js` (a LIST: five different sets, day and night, water, a cut-open plane, K.count).
+Worked examples: `scenes/manhole.js` (one object, a street, a cut through the ground, hats and tools for Nev), `scenes/planes.js` (a LIST: five different sets, day and night, water, a cut-open plane, K.count) and `scenes/street.js` (a LIST: a British
+street by day, an American road at night with a torch, a workshop, a cut-open shoe, a yellow box that turns to glass, four different people).
 
 **1. Fetch real things** (free, public domain, no credit needed: Poly Haven, CC0). `python3 get_real.py find model|place|surface <words>` · `look <kind> <id>` saves its picture as /tmp/real_<id>.png: open it before you choose ·
 `get <kind> <id>` puts it in real/<id>/ · `size <id>` gives a model's size and the names of its parts. Already here: `ls real`. 2 to 10 MB each: commit only what a finished scene uses. No brands, no logos, no readable names on them.
@@ -138,6 +139,10 @@ the joke or the reaction. Show each thing open, cut or moving. Look at every sho
 **6. What went wrong while making the first two** (so you don't repeat it): a cut sound clip at a loop · Nev hidden behind the object or half out of the picture · wood grain from a brick surface with the wrong repeat · numbers and letters mirrored on the back of a plate ·
 the shaft too dark (give a hole its own small lamp, `T.PointLight`) · colours that turn olive in the shade (add a little `emissive`) · water splashes too weak (many small fast drops, not few big ones) · `absarc` with 6.2832 draws nothing, use `2*Math.PI` ·
 don't edit kit.js, real.js, nev.js, props.js or the scene while it renders, and don't run `voice` again: the pieces would no longer match.
+From the two lists of 27 December: every shot sets EVERY state again, colours and opacity too, or the green man of one shot is missing in the next (best: one function per object, `box({go,press,see,...})`, called in every shot) · glows and flares
+are cut off by the ground: give their sprites `depthTest:false` · a point light in front of a glossy window draws a hard white dot on it: put it just behind the glass · people need their faces: if someone walks to the object, film from the far side ·
+to look inside, let the front turn to glass for a moment (`opacity`) and let everything in front of the part fade with it · water looks like a plait when its drops share one random number: use separate ones, 600 thin fast drops and a little mist ·
+a long wing or roof throws stripes of shadow on itself: `castShadow=false` for it · something that carries an explanation may switch off and on again (the torch slides off the reflector: no light, no blue), it says more than a label.
 
 **Time**: about two hours for a scene, one and a half when the places and props exist. 1. facts and words, 2. voice, 3. the sets one by one with stills, 4. the movements, 5. `draft`, 6. `render` (about 15 minutes for 50 seconds, 25 for 70; in the background), 7. `sound`, `finish`.
 
