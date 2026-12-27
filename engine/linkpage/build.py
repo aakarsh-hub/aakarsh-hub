@@ -4,6 +4,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 I = json.load(open(os.path.join(HERE, 'imgs.json')))
 TAG = 'nevernotice03-21'
 cards = [
+ ('zip', 'Why does your zipper keep falling down?',
+  "There's a lock inside the slider. Lift the tab and a tiny pin pulls out; leave it flat and the pin drops between the teeth, so the zip stays up.",
+  'Haraqi zip repair kit with spare sliders, 105 pieces', 'B0BV9F6NK3'),
+ ('floor', 'Why do wooden floors have a gap at the wall?',
+  "Wood soaks up moisture from the air and swells. The gap gives the whole floor room to grow. Without it, the only way out is up.",
+  'Wolfcraft floor fitting kit with spacers, 22 pieces', 'B001CBW3YC'),
  ('milk', 'Why do milk jugs have a dent?',
   "It's not a spoil alarm. The dent stiffens the thin plastic wall, and its size lets the dairy fine-tune how much each jug holds.",
   'HEFTMAN glass milk bottles, 1 litre, set of 3', 'B0DB2BMRWV'),

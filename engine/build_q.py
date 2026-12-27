@@ -1,7 +1,7 @@
 # Re-render of the queued videos with the safe-zone layout, series badge and end line.
-import sys, os, engine, specs_rw, specs3d, specs4, upgrades
+import sys, os, engine, specs_rw, specs3d, specs4, specs6, upgrades
 PACE = dict(speed=0.88, hook=1.02, payoff=0.86, gap=0.08, gapN=0.14, preP=0.12)
-VO_TEMPO = 0.95   # 16 Dec: was 1.18 (~185-195 wpm). 30 viral AI explainers read at a median ~145 wpm; 0.95 gives ~160-165 wpm
+VO_TEMPO = 1.0   # 16 Dec: was 1.18 (~185-195 wpm). 30 viral AI explainers read at a median ~145 wpm; 0.95 gives ~160-165 wpm; 27 Dec 2026: 1.0 (Liam's own pace, directed lines with longer pauses)
 # v14 (episode 24 / 29 Dec onwards): no running "NEVER NOTICED #N" badge, no numbered card; a 3 s value card over the last line.
 V14_FROM = 24
 V14_CARD = dict(badge=False, loop=True, endsec=3.0, endtop="NEVER NOTICED THAT?", endline="FOLLOW FOR EVERYDAY SECRETS")
@@ -16,10 +16,11 @@ CLIPS = dict(b1_06_windscreen="ws_dots", b1_07_cabin_lights="cabin_dim", b1_08_t
 EP = dict(b1_06_windscreen=6, b1_07_cabin_lights=7, b1_08_top3=8, b2_01_chair=9, b2_02_converse=10, b2_04_screws=11,
           b2_05_padlock=12, b2_03_towel=13, b2_06_rivets=14, b2_07_car_features=15, b3_01_plane_window=16,
           b3_02_keyboard=17, b4_01_plane_list=18, b3_03_coin_ridges=19, b3_06_side_mirror=20, b3_05_pencil=21,
-          b3_04_tape_measure=22, b3_07_kitchen_features=23)   # 15 Dec: plane list inserted as #18, later episodes +1
-DROP = dict(b2_07_car_features=(4,), b3_07_kitchen_features=(2, 6))   # supporting lines cut for length
+          b3_04_tape_measure=22, b3_07_kitchen_features=23,
+          ep32_breath=32, ep33_floor_gap=33, ep35_buttons=35, ep37_planes_more=37)   # 15 Dec: plane list inserted as #18, later episodes +1
+DROP = dict(ep33_floor_gap=(14,), b2_07_car_features=(4,), b3_07_kitchen_features=(2, 6))   # supporting lines cut for length
 WHISPER = ("b3_01_plane_window", "b3_03_coin_ridges", "b1_07_cabin_lights")
-SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL + specs4.ALL}
+SPECS = {s["name"]: s for s in specs_rw.ALL + specs3d.ALL + specs4.ALL + specs6.ALL}
 # 18 Dec: lines 1-2 rewritten so the queued videos stop all opening "Most people think... The real reason is..."
 # value = (new text, new stamp text or None to keep). Voice files vo/<base>/l1.mp3, l2.mp3 replaced (old kept as *_old.mp3).
 NEWLINES = {
@@ -52,7 +53,7 @@ def _nevify(l, base, first):
     return l
 
 def spec(base, suffix, up=False):
-    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=PACE, ep=EP[base], vo_tempo=SPECS[base].get("vo_tempo", VO_TEMPO))
+    s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=SPECS[base].get("pace", PACE), ep=EP[base], vo_tempo=SPECS[base].get("vo_tempo", VO_TEMPO))
     if EP[base] >= V14_FROM:
         s.update(V14_CARD)
     if EP[base] >= V16_FROM:

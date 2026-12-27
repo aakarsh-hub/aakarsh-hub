@@ -263,7 +263,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.bbc.com/future/article/20220620-why-humans-evolved-to-have-fingers-that-wrinkle-in-the-bath (nerve-controlled vasoconstriction; salt balance change triggers nerve fibres; finger pads go pale; Newcastle 2013 marbles study; wrinkles channel water away) · https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/ (Kareklas et al. 2013, Biology Letters: wrinkles improve handling of submerged objects; caused by reduced pulp volume via vasoconstriction) · https://www.utmb.edu/mdnews/welcome/episode/why-do-we-prune-in-water (salt imbalance → nerves constrict blood vessels → less volume → wrinkles)
 
 ### 18 Dec 2026 · LIST · 3 buttons that do nothing
-- status: ready: 27 DEC RUN, for Saturday 9 January (if videos_3d/buttons.mp4 is there, use it as it is)
+- status: used 2027-01-09 / episode 35: 27 DEC RUN, for Saturday 9 January (if videos_3d/buttons.mp4 is there, use it as it is)
 - trend evidence: "Fl crashed… (Buttons That Do Nothing)", @rachy.ofc, Instagram, 78.3K views, 156.2x median (https://www.instagram.com/reel/DgyZIpjBwhx); myth/"the real reason" framing across this week's YouTube outliers (plug prongs, manhole covers)
 - search phrase: buttons that do nothing
 - shape: list of 3 (number 1 most surprising) · story frame: MISTAKE (Nev presses harder every time, then sees why it never helps) · 35–40 s · 88 words; up to 10 more words are fine if a step isn't clear
@@ -290,7 +290,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: no numbers for how many buttons are dead — sources disagree (NYC walk buttons: 120 vs 750). Keep "some" / "many".
 
 ### 22 Dec 2026 · OBJECT · Why wooden floors have a hidden gap (Nev story)
-- status: ready: STORY PILOT (27 Dec run only)
+- status: used 2027-01-07 / episode 33: STORY PILOT (27 Dec run only)
 - trend evidence: "Why he…" animated stories from small channels, Dec 2026 (You Change History 15M, INNER DETOUR 4.8M, Why Though? 4.4M). Format only; the topic and script are ours. Before making it, search once to check none of them has done this topic.
 - search phrase: why do wooden floors have a gap
 - shape: Nev story, ~50–58 s at 155–170 wpm with a pause before lines 3, 6, 15 and 17 (changed 23 Dec; if it runs over 58 s, cut line 12 or 16, never speed the voice up)
@@ -323,25 +323,25 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://ifcii.org/how-flooring-inspectors-evaluate-hardwood-floor-expansion-gaps/ (gap lets the floor move with humidity; without it pressure can lead to buckling; hidden behind baseboards) · https://nwfa.org/wp-content/uploads/2026/02/NWFA-Installation-Guidelines.pdf (definition of expansion space) · https://flooring365.co.uk/help-centre/do-i-need-expansion-gaps-when-fitting-wood-flooring (10–15 mm)
 
 ### 23 Dec 2026 · OBJECT · The hidden lock in a jeans zipper (3D)
-- status: ready: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/zipper.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/zipper.json and .js (script, sounds, sources inside)
+- status: used 2027-01-05 / episode 31: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/zipper.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/zipper.json and .js (script, sounds, sources inside)
 - search phrase: why does my zipper keep falling down · title: The Hidden Lock in Your Zipper · follow-up of the jeans rivets
 - comment question: Did you know the tab was a lock? Yes or no 👇 · possible Amazon product type: replacement zip slider kit
 - caption note: "If it still slips with the tab flat, the slider is worn."
 
 ### 23 Dec 2026 · OBJECT · The steel ball that locks your seat belt (3D)
-- status: ready: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/seatbelt.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/seatbelt.json and .js
+- status: used 2027-01-10 / episode 36: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/seatbelt.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/seatbelt.json and .js
 - search phrase: why does my seat belt lock · title: The Hidden Steel Ball in Your Seat Belt · follow-up of the car features
 - comment question: Has yours ever locked when you were parked? Yes or no 👇 · Amazon product type: none (safety part)
 - note: designs differ (some use a small pendulum instead of a ball), so keep "in many cars" in the script and the caption
 
 ### 23 Dec 2026 · HISTORY · The water plug in every toilet (3D)
-- status: ready: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/toilet.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/toilet.json and .js
+- status: used 2027-01-08 / episode 34: 3D TEST (27 Dec run) — story rewritten and Nev added 23 Dec evening; finished if videos_3d/toilet.mp4 is in the repo, else only Liam's voice is missing: engine/kit3d/scenes/toilet.json and .js
 - search phrase: why is there always water in the toilet · title: The Hidden Plug in Your Toilet · bathroom, follow-up of the towel
 - comment question: Did you know it was a plug? Yes or no 👇 · possible Amazon product type: toilet brush set, or none
 - caption note: the queen's toilet was made by her godson John Harington in the 1590s and had no bend in the pipe; the watchmaker is Alexander Cumming (patent 1775); a drain that isn't used for weeks dries out and lets the smell in
 
 ### 24 Dec 2026 · LIST · 3 more hidden things on planes
-- status: ready: 27 DEC RUN, for Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
+- status: used 2027-01-03 / episode 37 (picture version): 27 DEC RUN, for Sunday 3 January (approved by Aakarsh on 24 Dec; an exception to "planes at most every second week", because
   3 January is one of the busiest travel days of the season and the first plane list is our best YouTube video so far)
 - trend evidence: our own "3 hidden things on every plane" (23 Dec): 21,600 YouTube views in 14 hours against a usual 1,250, 77.4% stayed to watch (best of all our videos)
 - search phrase: hidden things on planes
@@ -517,7 +517,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: the soda bottle list (1 Jan) is about bottles; keep at least a week between them.
 
 ### 24 Dec 2026 · WHAT-IF/BODY · Why you can see your breath in the cold
-- status: ready — SEASONAL: best in January. Fits the free what-if/body place of the 27 DEC RUN (6 January)
+- status: used 2027-01-06 / episode 32 (kettle lines 9-11 cut for budget) — SEASONAL: best in January. Fits the free what-if/body place of the 27 DEC RUN (6 January)
 - trend evidence: "How a Hole in the Street Becomes a Steam Chimney ♨️", @insidesciencestories, Instagram, 270.8K views, 34.9x median, two days old (https://www.instagram.com/reel/DhQokHQRpJZ); physics you can see also travels on TikTok: "The Liquid Hammer Toy", @vynoxlife, 419.6K, 287.5x (https://www.tiktok.com/@vynoxlife/video/7719417652195675422)
 - search phrase: why can you see your breath in the cold · title: Why You Can See Your Breath in the Cold
 - shape: what-if with a "try it right now" moment · target 30–45 s · 115 words (~44.5 s); if it runs over 45 s, cut line 9 to 11 as a block, never speed the voice up
