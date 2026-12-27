@@ -263,7 +263,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.bbc.com/future/article/20220620-why-humans-evolved-to-have-fingers-that-wrinkle-in-the-bath (nerve-controlled vasoconstriction; salt balance change triggers nerve fibres; finger pads go pale; Newcastle 2013 marbles study; wrinkles channel water away) · https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/ (Kareklas et al. 2013, Biology Letters: wrinkles improve handling of submerged objects; caused by reduced pulp volume via vasoconstriction) · https://www.utmb.edu/mdnews/welcome/episode/why-do-we-prune-in-water (salt imbalance → nerves constrict blood vessels → less volume → wrinkles)
 
 ### 18 Dec 2026 · LIST · 3 buttons that do nothing
-- status: used 2027-01-09 / episode 35: 27 DEC RUN, for Saturday 9 January (if videos_3d/buttons.mp4 is there, use it as it is)
+- status: used 2027-01-09 / episode 35 (picture version, approved and scheduled on 27 Dec). The REALISTIC 3D version was finished later that day with the same recording of Liam: videos_3d/buttons.mp4, 39 seconds, all checks passed. It takes the place of the
+  picture version only if Aakarsh says yes (part C of "SWAPS WAITING FOR HIS YES" at the end of this file). Don't write or make it again
 - trend evidence: "Fl crashed… (Buttons That Do Nothing)", @rachy.ofc, Instagram, 78.3K views, 156.2x median (https://www.instagram.com/reel/DgyZIpjBwhx); myth/"the real reason" framing across this week's YouTube outliers (plug prongs, manhole covers)
 - search phrase: buttons that do nothing
 - shape: list of 3 (number 1 most surprising) · story frame: MISTAKE (Nev presses harder every time, then sees why it never helps) · 35–40 s · 88 words; up to 10 more words are fine if a step isn't clear
@@ -663,3 +664,7 @@ Nothing below is done until he says yes in chat. Whoever does it writes DONE and
   · Buffer: the dated drafts 6b30f814e1a66c0620b96606 (Instagram) and 6b30f815099bea9d03fc10dd (TikTok) get the street video and texts.
   · Zipper, 5 January: "Tomorrow: why you can see your breath in the cold" becomes "Tomorrow: 3 hidden things on your street" on YouTube FgPFACbpRb0, Facebook uuid 9140413277807660318 and Instagram 6b30f8137b4f623d9264f9d7.
   · The breath video is finished and approved: the 3 Jan run gives it a day in the week of 12–18 January as that week's what-if/body video (new Tomorrow lines; on YouTube Dw3wG3totHc only needs a new publish time).
+- C. SATURDAY 9 JANUARY: videos_3d/buttons.mp4 instead of the picture version of "3 buttons that do nothing". Same title, captions, tags and times.
+  · YouTube: vidiq_video_upload (localFile), a new post with the texts of gSkk9P4uJlo (vidIQ post fea6c6b2-0d94-4657-ae3a-53c9414af465), publishAt 2027-01-09T15:00:00Z, category 27, synthetic media true; then take the publish time off gSkk9P4uJlo
+    (stays private, never publish it later) and change its playlist entry. · Facebook: Metricool uuid 8761866910309895348 gets the marked copy, everything else sent back unchanged.
+  · Buffer: the dated drafts 6b30f8187ef1858d8510bb1e (Instagram) and 6b30f818099bea9d03fc18eb (TikTok) get the new file, thumbnailOffset 1000; they stay drafts for the QUEUE MOVER.

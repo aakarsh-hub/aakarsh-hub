@@ -1,0 +1,76 @@
+{
+ "title": "3 Buttons That Do Nothing",
+ "search": "buttons that do nothing",
+ "look": "real",
+ "real": [
+  "wheelchair_01",
+  "metal_office_desk",
+  "potted_plant_02",
+  "beige_wall_001",
+  "floor_tiles_02",
+  "concrete_pavement_02",
+  "caban"
+ ],
+ "sources": [
+  "Tube doors: buttons beside the doors of some London Underground trains work only after the driver hands control to the passengers: https://en.wikipedia.org/wiki/Placebo_button and https://www.popularmechanics.com/technology/design/g2802/common-placebo-buttons/",
+  "Lifts: since the Americans With Disabilities Act of 1990 the doors must stay open long enough for anyone who uses crutches, a cane or a wheelchair, so most door-close buttons don't work for passengers: https://www.nytimes.com/2016/10/28/us/placebo-buttons-elevators-crosswalks.html and https://www.thecut.com/2016/10/the-soothing-futility-of-the-elevator-door-close-button.html",
+  "Office thermostats: a 2003 survey of heating engineers, many had fitted dummy thermostats, which cut the number of service calls: https://www.popularmechanics.com/technology/design/g2802/common-placebo-buttons/ and https://en.wikipedia.org/wiki/Placebo_button"
+ ],
+ "say": [
+  "Three buttons that do nothing. One may be your office thermostat.",
+  "Number three. The door buttons on some London Tube trains.",
+  "They only work once the driver switches them on.",
+  "Number two. The door close button in American lifts.",
+  "Since a 1990 disability law, doors must stay open long enough for someone on crutches or in a wheelchair.",
+  "So in many lifts, Nev can press all day. Nothing.",
+  "Number one. That thermostat.",
+  "In some buildings it's a dummy,",
+  "fitted by heating engineers to cut complaints.",
+  "And it worked. Fewer people called."
+ ],
+ "gap": [
+  0.1,
+  0.05,
+  0.25,
+  0.1,
+  0.2,
+  0.35,
+  0.1,
+  0.0,
+  0.25,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [
+  "buttons",
+  "nothing",
+  "thermostat",
+  "tube",
+  "trains",
+  "driver",
+  "close",
+  "1990",
+  "crutches",
+  "wheelchair",
+  "day",
+  "dummy",
+  "engineers",
+  "complaints",
+  "worked"
+ ],
+ "answer": [
+  0,
+  "thermostat"
+ ],
+ "music": {
+  "bpm": 112,
+  "prog": 1,
+  "drop": [
+   6,
+   "thermostat"
+  ]
+ },
+ "ambience": [],
+ "fx": []
+}

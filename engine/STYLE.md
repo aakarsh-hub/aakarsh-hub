@@ -408,7 +408,7 @@ TWO POSTS A DAY FROM WED 13 JAN 2027, TWO LISTS A WEEK (his yes of 23 Dec; first
   `-add` checks the clip's own page and refuses it when it doesn't say CC0 or is gone (two were gone). Choosing: a sound recogniser (YAMNet) names what it hears; take the clip where it names the
   object with the highest score, that starts at once and has a quiet floor. The recogniser doesn't know every object ("seat belt", "tape measure"): then trust title, start and floor.
 - HOW THEY SOUND IN THE MIX: rec() in engine.py makes all recordings about equally loud (the loudest 60 ms sit at one level, single hard peaks are rounded off) and plays every use up to 3% faster
-  or slower, so repeats don't sound copied. Checked on toilet, zipper and seat belt: voice 10–11 dB above the effects, 14–15 dB above the music; speech understood 96%, 100%, 100%.
+  or slower, so repeats don't sound copied. Checked on toilet, zipper and seat belt: voice 10–11 dB above the effects, 14–15 dB above the music; speech understood 96%, 100%, 100%. Since the street and buttons lists (27 Dec) the aim is 12 dB or more: Aakarsh judges a video by the voice.
   Two lessons: a flush that starts on the word "flush" makes it "flesh" for the recogniser, so start it 0.2–0.3 s later; a creak over a short word ("and") swallows it.
 - NO LINK IN FACEBOOK CAPTIONS. Facebook itself tells Page managers to put links in the first comment instead of the caption, and since September 2026 it limits more unpaid Pages to two link posts
   a month; links in comments don't count (socialmediatoday.com/news/facebook-advice-suggests-adding-links-in-comments-not-post-caption/750754/ and
