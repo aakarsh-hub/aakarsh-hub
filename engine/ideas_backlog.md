@@ -660,6 +660,169 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - first look-ups: https://www.searshomeservices.com/blog/what-is-a-dishwasher-turbidity-sensor · https://patents.google.com/patent/US5586567 (dishwasher with turbidity sensing) ·
   https://www.consumerreports.org/dishwashers/dont-bother-pre-rinsing-your-dishes · https://www.home-connect.com/global/inspiration/sustainability/pre-rinsing (found by search on 27 Dec, not read yet)
 
+## THE PLANE SERIES AND THE REST OF THE TRIP (28 Dec 2026, asked for by Aakarsh: more videos like the plane hit)
+PROPOSED to him on 28 Dec, NOT decided when this was written: one plane list every Sunday in January (3 Jan is scheduled; 10, 17, 24, 31 Jan), then compare; each list ends on "Follow for more plane secrets" on screen. Until he says yes, the rule
+"at most one plane topic every second week" at the top of this file stays. Look for his answer in STYLE.md or weekly_batch_prompt.md; if there is none, ask in the report and schedule nothing from here.
+Why it works (all four platforms, 28 Dec): our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), best on Instagram too (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better".
+What our own numbers say (23 videos, 150,008 views, read on 28 Dec): YouTube: the share that stays decides (first five videos 42%, since 11 Dec 59%; plane list 78%, chair 71%, padlock 71%), and lists have a median of 6,542 views against 1,250 for single things.
+Instagram: 40% skip or less, median 1,318 views; more than 40%, median 142. Facebook: no Reel watched for less than 8.5 seconds on average ever passed 320 plays; above that the median is 4,814. TikTok is the other way round: single things 630, lists 242; its viewers are
+82% British and 85% women, so clothes, home and baby things and British secrets fit there. The plane list on YouTube: 47% women, biggest group women of 35 to 44. Few videos each, so read this as a direction, not a law.
+Already used on planes, never again: window hole, cabin lights, round windows, armrest button, black triangle over the wing, ashtray in the toilet, engine spiral, wing hooks, crew beds, and the three noises below. Order I'd make them in: noises, seat,
+window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/scenes/planes.js and noises.js (cut-open cabin with seats and people, belly, whole plane with wheels, engine, cockpit, runway, sky) can be used again, so a new list needs only one or two new sets.
+
+### 28 Dec 2026 · LIST · 3 scary plane noises
+- status: FINISHED in realistic 3D, waiting for Aakarsh's yes and a date: videos_3d/noises.mp4, 52 seconds. Words, sources and scene: engine/kit3d/scenes/noises.json and noises.js; Liam: engine/vo/noises. Don't write or make it again
+- trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), best on Instagram too (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better". Same subject elsewhere: scary plane sounds, TikTok @joeymiuccio, 510K views at 49x; Instagram @flightstars_az, 99.1K at 23.8x; nervous flyers, @realnomadgirl, 1.9M at 81.7x
+- search phrase: scary plane noises · title: 3 Scary Plane Noises (One Of Them Barks) · share line: for someone who hates flying
+- shape: list of 3 (number 1 most surprising) · story frame: MYSTERY (something with two eyes barks under the floor from the first frame; number 1 finds it) told along ONE FLIGHT (take-off, climb, landing) · 123 words, 52 s
+- script:
+  1. Three scary noises on your plane. One of them... barks.
+  2. Number three. You take off, and... thunk. Right under your feet.
+  3. That's the wheels, folding into the belly. Left out, they'd slow you down all the way.
+  4. Number two. The engines go quiet... and your stomach drops.
+  5. It feels like falling. But look. You're still climbing.
+  6. The pilots turned the engines down on purpose. That much power is just for leaving the ground.
+  7. Number one. You've landed. And under the floor, something starts... barking.
+  8. So Nev goes looking for the dog.
+  9. It's a pump. Lots of Airbus planes have one.
+  10. One engine's off, so it borrows power from the other. On, off. On, off.
+  11. That's the bark.
+  12. Nev left it a biscuit anyway.
+- last line: line 12, finished; on screen "FOLLOW FOR MORE PLANE SECRETS". The biscuit he leaves is already there in the first frame, so a second look pays off
+- facts to keep exact: the thunk is the wheels going up and their doors closing. The pilots go from take-off power to climb power on purpose; the plane keeps climbing. The pump (power transfer unit) is on the Airbus A320 family, so "lots of Airbus planes",
+  never "every"; it passes on pressure, not fluid, mostly heard on the ground when one engine is off or just started. The bark in the video is a sound made by us (engine/sounds/pump.py), not a recording of a plane: never say it is
+- proposed day: an extra on Saturday 2 January 2027 (nothing moves), the evening before the busiest day to fly home (https://flyingover.app/articles/new-year-2027-busiest-days-to-fly); the plane list with the crew beds follows on Sunday 3 January. Finished texts for that day:
+  engine/captions_2027_01_02.py
+- captions (ready to use; the "Tomorrow" line depends on the date):
+  · YouTube title: 3 Scary Plane Noises (One Of Them Barks) · tags: scary plane noises, plane noises explained, barking dog noise airbus, fear of flying, thunk after take off · playlist Hidden In…
+  · Instagram: "One of these plane noises barks. 🐕✈️" / "The thunk after take-off is the wheels folding away. The sudden quiet is the pilots turning the engines down on purpose, while you're still climbing. And the barking under the floor? On lots of
+    Airbus planes, that's a pump." / "Which one scares you most, 1, 2 or 3? 👇" / "Send this to someone who hates flying." / "Never Noticed · Hidden In… · a new everyday secret every night" / Tomorrow line / #nevernoticed #plane #fearofflying #travel #hiddenthings
+  · TikTok: "3 scary plane noises, explained ✈️ one of them barks 🐕 Which one scares you most, 1, 2 or 3? 👇" #plane #fearofflying #travel #didyouknow #learnontiktok
+  · YouTube description: the middle sentences, question, series line with "every day", Tomorrow line, link page, #shorts #nevernoticed #plane #fearofflying #travel · Facebook: like Instagram with "every day"; link page in the first comment
+- sources: engine/kit3d/scenes/noises.json (two or more for each noise)
+
+### 28 Dec 2026 · LIST · 3 things hidden at your plane seat
+- status: ready (waits for the decision above) · good in 3D
+- trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), best on Instagram too (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better"
+- search phrase: hidden things on planes · title: 3 Things Hidden At Your Plane Seat
+- shape: list of 3 · story frame: WALK (Nev looks for his seat: the aisle, a wobble, the seat) · 119 words
+- script:
+  1. Three things hidden at your plane seat. One is a tiny chemistry set.
+  2. Number three. Nev is looking for row thirteen.
+  3. Eleven. Twelve. Fourteen. Some airlines skip it. Too many people think it's unlucky.
+  4. Number two. The plane wobbles, and Nev grabs every headrest.
+  5. Everybody hates that. But feel under the lockers.
+  6. On many planes there's a groove. That's a hidden handrail.
+  7. Number one. The masks in the ceiling. There's no big air tank up there.
+  8. Pull one down, and a small can above you starts a reaction that makes the oxygen.
+  9. About twelve to twenty minutes of it. By then, the plane is down where you can breathe.
+  10. So sit down, Nev. Row fourteen. Which is really thirteen.
+- five openings: line 1 (list, strongest) · "There is no row thirteen on this plane." (contradiction) · "Where does the oxygen in the mask come from?" (question) · "Nev has walked past his seat three times." (a person) · "Next flight, feel under the lockers." (try it)
+- 3D: ROW: the row signs under the lockers, 11, 12, 14, Nev's finger stops between 12 and 14, the number 13 drops out of the ceiling and rolls away. HANDRAIL: the locker cut open from the front, a mitten slides into the groove while the cabin tilts.
+  MASK: the panel above the seat turns to glass: mask, hose, a can the size of a soda can; the cord is pulled, a pin comes out, the can glows inside and the hose fills. Show the mask on its own, not on Nev (no health or advice role) and no emergency
+- facts to keep exact: "some airlines" (row 13; Lufthansa also leaves out 17), "many planes" (handrail), small chemical generators on many airliners, gas bottles on some, so say "a small can" and never "every plane"; 12 to 20 minutes; the bag may stay flat and still work
+- sources: https://www.ndtv.com/travel/the-number-so-unlucky-some-airlines-wont-put-it-on-a-plane-12450532 · https://thepointsguy.com/airline/why-airplanes-dont-have-a-13th-row · https://www.cntraveler.com/story/theres-a-secret-handrail-on-planes-youre-not-using ·
+  https://www.travelandleisure.com/secret-handrails-on-planes-12186340 · https://migflug.com/afterburner/airplane-oxygen-masks-chemical-generator-how-long-they-last/ · https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/oxygen_equipment.pdf
+
+### 28 Dec 2026 · LIST · 3 scary things you see on a plane
+- status: ready (waits for the decision above) · good in 3D · the sister of the noises: at least two weeks after them
+- search phrase: scary things on planes · title: 3 Scary Things You See On A Plane (That's Not Duct Tape)
+- shape: list of 3 · story frame: MISTAKE (Nev presses the call button three times) · 118 words
+- script:
+  1. Three scary things you see on a plane. One looks like duct tape.
+  2. Number three. Smoke is coming out of the ceiling.
+  3. It isn't smoke. It's a cloud. Cold, dry air from the vents meets warm, damp air from us.
+  4. Number two. Look outside. The wing is bending.
+  5. It's meant to. If it couldn't, you'd feel every bump.
+  6. In a test, Boeing pulled this one up by about twenty-five feet. It held.
+  7. Number one. Nev looks again. Somebody has taped the plane.
+  8. That's speed tape. Real aluminium, with very strong glue.
+  9. It covers a small scratch until the proper repair. It isn't holding anything on.
+  10. So Nev pressed the button three times. And three times, nothing was wrong.
+- five openings: line 1 (list, strongest) · "Yes, that is tape on the plane." (contradiction) · "Why is there smoke coming out of the ceiling?" (question) · "Nev has pressed the call button again." (a person) · "Next flight, look at the wing when it shakes." (try it)
+- 3D: MIST: the vent above the windows cut open, blue cold air flows down, little drops appear where it meets the warm cabin, then fade. WING: scenes/planes.js, the real wing from the window, it bends up; then the same plane in a test hall, cables pull the
+  tips up, a ruler counts to 25 feet. TAPE: the engine cover from close up, a strip is pressed on and rubbed flat, a fingernail can't lift it
+- facts to keep exact: the 25 feet belong to the Boeing 787 test of 2010, in feet; speed tape is for small, unimportant damage and for a limited time; don't say "duct tape" is used
+- sources: https://www.washingtonpost.com/travel/2022/10/05/plane-duct-tape-speed-tape/ · https://simpleflying.com/tape-on-airplane-wing-explanation/ · https://simpleflying.com/boeing-787-wings-flex/ ·
+  https://migflug.com/afterburner/ultimate-load-test-static-test-wing-limit-load-boeing-airbus/ · https://www.cnn.com/travel/fog-mist-airplane-humidity-explainer · https://www.afar.com/magazine/what-causes-fog-in-airplane-aisles
+
+### 28 Dec 2026 · LIST · 3 hidden things on the outside of a plane
+- status: ready (waits for the decision above) · good in 3D
+- search phrase: hidden things on planes · title: This Plane Has A Secret Engine (+2 More)
+- shape: list of 3 · story frame: CHALLENGE (find them from the window at the gate) · 122 words
+- script:
+  1. Three hidden things you can spot from the airport window. One is a secret engine.
+  2. Number three. The nose. On most planes, the body is metal. The nose isn't.
+  3. Behind it, a radar looks for storms. And metal would blind it.
+  4. Number two. The back of the engine. Some have teeth.
+  5. Fast, hot air tears into slow, cold air. That's the roar.
+  6. The teeth mix them gently. So it's quieter, on board and on the ground.
+  7. Number one. That little hole in the tail.
+  8. It's an exhaust. There's a whole extra engine in there.
+  9. It doesn't push the plane. It makes the power at the gate.
+  10. So that hum before anything moves? That's the tail.
+  11. Nev has been waving at the wrong end.
+- five openings: line 1 (list, strongest) · "This plane has one more engine than you think." (contradiction) · "What is the hole in a plane's tail for?" (question) · "Nev is waving at the wrong end of the plane." (a person) · "Before you board, look at the tail." (try it)
+- 3D: the whole plane of scenes/noises.js. NOSE: it swings open like a door, the round radar dish turns behind it and sends out rings; the same rings bounce off a metal nose. TEETH: the back of the engine, orange and blue air, smooth edge against zigzag edge.
+  TAIL: cut open, the small engine runs, a cable of light goes to the cabin lamps
+- facts to keep exact: "most planes" and "some planes"; the 787 and A350 have bodies of composite; the extra engine (APU) makes electricity and air for the cabin and helps start the big ones. Don't give its size
+- sources: https://thepointsguy.com/airline/what-is-the-apu · https://aerosavvy.com/auxiliary-power-unit/ · https://simpleflying.com/aircraft-nose-cones-explained-answer/ · https://www.scientificamerican.com/article/what-happens-when-lightni/ ·
+  https://aviationstream.com/aviation-terms/chevron-nozzles-engine-noise/ · https://rhaero.com/en/insights/article/what-you-should-know-aboutexhaust-nozzle-shapes
+
+### 28 Dec 2026 · LIST · 3 strange things a plane does to your snack
+- status: ready (waits for the decision above) · good in 3D · the most hands-on of the four: people can try all three on their next flight
+- search phrase: why does food taste different on a plane · title: What A Plane Does To Your Snack (3 Strange Things)
+- shape: list of 3 · story frame: CHAIN (Nev opens his lunch: crisps, bottle, juice) · 120 words
+- script:
+  1. Three strange things a plane does to your snack. One happens on your tongue.
+  2. Number three. Nev's crisps. On the ground, the bag was flat.
+  3. Up here, the air is thinner, like on a mountain. So the air in the bag pushes out.
+  4. Number two. His water bottle. Same trick, but with a straw.
+  5. The air inside pushes the water up. And when he opens it... too late.
+  6. Number one. Tomato juice. Nev never drinks it at home.
+  7. But in the thin air, salt tastes up to thirty percent weaker. Sugar fades too.
+  8. Fruity and sour tastes hardly change. And tomato juice is full of both.
+  9. So it isn't bad cooking. It's the altitude.
+  10. And that's Nev's third tomato juice.
+- five openings: line 1 (list, strongest) · "Nobody orders this at home. Up here, everybody does." (contradiction) · "Why does food taste different on a plane?" (question) · "Nev's crisps are about to explode." (start in the middle) · "On your next flight, look at your crisps." (try it)
+- 3D: CRISPS: the bag cut open like a pillow, little balls of air push on its walls while the ground falls away outside the window. BOTTLE: glass bottle, air above the water, a straw to the bottom; the cap flips and a jet hits the seat in front.
+  TONGUE: a big soft tongue with salt grains that fade one after the other. Nev is only the clumsy guest: no health, no diet advice
+- facts to keep exact: cabin air is like on a mountain of up to about 8,000 feet; salt 20 to 30 percent weaker, sugar 15 to 20 percent weaker, fruity and sour tastes more stable (tests in Fraunhofer's low-pressure cabin for Lufthansa). Don't say tomato juice "tastes better", the sources
+  differ; say it changes least
+- sources: https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html (read again 28 Dec) · https://www.rd.com/article/tomato-juice-tastes-better-airplane/ · https://www.mos.org/video/why-do-chip-bags-puff-planes (Museum of Science,
+  Boston) · https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/ · https://www.cbsnews.com/pittsburgh/news/water-bottles-on-a-plane-and-the-pressure-hey-ray/ · https://van.physics.illinois.edu/ask/listing/22048
+
+### 28 Dec 2026 · LIST · 3 secrets of the airport
+- status: ready (waits for the decision above) · good in 3D · the first list of "the rest of the trip", for when planes have had their turn
+- trend evidence: airport machines that show fake weapons: 2.4M views at 1007x (https://www.instagram.com/reel/Dg0nw9kIbDR); tyre marks on runways 22.6K at 92x (YouTube o_sjyp55N7c); "your bag tag doesn't say where your bag goes" 73.8K on TikTok
+  (https://www.tiktok.com/@sizedunderstood/video/7723543709916106006); baggage handling 4M and 4.4M (The Easy Bag); why departures is above arrivals 196.5K. Their subjects only, never their words, pictures or characters
+- search phrase: airport secrets · title: This Machine Paints A Knife Into Your Bag (+2 Airport Secrets)
+- shape: list of 3 · story frame: CHAIN (Nev changes planes: the landing, the runway, through security again) · 122 words
+- script:
+  1. Three secrets of the airport. One puts a fake knife in your bag.
+  2. Number three. The black stripes where planes land.
+  3. That's rubber. The wheels hang still until they touch the ground.
+  4. Then they spin up in a blink. And every tire leaves about a pound and a half behind.
+  5. Number two. The giant number on the runway. It's a compass.
+  6. Eighteen means one hundred and eighty degrees. Straight south.
+  7. But the magnetic north pole keeps moving. So in 2011, Tampa had to paint a new number.
+  8. Number one. Security. Your bag goes in, and there's a knife on the screen.
+  9. It's not in your bag. The computer painted it in, to check the guard is awake.
+  10. The sandwich was real, Nev.
+- five openings: line 1 (list, strongest) · "There's a knife in your bag, and you didn't pack it." (start in the middle) · "What does the number on a runway mean?" (question) · "The guard has found Nev's sandwich." (a person) · "Next landing, count the black stripes." (try it)
+- 3D: STRIPES: the wheel from the side in slow motion, still, then spinning, smoke, a black line (scenes/noises.js has the landing). NUMBER: the runway from above, a giant 18, a compass needle as big as the airport lies on it; the needle creeps to one side,
+  Nev comes with a paint roller and makes it a 19. SCREEN: an X-ray picture of Nev's bag in orange and blue: sandwich, shoe, a bright knife appears; the button; the knife dissolves. Only a table knife, no guns or bombs (platform rules), no real airport or company names
+- facts to keep exact: Tampa's main runway went from 18R/36L to 19R/1L in January 2011; London Stansted did the same in 2009 (23/05 became 22/04), a good line for a British version; "the magnetic north pole", never "the North Pole". The pictures on the screen (threat image
+  projection) test and train the people who watch it, at many airports, not all. About 1.5 lb (0.7 kg) of rubber per tyre and landing
+- left out on purpose: the "longer walk to the baggage belt" in Houston. Everybody retells it, but nobody can show that it happened (https://www.airtraveler.club/insider/airport-operations/houston-baggage-fix-cut-complaints-yet-nobody-can-verify-it-happened/)
+- sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC8952858/ · https://www.theguardian.com/business/2002/sep/06/theairlineindustry.transportintheuk1 (the knife) · https://phys.org/news/2011-01-tampa-airport-runways-renumbered-due.html · https://www.nbcnews.com/id/wbna40977699 (the number) ·
+  https://migflug.com/afterburner/aircraft-touchdown-tyres-spin-up-runway-rubber-landing-speeds-explained/ · https://www.slashgear.com/1866309/airplane-tires-rubber-runway-removal/ (the stripes)
+
+### 28 Dec 2026 · topic evidence · after the airport: cruise ship, hotel room
+- status: idea, no script yet
+- cruise ship: what happens when 7,000 people walk to one side, 127.9K at 37.5x (https://www.instagram.com/reel/DhK4HCxs7MW). Hotel rooms: almost all the big ones are about hidden cameras and safety (id01vKKpe-k, 4.4M at 148x); stay with harmless design
+  secrets. Fake buttons 1.3M at 849x (https://www.instagram.com/reel/Dg-n3KyBL6-): our buttons list on 9 January fits. More plane ideas: free things nobody asks for, the red and green wing lights, the long story of Hapag-Lloyd 3378 (2000)
+
 ## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
 Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.
 - TOILET (first video 8 Jan, so from 15 Jan): "Why does your toilet water move on a windy night?" Wind across the vent pipe on the roof lowers the pressure in the pipes, and the

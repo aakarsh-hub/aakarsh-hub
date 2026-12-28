@@ -1,0 +1,122 @@
+{
+ "title": "3 Scary Plane Noises (One Of Them Barks)",
+ "search": "scary plane noises explained",
+ "look": "real",
+ "real": [
+  "table_mountain_2_puresky",
+  "derelict_airfield_01",
+  "asphalt_02",
+  "jersey_melange",
+  "leather_white"
+ ],
+ "sources": [
+  "The thunk after take-off is the landing gear folding into the belly and its doors closing: Captain John Cox (over 14,000 flying hours) in Smithsonian Magazine, https://www.smithsonianmag.com/travel/airplane-sounds-decoded-180961044/ and https://fearlessflightclub.com/why-do-we-hear-a-loud-thud-after-takeoff/; it is folded away to cut drag: https://aerospaceglobalnews.com/news/why-planes-suddenly-go-quiet-after-take-off/",
+  "Soon after take-off, at about 1,000 feet, the pilots go from take-off power to climb power on purpose (engine life, fuel, noise); the plane is still climbing, the drop is an illusion: https://www.rd.com/article/why-planes-feel-like-theyre-dropping-during-takeoff/ and https://aerospaceglobalnews.com/news/why-planes-suddenly-go-quiet-after-take-off/ (19 December 2026)",
+  "The barking under the floor of the Airbus A320 family is the power transfer unit: with one engine off it takes pressure from the running side's hydraulic system for the other side and switches on and off quickly; heard on the ground, with one engine running or shortly after an engine is started or shut down: https://aerospaceglobalnews.com/news/airbus-ptu-barking-dog-noise/ and an A320 pilot, https://www.pilotgeorge.co.uk/blog/post/what-causes-the-barking-dog-sound-on-the-a320-power-transfer-unit-ptu/"
+ ],
+ "say": [
+  "Three scary noises on your plane. One of them... barks.",
+  "Number three. You take off, and... thunk. Right under your feet.",
+  "That's the wheels, folding into the belly. Left out, they'd slow you down all the way.",
+  "Number two. The engines go quiet... and your stomach drops.",
+  "It feels like falling. But look. You're still climbing.",
+  "The pilots turned the engines down on purpose. That much power is just for leaving the ground.",
+  "Number one. You've landed. And under the floor, something starts... barking.",
+  "So Nev goes looking for the dog.",
+  "It's a pump. Lots of Airbus planes have one.",
+  "One engine's off, so it borrows power from the other. On, off. On, off.",
+  "That's the bark.",
+  "Nev left it a biscuit anyway."
+ ],
+ "direct": [
+  "[curious] Three scary noises on your plane. [mysterious] One of them... barks.",
+  "[intrigued] Number three. You take off, and... [dramatic] thunk. Right under your feet.",
+  "[relieved] That's the wheels, folding into the belly. [calm] Left out, they'd slow you down all the way.",
+  "[mysterious] Number two. The engines go quiet... and your stomach drops.",
+  "[nervous] It feels like falling. [confident] But look. You're still climbing.",
+  "[calm] The pilots turned the engines down on purpose. That much power is just for leaving the ground.",
+  "[intrigued] Number one. You've landed. And under the floor, something starts... [amused] barking.",
+  "[amused] So Nev goes looking for the dog.",
+  "[amazed] It's a pump. [calm] Lots of Airbus planes have one.",
+  "[confident] One engine's off, so it borrows power from the other. On... off. On... off.",
+  "[warm] That's the bark. So, no dog.   (cut after \"bark\")",
+  "[amused] Nev left it a biscuit anyway."
+ ],
+ "gap": [
+  0.28,
+  0.12,
+  0.28,
+  0.18,
+  0.18,
+  0.28,
+  0.2,
+  0.26,
+  0.2,
+  0.24,
+  0.28,
+  0
+ ],
+ "tail": 0.55,
+ "tempo": 1.0,
+ "hot": [
+  "scary",
+  "plane",
+  "barks",
+  "thunk",
+  "wheels",
+  "belly",
+  "slow",
+  "quiet",
+  "stomach",
+  "falling",
+  "climbing",
+  "purpose",
+  "power",
+  "floor",
+  "barking",
+  "pump",
+  "engine's",
+  "borrows",
+  "bark",
+  "biscuit",
+  "dog"
+ ],
+ "answer": [
+  0,
+  "barks"
+ ],
+ "music": {
+  "bpm": 108,
+  "prog": 1,
+  "drop": [
+   8,
+   "pump"
+  ]
+ },
+ "ambience": [],
+ "fx": [],
+ "times": {
+  "9": [
+   [
+    10,
+    2.98,
+    3.35
+   ],
+   [
+    11,
+    3.6,
+    3.8
+   ],
+   [
+    12,
+    3.98,
+    4.36
+   ],
+   [
+    13,
+    4.72,
+    4.94
+   ]
+  ]
+ }
+}

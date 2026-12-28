@@ -895,6 +895,28 @@
   "hears": "Liquid 0.59; Drip 0.59",
   "what": "water poured into a glass"
  },
+ "pump_bark": {
+  "id": null,
+  "by": "made here",
+  "link": "engine/sounds/pump.py",
+  "licence": "our own sound, no recording",
+  "cut": null,
+  "page": "made by a program on 2026-12-28",
+  "title": "Barking plane pump",
+  "hears": "Dog 0.89; Bark 0.59; Bow-wow 0.50",
+  "what": "one 'bark' of a plane's hydraulic pump (0.42 s); play it several times for the barking. Never call it a real recording of a plane"
+ },
+ "pump_run": {
+  "id": null,
+  "by": "made here",
+  "link": "engine/sounds/pump.py",
+  "licence": "our own sound, no recording",
+  "cut": null,
+  "page": "made by a program on 2026-12-28",
+  "title": "Plane pump, one stroke",
+  "hears": "Groan 0.50; Grunt 0.33",
+  "what": "the same pump, longer and lower (0.7 s), under or before the barks"
+ },
  "race_pass": {
   "id": 14832,
   "title": "SatoBar.aif",

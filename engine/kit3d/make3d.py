@@ -96,6 +96,9 @@ def voice(n, vo=None, stand=False):
                             W[q - 1]['e'] = min(W[q - 1]['e'], max(x + .03, W[q - 1]['s'] + .05))
             for q, w in enumerate(W):
                 w.pop('ok', None); w['s'] = round(max(w['s'], l['start'] - .02 if q == 0 else W[q - 1]['s'] + .04), 3); w['e'] = round(max(w['e'], w['s'] + .05), 3)
+    for li, fix in s.get('times', {}).items():               # word times put right by hand: {"9": [[number of the word, from, to], ...]}, in seconds after the start of the line
+        for q, a, b in fix:
+            out[int(li)]['words'][q].update(s=round(out[int(li)]['start'] + a, 3), e=round(out[int(li)]['start'] + b, 3))
     nw = sum(len(x.split()) for x in L)
     json.dump(dict(name=n, dur=round(dur, 4), voice=who, lines=out, hot=s.get('hot', [])), open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1)
     q = delivery(P(n, 'voice.wav')); print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence' + (f', voice moves {q[2]:.0f} semitones' if q[2] else '') + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))

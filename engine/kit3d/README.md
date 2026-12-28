@@ -149,6 +149,13 @@ From the buttons list (same day, scenes/buttons.js: an office, a train, a lift a
 its own group and show only the ones the camera isn't behind; a panel beside the door is filmed from the opposite side, so that Nev's face and his hand are both in the picture · whoever comes in later must be seen waiting outside first · a glossy black display mirrors
 white walls: make it matt (`roughness` .9) · a hand must not cover the number that changes · two things that are cut open side by side (driver, wire, button) can be told by one light that travels from one to the other.
 
+From the plane noises (28 December, scenes/noises.js: a cut-open cabin with seven passengers, the hold, a whole plane with folding wheels, an engine, a cockpit, a runway): the middle of the sky picture is `u - yaw/360`, so turn `u` when the camera
+goes round, or the sky changes behind the plane · one place for a low AND a high camera: load it twice (`await Q.place(F,{height:1.65}); Q.places.HIGH=Q.places[F]; await Q.place(F,{height:6})`) and use 'HIGH' for one of them, or the photographed ground stretches ·
+a whole airliner at scale .25 wants `height:.41`, `hole` 5.8 and a 9.6 m patch of ground · to make a part disappear in the dark multiply its colours (`envMapIntensity` does nothing for the scene's light) · light that runs through pipes only shows in a
+dark room (`Q.room`) · three Nevs next to each other in plane seats need scale .252, or their heads melt together · a glow behind eyes must sit behind the eye discs, or it colours the pupils · rings and arrows seen from more than 10 m away need a thick
+tube (.055) · a noise belongs just BEFORE the word that names it (.15 s before "thunk"), so the viewer hears it first and then learns its name · the thing left behind in the last shot can already lie there in the first frame: the loop has no jump and a second
+look pays off · short words that are said twice ("On, off. On, off.") get wrong times from the speech recognition: write them by hand into the .json, `"times": {"9": [[10, 2.98, 3.35], ...]}` = line 9, word number 10, from 2.98 to 3.35 s after the START OF THE LINE (lines and words count from 0), then `voice` again.
+
 **Time**: about two hours for a scene, one and a half when the places and props exist. 1. facts and words, 2. voice, 3. the sets one by one with stills, 4. the movements, 5. `draft`, 6. `render` (about 15 minutes for 50 seconds, 25 for 70; in the background), 7. `sound`, `finish`.
 
 ## Parts
