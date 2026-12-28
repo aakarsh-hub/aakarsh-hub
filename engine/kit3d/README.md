@@ -52,10 +52,17 @@ Read it aloud. If a line only names parts, give it a reason or cut it. No string
   (looks at it, eyes wide, thrown off), he is relieved when it is fixed, and his last pose is his first. He plays the person in the story: the queen on her toilet, you on your zipper.
   He never speaks and is never the narrator, and never in a medical, health or advice role. Keep him out of the way of the part that explains: he may leave the frame in close-ups.
 - **Labels**: the part that is being named, one at a time, in capitals: `K.tag([x,y,z],'S-BEND',from,to,{dx,dy,color})`. Two to four in a video. Keep the label and its line above the captions.
-- **A year stamp** when the story jumps in time: `K.year([[t,'1590s'],[t0,1590,t1,1775],[t,'TODAY'],[t,'']])`. Four values = it counts.
+- **A year stamp** when the story jumps in time: `K.year([[t,'1590s'],[t0,1590,t1,1775],[t,'TODAY'],[t,'']])`. Four values = it counts;
+  a fifth adds a unit, a sixth the size of a step: `[t0,500,t1,200,'°F',50]`. A second argument [x, y] puts it somewhere else.
 - **Captions** as in the picture videos: capitals, the spoken word lights up yellow, key words (`hot`) are cyan. The kit does it.
-- **The follow line** ("FOLLOW FOR EVERYDAY SECRETS"), small, over the last sentence only. The kit does it.
-Left out on purpose: the big title (it would cover the object in the seconds that count; the captions show the question), red stamps, circles and ticks, zoomed still pictures.
+- **The follow line**, small, over the last sentence only. The kit does it. `K.follow='FOLLOW FOR MORE PLANE SECRETS'` for a plane list, `'FOLLOW FOR MORE DESIGN TRICKS'` for design psychology, `'FOLLOW FOR MORE HIDDEN THINGS'`
+  for every other list; without it the kit writes "FOLLOW FOR EVERYDAY SECRETS" (28 Dec 2026).
+- **The title, in LISTS only** (28 Dec 2026): it is the cover on every platform, the same two lines as in the picture videos. `K.title=['3 HIDDEN THINGS','ON YOUR STREET',from,to,wait,y]`: white line, yellow line, from and to in seconds,
+  `wait` = the yellow line comes this much later (when it gives the surprise away: on the word itself), `y` = 380 unless something important is there. Rules: both lines readable for at least 1.3 s; not in the first 0.4 s, which belong
+  to the thing itself; gone by second 6; over a calm part of the picture (sky, wall, sign), never over the thing, a face or a label. Lines of up to 16 letters stay big. The cover is the second when both stand there: write it down for the posts.
+  A finished film gets title and follow line afterwards with `python3 cover.py <name> "LINE 1" "LINE 2" from to --at <cover second> [--follow "…"]` (about 3 minutes, no new drawing); its first lines say how.
+Left out on purpose: the title in a film about ONE object (it would cover the object in the seconds that count; the captions show the question), red stamps, circles and ticks, zoomed still pictures. Such a film gets its two lines on the
+cover picture only: `python3 cover.py <name> "LINE 1" "LINE 2" 0 0 --at <second> --still` writes out/<name>/cover.jpg for YouTube and Facebook.
 
 **scenes/<name>.json**: `title` ("The Hidden Plug in Your Toilet"), `search` (the phrase people type), `sources`, `say` (the lines as captions), `direct` (the same lines for Liam),
 `gap` (seconds after each line), `tail` (calm after the last word), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
@@ -164,6 +171,7 @@ Shapes: `K.box(w,h,d,r)` `K.cyl(r,h,{axis})` `K.ball(r)` `K.rrect(x0,y0,x1,y1,r)
 `K.gear(n,r,tooth,{lean})` `K.spring(len,r,turns)` `K.pipe(points,r)` (`geo.bend(points)` moves it) `K.tube`.
 Materials: `mat.metal(color) brushed steel dark brass copper plastic(color) rubber flat glass wood cloth tiles`, or `K.tex(w,h,draw)` to paint one.
 Nev: `const nev=Nev(K,g,{scale:.6})`, `nev.pose(t,{x,y,z,yaw,head,L,R,legs,wide,shut,...})`, `nev.wear(crown(K))`. Sitting: y = seat height - .88 x scale, legs [1.45,1.45] = straight out.
+  His hands reach 1.75 (x his scale) from the shoulder; `far` in the pose lets an arm grow longer for one close-up (far: 2.15). `nev.hands` = [left, right] mitten: scale them for a close-up, and back to 1 in every other shot.
 Many or special: `K.swarm(parent,n,geo,mat,(i,t,o)=>{o.x..;o.s=size})` · `K.rain K.snow K.burst` · `K.arrow(parent).set(at,dir,size)` · `K.tag(at,'PIN',from,to)` · `K.shake=[[from,to,size]]`.
 Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: `K.orbit([[time,{at,yaw,pitch,dist,roll}],...])`; yaw 0 = from the front, 90 = from the right.
 

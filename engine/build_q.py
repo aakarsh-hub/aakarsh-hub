@@ -56,6 +56,8 @@ def spec(base, suffix, up=False):
     s = dict(SPECS[base], name=base + suffix, voice="am_puck", pace=SPECS[base].get("pace", PACE), ep=EP[base], vo_tempo=SPECS[base].get("vo_tempo", VO_TEMPO))
     if EP[base] >= V14_FROM:
         s.update(V14_CARD)
+        if SPECS[base].get("follow"):          # v25 (28 Dec 2026): a follow line that fits the video, e.g. follow="FOLLOW FOR MORE HIDDEN THINGS"
+            s["endline"] = SPECS[base]["follow"].upper()
     if EP[base] >= V16_FROM:
         s.update(V16_TEXT)
     drop = DROP.get(base, ())

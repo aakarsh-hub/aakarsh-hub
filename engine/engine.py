@@ -509,6 +509,8 @@ class Video:
                 c.drawRoundRect(skia.Rect(-wt / 2 - 28, -124, wt / 2 + 28, -66), 29, 29, P("#000000", 0.72 * al))
                 c.drawString(top, -wt / 2, -81, ft, P(WHT, al))
             f = font("black", 46)
+            if f.measureText(lab) > 850:       # long lines (v25) get a little smaller, so the card stays clear of the buttons
+                f = font("black", 46 * 850 / f.measureText(lab))
             w = f.measureText(lab)
             c.drawRoundRect(skia.Rect(-w / 2 - 34, -48, w / 2 + 34, 22), 35, 35, P(YEL, al))
             c.drawString(lab, -w / 2, 0, f, P("#0B0B0B", al))

@@ -703,28 +703,28 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   · YouTube description: the middle sentences, question, series line with "every day", Tomorrow line, link page, #shorts #nevernoticed #plane #fearofflying #travel · Facebook: like Instagram with "every day"; link page in the first comment
 - sources: engine/kit3d/scenes/noises.json (two or more for each noise)
 
-### 28 Dec 2026 · LIST · 3 things hidden at your plane seat
-- status: being made in realistic 3D in Aakarsh's other chat for Sunday 10 January (extra at the second-slot times). Don't make it in a run
+### 28 Dec 2026 · LIST · 3 hidden things above your plane seat
+- status: MADE on 28 Dec in realistic 3D (videos_3d/seat.mp4, 53 seconds; scene engine/kit3d/scenes/seat.js and seat.json, Liam engine/vo/seat), for Sunday 10 January as an extra at the second-slot times (Instagram and TikTok 12:00, Facebook 18:00, YouTube 20:00).
+  Texts: captions_2027_01_10.py. Sent to Aakarsh for approval in his other chat, which also schedules it: no run makes or schedules it
 - trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), second best on Instagram (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better"
-- search phrase: hidden things on planes · title: 3 Things Hidden At Your Plane Seat
-- shape: list of 3 · story frame: WALK (Nev looks for his seat: the aisle, a wobble, the seat) · 119 words
+- search phrase: hidden things on planes · title: 3 Hidden Things Above Your Plane Seat (One Gets As Hot As An Oven)
+- shape: list of 3 (number 1 most surprising) · story frame: WALK with a sting (Nev is scared of row 13, looks for his seat, sits down in row 14, and the sign turns round) · 118 words, 53 s
 - script:
-  1. Three things hidden at your plane seat. One is a tiny chemistry set.
-  2. Number three. Nev is looking for row thirteen.
-  3. Eleven. Twelve. Fourteen. Some airlines skip it. Too many people think it's unlucky.
-  4. Number two. The plane wobbles, and Nev grabs every headrest.
-  5. Everybody hates that. But feel under the lockers.
-  6. On many planes there's a groove. That's a hidden handrail.
-  7. Number one. The masks in the ceiling. There's no big air tank up there.
-  8. Pull one down, and a small can above you starts a reaction that makes the oxygen.
-  9. About twelve to twenty minutes of it. By then, the plane is down where you can breathe.
-  10. So sit down, Nev. Row fourteen. Which is really thirteen.
-- five openings: line 1 (list, strongest) · "There is no row thirteen on this plane." (contradiction) · "Where does the oxygen in the mask come from?" (question) · "Nev has walked past his seat three times." (a person) · "Next flight, feel under the lockers." (try it)
-- 3D: ROW: the row signs under the lockers, 11, 12, 14, Nev's finger stops between 12 and 14, the number 13 drops out of the ceiling and rolls away. HANDRAIL: the locker cut open from the front, a mitten slides into the groove while the cabin tilts.
-  MASK: the panel above the seat turns to glass: mask, hose, a can the size of a soda can; the cord is pulled, a pin comes out, the can glows inside and the hose fills. Show the mask on its own, not on Nev (no health or advice role) and no emergency
-- facts to keep exact: "some airlines" (row 13; Lufthansa also leaves out 17), "many planes" (handrail), small chemical generators on many airliners, gas bottles on some, so say "a small can" and never "every plane"; 12 to 20 minutes; the bag may stay flat and still work
-- sources: https://www.ndtv.com/travel/the-number-so-unlucky-some-airlines-wont-put-it-on-a-plane-12450532 · https://thepointsguy.com/airline/why-airplanes-dont-have-a-13th-row · https://www.cntraveler.com/story/theres-a-secret-handrail-on-planes-youre-not-using ·
-  https://www.travelandleisure.com/secret-handrails-on-planes-12186340 · https://migflug.com/afterburner/airplane-oxygen-masks-chemical-generator-how-long-they-last/ · https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/oxygen_equipment.pdf
+  1. Three things hidden above your plane seat. One gets as hot as... an oven.
+  2. Number three. Nev is scared of row thirteen.
+  3. Eleven. Twelve... fourteen. Some airlines skip it.
+  4. Number two. The plane shakes, and he grabs every headrest.
+  5. Everybody hates that. But feel under the overhead bins.
+  6. There's often a groove. That's a hidden handrail.
+  7. Number one. The oxygen mask. On many planes, there's no big tank behind it.
+  8. Pull it... and a pin pops out of a small can.
+  9. That starts a reaction. It makes oxygen... and gets as hot as an oven.
+  10. It lasts about fifteen minutes. By then, you're low enough to breathe.
+  11. So Nev sits down in row fourteen. Which is really... thirteen.
+- last line: line 11, finished; on screen "FOLLOW FOR MORE PLANE SECRETS". The last picture (sign 13 over an upside-down 14, the masks falling) is the first one
+- facts to keep exact: "some airlines" (row 13; Lufthansa also leaves out 17), "often" (handrail), "many planes" (chemical generators; some have gas bottles); the shell gets 450 to 500 °F; it is made for at least 12 to 20 minutes, most for 15; the bag may stay flat and still work.
+  Show no emergency, no crash, no named accident, and no mask on Nev's face
+- sources: engine/kit3d/scenes/seat.json (two or more for each thing; the heat, the pin and the hammer from a US accident report that is never named in the video)
 
 ### 28 Dec 2026 · LIST · 3 scary things you see on a plane
 - status: ready, for Sunday 31 January (17 Jan run) · good in 3D · the sister of the noises, four weeks after them

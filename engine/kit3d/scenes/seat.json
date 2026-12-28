@@ -1,0 +1,173 @@
+{
+ "title": "3 Hidden Things Above Your Plane Seat (One Gets As Hot As An Oven)",
+ "search": "hidden things above your plane seat",
+ "look": "real",
+ "real": [
+  "table_mountain_2_puresky",
+  "derelict_airfield_01",
+  "jersey_melange",
+  "leather_white"
+ ],
+ "sources": [
+  "Row 13: some airlines leave it out because many passengers think it brings bad luck (others don't, and some leave out 14 or 17): https://www.euronews.com/2023/03/21/which-airlines-skip-row-13-and-where-does-the-superstition-come-from , https://thepointsguy.com/airline/why-airplanes-dont-have-a-13th-row , https://simpleflying.com/aircraft-row-13/",
+  "The handrail: a scalloped groove along the bottom edge of the overhead bins, made for the crew (and anyone) to hold on to while walking down the aisle, better than grabbing headrests: https://www.travelandleisure.com/secret-handrails-on-planes-12186340 , https://www.cntraveler.com/story/theres-a-secret-handrail-on-planes-youre-not-using",
+  "The oxygen: on many airliners small chemical generators sit above the seats; a 1 to 4 pound pull on the cord takes a pin out, a spring-loaded arm hits a percussion cap, sodium chlorate gives off oxygen for at least 15 minutes; the steel shell gets 450 to 500 F hot: NTSB report AAR-97/06, https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR9706.pdf (use it for the numbers only, never name the accident); 12 to 20 minutes and the descent to breathable air: FAA, https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/oxygen_equipment.pdf and https://migflug.com/afterburner/airplane-oxygen-masks-chemical-generator-how-long-they-last/ . Other planes have tanks, so 'on many planes'"
+ ],
+ "say": [
+  "Three things hidden above your plane seat. One gets as hot as... an oven.",
+  "Number three. Nev is scared of row thirteen.",
+  "Eleven. Twelve... fourteen. Some airlines skip it.",
+  "Number two. The plane shakes, and he grabs every headrest.",
+  "Everybody hates that. But feel under the overhead bins.",
+  "There's often a groove. That's a hidden handrail.",
+  "Number one. The oxygen mask. On many planes, there's no big tank behind it.",
+  "Pull it... and a pin pops out of a small can.",
+  "That starts a reaction. It makes oxygen... and gets as hot as an oven.",
+  "It lasts about fifteen minutes. By then, you're low enough to breathe.",
+  "So Nev sits down in row fourteen. Which is really... thirteen."
+ ],
+ "direct": [
+  "[curious] Three things hidden above your plane seat. [mysterious] One gets as hot as... an oven.",
+  "[amused] Number three. Nev is scared of row thirteen.",
+  "[warm] So he checks the signs. [playful] Eleven. Twelve... [relieved] fourteen. [calm] Some airlines skip it. People think it's unlucky.",
+  "[dramatic] Number two. The plane shakes, and he grabs every headrest.",
+  "[annoyed] Everybody hates that. [intrigued] But feel under the overhead bins.",
+  "[amazed] There's often a groove. [confident] That's a hidden handrail.",
+  "[intrigued] Number one. The oxygen mask. [calm] On many planes, there's no big tank behind it.",
+  "[mysterious] Pull it... and a pin pops out of a small can.",
+  "[excited] That starts a reaction. It makes oxygen... [amazed] and gets as hot as an oven.",
+  "[calm] It lasts about fifteen minutes. [relieved] By then, you're low enough to breathe.",
+  "[warm] So Nev sits down in row fourteen. [mischievous] Which is really... thirteen."
+ ],
+ "gap": [
+  0.24,
+  0.2,
+  0.3,
+  0.16,
+  0.2,
+  0.28,
+  0.18,
+  0.18,
+  0.2,
+  0.28,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [
+  "seat",
+  "oven",
+  "thirteen",
+  "fourteen",
+  "shakes",
+  "headrest",
+  "hates",
+  "bins",
+  "groove",
+  "handrail",
+  "oxygen",
+  "tank",
+  "pin",
+  "can",
+  "reaction",
+  "fifteen",
+  "breathe"
+ ],
+ "answer": [
+  0,
+  "oven"
+ ],
+ "music": {
+  "bpm": 108,
+  "prog": 1,
+  "drop": [
+   4,
+   "feel"
+  ]
+ },
+ "ambience": [],
+ "fx": [],
+ "times": {
+  "0": [
+   [
+    7,
+    2.83,
+    3.06
+   ]
+  ],
+  "1": [
+   [
+    0,
+    0.08,
+    0.6
+   ],
+   [
+    1,
+    0.68,
+    1.1
+   ],
+   [
+    2,
+    1.62,
+    1.92
+   ]
+  ],
+  "3": [
+   [
+    0,
+    0.04,
+    0.48
+   ],
+   [
+    1,
+    0.5,
+    0.9
+   ]
+  ],
+  "4": [
+   [
+    4,
+    2.1,
+    2.42
+   ]
+  ],
+  "6": [
+   [
+    0,
+    0.04,
+    0.56
+   ],
+   [
+    1,
+    0.6,
+    1.3
+   ],
+   [
+    2,
+    1.58,
+    1.7
+   ]
+  ],
+  "8": [
+   [
+    4,
+    1.58,
+    1.74
+   ]
+  ],
+  "9": [
+   [
+    5,
+    2.3,
+    2.42
+   ]
+  ],
+  "10": [
+   [
+    7,
+    2.62,
+    2.88
+   ]
+  ]
+ }
+}

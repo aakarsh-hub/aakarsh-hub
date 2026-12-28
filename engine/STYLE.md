@@ -545,3 +545,23 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - SWAPPED on all four platforms on 27 Dec, 13:50, after his yes: the plane list (3 January) and the buttons list (9 January) in realistic 3D instead of the picture versions, and the street list in realistic 3D on 6 January instead of the breath
   video. The ids above are the new ones; everything else is in ideas_backlog.md, "SWAPS DONE". Old private YouTube copies, never publish: K3LfbDCjcJg (planes), gSkk9P4uJlo (buttons).
 - The breath video (Dw3wG3totHc, private, no publish time) is finished and approved: the 3 Jan run gives it a day in the week 12–18 January. Its files are in videos_2027-01-12.
+
+## v25: follow line, covers, TikTok test, Facebook through vidIQ, dubbing (28 Dec 2026, asked for by Aakarsh in the evening)
+- WHY. 23 videos, 150,008 views, 83 followers: about 0.6 followers per 1,000 views, against 1.9 that a benchmark of small channels gives. The plane list alone had 34,600 of the views. So: say what the next video brings, make
+  the profile look like one series, and don't spend time where nothing grows.
+- FOLLOW LINE. 3D: `K.follow='FOLLOW FOR MORE PLANE SECRETS'`. Pictures: `follow="FOLLOW FOR MORE HIDDEN THINGS"` in the spec; build_q.py puts it on the value card, engine.py makes lines over 850 px a little smaller.
+- COVERS ON YOUTUBE. Since August 2026 YouTube takes own covers for Shorts on the desktop (9:16, up to 2160 x 3840). Tested on 28 Dec with an old private copy: Windsor's youtube_update_video_thumbnail (free, 50 of the daily
+  10,000 quota units each) sets it, also on a private or scheduled Short, and the channel's list shows it after a few seconds. Before that the list showed whatever frame YouTube had picked. The pictures live in covers/yt/.
+  Set on 28 Dec: 4J5MQO1SrQ4, 6r3mPRvng14, Q-TgR4PFrYc, 8MpQHNePA1Q (the four lists that are out). A cover does nothing in the Shorts feed; it counts on the channel page, in search and in suggestions.
+- COVERS ELSEWHERE. Instagram and TikTok take a frame of the video (thumbnailOffset, milliseconds), Metricool videoCoverMilliseconds or videoThumbnailUrl. A Reel sent through vidIQ gets the frame Facebook picks.
+- LISTS IN 3D had no title and so no cover. planes, noises, street and buttons got title and follow line afterwards with engine/kit3d/cover.py (28 Dec; whether they replace the scheduled files stands in ideas_backlog.md, "SWAPS").
+- PINS. Instagram and TikTok can only be pinned in the phone apps; Facebook's Reels tab has the three best pinned; YouTube has no pins for Shorts.
+- LONG VIDEO. The first compilation (30 Dec) was scheduled with a random frame as its picture; engine/thumb_long.py makes a real one ("WHY THE HOLE?": chair, padlock, sneaker).
+- TIKTOK. 23 videos, 10,650 views, best 814 (tape measure), median about 580; 82% of the viewers are in the UK, 85% women. The account is from June 2025; 15 old football and anime clips are on "Only me".
+- FACEBOOK. Metricool's free plan publishes 20 posts a calendar month; drafts and waiting posts don't count, but number 21 doesn't go out (https://help.metricool.com/main-differences-between-free-and-paid-plans-bl0v9).
+  vidIQ has no monthly limit that we could find; Facebook itself allows 30 Reels a day through apps. His Page (689235077607582) is connected to vidIQ since 28 Dec.
+- DUBBING. "Automatic dubbing" is on. Uploads since 24 Dec have English plus 20 languages, with translated titles and descriptions; the ones before have only English, because the switch came later. The side mirror Short got about
+  4% of its views from dubs (Russian 26, Polish 15, Hindi, Italian and Japanese 5 each). The video language of all 61 Shorts and the compilation is set to English (United States) since 28 Dec. Never re-upload a video for this.
+
+## Old YouTube copies (private, replaced by a better file: never publish, never count)
+- Up to 24 Dec: the list in weekly_batch_prompt.md, step 1. 27 Dec: K3LfbDCjcJg (plane list as a picture video), gSkk9P4uJlo (buttons list as a picture video).
