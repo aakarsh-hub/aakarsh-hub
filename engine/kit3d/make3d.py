@@ -215,6 +215,14 @@ def lufs(x):
     return float(p.split('Integrated loudness:')[1].split('I:')[1].split('LUFS')[0])
 
 
+def foley(E, R, k, a):
+    """one sound: [seconds, from second, speed] works for the engine's own sounds (pop, ding, thud ...) just as for the recordings"""
+    if len(a) == 3 and k != 'vox' and dict.__contains__(E.FOLEY, k):
+        x = np.asarray(E.FOLEY[k](R), float)[int((a[1] or 0) * SR):]; x = np.interp(np.arange(0, len(x) - 1, a[2] or 1), np.arange(len(x)), x)
+        return x[:int(a[0] * SR)] if a[0] else x
+    return E.FOLEY[k](R, *a)
+
+
 def sound(n):
     import engine as E, soundfile as sf
     from scipy.signal import resample_poly
@@ -228,7 +236,7 @@ def sound(n):
     for q in s.get('fx', []) + own['fx']:
         i = int(at(d, q['at']) * SR)
         if 0 <= i < N:
-            x = E.FOLEY[q['k']](R, *q.get('args', [])); x = (x / (np.abs(x).max() + 1e-9) * q.get('g', .5) * .30)[:N - i]; pan = .15 * math.sin(i); F[i:i + len(x), 0] += x * (1 - pan); F[i:i + len(x), 1] += x * (1 + pan)
+            x = foley(E, R, q['k'], q.get('args', [])); x = (x / (np.abs(x).max() + 1e-9) * q.get('g', .5) * .30)[:N - i]; pan = .15 * math.sin(i); F[i:i + len(x), 0] += x * (1 - pan); F[i:i + len(x), 1] += x * (1 + pan)
     F = np.tanh(F * 1.2) / 1.2; A = np.zeros((N, 2))
     for q in s.get('ambience', []) + own['beds']:                           # ["rain", -41] for the whole video, or ["wind", -39, from, to]
         x = np.asarray(E.AMBIENCE[q[0]](R, N / SR))[:N]; x = np.pad(x, (0, N - len(x))); x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * 10 ** (q[1] / 20); t = np.arange(N) / SR
@@ -257,11 +265,15 @@ def movement(f):
     return D, float(med), float(d[:4].mean()), cuts, float(np.abs(a[0] - a[-1]).mean())
 
 
+NUM = {w: str(i) for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split())}
+digits = lambda ws: [NUM.get(w, w) for w in ws]                              # the listening model writes "13" where the script says "thirteen"
+
+
 def check(n, f):
     d = data(n); D, med, first, cuts, _ = movement(f); g = lambda ss: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *ss, '-i', f, '-frames:v', '1', '-vf', 'scale=108:192', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).astype(int)
     a0, a1, z0, z1 = g([]), g(['-ss', '0.034']), g(['-sseof', '-0.085']), g(['-sseof', '-0.05']); loop = float(np.abs(a0 - z1).mean()); flow = float((np.abs(a1 - a0).mean() + np.abs(z1 - z0).mean()) / 2)      # flow = how much the picture changes there anyway, from one frame to the next
     p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
-    said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, said, norm(' '.join(w for w, _, _ in heard)), autojunk=False).ratio()) if heard else None
+    said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, digits(said), digits(norm(' '.join(w for w, _, _ in heard))), autojunk=False).ratio()) if heard else None
     rests, quiet, tune = delivery(P(n, 'voice.wav')); fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
     import re, soundfile as sf
     x, sr = sf.read(P(n, 'voice.wav')); calm = (len(x) - np.where(np.abs(x) > .02)[0][-1]) / sr; end = d['lines'][-1]['say'].strip()        # a last line that only the replay completes sounds cut off (Aakarsh, 23 Dec)

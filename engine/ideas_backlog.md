@@ -705,7 +705,7 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
 
 ### 28 Dec 2026 · LIST · 3 hidden things above your plane seat
 - status: MADE on 28 Dec in realistic 3D (videos_3d/seat.mp4, 53 seconds; scene engine/kit3d/scenes/seat.js and seat.json, Liam engine/vo/seat), for Sunday 10 January as an extra at the second-slot times (Instagram and TikTok 12:00, Facebook 18:00, YouTube 20:00).
-  Texts: captions_2027_01_10.py. Sent to Aakarsh for approval in his other chat, which also schedules it: no run makes or schedules it
+  Texts: captions_2027_01_10.py. Cover = second 5.3 (thumbnailOffset 5300). Sent to Aakarsh for approval in his other chat, which also schedules it: no run makes or schedules it
 - trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), second best on Instagram (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better"
 - search phrase: hidden things on planes · title: 3 Hidden Things Above Your Plane Seat (One Gets As Hot As An Oven)
 - shape: list of 3 (number 1 most surprising) · story frame: WALK with a sting (Nev is scared of row 13, looks for his seat, sits down in row 14, and the sign turns round) · 118 words, 53 s
