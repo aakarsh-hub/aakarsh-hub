@@ -21,6 +21,14 @@ Keep the list at three points at most: the newest point that is proven best push
 - Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first.
   27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
 
+## 28 December 2026
+NO NEW VIDEOS TONIGHT, so nothing new about other people's: Firecrawl had no credits left (shared daily allowance), 0 searches, 0 comments. No count of an idea was raised and "FOR THE NEXT BATCH" stays as it is. Instead, our own eight finished 3D videos, first three seconds:
+- Movement there: zipper 22.6, street 20.8, manhole 18.0, toilet 17.3, noises 17.0, planes 16.9, seat belt 13.3, buttons 11.9. Hardly any of them is out yet, so this says nothing about views.
+- THE NUMBER CAN FOOL US: in planes and street the camera moves AWAY, so the detail (the beds, the metal cone) gets smaller while the movement looks high. In noises, zipper and toilet the thing itself does something.
+  When making a scene, look at the six small pictures too: is the detail in the third second at least as big as in the first? Our own look, not proven by views.
+- Four of the plane and airport lists written today opened with 13 to 15 words (V22 B1 allows 12), and none said what the first frame shows. Fixed: outside of a plane and snack. Still to do: scary things you see (13), airport (13).
+- Changed in ideas_backlog.md: outside of a plane (lines 1 and 2, first frame), snack (line 1, first frame), shirt (first frame is the collar, story frame added).
+
 ## 27 December 2026
 Looked at: 61 narrated TikToks from 61 creators (speech), 42 videos measured (first three seconds of 6 strong and 2 weak ones as pictures, 4 strong and the 2 weak ones from start to end), 4 of our own. Best: blueprintjake, Markthal, TikTok, 2,581,899 views in 22 hours,
 52 likes per 1,000 (https://www.tiktok.com/@blueprintjake/video/7723769013825817887); funzy277, truck stop, 1,049,217 in 12 hours, 120 likes per 1,000 (https://www.tiktok.com/@funzy277/video/7723915701013974302).

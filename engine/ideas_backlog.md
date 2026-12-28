@@ -585,7 +585,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - status: ready — for the 11 JAN RUN (one of its two lists; the 3 Jan list is fixed, baby gear). Follow-up of the jeans rivets and the plane list
 - trend evidence: "how did I never know these?!" (hidden features of things you use every day), @vasseurbeauty, Instagram, 3.6M views, 124.8x median (https://www.instagram.com/reel/DhBQLp-Epcn); our own "3 Hidden Things On Every Plane", YouTube Short, 30.2K views and 1,179 an hour after one day (https://www.youtube.com/watch?v=Q-TgR4PFrYc)
 - search phrase: hidden things on your shirt · title: 3 Hidden Things On Your Shirt
-- shape: list of 3 (number 1 most surprising, teased in line 1) · target ≤35 s · 90 words (~34.8 s)
+- shape: list of 3 (number 1 most surprising, teased in line 1) · story frame (added 28 Dec): MYSTERY (what do horses have to do with a shirt? only number 1 answers) · target 35–40 s (STYLE.md "v22") · 90 words (~34.8 s)
 - script:
   1. Three hidden things on your shirt. One is there because of horses.
   2. Number three. The loop on the back.
@@ -599,8 +599,10 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   10. Nev has never met a horse. His collar is ready.
 - last line: finished (the joke); the picture (Nev on a toy horse, collar buttoned) runs into the first frame. Tagline: BLAME THE HORSES
 - five openings: "Three hidden things on your shirt. One is there because of horses." (list, strongest: search phrase and best item together) · "Your collar has buttons because of horses." (contradiction, runner-up) · "Look down. Find your last buttonhole." (try-it) · "Why is there a loop on the back of your shirt?" (question) · "It's 1896, and a man is staring at a stranger's collar." (start in the middle)
-- Nev shots: (a) Nev rides a wooden toy horse, a huge collar flapping over his eyes, then buttoned down and calm (hook clip and punchline); (b) Nev hangs a shirt on a locker hook by its loop, the hanger he brought won't fit; (c) Nev twists left and right, a normal button pops open, the sideways one slides and holds
-- shot ideas (4 pictures): Nev on the toy horse (A); the loop on a hook inside a narrow locker (glow LOOP); CLOSE-UP of two buttonholes side by side, upright and sideways, the button sliding along the sideways slot (GRN "HOLDS"); a polo player's collar with small buttons, year stamp 1896 (glow COLLAR BUTTONS)
+- Nev shots: (a) Nev rides a wooden toy horse, a huge collar flapping over his eyes, then buttoned down and calm (punchline; the hook clip is the collar alone, see "first frame"); (b) Nev hangs a shirt on a locker hook by its loop, the hanger he brought won't fit; (c) Nev twists left and right, a normal button pops open, the sideways one slides and holds
+- first frame (changed 28 Dec, STYLE.md "v21" A): one shirt collar fills the picture, its two points flap up and down in the wind, and by second 2 two tiny buttons snap shut and it lies still. No Nev yet. Was: "Nev on the
+  toy horse (A)", where the horse and Nev are the biggest things and the collar is a detail. Nev and the horse move to lines 8 to 10; the last picture closes in on his buttoned collar and runs into the first frame
+- shot ideas (4 pictures): the flapping collar that gets buttoned (A); Nev on the toy horse (line 10); the loop on a hook inside a narrow locker (glow LOOP); CLOSE-UP of two buttonholes side by side, upright and sideways, the button sliding along the sideways slot (GRN "HOLDS"); a polo player's collar with small buttons, year stamp 1896 (glow COLLAR BUTTONS)
 - foley: fabric swish, hook click, button pop, hooves on wood, one Nev "Huh?"
 - comment question: Which one surprised you, 1, 2 or 3? 👇
 - possible Amazon product type: spare shirt button set / over-door hooks
@@ -749,10 +751,10 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
 ### 28 Dec 2026 · LIST · 3 hidden things on the outside of a plane
 - status: ready, for Sunday 17 January (3 Jan run) · good in 3D
 - search phrase: hidden things on planes · title: This Plane Has A Secret Engine (+2 More)
-- shape: list of 3 · story frame: CHALLENGE (find them from the window at the gate) · 122 words
+- shape: list of 3 · story frame: CHALLENGE (find them from the window at the gate) · 125 words
 - script:
-  1. Three hidden things you can spot from the airport window. One is a secret engine.
-  2. Number three. The nose. On most planes, the body is metal. The nose isn't.
+  1. Find three hidden things on planes. One is a secret engine.
+  2. Look out of the airport window. Number three. The nose. On most planes, the body is metal. The nose isn't.
   3. Behind it, a radar looks for storms. And metal would blind it.
   4. Number two. The back of the engine. Some have teeth.
   5. Fast, hot air tears into slow, cold air. That's the roar.
@@ -762,6 +764,10 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   9. It doesn't push the plane. It makes the power at the gate.
   10. So that hum before anything moves? That's the tail.
   11. Nev has been waving at the wrong end.
+- changed 28 Dec, evening (weekly_batch_prompt.md V22 B1: line 1 at most 12 words, with the search phrase): line 1 was "Three hidden things you can spot from the airport window. One is a secret engine." (15 words, without the
+  search phrase); line 2 was "Number three. The nose. On most planes, the body is metal. The nose isn't." (the window moved here). "Find" also opens it differently from the plane list of 3 January. No new facts.
+- first frame (new 28 Dec, STYLE.md "v21" A; there was none): the tail fills the picture, and within the first two seconds a piece of its skin swings open and the small engine inside is already spinning. The camera goes TOWARDS it,
+  never away. Nev is tiny behind the airport window in a corner, waving at the nose: whoever looks twice sees the joke of line 11 coming
 - five openings: line 1 (list, strongest) · "This plane has one more engine than you think." (contradiction) · "What is the hole in a plane's tail for?" (question) · "Nev is waving at the wrong end of the plane." (a person) · "Before you board, look at the tail." (try it)
 - 3D: the whole plane of scenes/noises.js. NOSE: it swings open like a door, the round radar dish turns behind it and sends out rings; the same rings bounce off a metal nose. TEETH: the back of the engine, orange and blue air, smooth edge against zigzag edge.
   TAIL: cut open, the small engine runs, a cable of light goes to the cabin lamps
@@ -772,9 +778,9 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
 ### 28 Dec 2026 · LIST · 3 strange things a plane does to your snack
 - status: ready, for Sunday 24 January (11 Jan run) · good in 3D · the most hands-on of the four: people can try all three on their next flight
 - search phrase: why does food taste different on a plane · title: What A Plane Does To Your Snack (3 Strange Things)
-- shape: list of 3 · story frame: CHAIN (Nev opens his lunch: crisps, bottle, juice) · 120 words
+- shape: list of 3 · story frame: CHAIN (Nev opens his lunch: crisps, bottle, juice) · 118 words
 - script:
-  1. Three strange things a plane does to your snack. One happens on your tongue.
+  1. Three strange things planes do to snacks. One happens on your tongue.
   2. Number three. Nev's crisps. On the ground, the bag was flat.
   3. Up here, the air is thinner, like on a mountain. So the air in the bag pushes out.
   4. Number two. His water bottle. Same trick, but with a straw.
@@ -784,6 +790,9 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   8. Fruity and sour tastes hardly change. And tomato juice is full of both.
   9. So it isn't bad cooking. It's the altitude.
   10. And that's Nev's third tomato juice.
+- changed 28 Dec, evening (weekly_batch_prompt.md V22 B1: line 1 at most 12 words): line 1 was "Three strange things a plane does to your snack. One happens on your tongue." (14 words). No new facts.
+- first frame (new 28 Dec, STYLE.md "v21" A; there was none): the big soft tongue fills the picture with about ten salt grains on it; while the ground drops away in the window behind, three of the ten fade within three seconds
+  (three of ten, because salt tastes up to 30 percent weaker, not gone). The camera goes towards the tongue, never away. Nev only at the edge, holding the crisps
 - five openings: line 1 (list, strongest) · "Nobody orders this at home. Up here, everybody does." (contradiction) · "Why does food taste different on a plane?" (question) · "Nev's crisps are about to explode." (start in the middle) · "On your next flight, look at your crisps." (try it)
 - 3D: CRISPS: the bag cut open like a pillow, little balls of air push on its walls while the ground falls away outside the window. BOTTLE: glass bottle, air above the water, a straw to the bottom; the cap flips and a jet hits the seat in front.
   TONGUE: a big soft tongue with salt grains that fade one after the other. Nev is only the clumsy guest: no health, no diet advice
