@@ -12,7 +12,8 @@ entries marked "used …". Word counts are measured at ~155 wpm (vidIQ length ch
 BEFORE WRITING (since 26 Dec 2026, STYLE.md "v21"): read "FOR THE NEXT BATCH" in engine/learnings.md. Shot A of every entry: the thing fills the frame, Nev at most a quarter of it.
 
 Topic rules since 22 Dec 2026 (STYLE.md "v17"): at least four of every five new scripts are about something people can touch or
-look at the same day (kitchen, bathroom, clothes, tools, desk, bag, phone, car, home); at most one plane topic every second week;
+look at the same day (kitchen, bathroom, clothes, tools, desk, bag, phone, car, home); planes: one list every Sunday until 31 January 2027, all
+of them written ("THE PLANE SERIES" near the end), so write no new plane scripts; from 1 February at most one plane topic every second week;
 prefer follow-ups of what already worked (padlock, screws, plastic chair, towel, jeans rivets, car features). Give each script five
 possible first lines of at least three kinds and mark the strongest.
 
@@ -661,18 +662,18 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   https://www.consumerreports.org/dishwashers/dont-bother-pre-rinsing-your-dishes · https://www.home-connect.com/global/inspiration/sustainability/pre-rinsing (found by search on 27 Dec, not read yet)
 
 ## THE PLANE SERIES AND THE REST OF THE TRIP (28 Dec 2026, asked for by Aakarsh: more videos like the plane hit)
-PROPOSED to him on 28 Dec, NOT decided when this was written: one plane list every Sunday in January (3 Jan is scheduled; 10, 17, 24, 31 Jan), then compare; each list ends on "Follow for more plane secrets" on screen. Until he says yes, the rule
-"at most one plane topic every second week" at the top of this file stays. Look for his answer in STYLE.md or weekly_batch_prompt.md; if there is none, ask in the report and schedule nothing from here.
-Why it works (all four platforms, 28 Dec): our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), best on Instagram too (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better".
+DECIDED (his yes of 28 Dec): one plane list every Sunday until 31 January, then compare (weekly_batch_prompt.md V24). Sat 2 Jan the noises (extra, scheduled) · Sun 3 Jan the crew beds (scheduled) · Sun 10 Jan the seat (extra, made in Aakarsh's other chat) ·
+Sun 17 Jan the outside of a plane (3 Jan run) · Sun 24 Jan the snack (11 Jan run) · Sun 31 Jan scary things you see (17 Jan run). On screen they end on "Follow for more plane secrets". All are shown to him before anything is scheduled.
+Why it works (all four platforms, 28 Dec): our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), second best on Instagram (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better".
 What our own numbers say (23 videos, 150,008 views, read on 28 Dec): YouTube: the share that stays decides (first five videos 42%, since 11 Dec 59%; plane list 78%, chair 71%, padlock 71%), and lists have a median of 6,542 views against 1,250 for single things.
 Instagram: 40% skip or less, median 1,318 views; more than 40%, median 142. Facebook: no Reel watched for less than 8.5 seconds on average ever passed 320 plays; above that the median is 4,814. TikTok is the other way round: single things 630, lists 242; its viewers are
 82% British and 85% women, so clothes, home and baby things and British secrets fit there. The plane list on YouTube: 47% women, biggest group women of 35 to 44. Few videos each, so read this as a direction, not a law.
-Already used on planes, never again: window hole, cabin lights, round windows, armrest button, black triangle over the wing, ashtray in the toilet, engine spiral, wing hooks, crew beds, and the three noises below. Order I'd make them in: noises, seat,
-window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/scenes/planes.js and noises.js (cut-open cabin with seats and people, belly, whole plane with wheels, engine, cockpit, runway, sky) can be used again, so a new list needs only one or two new sets.
+Already used on planes, never again: window hole, cabin lights, round windows, armrest button, black triangle over the wing, ashtray in the toilet, engine spiral, wing hooks, crew beds, and the three noises below. All in realistic 3D; the sets of engine/kit3d/scenes/planes.js and noises.js (cut-open cabin with seats and people, belly, whole plane with wheels, engine, cockpit, runway, sky) can be used again, so a new list needs only one or two new sets.
 
 ### 28 Dec 2026 · LIST · 3 scary plane noises
-- status: FINISHED in realistic 3D, waiting for Aakarsh's yes and a date: videos_3d/noises.mp4, 52 seconds. Words, sources and scene: engine/kit3d/scenes/noises.json and noises.js; Liam: engine/vo/noises. Don't write or make it again
-- trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), best on Instagram too (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better". Same subject elsewhere: scary plane sounds, TikTok @joeymiuccio, 510K views at 49x; Instagram @flightstars_az, 99.1K at 23.8x; nervous flyers, @realnomadgirl, 1.9M at 81.7x
+- status: used 2027-01-02 (an extra, no episode number), in REALISTIC 3D (videos_3d/noises.mp4, 52 seconds), scheduled on all four platforms on 28 Dec after his yes: Instagram 12:00 (Buffer 6b32a7b6308dc3a0c6376d5f), TikTok 12:00 (6b32a7b69efd29bb472c230d), Facebook
+  18:00 (Metricool 5887539120969433471), YouTube 20:00 (zEV3FFp9UIQ, vidIQ post f1876983-3a6a-4fd6-84a8-7bbbe524d40b, playlist Hidden In…). Texts: captions_2027_01_02.py. Words, sources and scene: engine/kit3d/scenes/noises.json and noises.js; Liam: engine/vo/noises. Don't write or make it again
+- trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), second best on Instagram (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better". Same subject elsewhere: scary plane sounds, TikTok @joeymiuccio, 510K views at 49x; Instagram @flightstars_az, 99.1K at 23.8x; nervous flyers, @realnomadgirl, 1.9M at 81.7x
 - search phrase: scary plane noises · title: 3 Scary Plane Noises (One Of Them Barks) · share line: for someone who hates flying
 - shape: list of 3 (number 1 most surprising) · story frame: MYSTERY (something with two eyes barks under the floor from the first frame; number 1 finds it) told along ONE FLIGHT (take-off, climb, landing) · 123 words, 52 s
 - script:
@@ -691,8 +692,7 @@ window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/s
 - last line: line 12, finished; on screen "FOLLOW FOR MORE PLANE SECRETS". The biscuit he leaves is already there in the first frame, so a second look pays off
 - facts to keep exact: the thunk is the wheels going up and their doors closing. The pilots go from take-off power to climb power on purpose; the plane keeps climbing. The pump (power transfer unit) is on the Airbus A320 family, so "lots of Airbus planes",
   never "every"; it passes on pressure, not fluid, mostly heard on the ground when one engine is off or just started. The bark in the video is a sound made by us (engine/sounds/pump.py), not a recording of a plane: never say it is
-- proposed day: an extra on Saturday 2 January 2027 (nothing moves), the evening before the busiest day to fly home (https://flyingover.app/articles/new-year-2027-busiest-days-to-fly); the plane list with the crew beds follows on Sunday 3 January. Finished texts for that day:
-  engine/captions_2027_01_02.py
+- why that day: the evening before the busiest day to fly home (https://flyingover.app/articles/new-year-2027-busiest-days-to-fly); the plane list with the crew beds follows on Sunday 3 January
 - captions (ready to use; the "Tomorrow" line depends on the date):
   · YouTube title: 3 Scary Plane Noises (One Of Them Barks) · tags: scary plane noises, plane noises explained, barking dog noise airbus, fear of flying, thunk after take off · playlist Hidden In…
   · Instagram: "One of these plane noises barks. 🐕✈️" / "The thunk after take-off is the wheels folding away. The sudden quiet is the pilots turning the engines down on purpose, while you're still climbing. And the barking under the floor? On lots of
@@ -702,8 +702,8 @@ window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/s
 - sources: engine/kit3d/scenes/noises.json (two or more for each noise)
 
 ### 28 Dec 2026 · LIST · 3 things hidden at your plane seat
-- status: ready (waits for the decision above) · good in 3D
-- trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), best on Instagram too (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better"
+- status: being made in realistic 3D in Aakarsh's other chat for Sunday 10 January (extra at the second-slot times). Don't make it in a run
+- trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), second best on Instagram (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better"
 - search phrase: hidden things on planes · title: 3 Things Hidden At Your Plane Seat
 - shape: list of 3 · story frame: WALK (Nev looks for his seat: the aisle, a wobble, the seat) · 119 words
 - script:
@@ -725,7 +725,7 @@ window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/s
   https://www.travelandleisure.com/secret-handrails-on-planes-12186340 · https://migflug.com/afterburner/airplane-oxygen-masks-chemical-generator-how-long-they-last/ · https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/oxygen_equipment.pdf
 
 ### 28 Dec 2026 · LIST · 3 scary things you see on a plane
-- status: ready (waits for the decision above) · good in 3D · the sister of the noises: at least two weeks after them
+- status: ready, for Sunday 31 January (17 Jan run) · good in 3D · the sister of the noises, four weeks after them
 - search phrase: scary things on planes · title: 3 Scary Things You See On A Plane (That's Not Duct Tape)
 - shape: list of 3 · story frame: MISTAKE (Nev presses the call button three times) · 118 words
 - script:
@@ -747,7 +747,7 @@ window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/s
   https://migflug.com/afterburner/ultimate-load-test-static-test-wing-limit-load-boeing-airbus/ · https://www.cnn.com/travel/fog-mist-airplane-humidity-explainer · https://www.afar.com/magazine/what-causes-fog-in-airplane-aisles
 
 ### 28 Dec 2026 · LIST · 3 hidden things on the outside of a plane
-- status: ready (waits for the decision above) · good in 3D
+- status: ready, for Sunday 17 January (3 Jan run) · good in 3D
 - search phrase: hidden things on planes · title: This Plane Has A Secret Engine (+2 More)
 - shape: list of 3 · story frame: CHALLENGE (find them from the window at the gate) · 122 words
 - script:
@@ -770,7 +770,7 @@ window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/s
   https://aviationstream.com/aviation-terms/chevron-nozzles-engine-noise/ · https://rhaero.com/en/insights/article/what-you-should-know-aboutexhaust-nozzle-shapes
 
 ### 28 Dec 2026 · LIST · 3 strange things a plane does to your snack
-- status: ready (waits for the decision above) · good in 3D · the most hands-on of the four: people can try all three on their next flight
+- status: ready, for Sunday 24 January (11 Jan run) · good in 3D · the most hands-on of the four: people can try all three on their next flight
 - search phrase: why does food taste different on a plane · title: What A Plane Does To Your Snack (3 Strange Things)
 - shape: list of 3 · story frame: CHAIN (Nev opens his lunch: crisps, bottle, juice) · 120 words
 - script:
@@ -793,7 +793,7 @@ window, outside, snack, airport. All in realistic 3D; the sets of engine/kit3d/s
   Boston) · https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/ · https://www.cbsnews.com/pittsburgh/news/water-bottles-on-a-plane-and-the-pressure-hey-ray/ · https://van.physics.illinois.edu/ask/listing/22048
 
 ### 28 Dec 2026 · LIST · 3 secrets of the airport
-- status: ready (waits for the decision above) · good in 3D · the first list of "the rest of the trip", for when planes have had their turn
+- status: ready, not before February: the first list of "the rest of the trip", if he says so after the comparison of 31 January · good in 3D
 - trend evidence: airport machines that show fake weapons: 2.4M views at 1007x (https://www.instagram.com/reel/Dg0nw9kIbDR); tyre marks on runways 22.6K at 92x (YouTube o_sjyp55N7c); "your bag tag doesn't say where your bag goes" 73.8K on TikTok
   (https://www.tiktok.com/@sizedunderstood/video/7723543709916106006); baggage handling 4M and 4.4M (The Easy Bag); why departures is above arrivals 196.5K. Their subjects only, never their words, pictures or characters
 - search phrase: airport secrets · title: This Machine Paints A Knife Into Your Bag (+2 Airport Secrets)

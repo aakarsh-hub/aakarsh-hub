@@ -260,7 +260,7 @@ native YouTube scheduling, daily replies, outreach comments). These were not, an
 - TRACKER: engine/tracker.csv, one row per main video; `python3 engine/tracker.py` prints medians, verdicts and which kinds do best.
 - TOUCHABLE FIRST. 22 Dec, 17 videos: things people can touch or look at the same day lost 39% of Instagram viewers in three seconds
   (14 videos), planes 61% (3 videos). Lowest losses: plastic chair 24%, padlock 26%, Converse 30%, screws 32%. At least 6 of 7 videos a
-  week are touchable; planes at most one every second week.
+  week are touchable; planes at most one every second week (until 31 January 2027 one plane list every Sunday instead: "v24").
 - REPEAT / TRY AGAIN / DROP by number of platforms at twice our own median (2+ = make two more, 1 = one more try there, under half
   everywhere = drop). Winners so far: cabin lights, 3 tiny details, plastic chair, screws, padlock, towel, jeans rivets, car features.
 - FIVE OPENINGS per script, at least three kinds, ten words or fewer, chosen next to the first frame with the sound off. Log the kind
@@ -488,7 +488,14 @@ ONE VIDEO OF 61 TO 75 SECONDS A WEEK (approved 26 Dec)
 - One object, one chain: a problem, a fix, the next problem that the fix causes, five or six times, and a second question a third of the way in. 150 to 180 words, about 24 pictures. Worked example: scenes/manhole.
 
 LIST IDEAS (check every fact first, two sources each): an escalator (side brushes, yellow lines, grooves) · a backpack (whistle in the chest buckle, diamond patch, top loop) · a hotel room · a supermarket · a car key ·
-your phone · a school bus or train · a shirt (script ready) · baby gear (script ready). Taken: planes twice, tiny details, car features, kitchen, soda bottles, your street (6 January), buttons that do nothing (9 January).
+your phone · a school bus or train · a shirt (script ready) · baby gear (script ready). Taken: planes (see "v24"), tiny details, car features, kitchen, soda bottles, your street (6 January), buttons that do nothing (9 January).
+
+## v24 — one plane list every Sunday in January (approved by Aakarsh, 28 Dec 2026)
+- Why: "3 hidden things on every plane" (23 Dec) has 30,589 YouTube views after five days against a usual 1,250, 78% stayed to watch, 2,220 on Instagram (our second best there). Aakarsh asked for more like it. Lists beat single things on YouTube (6,542 against 1,250, medians),
+  Instagram (1,747 against 197) and Facebook (1,100 against 305), not on TikTok (242 against 630).
+- What: V24 of weekly_batch_prompt.md has the dates; the scripts are in ideas_backlog.md, "THE PLANE SERIES". On screen the plane lists end on "Follow for more plane secrets" (`K.follow` in the scene): on YouTube we win about 0.6 followers per 1,000 views, others about 1.9
+  (https://www.overseeros.com/blog/youtube-subscriber-conversion-rate), and a promise about the topic they just watched may do better than our general line. Compare followers per 1,000 views with the lists that keep the general line.
+- Buffer, 28 Dec: nine posts scheduled on Instagram and nine on TikTok (29 Dec to 5 Jan and the extra of 2 January), one place free on each.
 
 ## Nev and the narrator (decided with Aakarsh, 23 Dec 2026)
 - The voice (Liam) is the NARRATOR, never Nev. Nev has no mouth and never says a sentence. The narrator talks ABOUT him ("Nev", "he"),
