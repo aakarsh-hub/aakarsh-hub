@@ -1,0 +1,50 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/escalator). The scene (escalator.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Those Escalator Brushes Aren't For Your Shoes (+2 More)",
+ "search": "what are the brushes on an escalator for",
+ "kind": "list",
+ "notes": "list, for the TikTok test too (label TRAINERS once); show no accident and nobody hurt",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Brushes: https://elevatorworld.com/blog/the-true-purpose-of-escalator-brushes and https://galaxus.ch/en/page/what-are-those-bristles-on-the-side-of-an-escalator-for-anyway-24372 (with an escalator designer)",
+  "Grooves and comb: https://www.mentalfloss.com/transportation/why-escalator-stairs-are-grooved and https://www.adamselevator.com/articles-videos/escalator-combs-a-small-part-that-makes-a-big-difference/",
+  "Handrail: up to two percent faster, never slower (European standard EN 115), interview with a specialist: https://building-technologies.messefrankfurt.com/frankfurt/en/press/press-releases/building-technologies/interview-kuehl.html"
+ ],
+ "say": [
+  "What are the brushes on an escalator for? Not your shoes.",
+  "Three secrets, one escalator. Number three. The grooves in every step.",
+  "At the end, they slide between the teeth of a comb. So nothing gets pulled under.",
+  "Number two. The handrail. Does your hand sometimes get there first?",
+  "In Europe, it may run two percent faster than the steps. Never slower, or it could pull you over.",
+  "Number one. The brushes. They guard a gap that loves shoelaces.",
+  "The bristles tickle your foot, so you move away from the wall.",
+  "Nev has been polishing his sneakers... on a warning sign."
+ ],
+ "direct": [
+  "[curious] What are the brushes on an escalator for? [confident] Not your shoes.",
+  "[mysterious] Three secrets, one escalator. [intrigued] Number three. The grooves in every step.",
+  "[calm] At the end, they slide between the teeth of a comb. [relieved] So nothing gets pulled under.",
+  "[intrigued] Number two. The handrail. [amused] Does your hand sometimes get there first?",
+  "[confident] In Europe, it may run two percent faster than the steps. Never slower, or it could pull you over.",
+  "[mysterious] Number one. The brushes. They guard a gap that loves shoelaces.",
+  "[warm] The bristles tickle your foot, so you move away from the wall.",
+  "[amused] Nev has been polishing his sneakers... [playful] on a warning sign."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

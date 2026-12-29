@@ -1,0 +1,55 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/keys). The scene (keys.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "The Hidden Code on Your House Key",
+ "search": "why do keys have teeth",
+ "kind": "single",
+ "notes": "one object",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "The university itself: a numeric code, 5 or 6 cuts, a key decoded from 195 feet: https://jacobsschool.ucsd.edu/news/release/791 (read again 29 Dec)",
+  "Pins, springs, Egyptian wooden pin locks: https://en.wikipedia.org/wiki/Pin_tumbler_lock (read again 29 Dec) and https://www.scienceabc.com/innovation/pick-door-locks-pin-tumbler-sherlock-doors-open"
+ ],
+ "say": [
+  "Why do keys have teeth? Not for grip.",
+  "They're a code.",
+  "Nev's key is one notch off. He lives outside now.",
+  "Because inside your lock sit five or six little pins, on springs.",
+  "Each notch lifts one pin to its own exact height.",
+  "Get every pin level... and the lock lets go.",
+  "Ancient Egyptians did the same, with wooden pins.",
+  "But in 2008, scientists copied a key from a photo... taken 195 feet away.",
+  "So keep your keys out of your selfies."
+ ],
+ "direct": [
+  "[curious] Why do keys have teeth? [confident] Not for grip.",
+  "[mysterious] They're a code.",
+  "[amused] Nev's key is one notch off. He lives outside now.",
+  "[calm] Because inside your lock sit five or six little pins, on springs.",
+  "[intrigued] Each notch lifts one pin to its own exact height.",
+  "[amazed] Get every pin level... and the lock lets go.",
+  "[warm] Ancient Egyptians did the same, with wooden pins.",
+  "[dramatic] But in 2008, scientists copied a key from a photo... [amazed] taken 195 feet away.",
+  "[playful] So keep your keys out of your selfies."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {},
+ "may_be_left_out": [
+  6
+ ]
+}

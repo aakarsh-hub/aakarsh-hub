@@ -1,0 +1,107 @@
+{
+ "what": "Liam, recorded on 29 December 2026, for the long video of 13 January (weekly_batch_prompt.md V26 B and step 6c). intro = said before part 1; every other line leads INTO the video of that name, so the parts can stand in any order; the first part needs no line of its own, planes and seat work best straight after another plane video",
+ "lines": [
+  {
+   "file": "intro.mp3",
+   "video": "intro",
+   "date": "",
+   "text": "You've seen every one of these things. And every one is hiding something."
+  },
+  {
+   "file": "goosebumps.mp3",
+   "video": "goosebumps",
+   "date": "2026-12-29",
+   "text": "Now look at your arm. When it's cold, it does this."
+  },
+  {
+   "file": "milkjug.mp3",
+   "video": "milkjug",
+   "date": "2026-12-30",
+   "text": "To the fridge. That dent in the milk isn't damage."
+  },
+  {
+   "file": "balldrop.mp3",
+   "video": "balldrop",
+   "date": "2026-12-31",
+   "text": "Once a year, the whole world watches a ball come down."
+  },
+  {
+   "file": "soda.mp3",
+   "video": "soda",
+   "date": "2027-01-01",
+   "text": "Thirsty? Look at the bottle first. Three secrets."
+  },
+  {
+   "file": "fingers.mp3",
+   "video": "fingers",
+   "date": "2027-01-02",
+   "text": "Stay in the bath too long, and your fingers do this."
+  },
+  {
+   "file": "noises.mp3",
+   "video": "noises",
+   "date": "2027-01-02 (extra)",
+   "text": "Now three noises that scare people on planes. One barks."
+  },
+  {
+   "file": "planes.mp3",
+   "video": "planes",
+   "date": "2027-01-03",
+   "text": "Back on board. One of these doors isn't the toilet."
+  },
+  {
+   "file": "sink.mp3",
+   "video": "sink",
+   "date": "2027-01-04",
+   "text": "Your sink has a second hole. Here's why."
+  },
+  {
+   "file": "zipper.mp3",
+   "video": "zipper",
+   "date": "2027-01-05",
+   "text": "Look down. There's a lock in your zipper."
+  },
+  {
+   "file": "street.mp3",
+   "video": "street",
+   "date": "2027-01-06",
+   "text": "Step outside. Something is hiding under this button."
+  },
+  {
+   "file": "floor.mp3",
+   "video": "floor",
+   "date": "2027-01-07",
+   "text": "He left a gap in his brand-new floor. On purpose."
+  },
+  {
+   "file": "toilet.mp3",
+   "video": "toilet",
+   "date": "2027-01-08",
+   "text": "This plug is made of water. You use it every day."
+  },
+  {
+   "file": "buttons.mp3",
+   "video": "buttons",
+   "date": "2027-01-09",
+   "text": "You've pressed these for years. Some do nothing at all."
+  },
+  {
+   "file": "seatbelt.mp3",
+   "video": "seatbelt",
+   "date": "2027-01-10",
+   "text": "Click. Now meet the steel ball behind your seat belt."
+  },
+  {
+   "file": "seat.mp3",
+   "video": "seat",
+   "date": "2027-01-10 (extra)",
+   "text": "Back on the plane. Look up, above your seat."
+  },
+  {
+   "file": "trafficlights.mp3",
+   "video": "trafficlights",
+   "date": "2027-01-11",
+   "text": "Red, yellow, green. The very first one blew up."
+  }
+ ]
+}

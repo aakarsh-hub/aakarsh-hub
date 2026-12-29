@@ -1,0 +1,56 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/shirt). The scene (shirt.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "3 Hidden Things On Your Shirt (Blame The Horses)",
+ "search": "hidden things on your shirt",
+ "kind": "list",
+ "notes": "list; no brand name in the video",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Lockers weren't wide enough for a clothes hanger: https://www.gearpatrol.com/style/locker-loop-explained/ (read again 29 Dec) and https://www.reviewed.com/style/features/history-button-down-shirt-locker-loops",
+  "The sideways bottom buttonhole takes the twisting at the waist: https://www.gearpatrol.com/style/horizontal-buttonhole/ (read again 29 Dec)",
+  "The company's own story, polo in England 1896, shirt from 1900: https://brooksbrothers.com/125shirts.html and https://therake.com/stories/history-of-the-button-down-shirt ; he took it home: https://putthison.com/the-oxford-cloth-button-down-shirt-series-part-i"
+ ],
+ "say": [
+  "Three hidden things on your shirt. One is there... because of horses.",
+  "Number three. The loop on the back.",
+  "Lockers were too narrow for a hanger. So the shirt brought its own.",
+  "Number two. Look at your bottom buttonhole.",
+  "On many shirts, it's sideways. So when you twist, the button slides, and doesn't pop open.",
+  "Number one. The tiny buttons on some collars.",
+  "In the 1890s, an American watched polo in England.",
+  "The players had fastened their collars down, to stop them flapping.",
+  "So he took the idea home, and put it on a shirt.",
+  "Nev has never met a horse. But his collar is ready."
+ ],
+ "direct": [
+  "[curious] Three hidden things on your shirt. [mysterious] One is there... because of horses.",
+  "[intrigued] Number three. The loop on the back.",
+  "[calm] Lockers were too narrow for a hanger. [amused] So the shirt brought its own.",
+  "[intrigued] Number two. Look at your bottom buttonhole.",
+  "[curious] On many shirts, it's sideways. [confident] So when you twist, the button slides, and doesn't pop open.",
+  "[mysterious] Number one. The tiny buttons on some collars.",
+  "[calm] In the 1890s, an American watched polo in England.",
+  "[amazed] The players had fastened their collars down, to stop them flapping.",
+  "[confident] So he took the idea home, and put it on a shirt.",
+  "[amused] Nev has never met a horse. [playful] But his collar is ready."
+ ],
+ "gap": [
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

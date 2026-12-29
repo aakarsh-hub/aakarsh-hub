@@ -1,0 +1,56 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/scary_plane). The scene (scary_plane.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "3 Scary Things You See On A Plane (That's Not Duct Tape)",
+ "search": "scary things on planes",
+ "kind": "plane list",
+ "notes": "plane list for Sunday 31 January",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Mist: cold air from the air conditioning meets warm, humid cabin air: https://www.cnn.com/travel/fog-mist-airplane-humidity-explainer (read again 29 Dec) and https://www.afar.com/magazine/what-causes-fog-in-airplane-aisles",
+  "Wing: bent up by about 25 feet in the 787 test of March 2010, and a flexible wing dampens gusts: https://simpleflying.com/boeing-787-wings-flex/ (read again 29 Dec) and https://migflug.com/afterburner/ultimate-load-test-static-test-wing-limit-load-boeing-airbus/",
+  "Speed tape: aluminium tape for minor, temporary repairs: https://simpleflying.com/tape-on-airplane-wing-explanation/ (read again 29 Dec) and https://www.washingtonpost.com/travel/2022/10/05/plane-duct-tape-speed-tape/"
+ ],
+ "say": [
+  "Three scary things on planes. One looks like... duct tape.",
+  "Number three. Smoke is coming out of the ceiling.",
+  "It isn't smoke. It's a cloud. Cold air from the vents meets the warm, damp air in the cabin.",
+  "Number two. Look outside. The wing is bending.",
+  "It's meant to. A stiff wing would make every bump feel worse.",
+  "In a test, engineers pulled one up by about twenty-five feet. It held.",
+  "Number one. Nev looks again. Somebody has taped the plane.",
+  "That's speed tape. Real aluminum, with very strong glue.",
+  "It covers a small scratch until the proper repair. It isn't holding the plane together.",
+  "So Nev pressed the call button three times. And three times, nothing was wrong."
+ ],
+ "direct": [
+  "[curious] Three scary things on planes. [mysterious] One looks like... duct tape.",
+  "[nervous] Number three. Smoke is coming out of the ceiling.",
+  "[relieved] It isn't smoke. It's a cloud. [calm] Cold air from the vents meets the warm, damp air in the cabin.",
+  "[dramatic] Number two. Look outside. The wing... is bending.",
+  "[confident] It's meant to. [calm] A stiff wing would make every bump feel worse.",
+  "[amazed] In a test, engineers pulled one up by about twenty-five feet. [confident] It held.",
+  "[mysterious] Number one. Nev looks again. [nervous] Somebody has taped the plane.",
+  "[confident] That's speed tape. Real aluminum, with very strong glue.",
+  "[calm] It covers a small scratch until the proper repair. [amused] It isn't holding the plane together.",
+  "[amused] So Nev pressed the call button three times. [warm] And three times... nothing was wrong."
+ ],
+ "gap": [
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

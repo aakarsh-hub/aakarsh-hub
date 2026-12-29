@@ -1,0 +1,56 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/airport). The scene (airport.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "This Machine Paints A Knife Into Your Bag (+2 Airport Secrets)",
+ "search": "airport secrets",
+ "kind": "list",
+ "notes": "list, not before February (V24 D); a table knife only, no guns",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Rubber: the wheel isn't spinning at touchdown, about 1.5 lb a tyre: https://www.slashgear.com/1866309/airplane-tires-rubber-runway-removal/ (read again 29 Dec) and https://migflug.com/afterburner/aircraft-touchdown-tyres-spin-up-runway-rubber-landing-speeds-explained/",
+  "Tampa, January 2011, 18R/36L became 19R/1L: https://www.kunc.org/2011-01-10/airport-runways-shift-with-the-magnetic-north-pole and https://nbaa.org/aircraft-operations/airports/how-changes-in-magnetic-north-are-impacting-airports",
+  "Threat image projection, used at many airports: https://pmc.ncbi.nlm.nih.gov/articles/PMC8952858/ (read again 29 Dec) and https://www.theguardian.com/business/2002/sep/06/theairlineindustry.transportintheuk1"
+ ],
+ "say": [
+  "Three airport secrets. One puts a fake knife... in your bag.",
+  "Number three. The black stripes where planes land.",
+  "That's rubber. The wheels hang still until they touch the ground.",
+  "Then they spin up in a blink. And every tire leaves about a pound and a half behind.",
+  "Number two. The giant number on the runway. It's a compass.",
+  "Eighteen means one hundred and eighty degrees. Straight south.",
+  "But the magnetic north pole keeps moving. So in 2011, Tampa had to paint a new number.",
+  "Number one. Security. Your bag goes in... and there's a knife on the screen.",
+  "It isn't in your bag. At many airports, the computer paints one in, to test the guard.",
+  "So the knife was fake. Nev's sandwich was real."
+ ],
+ "direct": [
+  "[curious] Three airport secrets. [mysterious] One puts a fake knife... in your bag.",
+  "[intrigued] Number three. The black stripes where planes land.",
+  "[confident] That's rubber. [calm] The wheels hang still until they touch the ground.",
+  "[excited] Then they spin up in a blink. [amazed] And every tire leaves about a pound and a half behind.",
+  "[intrigued] Number two. The giant number on the runway. [mysterious] It's a compass.",
+  "[confident] Eighteen means one hundred and eighty degrees. Straight south.",
+  "[dramatic] But the magnetic north pole keeps moving. [amused] So in 2011, Tampa had to paint a new number.",
+  "[mysterious] Number one. Security. [nervous] Your bag goes in... and there's a knife on the screen.",
+  "[relieved] It isn't in your bag. [confident] At many airports, the computer paints one in, to test the guard.",
+  "[warm] So the knife was fake. [amused] Nev's sandwich... was real."
+ ],
+ "gap": [
+  0.3,
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

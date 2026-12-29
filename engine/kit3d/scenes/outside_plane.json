@@ -1,0 +1,59 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/outside_plane). The scene (outside_plane.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "This Plane Has A Secret Engine (+2 More)",
+ "search": "hidden things on planes",
+ "kind": "plane list",
+ "notes": "plane list for Sunday 17 January",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Radar behind a nose that isn't metal: https://simpleflying.com/aircraft-nose-cones-explained-answer/ (read again 29 Dec) and https://www.scientificamerican.com/article/what-happens-when-lightni/",
+  "Teeth (chevrons) smooth the mixing of hot and cold air and make less noise: https://rhaero.com/en/insights/article/what-you-should-know-aboutexhaust-nozzle-shapes (read again 29 Dec) and https://aviationstream.com/aviation-terms/chevron-nozzles-engine-noise/",
+  "The engine in the tail (APU): https://thepointsguy.com/airline/what-is-the-apu (read again 29 Dec) and https://aerosavvy.com/auxiliary-power-unit/"
+ ],
+ "say": [
+  "Find three hidden things on planes. One is... a secret engine.",
+  "Look out of the airport window. Number three. The nose. On most planes, the body is metal. The nose isn't.",
+  "Behind it, a radar looks for storms. And metal would blind it.",
+  "Number two. The back of the engine. Some have teeth.",
+  "Fast, hot air tears into slow, cold air. That makes it roar.",
+  "The teeth mix them gently. So it's quieter, on board and on the ground.",
+  "Number one. That little hole in the tail.",
+  "It's an exhaust. There's a whole extra engine in there.",
+  "It doesn't push the plane. It makes power while you're parked.",
+  "So that hum before anything moves? That's the tail.",
+  "Nev has been waving at the wrong end."
+ ],
+ "direct": [
+  "[curious] Find three hidden things on planes. [mysterious] One is... a secret engine.",
+  "[warm] Look out of the airport window. [intrigued] Number three. The nose. [calm] On most planes, the body is metal. [mysterious] The nose isn't.",
+  "[confident] Behind it, a radar looks for storms. [dramatic] And metal would blind it.",
+  "[intrigued] Number two. The back of the engine. [amused] Some have teeth.",
+  "[dramatic] Fast, hot air tears into slow, cold air. That makes it roar.",
+  "[calm] The teeth mix them gently. [relieved] So it's quieter, on board and on the ground.",
+  "[mysterious] Number one. That little hole in the tail.",
+  "[amazed] It's an exhaust. There's a whole extra engine in there.",
+  "[calm] It doesn't push the plane. [confident] It makes power while you're parked.",
+  "[curious] So that hum before anything moves? [warm] That's the tail.",
+  "[amused] Nev has been waving at the wrong end."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

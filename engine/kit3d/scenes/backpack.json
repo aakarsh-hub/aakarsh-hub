@@ -1,0 +1,53 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/backpack). The scene (backpack.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Why Backpacks Have a Pig Snout",
+ "search": "why do backpacks have a pig snout",
+ "kind": "single",
+ "notes": "one object",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Name, strap, rubber instead of leather, life jackets, today mostly for the look: https://www.businessinsider.com/lash-tabs-square-patch-backpacks-hiking-gear-trend-2017-1 (read again 29 Dec)",
+  "The most common use on a life jacket is a knife: https://www.nrs.com/learn/remove-knife-from-pfd-lash-tab (read again 29 Dec)"
+ ],
+ "say": [
+  "Why do backpacks have a pig snout?",
+  "It isn't a snout. It's a lash tab.",
+  "Hikers pulled a strap through both nostrils... and tied on whatever didn't fit inside.",
+  "But leather soaks up rain. So many newer ones are rubber.",
+  "Kayakers have one too, on the life jacket. That one usually holds a knife.",
+  "Nev's backpack has never seen a mountain. Or a kayak.",
+  "But his snout still works. So the wet shoes ride outside.",
+  "And when your friend asks... it's a hook, not a pig."
+ ],
+ "direct": [
+  "[curious] Why do backpacks have a pig snout?",
+  "[amused] It isn't a snout. [confident] It's a lash tab.",
+  "[warm] Hikers pulled a strap through both nostrils... and tied on whatever didn't fit inside.",
+  "[calm] But leather soaks up rain. [confident] So many newer ones are rubber.",
+  "[intrigued] Kayakers have one too, on the life jacket. [mysterious] That one usually holds a knife.",
+  "[amused] Nev's backpack has never seen a mountain. [playful] Or a kayak.",
+  "[warm] But his snout still works. [relieved] So the wet shoes ride outside.",
+  "[confident] And when your friend asks... [amused] it's a hook, not a pig."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {},
+ "may_be_left_out": [
+  3,
+  4
+ ]
+}

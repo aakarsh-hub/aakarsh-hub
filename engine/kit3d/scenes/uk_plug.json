@@ -1,0 +1,55 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/uk_plug). The scene (uk_plug.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Why the Top Pin on Your Plug Is Longer",
+ "search": "why is the top pin on a plug longer",
+ "kind": "single, British",
+ "notes": "one object, for the TikTok test; never show a finger or an object going into a socket",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Longer earth pin connects first and lets go last, plastic pins on double-insulated things, shutters: https://en.wikipedia.org/wiki/BS_1363 (read again 29 Dec)",
+  "Plastic pin 'for shutter opening': https://electrical.theiet.org/media/1500/counterfeit-plugs-and-chargers.pdf and https://www.plugsocketmuseum.nl/AdapPlugs.html (both read again 29 Dec)"
+ ],
+ "say": [
+  "Why is the top pin on a plug longer?",
+  "Grab your phone charger, and look right now.",
+  "On lots of chargers, that pin is plastic. No wire. No electricity.",
+  "Because it isn't there for power. It's a key.",
+  "Inside a British socket, little shutters cover the other two holes.",
+  "In many, the long pin goes in first, and pushes them open.",
+  "So your wall has a bouncer. And Nev isn't on the list.",
+  "On your kettle, that pin is metal. It's the safety wire. First in, last out.",
+  "So next time someone asks, the long one is the key."
+ ],
+ "direct": [
+  "[curious] Why is the top pin on a plug longer?",
+  "[playful] Grab your phone charger, and look right now.",
+  "[intrigued] On lots of chargers, that pin is plastic. [mysterious] No wire. No electricity.",
+  "[calm] Because it isn't there for power. [amazed] It's a key.",
+  "[mysterious] Inside a British socket, little shutters cover the other two holes.",
+  "[confident] In many, the long pin goes in first, and pushes them open.",
+  "[amused] So your wall has a bouncer. [playful] And Nev isn't on the list.",
+  "[calm] On your kettle, that pin is metal. [confident] It's the safety wire. First in, last out.",
+  "[warm] So next time someone asks, the long one is the key."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {},
+ "may_be_left_out": [
+  7
+ ]
+}

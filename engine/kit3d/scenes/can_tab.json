@@ -1,0 +1,58 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/can_tab). The scene (can_tab.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Why the Tab Stays on Your Can",
+ "search": "why does the tab stay on a can",
+ "kind": "history",
+ "notes": "history chain, Nev is the 'you'",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Picnic 1959, rivet, rings on beaches and streets, the stay-on tab of 1976: https://www.smithsonianmag.com/innovation/how-popping-open-a-can-became-the-sound-of-summer-180982527/ (read again 29 Dec)",
+  "The patent: https://patents.google.com/patent/US3967752A/en ; cut feet and hands: https://soda.sou.edu/cans/ANTH02m_schr.xx.02.pdf"
+ ],
+ "say": [
+  "Why does the tab stay on a can?",
+  "Because the old one drew blood.",
+  "It's 1959. You're at a picnic, with no opener.",
+  "So you use the car.",
+  "You want a can that opens itself. So you rivet on a ring.",
+  "It works! But now you're holding sharp metal.",
+  "So you drop it on the beach. Everybody does.",
+  "Now people are cutting their feet.",
+  "So in 1976, an engineer patents one that never comes off.",
+  "It pushes a little door in, and stays put.",
+  "It used to bite. Now it just hangs around."
+ ],
+ "direct": [
+  "[curious] Why does the tab stay on a can?",
+  "[dramatic] Because the old one... drew blood.",
+  "[warm] It's 1959. You're at a picnic, with no opener.",
+  "[amused] So you use the car.",
+  "[intrigued] You want a can that opens itself. [confident] So you rivet on a ring.",
+  "[excited] It works! [nervous] But now you're holding sharp metal.",
+  "[calm] So you drop it on the beach. [annoyed] Everybody does.",
+  "[dramatic] Now people are cutting their feet.",
+  "[intrigued] So in 1976, an engineer patents one that never comes off.",
+  "[confident] It pushes a little door in... and stays put.",
+  "[amused] It used to bite. [warm] Now it just hangs around."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

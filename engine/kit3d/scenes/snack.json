@@ -1,0 +1,56 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/snack). The scene (snack.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "What A Plane Does To Your Snack (3 Strange Things)",
+ "search": "why does food taste different on planes",
+ "kind": "plane list",
+ "notes": "plane list for Sunday 24 January; label CRISPS once for British viewers",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Salt 20 to 30 percent and sugar 15 to 20 percent weaker, fruity and sour more stable: https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html (read again 29 Dec) and https://www.rd.com/article/tomato-juice-tastes-better-airplane/",
+  "Chip bags: https://www.mos.org/video/why-do-chip-bags-puff-planes and https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/",
+  "Bottles with a straw: https://www.cbsnews.com/pittsburgh/news/water-bottles-on-a-plane-and-the-pressure-hey-ray/ and https://van.physics.illinois.edu/ask/listing/22048"
+ ],
+ "say": [
+  "Why does food taste different on planes? Three strange things happen.",
+  "Number three. Nev's chips. On the ground, the bag was flat.",
+  "Up here, the air is thinner, like on a mountain. So the air in the bag pushes out.",
+  "Number two. His water bottle. Same trick, but with a straw.",
+  "The air inside pushes the water up. And when he opens it... too late.",
+  "Number one. Tomato juice. He never drinks it at home.",
+  "But in the thin air, salt tastes up to thirty percent weaker. Sugar fades too.",
+  "Fruity and sour tastes hardly change. And tomato juice is full of both.",
+  "So don't blame the cook. It's the altitude.",
+  "And that's Nev's third tomato juice."
+ ],
+ "direct": [
+  "[curious] Why does food taste different on planes? [mysterious] Three strange things happen.",
+  "[intrigued] Number three. Nev's chips. [calm] On the ground, the bag was flat.",
+  "[confident] Up here, the air is thinner, like on a mountain. [amazed] So the air in the bag pushes out.",
+  "[intrigued] Number two. His water bottle. [playful] Same trick, but with a straw.",
+  "[nervous] The air inside pushes the water up. And when he opens it... [amused] too late.",
+  "[mysterious] Number one. Tomato juice. [calm] He never drinks it at home.",
+  "[amazed] But in the thin air, salt tastes up to thirty percent weaker. [calm] Sugar fades too.",
+  "[confident] Fruity and sour tastes hardly change. And tomato juice is full of both.",
+  "[warm] So don't blame the cook. It's the altitude.",
+  "[amused] And that's Nev's third... tomato juice."
+ ],
+ "gap": [
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

@@ -1,0 +1,56 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/prices99). The scene (prices99.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Why Prices End in 99",
+ "search": "why do prices end in 99",
+ "kind": "psychology",
+ "notes": "PSYCH SLOT; three other accounts posted the same dress test in the last week of December: own pictures, own order, and the two new lines (7 and 8) nobody else has",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "The study, table 1 (16 at $34, 21 at $39, 17 at $44) and 'stronger for new items': http://davidreiley.com/Courses/FieldExperimentsEconomics/papers/RequiredReadings/AndersonSimester.pdf (read again 29 Dec)",
+  "The same authors: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=232542"
+ ],
+ "say": [
+  "Why do prices end in 99?",
+  "Because a nine can outsell... a cheaper price.",
+  "One catalogue tested the same dress at three prices.",
+  "At 34 dollars, it sold 16. At 44, 17.",
+  "And at 39? 21.",
+  "Nev paid five dollars more, and thinks he won.",
+  "It worked best on things the catalogue had never sold before.",
+  "Because when you can't tell what's fair... a nine feels like a deal.",
+  "So next time, round it up. Then decide."
+ ],
+ "direct": [
+  "[curious] Why do prices end in 99?",
+  "[mysterious] Because a nine can outsell... a cheaper price.",
+  "[calm] One catalogue tested the same dress at three prices.",
+  "[calm] At 34 dollars, it sold 16. At 44... 17.",
+  "[intrigued] And at 39? [amazed] 21.",
+  "[amused] Nev paid five dollars more, and thinks he won.",
+  "[intrigued] It worked best on things the catalogue had never sold before.",
+  "[confident] Because when you can't tell what's fair... [mysterious] a nine feels like a deal.",
+  "[warm] So next time, round it up. [confident] Then decide."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {},
+ "may_be_left_out": [
+  6,
+  7
+ ]
+}

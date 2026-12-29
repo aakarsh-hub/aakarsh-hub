@@ -1,0 +1,53 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/phone). The scene (phone.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "This Hole In Your Phone Isn't For The Pin (+2 More)",
+ "search": "hidden things on your phone",
+ "kind": "list",
+ "notes": "list; a phone of our own design, no brand; 'many phones' stays; it is no spying story: say in the caption that it helps your calls",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Lines: breaks in the metal that let the radio signals through: https://bgr.com/2132261/what-those-lines-on-iphone-sides-are-for and https://gearpatrol.com/tech/iphone-antenna-lines-explained",
+  "Sensor: the maker: detects your face during a call, turns the screen off, prevents accidental touches: https://www.samsung.com/ae/support/mobile-devices/what-is-this-proximity-sensor-on-your-samsung-smartphone/ and https://www.engadget.com/2282192/why-phone-proximity-sensor-important/",
+  "Hole: extra microphones pick up the noise around you, the software takes it out; don't push a pin in: https://www.slashgear.com/1983430/why-phone-has-little-hole-next-to-charging-port , https://www.marieclaire.co.uk/entertainment/technology/hole-iphone-camera-522975 , https://macmyths.com/what-does-that-tiny-hole-on-your-phone-do/"
+ ],
+ "say": [
+  "Three hidden things on the phone you're holding. One... is listening.",
+  "Number three. The thin plastic lines on the metal edge.",
+  "Metal blocks the signal. So they're windows, for your calls to get out.",
+  "Number two. On a call, you put it to your ear... and the screen goes black.",
+  "A hidden sensor sees your cheek coming. Without it, your face would hang up on people.",
+  "Number one. The tiny hole next to the camera.",
+  "On many phones, it's a second microphone. And it isn't there for your voice.",
+  "It listens to the traffic, so your phone can take that noise out of your call.",
+  "Nev thought it was for the little pin. Now his phone is a bit deaf."
+ ],
+ "direct": [
+  "[curious] Three hidden things on the phone you're holding. [mysterious] One... is listening.",
+  "[intrigued] Number three. The thin plastic lines on the metal edge.",
+  "[confident] Metal blocks the signal. So they're windows, for your calls to get out.",
+  "[intrigued] Number two. On a call, you put it to your ear... [playful] and the screen goes black.",
+  "[amazed] A hidden sensor sees your cheek coming. [amused] Without it, your face would hang up on people.",
+  "[mysterious] Number one. The tiny hole next to the camera.",
+  "[calm] On many phones, it's a second microphone. And it isn't there for your voice.",
+  "[confident] It listens to the traffic, so your phone can take that noise out of your call.",
+  "[amused] Nev thought it was for the little pin. [playful] Now his phone is a bit deaf."
+ ],
+ "gap": [
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}

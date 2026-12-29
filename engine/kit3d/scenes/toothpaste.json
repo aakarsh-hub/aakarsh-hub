@@ -1,0 +1,56 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/toothpaste). The scene (toothpaste.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "What's Hidden Inside Striped Toothpaste",
+ "search": "how do stripes stay in toothpaste",
+ "kind": "single",
+ "notes": "one object; no brand",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "American Institute of Physics with the maker's head of research: pizza slices, edges first, the knife test of November 2021: https://www.aip.org/inside-science/how-the-toothpaste-got-its-stripes (read again 29 Dec)",
+  "The maker: https://www.colgatepalmolive.com/en-us/news/toothpaste-stripes-innovation-explained"
+ ],
+ "say": [
+  "How do stripes stay in toothpaste?",
+  "In many tubes, they're already in there, side by side.",
+  "From above, it's a pizza.",
+  "So surely you can mix them up?",
+  "In 2021, a man cut his tube open, and stirred it grey with a knife.",
+  "He squeezed... Out came perfect stripes.",
+  "The paste is so thick, the edges slide out first. And his knife never reached them all.",
+  "Nev is still squashing his. He's been at it since breakfast.",
+  "So squash the tube all you like. The stripes win."
+ ],
+ "direct": [
+  "[curious] How do stripes stay in toothpaste?",
+  "[calm] In many tubes, they're already in there, side by side.",
+  "[amused] From above... it's a pizza.",
+  "[curious] So surely you can mix them up?",
+  "[intrigued] In 2021, a man cut his tube open, and stirred it grey with a knife.",
+  "[mysterious] He squeezed... [amazed] Out came perfect stripes.",
+  "[confident] The paste is so thick, the edges slide out first. [calm] And his knife never reached them all.",
+  "[amused] Nev is still squashing his. He's been at it since breakfast.",
+  "[warm] So squash the tube all you like. [confident] The stripes win."
+ ],
+ "gap": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {},
+ "may_be_left_out": [
+  3,
+  7
+ ]
+}

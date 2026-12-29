@@ -1,0 +1,75 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/baby_gear). The scene (baby_gear.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Why Baby Bodysuits Have Flaps On The Shoulders (+2 More)",
+ "search": "why do baby bodysuits have flaps on the shoulders",
+ "kind": "list",
+ "notes": "list, no baby on screen (rules in ideas_backlog.md)",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "The maker: shoulder flaps let you roll the whole bodysuit down: https://www2.hm.com/en_asia1/baby/hm-baby/4107a-life-with-baby-landing-page/4107c-comfort-and-quality.html",
+  "Yellow to blue-green when damp: https://www.thegrocer.co.uk/news/huggies-rolls-out-colour-change-nappy/229646.article (read again 29 Dec)",
+  "At least two ventilation holes of 5 mm or more: https://www.law.cornell.edu/cfr/text/16/1511.3 (read again 29 Dec)"
+ ],
+ "say": [
+  "Why do baby bodysuits have flaps on the shoulders?",
+  "They're an emergency exit... for the worst diaper of your life.",
+  "Number three. The yellow line on many diapers.",
+  "It turns blue when it's wet. So Nev can stop sniffing.",
+  "Number two. The holes in a pacifier.",
+  "American rules demand at least two, so air can get through.",
+  "Number one. A diaper explodes. Pull the bodysuit up... and the mess meets the hair.",
+  "So the flaps open wide, and it comes off downwards, over the legs.",
+  "So at three in the morning... you'll know the way out."
+ ],
+ "direct": [
+  "[curious] Why do baby bodysuits have flaps on the shoulders?",
+  "[mysterious] They're an emergency exit... [amused] for the worst diaper of your life.",
+  "[intrigued] Number three. The yellow line on many diapers.",
+  "[confident] It turns blue when it's wet. [amused] So Nev can stop sniffing.",
+  "[intrigued] Number two. The holes in a pacifier.",
+  "[calm] American rules demand at least two, so air can get through.",
+  "[dramatic] Number one. A diaper explodes. [nervous] Pull the bodysuit up... and the mess meets the hair.",
+  "[relieved] So the flaps open wide, [confident] and it comes off downwards, over the legs.",
+  "[warm] So at three in the morning... you'll know the way out."
+ ],
+ "gap": [
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {},
+ "british": {
+  "1": {
+   "say": "They're an emergency exit... for the worst nappy of your life.",
+   "direct": "[mysterious] They're an emergency exit... [amused] for the worst nappy of your life.",
+   "file": "uk/l1.mp3"
+  },
+  "2": {
+   "say": "Number three. The yellow line on many nappies.",
+   "direct": "[intrigued] Number three. The yellow line on many nappies.",
+   "file": "uk/l2.mp3"
+  },
+  "4": {
+   "say": "Number two. The holes in a baby's dummy.",
+   "direct": "[intrigued] Number two. The holes in a baby's dummy.",
+   "file": "uk/l4.mp3"
+  },
+  "6": {
+   "say": "Number one. A nappy explodes. Pull the bodysuit up... and the mess meets the hair.",
+   "direct": "[dramatic] Number one. A nappy explodes. [nervous] Pull the bodysuit up... and the mess meets the hair.",
+   "file": "uk/l6.mp3"
+  }
+ }
+}

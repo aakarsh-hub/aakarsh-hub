@@ -1,0 +1,53 @@
+{
+ "status": "Liam recorded on 29 December 2026 (engine/vo/car_key). The scene (car_key.js) isn't built yet: see engine/STYLE.md v26",
+ "title": "Your Dead Car Key Still Works (+2 Hidden Things)",
+ "search": "hidden things in your car key",
+ "kind": "list",
+ "notes": "list; no car brand; the caption says: some cars have a slot or a mark for the key instead, the manual says where",
+ "look": "real",
+ "real": [],
+ "sources": [
+  "Metal key and hidden keyhole: https://www.motor1.com/news/804976/hidden-mechanical-key-inside-car-key-fob/ and https://www.capitalone.com/cars/learn/finding-the-right-car/how-to-unlock-your-car-if-your-key-fob-battery-dies/2418",
+  "Windows: the makers: https://www.ford.ie/support/how-tos/more-vehicle-topics/mirrors-and-windows/how-do-i-open-or-close-the-windows-with-my-key-fob and https://volvocars.com/sg/support/car/v40/article/5a467c9c7261f6ffc0a801e80065a05e",
+  "Dead battery: a coil in the car powers the chip in the key: https://www.core77.com/posts/144717/How-to-Unlock-and-Start-Your-Car-When-the-Key-Fob-Battery-is-Dead ; against the start button on most brands, others have a slot: https://www.capitalone.com/cars/learn/finding-the-right-car/how-do-you-start-your-car-when-your-key-fob-battery-dies/2167"
+ ],
+ "say": [
+  "Three hidden things in your car key. One works... when it's dead.",
+  "Number three. Press the little catch. There's a real key inside.",
+  "Often, the keyhole hides too. Under a cap on the door handle.",
+  "Number two. Hold down the unlock button. On many cars, every window opens.",
+  "That lets the heat out, before you get in. Nev tried it in the rain.",
+  "Number one. Your key's battery is dead. The car can't hear it.",
+  "So in many cars, you hold the key against the start button... and press.",
+  "There's a tiny chip inside that needs no battery. That close, the car can power it.",
+  "So a dead key still drives you home. Nev walked."
+ ],
+ "direct": [
+  "[curious] Three hidden things in your car key. [mysterious] One works... when it's dead.",
+  "[intrigued] Number three. Press the little catch. [amazed] There's a real key inside.",
+  "[calm] Often, the keyhole hides too. Under a cap on the door handle.",
+  "[intrigued] Number two. Hold down the unlock button. [amazed] On many cars, every window opens.",
+  "[confident] That lets the heat out, before you get in. [amused] Nev tried it in the rain.",
+  "[dramatic] Number one. Your key's battery is dead. The car can't hear it.",
+  "[mysterious] So in many cars, you hold the key against the start button... and press.",
+  "[amazed] There's a tiny chip inside that needs no battery. That close, the car can power it.",
+  "[warm] So a dead key still drives you home. [amused] Nev walked."
+ ],
+ "gap": [
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.3,
+  0.2,
+  0.2,
+  0.2,
+  0
+ ],
+ "tail": 0.6,
+ "tempo": 1.0,
+ "hot": [],
+ "ambience": [],
+ "fx": [],
+ "times": {}
+}
