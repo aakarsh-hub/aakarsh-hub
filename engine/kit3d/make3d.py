@@ -1,6 +1,7 @@
 """Never Noticed 3D videos, start to finish.   python3 make3d.py <step> <scene> [options]
   voice  <scene> [--vo DIR] [--standin]  Liam's files (vo/<scene>/l0.mp3 ...) -> one track with the pauses of "gap", at his own pace + the time of every word
   stills <scene> [t,t,t...]              contact sheet to look at (no times given = one a second)
+  frame  <scene> <second> [OUT.jpg]      one full-size picture without captions: the start frame for an AI video clip in our own look (weekly_batch_prompt.md V27 B)
   draft  <scene>                         a quick rough version (10 frames a second, half size, with the voice) to judge the movement: about 2 minutes
   render <scene>                         every frame, in pieces, on all processor cores. Safe to stop and start again: finished pieces are kept
   sound  <scene>                         voice + the channel's music + ambience + effects, at -14 LUFS
@@ -166,7 +167,29 @@ def stamp(n):
     h = hashlib.sha256()
     for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json') + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
+    for c in spec(n).get('clips', []):                      # AI video clips between the 3D shots
+        h.update(open(clip_file(c), 'rb').read())
     return h.hexdigest()
+
+
+def clip_file(c):
+    f = os.path.join(ENGINE, 'clips', c + '.mp4')
+    if not os.path.exists(f):
+        raise SystemExit(f'"clips" names {c}, but {f} is missing')
+    return f
+
+
+def clips(n):
+    """Cuts the AI clips named in the scene's .json ("clips": ["br_cloud"]) into single pictures, 30 a second and 1080x1920: data/clips/<name>/0001.jpg ..."""
+    for c in spec(n).get('clips', []):
+        f, d = clip_file(c), os.path.join(ROOT, 'data', 'clips', c); j = os.path.join(d, 'n.json')
+        if os.path.exists(j) and os.path.getmtime(j) > os.path.getmtime(f):
+            continue
+        os.makedirs(d, exist_ok=True)
+        for x in os.listdir(d):
+            os.remove(os.path.join(d, x))
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-an', '-vf', 'framerate=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920', '-q:v', '2', os.path.join(d, '%04d.jpg'))
+        json.dump(dict(n=len([x for x in os.listdir(d) if x.endswith('.jpg')])), open(j, 'w')); print(f'clip {c}: {json.load(open(j))["n"]} pictures')
 
 
 def inside(n):
@@ -308,9 +331,18 @@ if __name__ == '__main__':
         i = rest.index('--vo'); opt['--vo'] = rest[i + 1]; del rest[i:i + 2]
     if step in ('voice', 'all'):
         voice(n, opt['--vo'], stand)
+    if step in ('stills', 'frame', 'draft', 'render', 'sound', 'finish', 'all'):
+        clips(n)
     if step == 'stills':
         import shoot
         shoot.stills(n, [float(x) for x in rest[0].split(',')] if rest else [i + .5 for i in range(int(data(n)['dur']))], cols=int(rest[1]) if len(rest) > 1 else 8)
+    if step == 'frame':
+        import shoot
+        from playwright.sync_api import sync_playwright
+        out = rest[1] if len(rest) > 1 else P(n, f'frame_{float(rest[0]):05.2f}.jpg'); os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        with sync_playwright() as p:
+            b, pg, errs = shoot.open_scene(p, n); open(out, 'wb').write(shoot.grab(pg, float(rest[0]), True)); b.close()
+        print(out)
     if step == 'draft':
         draft(n)
     if step in ('render', 'all'):

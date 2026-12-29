@@ -145,6 +145,13 @@ export default async K=>{
 `H.pool(shape,material,n)` many loose things (leaves, drops, stones) · `H.many(parent,shape,material,[[x,y,z,turn,size],...])` the same thing many times, standing still · `H.rope(parent).set(a,b,sag)` · `H.between(stick,a,b)` · `H.hand([x,y,z])` where his hand is ·
 `H.sea(parent,{y}).set(t)` water that mirrors the sky.
 
+**AI video between the 3D shots** (30 Dec 2026; when and why: weekly_batch_prompt.md V27). A shot can show an AI clip instead of the 3D, with the same captions, labels, follow line, sounds and loop:
+- `"clips": ["br_cloud"]` in the scene's .json (engine/clips/br_cloud.mp4; the kit cuts it into pictures by itself), and in the .js a shot `{at:0, clip:'br_cloud', from:.4, speed:1, zoom:[1,1.08], mid:[.5,.45]}`:
+  `from` = the second of the clip where it starts, `zoom` = grows from, to over the shot, `mid` = the point (0 to 1) it grows from. A clip that is shorter than its shot stops on its last picture: don't let that happen.
+- A label on a clip stands at a place in the picture: `K.tag({px:[540,700]},'WATER',from,to)`. `K.sfx` with the shot's own times gives it real sounds.
+- The clip should look like our 3D: `python3 make3d.py frame <scene> <second>` writes a full-size picture of the scene without captions; that is the clip's start frame. Example: scenes/breath.js.
+- `python3 ../motion.py out/<name>/<name>.mp4` measures the finished film: at least 85% of the time in movement, never still for more than 1.5 s.
+
 **5. Framing**: with fov 46 the picture is 0.48 x distance wide and 0.85 x distance high; what you look at sits at 46% of the height, captions cover 70 to 77%. The thing that is explained fills the picture; Nev takes a quarter at most, and comes close for
 the joke or the reaction. Show each thing open, cut or moving. Look at every shot as a still at its first, middle and last moment before you make a draft: is Nev cut off, in front of the thing, or standing in the air?
 
