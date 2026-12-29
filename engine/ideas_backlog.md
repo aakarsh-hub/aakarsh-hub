@@ -856,8 +856,8 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   8. It listens to the traffic, so your phone can take that noise out of your call.
   9. Nev thought it was for the little pin. Now his phone is a bit deaf.
 - changed 29 Dec, night: first frame, pictures and title added (before: "Only the 3D scene is missing", nothing else). The words stay as recorded. Seconds measured in the recording with its gaps; `voice phone` gives the exact ones, use w()
-- first frame (new, STYLE.md "v21" A): the camera corner on the BACK of the phone fills the picture, the hole in the middle of it, big enough to point at. A bus passes behind; from frame 0 its sound comes as grey rings, and the hole
-  swallows them. By second 3 the metal around it has opened like a lid and a tiny round microphone trembles inside. No label yet, and nothing that says what it is for: that waits for line 8. Only Nev's hand at the edge, with the little pin
+- first frame (new, STYLE.md "v21" A): the camera corner on the BACK of the phone fills the picture, the hole in the middle of it, big enough to point at. From frame 0 grey sound rings come in from outside the picture, and the hole
+  swallows them. What makes the sound (the bus) isn't shown before "traffic" (36.9 s). By second 3 the metal around it has opened like a lid and a tiny round microphone trembles inside. No label yet, and nothing that says what it is for: that waits for line 8. Only Nev's hand at the edge, with the little pin
 - on-screen title: THIS HOLE IS / LISTENING, the yellow line on the word (4.2 s), both gone by 6 s; cover at about 5 s
 - pictures, a WALK along the phone (the camera travels from the edge to the hole, no new place for each thing):
   * 3, plastic lines: first the FAILURE (10 to 11.5 s): a frame of solid metal, the call bounces around inside and can't get out. On "windows" (12.0) the plastic lines slide in and the rings slip through. That is what goes wrong without it
