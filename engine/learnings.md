@@ -21,6 +21,14 @@ Keep the list at three points at most: the newest point that is proven best push
 - Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first.
   27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
 
+## 29 December 2026
+NO NEW VIDEOS AGAIN, second night running: Firecrawl refused the first search (no credits left; its message said the daily credits refresh about 12 hours later, so around 09:30 London). 0 videos looked at, 0 comments. Free web search gives only channel
+pages, no publish time and no views, so nothing was picked from it. No idea was counted again, "FOR THE NEXT BATCH" stays as it is. Instead, the plans for the next scenes were laid next to Liam's recordings, word by word:
+- A PICTURE CAN GIVE AWAY WHAT THE VOICE HOLDS BACK. In prices99 he waits until second 18 for "21"; the planned first frame showed the winning pile by second 3. The first frame may show THAT something is odd, never the number or the reason a
+  later line is waiting for. Check for every scene: which word is the reveal, and is it on screen before that second? Our own thinking, not proven by views.
+- HIS PAUSES ARE PLACES FOR A MOVEMENT: phone 18.0 to 18.8 and 42.6 to 43.7, car key 35.3 to 36.0, prices about 17 to 18. Something that waits, then happens on the next word.
+- Changed in ideas_backlog.md: prices99 (first frame, pictures for the recorded lines, two of which had none), phone and car key (first frame, title, pictures: they had none). No spoken word was touched, they are recorded. Of the three newest lists only escalator has no first frame yet.
+
 ## 28 December 2026
 NO NEW VIDEOS TONIGHT, so nothing new about other people's: Firecrawl had no credits left (shared daily allowance), 0 searches, 0 comments. No count of an idea was raised and "FOR THE NEXT BATCH" stays as it is. Instead, our own eight finished 3D videos, first three seconds:
 - Movement there: zipper 22.6, street 20.8, manhole 18.0, toilet 17.3, noises 17.0, planes 16.9, seat belt 13.3, buttons 11.9. Hardly any of them is out yet, so this says nothing about views.

@@ -569,12 +569,19 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   6. And at 39? 21.
   7. Nev paid five dollars more, and thinks he won.
   8. So next time you see a nine, round it up. Then decide.
-- last line: finished; the picture (three identical dresses, three tags) runs into the first frame. Tagline: ROUND IT UP
+- last line: finished; the picture (since 29 Dec: back to the TWO dresses, $34 and $39) runs into the first frame. Tagline: ROUND IT UP
 - five openings: "Why do prices end in 99?" (question, strongest: the search phrase, and the tag is the first frame) · "The dearer dress sold better." (contradiction, runner-up) · "Same dress, three prices. Which one sold most?" (choice) · "Find the nearest price tag. Look at the last number." (try-it) · "Nev just paid five dollars extra. He's thrilled." (start in the middle)
 - Nev shots: (a) Nev in a shop looks along three identical dresses with the tags $34, $44 and $39 and walks straight to the $39 one; (b) Nev at the till, arms up like a champion, while a five-dollar note flutters out of his hoodie pocket (joke line); (c) Nev takes a marker and turns 39 into 40 on a tag, nods (last line)
-- shot ideas: first frame moving (changed 27 Dec): three identical dresses fill the frame, tags $34, $39 and $44, and in the first three seconds parcels drop under all three until the $39 pile is the tallest, so the odd
-  result is visible with the sound off (piles in the true proportion 16, 21 and 17). Was: "a price tag swinging, the last 9 lights up". Later the same piles with the numbers (`counter`, one at a time; GRN on 21); answer
-  shot: the last 9 on the $39 tag lights up; no shop names or logos
+- first frame (changed 29 Dec, night): TWO identical dresses fill the picture, big tags $34 and $39. From frame 0 parcels drop, and by second 3 the pile under the DEARER one is clearly taller. No numbers, no third dress. Was (27 Dec):
+  "three identical dresses fill the frame, tags $34, $39 and $44, and in the first three seconds parcels drop under all three until the $39 pile is the tallest". Why: Liam holds the 21 back until second 18 ("And at 39? ... 21.", with a pause of
+  about a second), and that opening had already shown the winner of the test. Now it shows only what line 2 says anyway (a nine can outsell a cheaper price)
+- pictures for the recorded words (changed 29 Dec, night; lines 7 and 8 are new and had none):
+  * line 3: everything is swept away, a third dress slides in, three tags, three empty places. Line 4: 16 and 17 are counted up. The place under $39 stays covered with a cloth. Line 5: the cloth holds through the pause and comes off
+    exactly on "21" (18.0 s): that is the drop in the music. Piles in the true proportion 16, 21, 17; the 9 on the tag lights up
+  * line 6: Nev at the till, arms up, a five-dollar note flutters out of his pocket
+  * line 7: a catalogue opens; the page with a brand-new thing gets the bigger jump when its tag turns to a 9, the page with an old one a small jump. No numbers there: only "stronger for new items" is checked
+  * line 8: Nev in front of a thing nobody knows the price of, tag "?", he shrugs; on "a nine" (30.6) the tag flips to $39 and he relaxes. Line 9: he turns 39 into 40 with a marker and stops to think, on "Then decide"
+  * no shop names or logos
 - comment question: Fell for this? Yes or no 👇
 - possible Amazon product type: — (psychology topic; none)
 - facts to keep exact: field test in an American mail-order clothing catalogue by Eric Anderson and Duncan Simester, published 2003. This dress: 16 sold at $34, 17 at $44, 21 at $39. All four dresses together: 46 (5 dollars lower), 45 (5 dollars higher), 66 with the 9 ending. The test was about prices ending in 9 dollars, so say "a nine", never "99 cents sells X% more". "Can outsell", not "always": the effect was weaker when the item already carried a "Sale" sign. Not used: "it was invented to stop cashiers stealing" (nobody can show it). Nothing about brains.
@@ -848,6 +855,17 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   7. On many phones, it's a second microphone. And it isn't there for your voice.
   8. It listens to the traffic, so your phone can take that noise out of your call.
   9. Nev thought it was for the little pin. Now his phone is a bit deaf.
+- changed 29 Dec, night: first frame, pictures and title added (before: "Only the 3D scene is missing", nothing else). The words stay as recorded. Seconds measured in the recording with its gaps; `voice phone` gives the exact ones, use w()
+- first frame (new, STYLE.md "v21" A): the camera corner on the BACK of the phone fills the picture, the hole in the middle of it, big enough to point at. A bus passes behind; from frame 0 its sound comes as grey rings, and the hole
+  swallows them. By second 3 the metal around it has opened like a lid and a tiny round microphone trembles inside. No label yet, and nothing that says what it is for: that waits for line 8. Only Nev's hand at the edge, with the little pin
+- on-screen title: THIS HOLE IS / LISTENING, the yellow line on the word (4.2 s), both gone by 6 s; cover at about 5 s
+- pictures, a WALK along the phone (the camera travels from the edge to the hole, no new place for each thing):
+  * 3, plastic lines: first the FAILURE (10 to 11.5 s): a frame of solid metal, the call bounces around inside and can't get out. On "windows" (12.0) the plastic lines slide in and the rings slip through. That is what goes wrong without it
+  * 2, the sensor: Nev lifts the phone, the pause before "goes black" (18.0 to 18.8) is the hand still moving, black exactly on 19.6. Then the same again without the sensor (from 23.6): his round cheek presses the red button and he looks at the phone
+  * 1, the hole: the phone cut open along its length, two microphones: yellow rings from Nev's mouth go to the one at the BOTTOM, grey rings from the bus to the hole at the TOP and also to the bottom one. On "take that noise out" (38.6)
+    the grey ones are crossed out at the bottom and only yellow leaves the phone. Before and after with the real sound: bus loud, bus gone
+  * joke: in the pause after "pin" (42.6 to 43.7) the pin goes in; the hole stops swallowing, the grey rings bounce off. Then back to the corner of the first frame. The caption says: leave the pin out of it
+- comment question: Which one surprised you, 1, 2 or 3? 👇
 - sources
   - Lines: breaks in the metal that let the radio signals through: https://bgr.com/2132261/what-those-lines-on-iphone-sides-are-for and https://gearpatrol.com/tech/iphone-antenna-lines-explained
   - Sensor: the maker: detects your face during a call, turns the screen off, prevents accidental touches: https://www.samsung.com/ae/support/mobile-devices/what-is-this-proximity-sensor-on-your-samsung-smartphone/ and https://www.engadget.com/2282192/why-phone-proximity-sensor-important/
@@ -868,6 +886,18 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   7. So in many cars, you hold the key against the start button... and press.
   8. There's a tiny chip inside that needs no battery. That close, the car can power it.
   9. So a dead key still drives you home. Nev walked.
+- changed 29 Dec, night: first frame, pictures and title added (before: "Only the 3D scene is missing", nothing else). The words stay as recorded; seconds measured in the recording, `voice car_key` gives the exact ones, use w()
+- first frame (new, STYLE.md "v21" A): the key fills the picture, its little red light flickers and dies in the first second; the back springs open and the battery drops out towards us (by 2.5 s). On "dead" (4.4) the dashboard behind it lights up
+  all the same. HOW stays unsaid until line 7. No car brand, a key of our own design
+- on-screen title: YOUR DEAD KEY / STILL WORKS, the yellow line on "dead" (4.4 s), both gone by 6 s
+- pictures, a MYSTERY (how can it work without a battery?):
+  * 3: the catch is pressed (7.5), the metal key slides out (8.4 to 9.1). The keyhole: Nev looks all over the door handle for it and finds nothing, then the cap comes off on "cap" (13.8). That is what goes wrong if you don't know
+  * 2: a car in the sun, the air inside shimmers. On "opens" (20.9) all four windows go down together and the shimmer rolls out. On "rain" (25.8) the same shot in the rain, Nev in the driver's seat, his hood full of water
+  * 1: the key sends rings to the car and they stop short, the car doesn't react (30.5). The key touches the start button (34.1), the PAUSE before "press" (35.3 to 36.0) is the finger waiting. Line 8 cut open: a coil behind the button, the chip in
+    the key. Hand's width away: chip dark. On "that close" (40.8): chip bright. Away again, dark; close, bright. One movement explains it without a word
+  * joke: the empty road at night, Nev walks, the key in his hand still dark; the light of the first frame flickers once and we are back
+- comparison to draw, not to say: the chip lights up like a card held to a card reader
+- comment question: Which one surprised you, 1, 2 or 3? 👇
 - sources
   - Metal key and hidden keyhole: https://www.motor1.com/news/804976/hidden-mechanical-key-inside-car-key-fob/ and https://www.capitalone.com/cars/learn/finding-the-right-car/how-to-unlock-your-car-if-your-key-fob-battery-dies/2418
   - Windows: the makers: https://www.ford.ie/support/how-tos/more-vehicle-topics/mirrors-and-windows/how-do-i-open-or-close-the-windows-with-my-key-fob and https://volvocars.com/sg/support/car/v40/article/5a467c9c7261f6ffc0a801e80065a05e
