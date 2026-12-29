@@ -1,0 +1,12 @@
+Why are traffic lights red, yellow and green? Let's build one.
+It's 1868, outside Parliament in London.
+You want to move the carriages without a policeman waving his arms.
+A railway engineer, John Peake Knight, borrows the railways' trick:
+swinging signal arms by day, and a red or green gas lamp at night.
+A policeman works it with a lever.
+Less than a month later, a gas leak blows it up and injures him.
+Version one, cancelled.
+1914, Cleveland. You swap the gas for electric lights.
+But drivers get no warning before the red.
+1920, Detroit. Policeman William Potts adds a third light in the middle: amber.
+And there it is. You just built the traffic light.
