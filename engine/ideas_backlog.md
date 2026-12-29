@@ -160,7 +160,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - possible Amazon product type: reusable soda/sparkling-water bottle or home carbonation bottle
 - sources: https://soclevertv.com/episodes/pet-bottle-petaloid-feet/ (cites Toyo Seikan + patents US3722725A, US3598270A) · https://www.researchgate.net/publication/301089546_A_Short_History_of_Stretch_Blow_Molding · https://www.plasticsnews.com/news/tethered-caps-mandatory-eu-summer-2024/ (EU Directive 2019/904, caps attached from July 2024, bottles up to 3 L) · https://www.beyondplastics.org/fact-sheets/tethered-bottle-caps · https://www.mjspackaging.com/blog/stretch-blow-molding-for-pet-how-preforms-become-bottles-jars/ · https://shhardapetindia.com/stretch-blow-moulding-how-pet-bottles-are-made/ (test-tube-shaped preform heated and blown)
 ### 18 Dec 2026 · OBJECT · Backpack "pig snout" (lash tab)
-- status: ready
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/backpack). For the second daily slot from 13 January (11 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/backpack.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready
 - trend evidence: "Why Backpacks Have A Pig Snout Patch…" — @the_life_professor, Instagram, 572K views, 8.0x median (https://www.instagram.com/reel/DgxPj2sx9im); "how did I never know these?!" — @vasseurbeauty, Instagram, 1.6M, 66.2x (hidden-feature list, https://www.instagram.com/reel/DhBQLp-Epcn)
 - search phrase: why do backpacks have a pig snout
 - shape: reveal + loop (single fact; joke on line 6) · target 20–25 s · 60 words (~23.2 s)
@@ -183,7 +183,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: do not claim a first year or "made for ice axes" — the only source for that (a leather-goods blog) had wrong dates.
 
 ### 18 Dec 2026 · OBJECT · Why the top pin on a UK plug is longer
-- status: ready — UK topic for TikTok/Instagram (YouTube US may skip it)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/uk_plug). For the second daily slot from 13 January (11 Jan run), above all for TikTok. FINAL WORDS AND SOURCES: engine/kit3d/scenes/uk_plug.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready — UK topic for TikTok/Instagram (YouTube US may skip it)
 - trend evidence: plug-prong-hole Shorts breaking out on YouTube — "The Real Reason Plug Prongs Have Holes", Factonomous Facts, 15.1K, 35x (https://www.youtube.com/watch?v=XQcIm3rxJXc); "Why Do Plugs Have Holes in Their Prongs?", Electricity In Motion, 25.8K, 19x (https://www.youtube.com/watch?v=1LuB4yQOu5E); "Why Do Plug Prong Holes?", Wait, They Made That?, 79.8K, 7.6x (https://www.youtube.com/watch?v=McoFNRH-0fQ) — the US version is saturated, so this is the UK plug's own secret
 - search phrase: why is the top pin on a plug longer
 - shape: try-it, single fact with loop · target 20–25 s · 60 words (~23.2 s)
@@ -387,7 +387,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   (the airline itself: made to look like a toilet door, above the back of economy, eight bunks on the 777-300ER) · https://amp.cnn.com/cnn/travel/article/airplane-crew-sleeping-quarters-cmd
 
 ### 24 Dec 2026 · LIST · 3 hidden things on baby gear
-- status: ready: 3 JAN RUN, one of the four or five lists of the week 12–18 January (approved by Aakarsh on 24 Dec, to reach new parents)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/baby_gear). For Thursday 14 January (3 Jan run); TikTok gets baby_gear_uk. FINAL WORDS AND SOURCES: engine/kit3d/scenes/baby_gear.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready: 3 JAN RUN, one of the four or five lists of the week 12–18 January (approved by Aakarsh on 24 Dec, to reach new parents)
 - why: 51% of our YouTube views come from people aged 25 to 44 (24 Dec, last 28 days). New parents follow topics, not a childlike voice, so the video speaks to adults.
 - search phrase: why do baby bodysuits have flaps on the shoulders
 - shape: list of 3 (number 1 most surprising, answered within 5 seconds) · target 35–40 s (STYLE.md "v22": 90–125 words) · 94 words (~36 s; was 86)
@@ -425,7 +425,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
   https://uk.news.yahoo.com/parents-left-mind-blown-realising-070645838.html (not every nappy has it) · https://www.law.cornell.edu/cfr/text/16/1511.3 · https://www.cpsc.gov/node/42483
 
 ### 24 Dec 2026 · OBJECT · Why keys have teeth (3D)
-- status: ready — good in 3D (since STYLE.md "v22" a candidate for the second daily slot or one of the one or two other videos of a week; follow-up of the padlock)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/keys). For Monday 25 January (11 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/keys.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready — good in 3D (since STYLE.md "v22" a candidate for the second daily slot or one of the one or two other videos of a week; follow-up of the padlock)
 - trend evidence: "How does metal remember a song?" (music box: pins at set places, the same idea as a key), @next.chapters.studios, Instagram, 36.8K views, 179.7x median (https://www.instagram.com/reel/DhRK01QNAW1); the bank pen cut open in 3D, @trialandeureka, TikTok, 1M, 4.7x (https://www.tiktok.com/@trialandeureka/video/7720613660934049076). Own evidence: the padlock reached twice our median on two platforms or more
 - search phrase: why do keys have teeth · title: The Hidden Code on Your House Key
 - shape: myth-flip, single fact · target 20–25 s · 62 words (~24.0 s); 3D story version 85 words (~32.9 s)
@@ -462,7 +462,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: another account posted "Never post a photo of your house keys" this week (https://www.instagram.com/reel/DhQprhHAfae/). Ours starts from the teeth; keep our own words and pictures.
 
 ### 24 Dec 2026 · OBJECT · How stripes stay in toothpaste (3D)
-- status: ready — good in 3D (since STYLE.md "v22" a candidate for the second daily slot or one of the one or two other videos of a week; bathroom, suits both audiences)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/toothpaste). For Wednesday 20 January (11 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/toothpaste.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready — good in 3D (since STYLE.md "v22" a candidate for the second daily slot or one of the one or two other videos of a week; bathroom, suits both audiences)
 - trend evidence: "How do the stripes stay in toothpaste? 🪥", @brain_sparkproject, Instagram, 357.3K views, 389.7x median, an account with 38 followers (https://www.instagram.com/reel/DhLgPRmDN3O); "Why does a chocolate orange break into 20 slices?", @cutaway.labs, Instagram, 273.6K, 18.1x (https://www.instagram.com/reel/DhIujn_x-ZI)
 - search phrase: how do stripes stay in toothpaste · title: What's Hidden Inside Striped Toothpaste
 - shape: story of one odd experiment, single fact · target 20–25 s · 62 words (~24.0 s); 3D story version 87 words (~33.7 s)
@@ -497,7 +497,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: different item from our "coloured square on toothpaste" (8 Dec). Don't mention the square.
 
 ### 24 Dec 2026 · HISTORY · Why the tab stays on a can (3D)
-- status: ready — good in 3D (3 Jan run: the history video of the week 12–18 January, or a candidate for the second daily slot)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/can_tab). For Friday 22 January (11 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/can_tab.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready — good in 3D (3 Jan run: the history video of the week 12–18 January, or a candidate for the second daily slot)
 - trend evidence: "How You Invented the Zip Tie 🔗", Hidden Mechanic, YouTube Short, 140.1K views, 2.5x, same chain shape (https://www.youtube.com/watch?v=S7fAxlIMDdk); "Why Is the Bottom of a Soda Can Dented?", korushikii, YouTube Short, 71K, 8.1x (https://www.youtube.com/watch?v=qr4LhK5VVN4)
 - search phrase: why does the tab stay on a can · title: Why the Tab Stays on Your Can
 - shape: chain ("you build it") · target 30–45 s · 93 words (~36 s)
@@ -556,7 +556,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - sources: https://www.loc.gov/everyday-mysteries/browse-all-questions/item/why-do-i-see-my-breath-when-its-cold-outside/ (Library of Congress: droplets, a small misty cloud) · https://www.nsta.org/science-and-children/science-and-children-january-2020/q-why-can-i-see-my-breath-cold-days (science teachers' association: vapour is invisible, the gap at the kettle spout) · https://indianapublicmedia.org/amomentofscience/clouds-kitchen.php (Indiana University: the clear gap is the actual steam) · https://www.scienceabc.com/eyeopeners/why-breath-feels-warm-open-mouth-cool-pursed-lips · https://physics.stackexchange.com/questions/7868/why-does-the-air-we-blow-exhale-out-from-our-mouths-change-from-hot-to-cold-depe (warm and cold breath)
 
 ### 24 Dec 2026 · design psychology · Why prices end in 99
-- status: ready — SEASONAL: January sales. For the 3 JAN RUN (PSYCH SLOT, week 12–18 January, not on a Saturday if the buttons list ran on one)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/prices99). For Monday 18 January (3 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/prices99.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready — SEASONAL: January sales. For the 3 JAN RUN (PSYCH SLOT, week 12–18 January, not on a Saturday if the buttons list ran on one)
 - trend evidence: "Why Is Everything $4.99 and Not $5?", Rungwell, YouTube Short, 18.7K views, 136x, a channel with 24 subscribers (https://www.youtube.com/watch?v=NFucAXOOqcQ); "Costco's Shopping Trick", FameFiles, YouTube Short, 758.2K, 16x, 13K views an hour (https://www.youtube.com/watch?v=wj5h3ieALkA); "3 MORE Tricks Stores Use to Make You Spend More", ricshortz, YouTube Short, 354.6K, 5.6x (https://www.youtube.com/watch?v=m6OkpG5aANA)
 - search phrase: why do prices end in 99 · title: Why Prices End in 99
 - shape: surprise from one experiment (contradiction in line 2), single fact · target 20–25 s · 59 words (~22.8 s)
@@ -582,7 +582,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: two other accounts posted this dress test this week (https://www.instagram.com/reel/DhQbXPfsqRo/, https://www.instagram.com/reel/DhSI98UI49-/): keep our own words, order and pictures. If the 27 Dec run hasn't used its design-psychology place, the buttons list stays first.
 
 ### 24 Dec 2026 · LIST · 3 hidden things on your shirt
-- status: ready — for the 11 JAN RUN (one of its two lists; the 3 Jan list is fixed, baby gear). Follow-up of the jeans rivets and the plane list
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/shirt). For Saturday 16 January (3 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/shirt.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready — for the 11 JAN RUN (one of its two lists; the 3 Jan list is fixed, baby gear). Follow-up of the jeans rivets and the plane list
 - trend evidence: "how did I never know these?!" (hidden features of things you use every day), @vasseurbeauty, Instagram, 3.6M views, 124.8x median (https://www.instagram.com/reel/DhBQLp-Epcn); our own "3 Hidden Things On Every Plane", YouTube Short, 30.2K views and 1,179 an hour after one day (https://www.youtube.com/watch?v=Q-TgR4PFrYc)
 - search phrase: hidden things on your shirt · title: 3 Hidden Things On Your Shirt
 - shape: list of 3 (number 1 most surprising, teased in line 1) · story frame (added 28 Dec): MYSTERY (what do horses have to do with a shirt? only number 1 answers) · target 35–40 s (STYLE.md "v22") · 90 words (~34.8 s)
@@ -704,7 +704,7 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
 - sources: engine/kit3d/scenes/noises.json (two or more for each noise)
 
 ### 28 Dec 2026 · LIST · 3 hidden things above your plane seat
-- status: MADE on 28 Dec in realistic 3D (videos_3d/seat.mp4, 53 seconds; scene engine/kit3d/scenes/seat.js and seat.json, Liam engine/vo/seat), for Sunday 10 January as an extra at the second-slot times (Instagram and TikTok 12:00, Facebook 18:00, YouTube 20:00).
+- status: used 2027-01-10 (an extra, no episode number), scheduled on all four platforms on 29 Dec after his yes (YouTube e_FTvJQiQHw). Made on 28 Dec in realistic 3D (videos_3d/seat.mp4, 53 seconds; scene engine/kit3d/scenes/seat.js and seat.json, Liam engine/vo/seat), for Sunday 10 January as an extra at the second-slot times (Instagram and TikTok 12:00, Facebook 18:00, YouTube 20:00).
   Texts: captions_2027_01_10.py. Cover = second 5.3 (thumbnailOffset 5300). Sent to Aakarsh for approval in his other chat, which also schedules it: no run makes or schedules it
 - trend evidence: our plane list of 23 Dec: 30,589 YouTube views in five days against a usual 1,250, 78% stayed to watch (best of all our videos), second best on Instagram (2,220). Aakarsh on 28 Dec: "maybe adding similar content like 3 things on plane you didn't know would be better"
 - search phrase: hidden things on planes · title: 3 Hidden Things Above Your Plane Seat (One Gets As Hot As An Oven)
@@ -727,7 +727,7 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
 - sources: engine/kit3d/scenes/seat.json (two or more for each thing; the heat, the pin and the hammer from a US accident report that is never named in the video)
 
 ### 28 Dec 2026 · LIST · 3 scary things you see on a plane
-- status: ready, for Sunday 31 January (17 Jan run) · good in 3D · the sister of the noises, four weeks after them
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/scary_plane). For Sunday 31 January (17 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/scary_plane.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready, for Sunday 31 January (17 Jan run) · good in 3D · the sister of the noises, four weeks after them
 - search phrase: scary things on planes · title: 3 Scary Things You See On A Plane (That's Not Duct Tape)
 - shape: list of 3 · story frame: MISTAKE (Nev presses the call button three times) · 118 words
 - script:
@@ -749,7 +749,7 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   https://migflug.com/afterburner/ultimate-load-test-static-test-wing-limit-load-boeing-airbus/ · https://www.cnn.com/travel/fog-mist-airplane-humidity-explainer · https://www.afar.com/magazine/what-causes-fog-in-airplane-aisles
 
 ### 28 Dec 2026 · LIST · 3 hidden things on the outside of a plane
-- status: ready, for Sunday 17 January (3 Jan run) · good in 3D
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/outside_plane). For Sunday 17 January (3 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/outside_plane.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready, for Sunday 17 January (3 Jan run) · good in 3D
 - search phrase: hidden things on planes · title: This Plane Has A Secret Engine (+2 More)
 - shape: list of 3 · story frame: CHALLENGE (find them from the window at the gate) · 125 words
 - script:
@@ -776,7 +776,7 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   https://aviationstream.com/aviation-terms/chevron-nozzles-engine-noise/ · https://rhaero.com/en/insights/article/what-you-should-know-aboutexhaust-nozzle-shapes
 
 ### 28 Dec 2026 · LIST · 3 strange things a plane does to your snack
-- status: ready, for Sunday 24 January (11 Jan run) · good in 3D · the most hands-on of the four: people can try all three on their next flight
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/snack). For Sunday 24 January (11 Jan run). FINAL WORDS AND SOURCES: engine/kit3d/scenes/snack.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready, for Sunday 24 January (11 Jan run) · good in 3D · the most hands-on of the four: people can try all three on their next flight
 - search phrase: why does food taste different on a plane · title: What A Plane Does To Your Snack (3 Strange Things)
 - shape: list of 3 · story frame: CHAIN (Nev opens his lunch: crisps, bottle, juice) · 118 words
 - script:
@@ -802,7 +802,7 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   Boston) · https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/ · https://www.cbsnews.com/pittsburgh/news/water-bottles-on-a-plane-and-the-pressure-hey-ray/ · https://van.physics.illinois.edu/ask/listing/22048
 
 ### 28 Dec 2026 · LIST · 3 secrets of the airport
-- status: ready, not before February: the first list of "the rest of the trip", if he says so after the comparison of 31 January · good in 3D
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/airport). Not before February, only if he says so after the 31 Jan run. FINAL WORDS AND SOURCES: engine/kit3d/scenes/airport.json, they win over the script below (weekly_batch_prompt.md V26 B). Only the 3D scene is missing. Before: ready, not before February: the first list of "the rest of the trip", if he says so after the comparison of 31 January · good in 3D
 - trend evidence: airport machines that show fake weapons: 2.4M views at 1007x (https://www.instagram.com/reel/Dg0nw9kIbDR); tyre marks on runways 22.6K at 92x (YouTube o_sjyp55N7c); "your bag tag doesn't say where your bag goes" 73.8K on TikTok
   (https://www.tiktok.com/@sizedunderstood/video/7723543709916106006); baggage handling 4M and 4.4M (The Easy Bag); why departures is above arrivals 196.5K. Their subjects only, never their words, pictures or characters
 - search phrase: airport secrets · title: This Machine Paints A Knife Into Your Bag (+2 Airport Secrets)
@@ -832,6 +832,66 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
 - cruise ship: what happens when 7,000 people walk to one side, 127.9K at 37.5x (https://www.instagram.com/reel/DhK4HCxs7MW). Hotel rooms: almost all the big ones are about hidden cameras and safety (id01vKKpe-k, 4.4M at 148x); stay with harmless design
   secrets. Fake buttons 1.3M at 849x (https://www.instagram.com/reel/Dg-n3KyBL6-): our buttons list on 9 January fits. More plane ideas: free things nobody asks for, the red and green wing lights, the long story of Hapag-Lloyd 3378 (2000)
 
+## THREE LISTS RECORDED ON 29 DECEMBER 2026 (they fitted into the free characters of the twelve calls)
+### 29 Dec 2026 · LIST · This Hole In Your Phone Isn't For The Pin (+2 More)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/phone). For Tuesday 12 January (3 Jan run). Only the 3D scene is missing
+- why: everybody holds one; the lists win on YouTube, Instagram and Facebook, and nobody has to travel to check it
+- search phrase: hidden things on your phone · shape: walk along the phone, from its frame to its hole
+- notes: list; a phone of our own design, no brand; 'many phones' stays; it is no spying story: say in the caption that it helps your calls
+- final words, directions and pauses: engine/kit3d/scenes/phone.json
+  1. Three hidden things on the phone you're holding. One... is listening.
+  2. Number three. The thin plastic lines on the metal edge.
+  3. Metal blocks the signal. So they're windows, for your calls to get out.
+  4. Number two. On a call, you put it to your ear... and the screen goes black.
+  5. A hidden sensor sees your cheek coming. Without it, your face would hang up on people.
+  6. Number one. The tiny hole next to the camera.
+  7. On many phones, it's a second microphone. And it isn't there for your voice.
+  8. It listens to the traffic, so your phone can take that noise out of your call.
+  9. Nev thought it was for the little pin. Now his phone is a bit deaf.
+- sources
+  - Lines: breaks in the metal that let the radio signals through: https://bgr.com/2132261/what-those-lines-on-iphone-sides-are-for and https://gearpatrol.com/tech/iphone-antenna-lines-explained
+  - Sensor: the maker: detects your face during a call, turns the screen off, prevents accidental touches: https://www.samsung.com/ae/support/mobile-devices/what-is-this-proximity-sensor-on-your-samsung-smartphone/ and https://www.engadget.com/2282192/why-phone-proximity-sensor-important/
+  - Hole: extra microphones pick up the noise around you, the software takes it out; don't push a pin in: https://www.slashgear.com/1983430/why-phone-has-little-hole-next-to-charging-port , https://www.marieclaire.co.uk/entertainment/technology/hole-iphone-camera-522975 , https://macmyths.com/what-does-that-tiny-hole-on-your-phone-do/
+
+### 29 Dec 2026 · LIST · Your Dead Car Key Still Works (+2 Hidden Things)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/car_key). For Tuesday 19 January (11 Jan run). Only the 3D scene is missing
+- why: follow-up of the car features (7,200 on Facebook) and the padlock (stayed to watch: 74% on Instagram)
+- search phrase: hidden things in your car key · shape: a mystery: a dead key that still works
+- notes: list; no car brand; the caption says: some cars have a slot or a mark for the key instead, the manual says where
+- final words, directions and pauses: engine/kit3d/scenes/car_key.json
+  1. Three hidden things in your car key. One works... when it's dead.
+  2. Number three. Press the little catch. There's a real key inside.
+  3. Often, the keyhole hides too. Under a cap on the door handle.
+  4. Number two. Hold down the unlock button. On many cars, every window opens.
+  5. That lets the heat out, before you get in. Nev tried it in the rain.
+  6. Number one. Your key's battery is dead. The car can't hear it.
+  7. So in many cars, you hold the key against the start button... and press.
+  8. There's a tiny chip inside that needs no battery. That close, the car can power it.
+  9. So a dead key still drives you home. Nev walked.
+- sources
+  - Metal key and hidden keyhole: https://www.motor1.com/news/804976/hidden-mechanical-key-inside-car-key-fob/ and https://www.capitalone.com/cars/learn/finding-the-right-car/how-to-unlock-your-car-if-your-key-fob-battery-dies/2418
+  - Windows: the makers: https://www.ford.ie/support/how-tos/more-vehicle-topics/mirrors-and-windows/how-do-i-open-or-close-the-windows-with-my-key-fob and https://volvocars.com/sg/support/car/v40/article/5a467c9c7261f6ffc0a801e80065a05e
+  - Dead battery: a coil in the car powers the chip in the key: https://www.core77.com/posts/144717/How-to-Unlock-and-Start-Your-Car-When-the-Key-Fob-Battery-is-Dead ; against the start button on most brands, others have a slot: https://www.capitalone.com/cars/learn/finding-the-right-car/how-do-you-start-your-car-when-your-key-fob-battery-dies/2167
+
+### 29 Dec 2026 · LIST · Those Escalator Brushes Aren't For Your Shoes (+2 More)
+- status: ready, VOICE RECORDED with Liam on 29 Dec (engine/vo/escalator). For Thursday 21 January (11 Jan run). Only the 3D scene is missing
+- why: for the TikTok test too: British viewers know them from the Tube and the shopping centre
+- search phrase: what are the brushes on an escalator for · shape: a ride from the bottom to the top
+- notes: list, for the TikTok test too (label TRAINERS once); show no accident and nobody hurt
+- final words, directions and pauses: engine/kit3d/scenes/escalator.json
+  1. What are the brushes on an escalator for? Not your shoes.
+  2. Three secrets, one escalator. Number three. The grooves in every step.
+  3. At the end, they slide between the teeth of a comb. So nothing gets pulled under.
+  4. Number two. The handrail. Does your hand sometimes get there first?
+  5. In Europe, it may run two percent faster than the steps. Never slower, or it could pull you over.
+  6. Number one. The brushes. They guard a gap that loves shoelaces.
+  7. The bristles tickle your foot, so you move away from the wall.
+  8. Nev has been polishing his sneakers... on a warning sign.
+- sources
+  - Brushes: https://elevatorworld.com/blog/the-true-purpose-of-escalator-brushes and https://galaxus.ch/en/page/what-are-those-bristles-on-the-side-of-an-escalator-for-anyway-24372 (with an escalator designer)
+  - Grooves and comb: https://www.mentalfloss.com/transportation/why-escalator-stairs-are-grooved and https://www.adamselevator.com/articles-videos/escalator-combs-a-small-part-that-makes-a-big-difference/
+  - Handrail: up to two percent faster, never slower (European standard EN 115), interview with a specialist: https://building-technologies.messefrankfurt.com/frankfurt/en/press/press-releases/building-technologies/interview-kuehl.html
+
 ## Second questions for finished 3D scenes (second daily slot from 13 Jan 2027, STYLE.md "v19"; added 23 Dec 2026)
 Status: idea. Only first look-ups were done: check each fact against two reliable sources before writing the script. New story, opening frame, camera path and labels every time.
 - TOILET (first video 8 Jan, so from 15 Jan): "Why does your toilet water move on a windy night?" Wind across the vent pipe on the roof lowers the pressure in the pipes, and the
@@ -840,6 +900,11 @@ Status: idea. Only first look-ups were done: check each fact against two reliabl
   squeeze with pliers helps. Opening: the teeth open behind the slider while it still goes up. Start: muqadaszipper.com/vislon-zipper-separation-jamming-causes-prevention/
 - SEAT BELT (first video 10 Jan, so from 17 Jan): "What is the little button on your seat belt for?" It stops the metal tongue from sliding down to the floor. Opening: without the button the
   tongue drops out of Nev's reach. Start: ibexgroup.com/do-you-know-what-that-little-button-on-your-seat-belt-is-for/
+
+## SWAPS DONE AGAIN (29 Dec 2026, 17:47 to 18:01, after Aakarsh's yes at 17:46): THE IDS HERE WIN OVER THE OLDER ONES BELOW
+The same videos, now with a title on the picture, the follow line and a cover, on all four platforms. NEW YOUTUBE IDS: planes (3 January, the list that the plane hit Q-TgR4PFrYc shall point to) N_iXHoS1tFI · noises (2 January) _D2bD7Diujw ·
+fingers (2 January) r_rdE0vx41Q · street (6 January) EFflc1p0Otk · buttons (9 January) Z8OySdYHxMo · seat list (10 January, new) e_FTvJQiQHw. Never publish the copies they replaced: I4XQujkH8Ig, zEV3FFp9UIQ, H33gYx0OPCQ, VAiVwdHpK2g, OD08v4nKLzc.
+All other ids, covers and times: STYLE.md "v26". The post ids on Instagram, TikTok and Facebook further down are still right.
 
 ## SWAPS DONE (27 Dec 2026, 13:30 to 13:50, after Aakarsh's yes at 13:32)
 Three lists in realistic 3D took their places on 3, 6 and 9 January: YouTube 15:00, Facebook 12:00, Instagram and TikTok 18:00. Read back afterwards: every date has exactly one YouTube video with a time, and every post has the right file, text and AI label.

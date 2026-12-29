@@ -120,6 +120,7 @@ v14 additions (16 Dec, approved):
 - Profile: Nev avatar on all four accounts; bios in the channel voice (see the 16 Dec chat).
 
 ## Voice change (17 Dec 2026, approved)
+FROM 31 DECEMBER 2026 "v26" COMES FIRST: 15 scripts are recorded; no new recording with Liam's number before `engine/same_voice.py` says it is still him.
 From the remixes (21 Dec) and the main videos of 29 Dec onwards, every platform (TikTok included) uses vidIQ voice
 LIAM — "Energetic, Social Media Creator", young American male (voiceId TX3LPaxmHKxFdv7VOQHJ) — instead of Brian
 (nPczCjzI2devNBz1zQrb, used until 28 Dec). Reason: the viral explainers studied mostly use a young, conversational
@@ -563,5 +564,55 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - DUBBING. "Automatic dubbing" is on. Uploads since 24 Dec have English plus 20 languages, with translated titles and descriptions; the ones before have only English, because the switch came later. The side mirror Short got about
   4% of its views from dubs (Russian 26, Polish 15, Hindi, Italian and Japanese 5 each). The video language of all 61 Shorts and the compilation is set to English (United States) since 28 Dec. Never re-upload a video for this.
 
+## v26: Liam's last recordings, and the voice after him (approved by Aakarsh, 29 Dec 2026)
+- WHY. ElevenLabs says all its default voices expire on 31 December 2026 and suggests a "similar" one for each (for Liam: Lawrence, ktkP7Nsj67dw2zcplQYt; similar, not the same):
+  https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices . 12 of vidIQ's 13 English male voices are such default voices. What vidIQ does on that day it hasn't said. So everything that was ready was
+  recorded on 29 December, two days before.
+- RECORDED (168 vidIQ credits: 12 calls of 14). vidIQ charges 14 credits for every started 1,000 characters of ONE call, tags included, so the empty rest of each call was filled: three more lists, four British lines, 17 linking lines.
+  | name | lines | seconds | words a minute | for |
+  |---|---|---|---|---|
+  | phone (new list) | 9 | 44 | 163 | Tue 12 Jan |
+  | baby_gear, and baby_gear_uk for TikTok | 9 | 40 | 145 | Thu 14 Jan |
+  | shirt | 10 | 43 | 148 | Sat 16 Jan |
+  | outside_plane | 11 | 54 | 138 | Sun 17 Jan |
+  | prices99 | 9 | 35 | 133 (a price counts as one word; shorten two pauses if a check says LOOK) | Mon 18 Jan |
+  | car_key (new list) | 9 | 46 | 150 | Tue 19 Jan |
+  | toothpaste | 9 | 37 | 143 | Wed 20 Jan |
+  | escalator (new list) | 8 | 42 | 143 | Thu 21 Jan |
+  | can_tab | 11 | 38 | 146 | Fri 22 Jan |
+  | snack | 10 | 50 | 139 | Sun 24 Jan |
+  | keys | 9 | 35 | 142 | Mon 25 Jan |
+  | backpack | 8 | 34 | 152 | second slot |
+  | uk_plug | 9 | 39 | 153 | second slot, TikTok |
+  | scary_plane | 10 | 53 | 135 | Sun 31 Jan |
+  | airport | 10 | 53 | 143 | February, if he says so |
+  Checked: every sentence understood by the speech recognition (94 to 100% of the words; the rest are numbers written another way), 8 to 23 pauses, 14 to 21% silence, the voice moves over 15 to 18 semitones, and the same speaker as in the
+  finished videos. All facts were read again in their sources first; where a script said more than its source, the words are now more careful.
+- IS IT STILL HIM? `engine/same_voice.py` compares a recording with the seat, noises, planes and street videos. Measured on 29 December: his 24 folders .971 to .993, Liam straight from ElevenLabs .972, eight other vidIQ voices .62 to .75,
+  the old Kokoro voice .69 to .75. .93 and more = the same voice. A sample of two seconds is too short (.83).
+- OUR OWN VOICE: NOT CHOSEN YET. Told Aakarsh on 29 December: ElevenLabs Starter ($1 for the first month until 12 January, then $6 a month, commercial use allowed) is enough for one video a day; Creator ($22) from February for two. Then three
+  voices are designed for this channel only (never a copy of a real or library voice), read the same script, and he picks one by ear. Write here: its name, its id, the folder of its first recording, how to call it, and the date of his yes.
+- SCHEDULED ON 29 DECEMBER, 17:47 to 18:01, after his yes. New files with title, follow line and cover on all four platforms (Instagram and TikTok keep their old post ids, only the file inside is new; Metricool keeps the uuid, the number changes):
+  | video | date | YouTube (vidIQ post) | Instagram / TikTok in Buffer | cover at ms | Facebook |
+  |---|---|---|---|---|---|
+  | fingers | 2 Jan 15:00 | r_rdE0vx41Q (d9dc935c-d353-4be3-b712-1dca940c49e3) | 6b2845afe5e3a1422b297655 / 6b2845b0e5e3a1422b29765f, 18:00 | 1600 | Metricool 3800697801388016644, 12:00 |
+  | noises | 2 Jan 20:00 | _D2bD7Diujw (4899c7b6-a600-407b-9b70-61927a9674e7) | 6b32a7b6308dc3a0c6376d5f / 6b32a7b69efd29bb472c230d, 12:00 | 4300 | Metricool 5887539120969433471, 18:00 |
+  | planes | 3 Jan 15:00 | N_iXHoS1tFI (25b42ea2-8089-46e1-b216-9ec2dcfac030) | 6b30f7917b4f623d9264d184 / 6b30f791cd21efd262869853, 18:00 | 1600 | Metricool -1632609605196624287, 12:00 |
+  | street | 6 Jan 15:00 | EFflc1p0Otk (d5a5e7a6-ef76-428f-aad6-b115fadcf6b7) | 6b30f814e1a66c0620b96606 / 6b30f815099bea9d03fc10dd, dated drafts | 2300 | Metricool -3196596683063408748, 12:00 |
+  | buttons | 9 Jan 15:00 | Z8OySdYHxMo (52f0ca42-0da9-4328-9757-a811dd3497dc) | 6b30f8187ef1858d8510bb1e / 6b30f818099bea9d03fc18eb, dated drafts | 1200 | Metricool 8761866910309895348, 12:00 |
+  | seat (new) | 10 Jan 20:00 | e_FTvJQiQHw (6d8be4b8-c012-4a03-8fa1-f53acec362a8) | 6b33f4a62a68e87cc67232e2 / 6b33f4a6ee76f8b08e1156e7, 12:00 | 5300 | vidIQ d1002b39-d2dd-4026-aec8-7144679208d3, 18:00 |
+  Other dated drafts for the QUEUE MOVER (Instagram / TikTok): 7 Jan floor 6b30f816d0309689437a3f4e / 6b30f816e1a66c0620b96609; 8 Jan toilet 6b30f8167b4f623d9264fabf / 6b30f817bdeb193644ac8985; 10 Jan seat belt 6b30f819e1a66c0620b9666b /
+  6b30f819e1a66c0620b9666c; 11 Jan traffic lights 6b2845b0f2c012c1b780e4ea / 6b2845b0f2c012c1b780e4ec.
+- 31 DECEMBER, FACEBOOK 12:00: the ball drop Reel goes through vidIQ (post c4c919fa-6648-4456-ada4-43c0d03d49ef), the first one of ours; its Metricool post is a draft (uuid 6234888352116983325), keep it as a draft. That makes 20 posts in
+  Metricool in December. After it is out: is it a Reel, on time, with sound, and does the AI label show? Write the answer here.
+- COVERS. 14 older Shorts have one now (windscreen, cabin lights, chair, Converse, towel, screws, padlock, rivets, plane window, F and J keys, coin, side mirror, pencil, tape measure), and the long video of 30 December on YouTube and Facebook. Looked at
+  as a visitor on 29 December: the Shorts page shows our covers for all 18 public Shorts that have one. The page takes them from i.ytimg.com/vi/<id>/sardefault.jpg; oar1, oar2 and oardefault still hold the frame YouTube picked, so don't judge by those.
+  Not covered yet, suggest it once: goosebumps E6lCvuCWX7M, the five flat ones of 6 to 10 December, and the scheduled singles (milk jug, ball drop, sink, zipper, floor, toilet, seat belt, traffic lights).
+- WINDSOR'S FREE PLAN ALLOWS TEN YOUTUBE CHANGES A DAY (covers, playlists and comment replies together, counted from midnight in California = 08:00 London); the eleventh is refused. A cover given with the vidIQ draft (vidiq_upload_image is free, then
+  thumbnailImageId) doesn't count. vidiq_update_video_thumbnail costs 5 credits.
+- PLAYLISTS, still open on 29 December (ten changes were used up): V26 I in weekly_batch_prompt.md has the list. The copies replaced on 24 and 27 December are already out.
+- CREDITS on 29 December in the evening: 252, plus the 100 a day; no voice to pay in the 3 Jan run.
+
 ## Old YouTube copies (private, replaced by a better file: never publish, never count)
 - Up to 24 Dec: the list in weekly_batch_prompt.md, step 1. 27 Dec: K3LfbDCjcJg (plane list as a picture video), gSkk9P4uJlo (buttons list as a picture video).
+- 29 Dec, replaced by files with a title and a cover: H33gYx0OPCQ (fingers), zEV3FFp9UIQ (noises), I4XQujkH8Ig (planes), VAiVwdHpK2g (street), OD08v4nKLzc (buttons).

@@ -1,4 +1,4 @@
-# Texts for "3 Hidden Things Above Your Plane Seat" as an extra on Sunday 10 January 2027 (shown to Aakarsh on 28 Dec; use them only after his yes).
+# Texts for "3 Hidden Things Above Your Plane Seat" as an extra on Sunday 10 January 2027 (shown to Aakarsh on 28 Dec; SCHEDULED on all four platforms on 29 Dec after his yes, ids in STYLE.md "v26").
 # python3 captions_2027_01_10.py prints them. The "Tomorrow" line points to the traffic lights of Monday 11 January; change it for another day.
 LP="More everyday secrets: https://nevernoticed.netlify.app"
 D=dict(

@@ -3,7 +3,7 @@
  "title": "Why Baby Bodysuits Have Flaps On The Shoulders (+2 More)",
  "search": "why do baby bodysuits have flaps on the shoulders",
  "kind": "list",
- "notes": "list, no baby on screen (rules in ideas_backlog.md)",
+ "notes": "list, no baby on screen (rules in ideas_backlog.md); TikTok gets baby_gear_uk with the British words",
  "look": "real",
  "real": [],
  "sources": [
@@ -49,27 +49,5 @@
  "hot": [],
  "ambience": [],
  "fx": [],
- "times": {},
- "british": {
-  "1": {
-   "say": "They're an emergency exit... for the worst nappy of your life.",
-   "direct": "[mysterious] They're an emergency exit... [amused] for the worst nappy of your life.",
-   "file": "uk/l1.mp3"
-  },
-  "2": {
-   "say": "Number three. The yellow line on many nappies.",
-   "direct": "[intrigued] Number three. The yellow line on many nappies.",
-   "file": "uk/l2.mp3"
-  },
-  "4": {
-   "say": "Number two. The holes in a baby's dummy.",
-   "direct": "[intrigued] Number two. The holes in a baby's dummy.",
-   "file": "uk/l4.mp3"
-  },
-  "6": {
-   "say": "Number one. A nappy explodes. Pull the bodysuit up... and the mess meets the hair.",
-   "direct": "[dramatic] Number one. A nappy explodes. [nervous] Pull the bodysuit up... and the mess meets the hair.",
-   "file": "uk/l6.mp3"
-  }
- }
+ "times": {}
 }

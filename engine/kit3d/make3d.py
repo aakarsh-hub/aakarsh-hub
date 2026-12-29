@@ -55,11 +55,14 @@ def hear(path):
 
 def voice(n, vo=None, stand=False):
     import engine as E, soundfile as sf
-    s = spec(n); L = s['say']; target = s.get('wpm', 155); vo = vo or os.path.join(ENGINE, 'vo', n); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
-    have = all(os.path.exists(os.path.join(vo, f'l{i}.mp3')) for i in range(len(L)))
+    s = spec(n); L = s['say']; target = s.get('wpm', 155); vo = vo or os.path.join(ENGINE, 'vo', s.get('vo', n)); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
+    take = [(os.path.join(vo, os.path.dirname(str(t))), os.path.basename(str(t))) for t in s.get('takes', range(len(L)))]      # "takes": which recording each line uses, [0, 1, 3] or [0, "uk/1", 2]: leaves a line out or swaps one without renaming files
+    if len(take) != len(L):
+        raise SystemExit(f'{n}.json: {len(take)} takes for {len(L)} lines')
+    have = all(os.path.exists(os.path.join(d, f'l{i}.mp3')) for d, i in take)
     if have and not stand:
-        raw = [E.vo_line(vo, i) for i in range(len(L))]; words = sum(len(x.split()) for x in L); talk = sum(len(a) / sr for a, sr in raw)
-        gaps = sum(s.get('gap', [.3] * len(L))[:-1]); tempo = s.get('tempo') or float(np.clip(talk / max(.1, words * 60 / target - gaps), .95, 1.06)); clips = [E.vo_line(vo, i, tempo=tempo) for i in range(len(L))]; who = f'Liam at tempo {tempo:.2f}'
+        raw = [E.vo_line(*t) for t in take]; words = sum(len(x.split()) for x in L); talk = sum(len(a) / sr for a, sr in raw)
+        gaps = sum(s.get('gap', [.3] * len(L))[:-1]); tempo = s.get('tempo') or float(np.clip(talk / max(.1, words * 60 / target - gaps), .95, 1.06)); clips = [E.vo_line(*t, tempo=tempo) for t in take]; who = f'Liam at tempo {tempo:.2f}'
     else:
         if not stand:
             print(f'No voice files l0.mp3 to l{len(L) - 1}.mp3 in {vo}: using a stand-in. Not for publishing.')

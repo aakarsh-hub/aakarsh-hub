@@ -19,6 +19,7 @@ Chromium is normally already there (/opt/pw-browsers). If not: `python3 -m playw
 
 ## Turn a finished scene into the video to post
     cd engine/kit3d
+    # 0. Recorded already? 15 scripts are (29 December, STYLE.md "v26"): then start with `voice`. Before any NEW recording read V26 C: Liam's number may belong to somebody else since 31 December (engine/same_voice.py)
     # 1. Liam reads the "direct" lines of scenes/<name>.json (the same words as "say", with voice tags and "..." for hesitation):
     #    one vidiq_voiceover_generate call with scriptLines = those lines. Save the files as engine/vo/<name>/l0.mp3, l1.mp3, ... (curl each audioUrl)
     python3 make3d.py voice  <name>          # puts the pauses of "gap" between the lines, keeps his own pace, finds the time of every word, measures pauses and voice movement
@@ -45,6 +46,8 @@ Read it aloud. If a line only names parts, give it a reason or cut it. No string
 **Direct the voice** in `direct`, one tag per line, changing with the story: [curious] question, [mysterious] secret, [calm] before, [amused] when it goes wrong,
 [intrigued] the turn, [amazed] or [dramatic] the fix, [confident] how it works, [warm] the advice. Never the same tag three lines in a row, never [whispers] by default.
 **Leave gaps** in `gap`: 0.2 to 0.3 s between ordinary lines, 0.4 to 0.55 s before a turn and after a joke. Something must happen in the picture during every long pause.
+**A line less, or another take.** The recording stays as it is, only the .json changes. Delete the line from `say`, `direct` and `gap`, and add `"takes"`: the number of the recorded file for every line that is left, `"takes": [0, 1, 2, 4]` drops line 3.
+A take can also stand in a subfolder: `"uk/1"` is uk/l1.mp3. `"vo": "baby_gear"` lets a second scene use the recording of another one (example: scenes/baby_gear_uk.json, the same list with nappy and dummy for TikTok).
 **Never show Aakarsh a preview with the stand-in voice.** It is for building only: he judges a video by its voice.
 
 **Keep what the picture videos did well** (Aakarsh, 23 Dec, after comparing both batches). Every 3D video has:
