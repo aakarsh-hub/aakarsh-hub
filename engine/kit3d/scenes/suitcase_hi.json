@@ -1,0 +1,335 @@
+{
+ "title": "Where Your Suitcase Goes After Check-In",
+ "lang": "hi",
+ "look": "real",
+ "long": true,
+ "narrator": "Raju (vidIQ), a touch deeper",
+ "sources": [
+  "Tag number and laser readers: https://en.wikipedia.org/wiki/Bag_tag , https://airwaysmag.com/new-post/how-your-luggage-tag-actually-works",
+  "CT screening of checked bags at Delhi T3: https://www.asmag.com/showpost/10358.aspx",
+  "32 km/h: Heathrow's bag tunnel, https://www.mottmac.com/article/5970/heathrow-t5-transfer-baggage-system-uk",
+  "Robot bag store: Changi T2, https://www.warehouseautomation.ca/news/behind-the-scenes-look-at-the-new-fully-automated-baggage-storage-facility-in-singapore",
+  "Bags front and back for balance: https://skybrary.aero/articles/loading-aircraft-cargo",
+  "4.9 mishandled bags per 1,000 passengers in 2025: SITA, https://www.sita.aero/globalassets/docs/surveys--reports/sita_2026_it_baggage_report_digital.pdf",
+  "Old tags can be scanned: https://www.afar.com/magazine/tips-to-keep-airlines-from-losing-your-luggage?p=1"
+ ],
+ "say": [
+  "चेक-इन के बाद, आपका सूटकेस आखिर जाता कहाँ है?",
+  "दिल्ली एयरपोर्ट पर राहुल अपना सूटकेस बेल्ट पर रखता है, और यहीं से शुरू होता है एक छुपा हुआ सफर।",
+  "पर्दे के पीछे, लेज़र चारों तरफ से इसका टैग पढ़ते हैं। दस अंकों का ये नंबर ही अब इसकी पहचान है।",
+  "फिर सीटी स्कैनर, बिल्कुल अस्पताल जैसा, इसे बिना खोले अंदर तक देख लेता है। गड़बड़ लगे, तभी कोई इंसान इसे चेक करता है।",
+  "अब ऊपर राहुल कॉफी की लाइन में है, और ठीक उसके पैरों के नीचे उसका सूटकेस दौड़ रहा है।",
+  "बड़े एयरपोर्ट्स पर, बत्तीस किलोमीटर प्रति घंटे तक की रफ्तार से।",
+  "बैग जल्दी आ जाए, तो कहीं-कहीं रोबोट उसे ऊँची अलमारी में रख देता है।",
+  "फिर हर बैग को अपनी ट्रे मिलती है। सही फ्लाइट के सामने पहुँचते ही, ट्रे झुकती है, और बैग नीचे।",
+  "प्लेन में भी इसकी जगह तय होती है। कुछ बैग आगे, कुछ पीछे, ताकि संतुलन बना रहे।",
+  "और फिर ये उसकी सीट के ठीक नीचे, उसी के साथ उड़ता है।",
+  "फिर भी, हज़ार यात्रियों पर करीब पाँच बैग लेट, डैमेज या गुम हो जाते हैं।",
+  "एक वजह है, पुराने टैग। लेज़र उन्हें भी पढ़ सकते हैं, और बैग गलत शहर पहुँच सकता है।",
+  "इसलिए चेक-इन से पहले, पुराने टैग हटा दीजिए।"
+ ],
+ "cap": [
+  [
+   [
+    "चेक-इन के बाद,",
+    "After check-in,"
+   ],
+   [
+    "आपका सूटकेस",
+    "where does your suitcase"
+   ],
+   [
+    "आखिर जाता कहाँ है?",
+    "really go?"
+   ]
+  ],
+  [
+   [
+    "दिल्ली एयरपोर्ट पर",
+    "At Delhi airport,"
+   ],
+   [
+    "राहुल अपना सूटकेस",
+    "Rahul puts his"
+   ],
+   [
+    "बेल्ट पर रखता है,",
+    "suitcase on the belt."
+   ],
+   [
+    "और यहीं से",
+    "And right here"
+   ],
+   [
+    "शुरू होता है",
+    "begins"
+   ],
+   [
+    "एक छुपा हुआ सफर।",
+    "a hidden journey."
+   ]
+  ],
+  [
+   [
+    "पर्दे के पीछे,",
+    "Behind the curtain,"
+   ],
+   [
+    "लेज़र चारों तरफ से",
+    "lasers read its tag"
+   ],
+   [
+    "इसका टैग पढ़ते हैं।",
+    "from every side."
+   ],
+   [
+    "दस अंकों का",
+    "These ten digits"
+   ],
+   [
+    "ये नंबर ही अब",
+    "are now"
+   ],
+   [
+    "इसकी पहचान है।",
+    "its identity."
+   ]
+  ],
+  [
+   [
+    "फिर सीटी स्कैनर,",
+    "Then a CT scanner,"
+   ],
+   [
+    "बिल्कुल अस्पताल जैसा,",
+    "just like a hospital's,"
+   ],
+   [
+    "इसे बिना खोले",
+    "sees right inside"
+   ],
+   [
+    "अंदर तक देख लेता है।",
+    "without opening it."
+   ],
+   [
+    "गड़बड़ लगे,",
+    "Only if something's off"
+   ],
+   [
+    "तभी कोई इंसान",
+    "does a human"
+   ],
+   [
+    "इसे चेक करता है।",
+    "check it."
+   ]
+  ],
+  [
+   [
+    "अब ऊपर राहुल",
+    "Upstairs, Rahul"
+   ],
+   [
+    "कॉफी की लाइन में है,",
+    "is in the coffee line."
+   ],
+   [
+    "और ठीक उसके",
+    "And right"
+   ],
+   [
+    "पैरों के नीचे",
+    "under his feet"
+   ],
+   [
+    "उसका सूटकेस दौड़ रहा है।",
+    "his suitcase is racing."
+   ]
+  ],
+  [
+   [
+    "बड़े एयरपोर्ट्स पर,",
+    "At big airports,"
+   ],
+   [
+    "बत्तीस किलोमीटर",
+    "up to 32 kilometres"
+   ],
+   [
+    "प्रति घंटे तक की रफ्तार से।",
+    "an hour."
+   ]
+  ],
+  [
+   [
+    "बैग जल्दी आ जाए,",
+    "If a bag comes early,"
+   ],
+   [
+    "तो कहीं-कहीं रोबोट",
+    "at some airports a robot"
+   ],
+   [
+    "उसे ऊँची अलमारी में",
+    "parks it"
+   ],
+   [
+    "रख देता है।",
+    "on a giant shelf."
+   ]
+  ],
+  [
+   [
+    "फिर हर बैग को",
+    "Then every bag"
+   ],
+   [
+    "अपनी ट्रे मिलती है।",
+    "gets its own tray."
+   ],
+   [
+    "सही फ्लाइट के सामने",
+    "And when it reaches"
+   ],
+   [
+    "पहुँचते ही,",
+    "the right flight,"
+   ],
+   [
+    "ट्रे झुकती है,",
+    "the tray tips"
+   ],
+   [
+    "और बैग नीचे।",
+    "and down it goes."
+   ]
+  ],
+  [
+   [
+    "प्लेन में भी",
+    "Even on the plane,"
+   ],
+   [
+    "इसकी जगह तय होती है।",
+    "its place is planned."
+   ],
+   [
+    "कुछ बैग आगे,",
+    "Some in front,"
+   ],
+   [
+    "कुछ पीछे,",
+    "some at the back,"
+   ],
+   [
+    "ताकि संतुलन",
+    "to keep the plane"
+   ],
+   [
+    "बना रहे।",
+    "in balance."
+   ]
+  ],
+  [
+   [
+    "और फिर ये",
+    "And then it flies"
+   ],
+   [
+    "उसकी सीट के ठीक नीचे,",
+    "right below his seat,"
+   ],
+   [
+    "उसी के साथ उड़ता है।",
+    "all the way with him."
+   ]
+  ],
+  [
+   [
+    "फिर भी,",
+    "Still,"
+   ],
+   [
+    "हज़ार यात्रियों पर",
+    "for every 1,000 travellers"
+   ],
+   [
+    "करीब पाँच बैग",
+    "about 5 bags"
+   ],
+   [
+    "लेट, डैमेज",
+    "arrive late, damaged"
+   ],
+   [
+    "या गुम हो जाते हैं।",
+    "or not at all."
+   ]
+  ],
+  [
+   [
+    "एक वजह है,",
+    "One reason?"
+   ],
+   [
+    "पुराने टैग।",
+    "Old tags."
+   ],
+   [
+    "लेज़र उन्हें भी",
+    "The lasers can read"
+   ],
+   [
+    "पढ़ सकते हैं,",
+    "those too,"
+   ],
+   [
+    "और बैग गलत शहर",
+    "and your bag can land"
+   ],
+   [
+    "पहुँच सकता है।",
+    "in the wrong city."
+   ]
+  ],
+  [
+   [
+    "इसलिए चेक-इन से पहले,",
+    "So before you check in,"
+   ],
+   [
+    "पुराने टैग",
+    "peel off"
+   ],
+   [
+    "हटा दीजिए।",
+    "the old tags."
+   ]
+  ]
+ ],
+ "gap": [
+  0.22,
+  0.2,
+  0.2,
+  0.28,
+  0.12,
+  0.24,
+  0.2,
+  0.26,
+  0.22,
+  0.34,
+  0.24,
+  0.28,
+  0
+ ],
+ "tail": 0.85,
+ "answer": 4.2,
+ "music": {
+  "bpm": 92,
+  "prog": 2,
+  "lufs": -32
+ },
+ "fx": [],
+ "ambience": []
+}

@@ -1,0 +1,33 @@
+// PEOPLE: realistic men and women (Microsoft Rocketbox, MIT licence, see real/people/LICENSE.txt), about 1.8 m tall, with ready-made movements.  README.md, "People".
+//   import {people} from '../people.js';   const H=await people(K); const man=await H.person('Male_Adult_07',group,{at:[0,0,0],yaw:0,move:'m_idle_neutral_01'});
+//   in play:  man.pose(t)  ·  man.pose(t,'m_walk_neutral_01')  ·  man.reach('R',[x,y,z])  after pose: the hand goes to a point (world)  ·  man.look([x,y,z],.8)  ·  man.walk(from,to,t0,t1,t)
+//   yaw 0 = he looks to +z.  moves: real/people/moves.json (m_ = man, f_ = woman)
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {clone} from 'three/addons/utils/SkeletonUtils.js';
+export const people=async K=>{
+  const {T,S}=K, tl=new T.TextureLoader(), J=await (await fetch('real/people/moves.json')).json(), B=new Int16Array(await (await fetch('real/people/moves.bin')).arrayBuffer()), have={}, H={};
+  const tex=async(f,c)=>{const t=await tl.loadAsync(f);t.colorSpace=c?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=4;return t}, there=async f=>(await fetch(f,{method:'HEAD'})).ok;
+  H.load=async n=>have[n]||(have[n]=(async()=>{const g=(await new GLTFLoader().loadAsync(`real/people/${n}.glb`)).scene, mats={}; const list=[]; g.traverse(o=>{if(o.isMesh)list.push(o)});
+    for(const o of list){const k=(o.material.name.split('_')[1]||'color'), hair=k==='opacity', f=`real/people/${n}_${k}`; if(!mats[k]){const nm=k==='color'?`real/people/${n}_normal.webp`:f+'_n.webp', m=new T.MeshStandardMaterial({map:await tex(f+'.webp',1),roughness:k==='head'?.58:hair?.5:.86,metalness:0,envMapIntensity:k==='head'?.9:.8}); if(!hair&&await there(nm)){m.normalMap=await tex(nm);m.normalScale.set(.8,.8)} if(hair){m.transparent=true;m.alphaTest=.18;m.side=T.DoubleSide;m.depthWrite=true} mats[k]=m} o.material=mats[k];o.castShadow=o.receiveShadow=true;o.frustumCulled=false} return g})());
+  const q0=new T.Quaternion(), q1=new T.Quaternion(), qa=new T.Quaternion(), qb=new T.Quaternion(), va=new T.Vector3(), vb=new T.Vector3(), vc=new T.Vector3(), vt=new T.Vector3();
+  H.person=async(name,parent,{at=[0,0,0],yaw=0,move=name.startsWith('F')||/Female/.test(name)?'f_idle_neutral_01':'m_idle_neutral_01',phase=0,speed=1,tint=null,size=1}={})=>{
+    const src=await H.load(name), g=clone(src), box=new T.Group(), bones={}; g.scale.setScalar(.01*size); box.add(g); box.position.set(...at); box.rotation.y=yaw*Math.PI/180; (parent||S).add(box);
+    g.traverse(o=>{if(o.isBone||/^Bip01/.test(o.name))bones[o.name]=o; if(o.isMesh&&tint&&/body|color/.test(o.material.map?.source?.data?.src||'body')&&o.material.name!=='x'){}}); const rest=Object.fromEntries(Object.entries(bones).map(([k,b])=>[k,b.position.clone()]));
+    const P={g:box,body:g,bones,yaw,move,phase,speed};
+    // the pose of a movement at second t (it repeats)
+    P.pose=(t,mv=P.move,{phase=P.phase,speed=P.speed,mix=1}={})=>{const m=J.moves[mv]; if(!m)throw new Error('no movement '+mv); const f=(((t*speed+phase)%m.dur+m.dur)%m.dur)*m.fps, i=Math.min(m.n-1,f|0), j=Math.min(m.n-1,i+1), x=f-i, o=m.at/2; J.bones.forEach((nm,b)=>{const q=bones[nm];if(!q)return;const a=o+(b*m.n+i)*4,c=o+(b*m.n+j)*4;q0.set(B[a]/32767,B[a+1]/32767,B[a+2]/32767,B[a+3]/32767);q1.set(B[c]/32767,B[c+1]/32767,B[c+2]/32767,B[c+3]/32767);q0.slerp(q1,x).normalize();mix<1?q.quaternion.slerp(q0,mix):q.quaternion.copy(q0)});
+      const r=bones.Bip01; if(r)r.position.set(0,(m.root[i*3+1]*(1-x)+m.root[j*3+1]*x)*100*(rest.Bip01.y/(mv[0]==='f'?91.67:89.52)),0); return P};
+    // walk from a to b between t0 and t1, feet at the right speed; before and after he stands (move `idle`)
+    P.walk=(a,b,t0,t1,t,{walk=mvW(name),idle=P.move}={})=>{const m=J.moves[walk], d=Math.hypot(b[0]-a[0],b[2]-a[2]), stride=Math.hypot(m.root[m.n*3-3]-m.root[0],m.root[m.n*3-1]-m.root[2]), x=Math.min(1,Math.max(0,(t-t0)/(t1-t0))); box.position.set(a[0]+(b[0]-a[0])*x,a[1]+(b[1]-a[1])*x,a[2]+(b[2]-a[2])*x); if(x>0&&x<1)box.rotation.y=Math.atan2(b[0]-a[0],b[2]-a[2]); P.pose(t,idle); const k=Math.min(1,Math.max(0,Math.min((t-t0)/.25,(t1-t)/.25))); if(k>0)P.pose(x*d/stride*m.dur,walk,{phase:0,speed:1,mix:k}); return P};
+    const world=(b,v)=>b.getWorldPosition(v), turn=(b,q)=>{b.parent.getWorldQuaternion(qa);b.getWorldQuaternion(qb);b.quaternion.copy(qa.invert().multiply(q).multiply(qb));b.updateMatrixWorld(true)};
+    // the hand goes to a point of the world (two-bone reach).  pole = where the elbow points
+    P.reach=(side,to,{pole=[side==='R'?-.5:.5,-1,-.4],k=1}={})=>{const u=bones[`Bip01_${side}_UpperArm`],f=bones[`Bip01_${side}_Forearm`],h=bones[`Bip01_${side}_Hand`]; if(k<=0)return P; box.updateMatrixWorld(true); const s=world(u,new T.Vector3()),e=world(f,new T.Vector3()),w=world(h,new T.Vector3()); const goal=new T.Vector3(...(to.isVector3?to.toArray():to)); if(k<1)goal.lerpVectors(w,goal,k); const a=s.distanceTo(e),b=e.distanceTo(w); const dir=goal.clone().sub(s); let d=Math.min(dir.length(),(a+b)*.999); dir.normalize(); const pv=new T.Vector3(...pole).applyAxisAngle(new T.Vector3(0,1,0),box.rotation.y); pv.addScaledVector(dir,-pv.dot(dir)).normalize(); const ca=(a*a+d*d-b*b)/(2*a*d), x=a*Math.min(1,Math.max(-1,ca)), y=Math.sqrt(Math.max(0,a*a-x*x)); const e2=s.clone().addScaledVector(dir,x).addScaledVector(pv,y), g2=s.clone().addScaledVector(dir,d);
+      turn(u,new T.Quaternion().setFromUnitVectors(e.clone().sub(s).normalize(),e2.clone().sub(s).normalize())); const e3=world(f,new T.Vector3()),w3=world(h,new T.Vector3()); turn(f,new T.Quaternion().setFromUnitVectors(w3.sub(e3).normalize(),g2.sub(e3).normalize())); return P};
+    // turns the head towards a point of the world, k = how much
+    P.look=(to,k=.7,max=1.1)=>{const h=bones.Bip01_Head; box.updateMatrixWorld(true); const p=world(h,new T.Vector3()), fwd=new T.Vector3(Math.sin(box.rotation.y),0,Math.cos(box.rotation.y)), d=new T.Vector3(...(to.isVector3?to.toArray():to)).sub(p).normalize(); const a=Math.acos(Math.min(1,Math.max(-1,fwd.dot(d)))), q=new T.Quaternion().setFromUnitVectors(fwd,d); turn(h,new T.Quaternion().slerp(q,k*Math.min(1,max/Math.max(a,1e-3)))); return P};
+    // turns one bone a little more, in the world's axes: P.bend('Bip01_Spine1',[1,0,0],.2)
+    P.bend=(b,axis,a)=>{box.updateMatrixWorld(true);turn(bones[b],new T.Quaternion().setFromAxisAngle(new T.Vector3(...axis).applyAxisAngle(new T.Vector3(0,1,0),box.rotation.y).normalize(),a));return P};
+    P.hand=(side,v=new T.Vector3())=>{box.updateMatrixWorld(true);return world(bones[`Bip01_${side}_Hand`],v)};
+    P.pose(phase); return P};
+  const mvW=n=>/Female/.test(n)?'f_walk_neutral_01':'m_walk_neutral_01';
+  H.moves=J.moves; return H};

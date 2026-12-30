@@ -191,6 +191,19 @@ Nev: `const nev=Nev(K,g,{scale:.6})`, `nev.pose(t,{x,y,z,yaw,head,L,R,legs,wide,
 Many or special: `K.swarm(parent,n,geo,mat,(i,t,o)=>{o.x..;o.s=size})` · `K.rain K.snow K.burst` · `K.arrow(parent).set(at,dir,size)` · `K.tag(at,'PIN',from,to)` · `K.shake=[[from,to,size]]`.
 Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: `K.orbit([[time,{at,yaw,pitch,dist,roll}],...])`; yaw 0 = from the front, 90 = from the right.
 
+## People, a whole plane, a Hindi narrator (30 Dec 2026; model: scenes/suitcase_hi.js)
+**People** (real/people: 16 men and women, 30 movements, Microsoft Rocketbox, MIT): `import {people} from '../people.js'; const HP=await people(K); const p=await HP.person('Male_Adult_07',group,{at:[x,0,z],yaw:180,move:'m_idle_neutral_01',phase:3});` yaw 0 looks to +z.
+- In `play`, in this order: `p.pose(t)` (or `p.pose(t,'m_drink_idle')`), `p.g.position/rotation`, `p.bend('Bip01_Spine1',[1,0,0],.3)` leans forward, `p.reach('R',[x,y,z],{k})` puts the wrist there (his fingers go .1 further, his arm is .7 long: lean him over first), `p.look([x,y,z],.7)`; `p.walk(a,b,t0,t1,t)` walks with the right stride.
+- Movements: real/people/moves.json (m_ man, f_ woman): idle, look_around, waiting, texting, drinking, sitting on a chair, walking, working at a table. A mark on a uniform or a face close-up: look at a full frame first.
+- Stand-ins of our own, never a real person, never a copy of another channel's figure. Not everybody in one picture may have the same movement: give each another `phase`.
+**A whole plane**: `import {planes} from '../plane.js'; const p=planes(K)(group,{fin:'#1f56b8'}); p.up(1)` (wheels in). Nose to +z, 37.5 m long, no name on it. See-through: `glassy()` in scenes/suitcase_hi.js (clear in the middle, bright at the edges), put floors, seats and holds inside.
+**Hindi narrator, English captions**: in the .json `"lang":"hi"`, `"say"`: the Hindi lines, `"cap"`: for every line `[["Hindi words","English caption"],...]` with all its words in spoken order, `"narrator"`: who speaks. The recordings are engine/vo/<name>/l0.mp3 …
+- `make3d.py voice <name>` listens line by line (faster-whisper large-v3-turbo) and times the captions; `K.h(line,'शब्द')` = the second a Hindi word is said. Captions are small, low, sentence case, the spoken word orange (`K.tagStyle='box'` gives the dark labels that go with them).
+- Signs in Hindi: real/deva700.woff2 (Noto Sans Devanagari, OFL): `await new FontFace('Deva','url(real/deva700.woff2)').load()`, then `700 60px Deva`. `finish` compares the speech letter by letter (88% or more is fine).
+**A film of a minute and more in many places**: write one file per place and one for the shots, join them, and look at each place on its own with `shoot.stills` (2-3 s a picture). The first draft showed what stills hide: the thing we follow slid out of the picture during fast pans. Rule: during a pan the look point IS the thing (use its own position function in the keys).
+- Hundreds of the same thing (`InstancedMesh`): `K.box(…,r)` has 1,452 triangles. A thousand cases built from it made 44 million triangles and 15 s a frame; the same cases with `new RoundedBoxGeometry(w,h,d,1,r)` and `K.box(…,0)` for the small parts take 3 s and look the same.
+- For a page with another name: `K.handle='@name'`.
+
 ## Cutting
 `const cut=K.cutter(group,{normal,at,wipe,span})` takes away everything on the `normal` side of `at`; `cut.open(0..1)` wipes the front away (0 = whole, 1 = open).
 - `cut.add(mesh,{cap,minus,inner})`: a solid part. `cap` = colour of the cut face, `minus` = closed solids that are hollow, `inner` = colour of the hollow's walls (null if another part draws them).
@@ -206,4 +219,4 @@ Voice is Liam · 1080x1920 at 30 · 20-37 s (realistic: 20-60 s, or 60.5-80 with
 at most 1 cut (realistic: no shot longer than 7 s) · loop join 9 or less, or not more than the picture moves there anyway · a finished last sentence with 0.35 s or more after it · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
 No speech recognition in the session? It says "not checked" and estimates the word times: then check the captions against the sound in the draft.
 
-Files: kit.js (the 3D), nev.js (Nev), real.js (places, light, surfaces), props.js (helpers and clothes), get_real.py (fetches real things), real/ (what we have), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.
+Files: kit.js (the 3D), nev.js (Nev), people.js (people), plane.js (a whole plane), real.js (places, light, surfaces), props.js (helpers and clothes), get_real.py (fetches real things), real/ (what we have), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.

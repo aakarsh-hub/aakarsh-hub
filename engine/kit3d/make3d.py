@@ -55,6 +55,8 @@ def hear(path):
 
 
 def voice(n, vo=None, stand=False):
+    if spec(n).get('lang') == 'hi':
+        return voice_hi(n, vo)
     import engine as E, soundfile as sf
     s = spec(n); L = s['say']; target = s.get('wpm', 155); vo = vo or os.path.join(ENGINE, 'vo', s.get('vo', n)); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     take = [(os.path.join(vo, os.path.dirname(str(t))), os.path.basename(str(t))) for t in s.get('takes', range(len(L)))]      # "takes": which recording each line uses, [0, 1, 3] or [0, "uk/1", 2]: leaves a line out or swaps one without renaming files
@@ -108,6 +110,69 @@ def voice(n, vo=None, stand=False):
     q = delivery(P(n, 'voice.wav')); print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence' + (f', voice moves {q[2]:.0f} semitones' if q[2] else '') + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
     for i, l in enumerate(out):
         print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['words']))
+
+
+# ------------------------------------------------------------------ Hindi: the narrator speaks Hindi, the captions are English (kit.js, "small captions")
+def plain_hi(x):
+    """Devanagari without the marks that people and the listening model write differently"""
+    x = x.translate({0x93C: None, 0x901: 0x902, 0x95B: 0x91C, 0x95E: 0x92B, 0x95C: 0x921, 0x95D: 0x922, 0x958: 0x915, 0x959: 0x916, 0x95A: 0x917, 0x200C: None, 0x200D: None})
+    return re.sub(r'[^\u0900-\u0963a-z0-9]', '', x.lower())
+
+
+def hear_hi(path, spans):
+    """Hindi words with times, from the big multilingual model, each line on its own (over a minute at once it skips lines)"""
+    import soundfile as sf
+    from faster_whisper import WhisperModel
+    from scipy.signal import resample_poly
+    x, sr = sf.read(path, dtype='float32', always_2d=True); g = math.gcd(sr, 16000); x = resample_poly(x.mean(1), 16000 // g, sr // g).astype('float32'); out = []
+    m = WhisperModel('deepdml/faster-whisper-large-v3-turbo-ct2', device='cpu', compute_type='int8')
+    for a, b in spans:
+        a = max(0, a - .08); q = np.r_[np.zeros(1600, np.float32), x[int(a * 16000):int((b + .10) * 16000)], np.zeros(4800, np.float32)]
+        seg, _ = m.transcribe(q, language='hi', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+        out.append([(w.word.strip(), w.start + a - .1, w.end + a - .1) for s in seg for w in s.words])
+    return out
+
+
+def voice_hi(n, vo=None):
+    """ "lang": "hi": "say" = the Hindi lines, "cap" = for each line [[Hindi words, English caption], ...] in the order they are spoken (all Hindi words of the line, once) """
+    import engine as E, soundfile as sf
+    s = spec(n); L = s['say']; vo = vo or os.path.join(ENGINE, 'vo', s.get('vo', n)); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
+    clips = [E.vo_line(vo, i) for i in range(len(L))]; sr = clips[0][1]; gap = s.get('gap', [.2] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
+    for i, (a, _) in enumerate(clips):
+        t = sum(map(len, sig)) / sr; out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); sig += [a, np.zeros(int(gap[i] * sr), np.float32)]
+    v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .5)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
+    heard = hear_hi(P(n, 'voice.wav'), [(l['start'], l['end']) for l in out]); rests = rests_in(P(n, 'voice.wav')); good = tot = 0
+    for li, l in enumerate(out):
+        rec = [(plain_hi(w), a, b) for w, a, b in heard[li]]; rc = [(c, a + (b - a) * (k + .5) / len(w)) for w, a, b in rec if w for k, c in enumerate(w)]
+        words = l['say'].split(); sc = []; at_ = []
+        for w in words:
+            at_.append(len(sc)); sc += list(plain_hi(w))
+        X, Y = [0], [l['start'] + .02]
+        for i, j, k in difflib.SequenceMatcher(None, sc, [c for c, _ in rc], autojunk=False).get_matching_blocks():
+            for q in range(k):
+                if rc[j + q][1] > Y[-1]:
+                    X.append(i + q + .5); Y.append(rc[j + q][1]); good += 1
+        tot += len(sc); X.append(len(sc)); Y.append(max(l['end'] - .04, Y[-1] + .01)); hi = []
+        for w, a, b in zip(words, at_, at_[1:] + [len(sc)]):
+            t0, t1 = (float(np.interp(q, X, Y)) for q in (a, b))
+            for x, y in rests:                               # a word can't start or end inside a silence
+                if x - .06 < t0 < y - .02 and y < l['end']:
+                    t0 = y
+                if x + .02 < t1 < y + .06 and x > l['start']:
+                    t1 = x
+            hi.append(dict(w=w, s=round(t0, 3), e=round(max(t1, t0 + .06), 3)))
+        for a, b in zip(hi, hi[1:]):
+            a['e'] = min(a['e'], b['s']) if b['s'] > a['s'] + .05 else a['e']; b['s'] = max(b['s'], round(a['s'] + .05, 3))
+        l['hi'] = hi; l['words'] = []; k = 0; cap = s['cap'][li]
+        if [plain_hi(w) for h, _ in cap for w in h.split()] != [plain_hi(w) for w in words]:
+            raise SystemExit(f'line {li}: the Hindi words of "cap" are not those of "say"')
+        for g, (h, en) in enumerate(cap):
+            m = len(h.split()); a, b = hi[k]['s'], hi[k + m - 1]['e']; k += m
+            l['words'] += [dict(w, g=g) for w in spread(en, a, b)]
+    nw = sum(len(x.split()) for x in L); json.dump(dict(name=n, dur=round(dur, 4), voice=s.get('narrator', 'Hindi narrator'), lang='hi', lines=out, hot=s.get('hot', [])), open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1, ensure_ascii=False)
+    q = delivery(P(n, 'voice.wav')); print(f'{n}: {dur:.2f} s, {nw} Hindi words, {nw / dur * 60:.0f} a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence, voice moves {q[2]:.0f} semitones, {100 * good / tot:.0f}% of the letters found in the recording')
+    for i, l in enumerate(out):
+        print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['hi'])); print('       ' + ' | '.join(' '.join(w['w'] for w in l['words'] if w['g'] == g) + f"@{next(w['s'] for w in l['words'] if w['g'] == g):.2f}" for g in range(len(s['cap'][i]))))
 
 
 _RESTS = {}
@@ -165,7 +230,7 @@ def at(d, a):
 # ------------------------------------------------------------------ pictures
 def stamp(n):
     h = hashlib.sha256()
-    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json') + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()):
+    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json') + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()) + tuple(q for q in ('people.js', 'plane.js') if f"'../{q}'" in open(os.path.join(ROOT, 'scenes', n + '.js')).read()):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
     for c in spec(n).get('clips', []):                      # AI video clips between the 3D shots
         h.update(open(clip_file(c), 'rb').read())
@@ -299,19 +364,24 @@ def check(n, f):
     d = data(n); D, med, first, cuts, _ = movement(f); g = lambda ss: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *ss, '-i', f, '-frames:v', '1', '-vf', 'scale=108:192', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).astype(int)
     a0, a1, z0, z1 = g([]), g(['-ss', '0.034']), g(['-sseof', '-0.085']), g(['-sseof', '-0.05']); loop = float(np.abs(a0 - z1).mean()); flow = float((np.abs(a1 - a0).mean() + np.abs(z1 - z0).mean()) / 2)      # flow = how much the picture changes there anyway, from one frame to the next
     p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
-    said = norm(' '.join(l['say'] for l in d['lines'])); nw = sum(len(l['say'].split()) for l in d['lines']); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, digits(said), digits(norm(' '.join(w for w, _, _ in heard))), autojunk=False).ratio()) if heard else None
+    hi = d.get('lang') == 'hi'; nw = sum(len(l['say'].split()) for l in d['lines'])
+    if hi:                                                  # Hindi: compared letter by letter, line by line, with the music and the sounds on
+        heard = hear_hi(P(n, 'sound.wav'), [(l['start'], l['end']) for l in d['lines']]); one = lambda l, h: (''.join(plain_hi(w) for w in l['say'].split()), ''.join(plain_hi(w) for w, _, _ in h)); pairs = [one(l, h) for l, h in zip(d['lines'], heard)]
+        match = round(100 * 2 * sum(k for x, y in pairs for _, _, k in difflib.SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks()) / max(1, sum(len(x) + len(y) for x, y in pairs)))
+    else:
+        said = norm(' '.join(l['say'] for l in d['lines'])); heard = hear(P(n, 'sound.wav')); match = round(100 * difflib.SequenceMatcher(None, digits(said), digits(norm(' '.join(w for w, _, _ in heard))), autojunk=False).ratio()) if heard else None
     rests, quiet, tune = delivery(P(n, 'voice.wav')); fr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames,r_frame_rate', '-of', 'csv=p=0', f]).decode().strip(); size = os.path.getsize(f) / 1e6; r = PASS; w = nw / D * 60; ans = at(d, spec(n)['answer'])
     import re, soundfile as sf
     x, sr = sf.read(P(n, 'voice.wav')); calm = (len(x) - np.where(np.abs(x) > .02)[0][-1]) / sr; end = d['lines'][-1]['say'].strip()        # a last line that only the replay completes sounds cut off (Aakarsh, 23 Dec)
     real = spec(n).get('look') == 'real'; plan = inside(n)['cuts'] if real else []; longest = max(b - a for a, b in zip([0] + plan, plan + [D]))
     if real:
         r = dict(r, length=(60.5, 80) if spec(n).get('long') else REAL['length'])
-    whole = end[-1] in '.!?' and not re.search(r"\b(ask|asks|wonder|wonders|why|and|to|because|that|time)[.!?]*$", end, re.I)
-    rows = [('voice', d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
+    whole = end[-1] in '.!?।' and not re.search(r"\b(ask|asks|wonder|wonders|why|and|to|because|that|time)[.!?]*$", end, re.I)
+    rows = [('voice', hi or d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
             ('pauses', rests >= r['pauses'] and r['rest'][0] <= quiet <= r['rest'][1], f'{rests} of 0.3 s or more, {quiet:.0f}% of the time silent'), ('voice movement', tune is None or tune >= r['tune'], 'not checked (pip install praat-parselmouth)' if tune is None else f'{tune:.0f} semitones (our picture videos 17-18, a flat voice 10)'),
             ('answer said by', ans <= r['answer'], f'{ans:.1f} s'), ('movement', med >= r['move'], f'{med:.1f} (our picture videos score about 3, the hits 12 to 30)'), ('movement, first second', first >= r['first'], f'{first:.1f}'),
             ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}') if not real else ('shots', longest <= REAL['shot'] and len(cuts) >= .5 * len(plan), f'{len(plan) + 1} shots, {D / (len(plan) + 1):.1f} s each, the longest {longest:.1f} s; {len(cuts)} of {len(plan)} cuts seen'), ('loop join', loop <= max(r['loop'], 1.6 * flow), f'{loop:.1f} difference between last and first frame ({flow:.1f} between two frames there)'), ('ending', whole and calm >= r['calm'], f'"{end}" and then {calm:.1f} s (a finished sentence, then {r["calm"]} s or more)'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
-            ('peak', float(j['input_tp']) <= r['peak'], f"{j['input_tp']} dB"), ('speech understood', match is None or match >= r['speech'], 'not checked' if match is None else f'{match}%'), ('file', size < 95, f'{size:.0f} MB')]
+            ('peak', float(j['input_tp']) <= r['peak'], f"{j['input_tp']} dB"), ('speech understood', match is None or match >= (88 if hi else r['speech']), 'not checked' if match is None else f'{match}%'), ('file', size < 95, f'{size:.0f} MB')]
     for a, ok, b in rows:
         print(f"  {'ok  ' if ok else 'LOOK'} {a}: {b}")
     k = max(1, round(D)); run('ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-vf', f'fps=1,scale=216:384,tile=11x{-(-k // 11)}', '-frames:v', '1', '-q:v', '3', P(n, 'sheet.jpg')); print('  contact sheet:', P(n, 'sheet.jpg'), '(look at it with the sound off: is every second clear?)'); return all(x[1] for x in rows)
