@@ -107,7 +107,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"): print(__doc__)
     elif a[0] == "-list":
-        for k, v in lib().items(): print(f"{k:<18} {v['cut'][1]:>5} s  {v.get('what', v['title'])}  ({v['link']})")
+        for k, v in lib().items(): print(f"{k:<18} {(v.get('cut') or [0, '?'])[1]:>5} s  {v.get('what', v['title'])}  ({v['link']})")
     elif a[0] == "-try":
         I = index()
         for i in a[1:]:

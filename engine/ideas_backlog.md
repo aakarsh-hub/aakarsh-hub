@@ -207,7 +207,7 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: keep "on lots of chargers" — not every charger's top pin is plastic. Safety framing only; no demo of opening shutters.
 
 ### 18 Dec 2026 · HISTORY · Why traffic lights are red, yellow and green
-- status: ready
+- status: SCHEDULED for Mon 11 January, made in 3D on 30 Dec (videos_3d/traffic_lights.mp4, scene kit3d/scenes/traffic_lights.js; ids in STYLE.md "v27"). The picture version XQbruANVEEs is never published
 - trend evidence: design-history "why is it this way" Shorts are breaking out — "Why Is EVERYTHING Made in a Rectangle?", JuzKun, 2.8M, 3.3x (https://www.youtube.com/watch?v=gDl-zHh3t34); "Why American Toilet Doors Don't Reach the Floor", Yago, 21.9K, 8.9x (https://www.youtube.com/watch?v=YQEV0AC49lU); "you build it" chain is the house rotation shape (Production v14). Topic picked to suit both audiences (London origin for TikTok UK, cars + US cities for YouTube US)
 - search phrase: why are traffic lights red yellow and green
 - shape: chain ("you build it") · target 30–45 s · 114 words (~44.1 s)
@@ -525,9 +525,8 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - note: the soda bottle list (1 Jan) is about bottles; keep at least a week between them.
 
 ### 24 Dec 2026 · WHAT-IF/BODY · Why you can see your breath in the cold
-- status: FINISHED AND APPROVED, NEEDS A DATE in the week 12–18 January (3 Jan run: it is that week's what-if/body video, don't make another one). Episode 32, kettle lines 9-11 cut. It was scheduled for 6 January; the 3D street list
-  took that day on 27 Dec, after his yes. Files: videos_2027-01-12/ep32_breath.mp4 (YouTube, Instagram; Facebook needs a copy from ai_mark.py) and videos_2027-01-12/ep32_breath_tt.mp4 (TikTok). YouTube: Dw3wG3totHc is uploaded, private, without
-  a publish time: give it one, don't upload it again. Texts: captions_2027_01_03.py (change the "Tomorrow" lines). SEASONAL: best in January
+- status: FINISHED IN 3D (30 Dec), goes out Wed 13 January: videos_3d/breath.mp4 (scene kit3d/scenes/breath.js, opens with our AI clip br_cloud), one file for all four platforms, Facebook a copy from ai_mark.py; the 3 Jan run uploads it after Aakarsh's yes. It is that week's what-if/body video, don't make another one.
+  Texts: captions_2027_01_03.py, "ep32_breath" (change the "Tomorrow" line). Cover: covers/yt/breath.jpg. The picture version (Dw3wG3totHc, videos_2027-01-12/ep32_breath*.mp4) is never published. SEASONAL: best in January
 - trend evidence: "How a Hole in the Street Becomes a Steam Chimney ♨️", @insidesciencestories, Instagram, 270.8K views, 34.9x median, two days old (https://www.instagram.com/reel/DhQokHQRpJZ); physics you can see also travels on TikTok: "The Liquid Hammer Toy", @vynoxlife, 419.6K, 287.5x (https://www.tiktok.com/@vynoxlife/video/7719417652195675422)
 - search phrase: why can you see your breath in the cold · title: Why You Can See Your Breath in the Cold
 - shape: what-if with a "try it right now" moment · target 30–45 s · 115 words (~44.5 s); if it runs over 45 s, cut line 9 to 11 as a block, never speed the voice up
@@ -940,7 +939,7 @@ All other ids, covers and times: STYLE.md "v26". The post ids on Instagram, TikT
 Three lists in realistic 3D took their places on 3, 6 and 9 January: YouTube 15:00, Facebook 12:00, Instagram and TikTok 18:00. Read back afterwards: every date has exactly one YouTube video with a time, and every post has the right file, text and AI label.
 - 3 JANUARY, planes: YouTube I4XQujkH8Ig (vidIQ post 35afafd1-767e-4116-8afe-2baf8f1862d3), Facebook uuid -1632609605196624287, Instagram 6b30f7917b4f623d9264d184 and TikTok 6b30f791cd21efd262869853 (both scheduled). Old picture copy K3LfbDCjcJg: NEVER publish.
 - 6 JANUARY, street: YouTube VAiVwdHpK2g (vidIQ post 6f6d857c-b8a8-4300-a88a-d25158ba5913), Facebook uuid -3196596683063408748, Instagram 6b30f814e1a66c0620b96606 and TikTok 6b30f815099bea9d03fc10dd (dated drafts for the QUEUE MOVER).
-  The breath video Dw3wG3totHc had this day; it has no publish time now and gets a day in the week 12–18 January (its entry above). The zipper (5 January) now ends with "Tomorrow: 3 hidden things on your street" on YouTube, Facebook and Instagram.
+  The breath video Dw3wG3totHc had this day; since 30 Dec there is a 3D version for 13 January (its entry above). The zipper (5 January) now ends with "Tomorrow: 3 hidden things on your street" on YouTube, Facebook and Instagram.
 - 9 JANUARY, buttons: YouTube OD08v4nKLzc (vidIQ post 586b275b-309c-4316-91ef-324dd72edb8d), Facebook uuid 8761866910309895348, Instagram 6b30f8187ef1858d8510bb1e and TikTok 6b30f818099bea9d03fc18eb (dated drafts). Old picture copy gSkk9P4uJlo: NEVER publish.
 - Playlists: planes and street in Hidden In…, buttons in Tricked by Design; the two old copies are out.
 - TRACKER: put "3d" in the shape column for these three days and "3d list" in the note, so that lists in 3D can be compared with lists made of pictures.

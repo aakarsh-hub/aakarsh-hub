@@ -10,7 +10,9 @@ It works on out/<name>/silent.mp4 and sound.wav (the pieces before the last enco
 Result: out/<name>/<name>_c.mp4 and out/<name>/cover.jpg
 
 A 3D video that isn't a list has no title in the film. Its cover picture gets one: python3 cover.py zipper "WHY ZIPPERS" "HAVE THIS PIN" 0 0 --at 1.4 --still [--video path]
-takes that second from the finished video, puts the two lines on it and writes only out/<name>/cover.jpg (1080 x 1920, for YouTube and Facebook)."""
+takes that second from the finished video, puts the two lines on it and writes only out/<name>/cover.jpg (1080 x 1920, for YouTube and Facebook).
+With --still: --clean draws that second again without captions and labels (no second text under the title); --down 240 moves the picture down by that many
+pixels and stretches its top 100 rows (sky, wall, pole) over the gap, so the title doesn't stand on the thing itself (30 Dec 2026, traffic lights)."""
 import argparse, json, os, shutil, subprocess
 import skia
 ROOT = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 30
@@ -56,11 +58,23 @@ def follow(c, s, t, a, b):                           # drawn exactly over the ol
 
 def main():
     A = argparse.ArgumentParser(); A.add_argument('name'); A.add_argument('l1'); A.add_argument('l2'); A.add_argument('t0', type=float); A.add_argument('t1', type=float)
-    A.add_argument('--at', type=float, required=True); A.add_argument('--follow'); A.add_argument('--y', type=float, default=380); A.add_argument('--size', type=float, default=84); A.add_argument('--wait', type=float, default=0); A.add_argument('--still', action='store_true'); A.add_argument('--video'); o = A.parse_args()
+    A.add_argument('--at', type=float, required=True); A.add_argument('--follow'); A.add_argument('--y', type=float, default=380); A.add_argument('--size', type=float, default=84); A.add_argument('--wait', type=float, default=0); A.add_argument('--still', action='store_true'); A.add_argument('--video'); A.add_argument('--clean', action='store_true'); A.add_argument('--down', type=int, default=0); o = A.parse_args()
     if o.still:
         os.makedirs(P(o.name), exist_ok=True); src = o.video or P(o.name, o.name + '.mp4'); one = P(o.name, 'still.png')
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{o.at}', '-i', src, '-frames:v', '1', '-vf', f'scale={W}:{H}', one], check=True)
-        f = skia.Surface(W, H); c = f.getCanvas(); c.drawImage(skia.Image.open(one), 0, 0); title(c, o.l1, o.l2, 9, 9, o.y, o.size); f.makeImageSnapshot().save(P(o.name, 'cover.jpg'), skia.kJPEG, 92); os.remove(one)
+        if o.clean:
+            import shoot
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                b, pg, errs = shoot.open_scene(p, o.name); open(one, 'wb').write(shoot.grab(pg, o.at, True)); b.close()
+        else:
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{o.at}', '-i', src, '-frames:v', '1', '-vf', f'scale={W}:{H}', one], check=True)
+        f = skia.Surface(W, H); c = f.getCanvas(); im = skia.Image.open(one)
+        if o.down:
+            c.drawImageRect(im, skia.Rect.MakeLTRB(0, 0, W, 100), skia.Rect.MakeLTRB(0, 0, W, 100 + o.down), skia.SamplingOptions(skia.FilterMode.kLinear))
+            c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 100 + o.down, W, H)); c.drawImage(im, 0, o.down); c.restore()
+        else:
+            c.drawImage(im, 0, 0)
+        title(c, o.l1, o.l2, 9, 9, o.y, o.size); f.makeImageSnapshot().save(P(o.name, 'cover.jpg'), skia.kJPEG, 92); os.remove(one)
         return print(P(o.name, 'cover.jpg'))
     d = json.load(open(os.path.join(ROOT, 'data', o.name + '.json'))); dur = d['dur'] if 'dur' in d else d['duration']; n = o.name
     tmp = P(n, 'cover'); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); f0, f1 = round(o.t0 * FPS), round(o.t1 * FPS)

@@ -65,7 +65,7 @@ A take can also stand in a subfolder: `"uk/1"` is uk/l1.mp3. `"vo": "baby_gear"`
   to the thing itself; gone by second 6; over a calm part of the picture (sky, wall, sign), never over the thing, a face or a label. Lines of up to 16 letters stay big. The cover is the second when both stand there: write it down for the posts.
   A finished film gets title and follow line afterwards with `python3 cover.py <name> "LINE 1" "LINE 2" from to --at <cover second> [--follow "…"]` (about 3 minutes, no new drawing); its first lines say how.
 Left out on purpose: the title in a film about ONE object (it would cover the object in the seconds that count; the captions show the question), red stamps, circles and ticks, zoomed still pictures. Such a film gets its two lines on the
-cover picture only: `python3 cover.py <name> "LINE 1" "LINE 2" 0 0 --at <second> --still` writes out/<name>/cover.jpg for YouTube and Facebook.
+cover picture only: `python3 cover.py <name> "LINE 1" "LINE 2" 0 0 --at <second> --still` writes out/<name>/cover.jpg for YouTube and Facebook. `--clean` draws that second without captions and labels, so there is no second text under the title; `--down 250` moves the picture down when the title would stand on the thing itself.
 
 **scenes/<name>.json**: `title` ("The Hidden Plug in Your Toilet"), `search` (the phrase people type), `sources`, `say` (the lines as captions), `direct` (the same lines for Liam),
 `gap` (seconds after each line), `tail` (calm after the last word), `hot` (key words, cyan), `answer` ([line, "word"] where the first piece of the answer is said, by 5 s), `tempo` (only to nudge his pace, 0.95 to 1.06),
@@ -103,7 +103,7 @@ Same steps as above (voice, stills, draft, render, sound, finish), same story, v
 - in the scene's .json: `"look": "real"`; for the video of 61 to 75 seconds also `"long": true`; and `"real": [...]`, the names of the models, places and surfaces it uses.
 - several shots with hard cuts, about one every 3 seconds, none longer than 7; the check counts them. Length 20 to 60 seconds, or 60.5 to 80 with `"long"`.
 - units are metres in `planes` (Nev `scale:.33` is then 1.4 m tall) and 3.28 per metre in `manhole` (Nev .50). Use metres for new scenes.
-Worked examples: `scenes/manhole.js` (one object, a street, a cut through the ground, hats and tools for Nev), `scenes/planes.js` (a LIST: five different sets, day and night, water, a cut-open plane, K.count), `scenes/street.js` (a LIST: a British
+Worked examples: `scenes/breath.js` (AI video and 3D in one film: the cut hidden in a cloud, one pool of soft puffs for breath, clouds and steam, a macro of drops, a beach, a bus), `scenes/traffic_lights.js` (a story through 160 years: today, 1868, a railway, 1914 and 1920 with `K.year`; one light that flies apart and is put together again, horses, a steam train, old cars, an explosion as a cartoon), `scenes/manhole.js` (one object, a street, a cut through the ground, hats and tools for Nev), `scenes/planes.js` (a LIST: five different sets, day and night, water, a cut-open plane, K.count), `scenes/street.js` (a LIST: a British
 street by day, an American road at night with a torch, a workshop, a cut-open shoe, a yellow box that turns to glass, four different people) and `scenes/buttons.js` (a LIST: an office, a train, a lift and a workshop, five people,
 one built from an approved picture video with the same recording of Liam: no credits, about two hours).
 
@@ -150,6 +150,12 @@ export default async K=>{
   `from` = the second of the clip where it starts, `zoom` = grows from, to over the shot, `mid` = the point (0 to 1) it grows from. A clip that is shorter than its shot stops on its last picture: don't let that happen.
 - A label on a clip stands at a place in the picture: `K.tag({px:[540,700]},'WATER',from,to)`. `K.sfx` with the shot's own times gives it real sounds.
 - The clip should look like our 3D: `python3 make3d.py frame <scene> <second>` writes a full-size picture of the scene without captions; that is the clip's start frame. Example: scenes/breath.js.
+- ONE WORLD, NOT TWO (30 Dec 2026; Aakarsh: "integrate AI video and 3D both in compelling way"). AI video shows the moment you would film in real life: the opening, weather, a crowd, an animal, water. The 3D shows what a camera can't: inside, close up, why. A viewer
+  must not see where one ends. Put the last picture of the clip next to the first pictures of the 3D and check four things: the same Nev (same clothes, no hat that comes or goes), the same time of day and the same colours in light, shadow and smoke, the same weather
+  (snow falls in both), and the movement goes on: what flies, falls or rolls at the end of the clip does it in the first half second of the 3D too. Best is a clip made from our own frame (above); an old clip is matched the other way round, with `tint`, `light`, `sun` and the colours of the scene.
+- HIDE THE CUT in something that covers the camera: `wipe:{}` on the shot that comes after the clip lets a cloud roll up over the picture for .45 s and clear within .45 s (`wipe:{top,mid,low,rise,fall}`: colour of the lit side, the middle, the shadow, and the seconds). Take the three
+  colours from the clip (`breath`: gold and lilac from the street lamp). It fits breath, steam, smoke, snow, dust, foam. Give it a deep whoosh .4 s before the cut. No cloud in the story? Then cut on a movement (a door that swings, a hand, a car that passes), never from a calm picture to a calm picture.
+- Two clips in a reel: the first is the opening, the second usually comes in the last third, where the thing is seen in real life again, now that everybody knows why. Not two clips in a row, and never one that only repeats what the 3D has just shown.
 - `python3 ../motion.py out/<name>/<name>.mp4` measures the finished film: at least 85% of the time in movement, never still for more than 1.5 s.
 
 **5. Framing**: with fov 46 the picture is 0.48 x distance wide and 0.85 x distance high; what you look at sits at 46% of the height, captions cover 70 to 77%. The thing that is explained fills the picture; Nev takes a quarter at most, and comes close for

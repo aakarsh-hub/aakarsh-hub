@@ -1,0 +1,67 @@
+{
+ "title": "Why Traffic Lights Are Red, Yellow and Green (The First One Exploded)",
+ "search": "why are traffic lights red yellow and green",
+ "look": "real",
+ "vo": "ep29_traffic_lights",
+ "real": [],
+ "sources": [
+  "https://en.wikipedia.org/wiki/History_of_traffic_lights",
+  "https://www.bbc.co.uk/nottingham/content/articles/2009/07/16/john_peake_knight_traffic_lights_feature.shtml",
+  "https://www.standard.co.uk/news/transport/the-worlds-first-traffic-light-was-installed-in-london-150-years-ago-but-it-soon-claimed-its-first-casualty-a4012031.html",
+  "https://en.wikipedia.org/wiki/Traffic_light",
+  "https://www.trafficcontrolcorp.com/feeds/blog/first-traffic-light"
+ ],
+ "note": "Remake of the picture video ep29 (30 Dec 2026, asked for by Aakarsh), same recording of Liam. Don't name the 1914 inventor (sources disagree) and don't say or show which colour meant stop in 1868.",
+ "say": [
+  "Why are traffic lights red, yellow and green? Let's build one.",
+  "It's 1868, outside Parliament in London.",
+  "You want to move the carriages without a policeman waving his arms.",
+  "A railway engineer, John Peake Knight, borrows the railways' trick:",
+  "swinging signal arms by day, and a red or green gas lamp at night.",
+  "A policeman works it with a lever.",
+  "Less than a month later, a gas leak blows it up and injures him.",
+  "Version one, cancelled.",
+  "1914, Cleveland. You swap the gas for electric lights.",
+  "But drivers get no warning before the red.",
+  "1920, Detroit. Policeman William Potts adds a third light in the middle: amber.",
+  "And there it is. You just built the traffic light."
+ ],
+ "gap": [
+  0.15,
+  0.2,
+  0.25,
+  0.05,
+  0.2,
+  0.25,
+  0.4,
+  0.4,
+  0.2,
+  0.3,
+  0.35,
+  0.3
+ ],
+ "tail": 0.6,
+ "hot": [
+  "red",
+  "yellow",
+  "green",
+  "1868",
+  "arms",
+  "gas",
+  "amber",
+  "electric"
+ ],
+ "answer": [
+  1,
+  "1868"
+ ],
+ "music": {
+  "drop": [
+   6,
+   "blows"
+  ],
+  "bpm": 108,
+  "prog": 2
+ },
+ "tempo": 1.0
+}

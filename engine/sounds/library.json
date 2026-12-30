@@ -83,6 +83,32 @@
   "hears": "Bicycle bell 0.33; Ding 0.26",
   "what": "bicycle bell"
  },
+ "blow": {
+  "id": 406648,
+  "title": "Blowing Out Candle_more airy.wav",
+  "by": "tlcolbe",
+  "link": "https://freesound.org/s/406648/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.1,
+   2.2
+  ],
+  "page": "CC0 on its page, checked 2026-12-30",
+  "hears": "Pink noise 0.41; Water 0.26"
+ },
+ "boom": {
+  "id": 186951,
+  "title": "cannon_boom7.wav",
+  "by": "ReadeOnly",
+  "link": "https://freesound.org/s/186951/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   1.7
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Whoosh, swoosh, swish 0.33; Arrow 0.26"
+ },
  "bottle_open": {
   "id": 60385,
   "title": "fizzy water bottle open 001.WAV",
@@ -124,6 +150,19 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Gurgling 0.50; Water 0.41",
   "what": "a few bubbles"
+ },
+ "bus_inside": {
+  "id": 379386,
+  "title": "bus_engine_start_inside.wav",
+  "by": "13FPanska_Sychra_Petr",
+  "link": "https://freesound.org/s/379386/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   3.0,
+   3.8
+  ],
+  "page": "CC0 on its page, checked 2026-12-30",
+  "hears": "Vehicle 0.85; Train 0.20"
  },
  "button_beep": {
   "id": 345485,
@@ -433,6 +472,32 @@
   "hears": "Plop 0.89; Drip 0.15",
   "what": "deeper, dry water drop"
  },
+ "exhale": {
+  "id": 398944,
+  "title": "151920_carroll27_exhale_mono.aif",
+  "by": "carroll27",
+  "link": "https://freesound.org/s/398944/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.07,
+   1.6
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Breathing 0.96; Snoring 0.92"
+ },
+ "exhale2": {
+  "id": 65619,
+  "title": "Exhale_10115a.wav",
+  "by": "otherthings",
+  "link": "https://freesound.org/s/65619/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.21,
+   0.95
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Breathing 0.67; Gasp 0.59"
+ },
  "firework": {
   "id": 347117,
   "title": "Deep Fireworks - Nova Sound.wav",
@@ -503,6 +568,19 @@
   "hears": "Toilet flush 1.00; Water 0.50",
   "what": "toilet flush, short and strong"
  },
+ "gas_hiss": {
+  "id": 406089,
+  "title": "Hissing Sound.wav",
+  "by": "Yin_Yang_Jake007",
+  "link": "https://freesound.org/s/406089/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.5,
+   4.2
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Hiss 0.59; Steam 0.50"
+ },
  "glass_break": {
   "id": 276939,
   "title": "breaking_glass_mirror_Audio_Technica_MB2K.wav",
@@ -530,6 +608,45 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Glass 0.98; Chink, clink 0.85",
   "what": "two glasses touch"
+ },
+ "hooves": {
+  "id": 23500,
+  "title": "Paardengetrappel.001(13).wav",
+  "by": "kupper",
+  "link": "https://freesound.org/s/23500/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.09,
+   2.6
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Run 0.33; Horse 0.33"
+ },
+ "horse_neigh": {
+  "id": 385947,
+  "title": "Horse neigh",
+  "by": "felix.blume",
+  "link": "https://freesound.org/s/385947/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   4.27,
+   1.6
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Animal 0.94; Livestock, farm animals, working animals 0.89"
+ },
+ "ice_crack": {
+  "id": 262635,
+  "title": "Ice Crack 1",
+  "by": "j_p_higgins",
+  "link": "https://freesound.org/s/262635/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.0,
+   1.0
+  ],
+  "page": "CC0 on its page, checked 2026-12-30",
+  "hears": "Scissors 0.67; Single-lens reflex camera 0.33"
  },
  "iron_clang": {
   "id": 164561,
@@ -671,6 +788,19 @@
   "hears": "Vehicle 0.67; Motor vehicle (road) 0.33",
   "what": "lift door slides shut"
  },
+ "light_switch": {
+  "id": 249931,
+  "title": "pressing a light toggle switch",
+  "by": "hintringer",
+  "link": "https://freesound.org/s/249931/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.69,
+   0.55
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Glass 0.04; Tick 0.04"
+ },
  "lock_turn": {
   "id": 119077,
   "title": "Door opening; unlocking_1-2.aif",
@@ -740,6 +870,19 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Thunk 0.50; Knock 0.50",
   "what": "microwave door shuts"
+ },
+ "old_engine": {
+  "id": 170992,
+  "title": "Nordschleife_Vorkriegsrennwagen_1.wav",
+  "by": "jungh001",
+  "link": "https://freesound.org/s/170992/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.3,
+   4.0
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Vehicle 0.92; Race car, auto racing 0.85"
  },
  "paper_crumple": {
   "id": 371897,
@@ -895,6 +1038,19 @@
   "hears": "Liquid 0.59; Drip 0.59",
   "what": "water poured into a glass"
  },
+ "propeller": {
+  "id": 403316,
+  "title": "A small propeller plane.wav",
+  "by": "straget",
+  "link": "https://freesound.org/s/403316/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   6.0,
+   3.0
+  ],
+  "page": "CC0 on its page, checked 2026-12-30",
+  "hears": "Vehicle 0.96; Aircraft 0.94"
+ },
  "pump_bark": {
   "id": null,
   "by": "made here",
@@ -1029,6 +1185,19 @@
   "hears": "Finger snapping 0.74; Hands 0.50",
   "what": "one snip of scissors"
  },
+ "sea_waves": {
+  "id": 376796,
+  "title": "Gentle Waves - Quiet Beach 2",
+  "by": "amholma",
+  "link": "https://freesound.org/s/376796/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   4.0,
+   6.0
+  ],
+  "page": "CC0 on its page, checked 2026-12-30",
+  "hears": "Ocean 0.74; Waves, surf 0.67"
+ },
  "snap": {
   "id": 148092,
   "title": "Jordan's Snaps 03.wav",
@@ -1084,6 +1253,19 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Squeak 0.85; Door 0.33",
   "what": "rubbery squeak"
+ },
+ "steam_train": {
+  "id": 199828,
+  "title": "steam train from 1912 locomotive - loop",
+  "by": "niwki",
+  "link": "https://freesound.org/s/199828/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   3.0,
+   4.0
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Vehicle 0.67; Rail transport 0.41"
  },
  "steps": {
   "id": 422856,
@@ -1266,6 +1448,32 @@
   "page": "CC0 on its page, checked 2026-12-24",
   "hears": "Vehicle 0.98; Rail transport 0.96",
   "what": "train passes"
+ },
+ "train_whistle": {
+  "id": 209970,
+  "title": "Trainwhistle with natural delay.flac",
+  "by": "jrosin",
+  "link": "https://freesound.org/s/209970/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.93,
+   1.9
+  ],
+  "page": "CC0 on its page, checked 2026-12-29",
+  "hears": "Vehicle horn, car horn, honking 0.41; Violin, fiddle 0.41"
+ },
+ "tyre_skid": {
+  "id": 104026,
+  "title": "Tires Squeaking.aif",
+  "by": "RutgerMuller",
+  "link": "https://freesound.org/s/104026/",
+  "licence": "CC0 1.0 (public domain)",
+  "cut": [
+   0.06,
+   1.3
+  ],
+  "page": "page not reachable, CC0 according to the collection",
+  "hears": "Police car (siren) 0.26; Emergency vehicle 0.20"
  },
  "tyres": {
   "id": 178889,

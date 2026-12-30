@@ -1,0 +1,62 @@
+{
+ "title": "Why You Can See Your Breath in the Cold",
+ "search": "why can you see your breath in the cold",
+ "look": "real",
+ "vo": "ep32_breath",
+ "real": [],
+ "sources": [
+  "https://www.loc.gov/everyday-mysteries/browse-all-questions/item/why-do-i-see-my-breath-when-its-cold-outside/",
+  "https://www.nsta.org/science-and-children/science-and-children-january-2020/q-why-can-i-see-my-breath-cold-days",
+  "https://www.scienceabc.com/eyeopeners/why-breath-feels-warm-open-mouth-cool-pursed-lips"
+ ],
+ "note": "Remake of the picture video ep32 (30 Dec 2026, asked for by Aakarsh), same recording of Liam. Everyday physics only, nothing about lungs, colds or health. The breath itself doesn't cool down: the fast one pulls in cooler air.",
+ "say": [
+  "Why can you see your breath in the cold?",
+  "You're making a cloud. A real one.",
+  "Your breath is warm, and full of water you can't see.",
+  "Cold air chills it into tiny floating drops.",
+  "Nev thinks he's a dragon. He's weather.",
+  "Now try this. Breathe on your hand with your mouth wide open. Warm.",
+  "Now blow through tight lips. Cold.",
+  "Same breath. The fast one just drags cooler air along.",
+  "So what if you could see every breath, all year?",
+  "Would you still sit that close on the bus?"
+ ],
+ "gap": [
+  0.15,
+  0.3,
+  0.15,
+  0.3,
+  0.4,
+  0.35,
+  0.4,
+  0.35,
+  0.2,
+  0.3
+ ],
+ "tail": 0.6,
+ "hot": [
+  "breath",
+  "cloud",
+  "water",
+  "drops",
+  "warm",
+  "cold"
+ ],
+ "answer": [
+  1,
+  "cloud"
+ ],
+ "music": {
+  "drop": [
+   3,
+   "chills"
+  ],
+  "bpm": 104,
+  "prog": 0
+ },
+ "tempo": 1.0,
+ "clips": [
+  "br_cloud"
+ ]
+}
