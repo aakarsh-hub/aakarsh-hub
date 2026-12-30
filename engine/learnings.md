@@ -21,6 +21,14 @@ Keep the list at three points at most: the newest point that is proven best push
 - Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first.
   27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
 
+## 30 December 2026
+NO NEW VIDEOS, THIRD NIGHT RUNNING: Firecrawl refused the first search again at 21:34 (credits used up, new ones in about 12 hours). 0 videos looked at, 0 comments. Every vidIQ search costs 5 credits, and the free web search gave 20 links without views.
+No idea was counted again, "FOR THE NEXT BATCH" stays as it is. Instead, scripts for the 11 January run were read again next to Liam's recordings:
+- TWO OLD FIRST FRAMES BROKE OUR OWN RULES: backpack went around a thing that did nothing (point 1 above), toothpaste showed the answer four seconds before he says it (29 Dec below). Better: show the WRONG idea or the QUESTION happening
+  (a shoe being polished on the brush, stripes that survive the squashing) and keep the reason for its own line. Our own thinking, not proven by views.
+- Changed in ideas_backlog.md: escalator (had no first frame, title or pictures), backpack (first frame, what goes wrong without it), toothpaste (first frame, the long pause). No spoken word was touched, they are recorded.
+- Still without a first frame: scary things you see (31 January), airport (February).
+
 ## 29 December 2026
 NO NEW VIDEOS AGAIN, second night running: Firecrawl refused the first search (no credits left; its message said the daily credits refresh about 12 hours later, so around 09:30 London). 0 videos looked at, 0 comments. Free web search gives only channel
 pages, no publish time and no views, so nothing was picked from it. No idea was counted again, "FOR THE NEXT BATCH" stays as it is. Instead, the plans for the next scenes were laid next to Liam's recordings, word by word:

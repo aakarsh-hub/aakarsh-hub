@@ -176,7 +176,11 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - last line: line 8, finished on 23 Dec (it used to stop after "asks")
 - tagline: A HIKER'S HOOK
 - Nev shots: (a) Nev squints at the patch on a school backpack, pokes a finger through a slot (line 1); (b) Nev on a snowy trail threads a strap through the tab and a coiled rope swings into place on the pack (line 3–4); (c) Nev at a desk with the same backpack holding only a laptop, looks out of the window at a far-off mountain, deadpan (line 7, joke)
-- shot ideas: first frame moving — slow orbit around a backpack, the diamond patch catching the light, sonar pulse on it; cutaway of the tab's two slots with a strap weaving through and gear clipping on (glow LASH TAB, SLOTS); leather tab darkening in rain (RED "SOAKS UP") vs. rubber tab beading water (GRN "WATERPROOF"); answer shot — a kayak life jacket with a knife clicking into its lash tab
+- shot ideas: cutaway of the tab's two slots with a strap weaving through and gear clipping on (glow LASH TAB, SLOTS); leather tab darkening in rain (RED "SOAKS UP") vs. rubber tab beading water (GRN "WATERPROOF"); answer shot — a kayak life jacket with a knife clicking into its lash tab
+- first frame (changed 30 Dec, STYLE.md "v21" A; seconds measured in the recording): the patch alone fills the picture, its two slots like nostrils, and from frame 0 a teal mitten pokes at one and the leather gives. On "pig" (1.4 s) a real pig's snout
+  sits in the same place, the same size, and sniffs; on "isn't" (3.0 s) it is the patch again. The snout is one of the two AI clips (V27 B: an animal is what they are good at), made from our own frame. The strap isn't shown before "strap" (7.1 s).
+  Was: "first frame moving — slow orbit around a backpack, the diamond patch catching the light, sonar pulse on it". Going around a thing is not something happening to it
+- what goes wrong without it (new 30 Dec, "v21" B), 6.2 to 10.8 s: Nev's pack is full to the top, he pushes the rolled mat in and it pops out again, twice; on "both nostrils" (7.6) the strap goes through, on "tied" (9.1) it pulls tight and the mat stays outside
 - comment question: Did you know it had a name? Yes or no 👇
 - possible Amazon product type: backpack with a lash tab / small carabiner clips for bags
 - sources: https://www.businessinsider.com/lash-tabs-square-patch-backpacks-hiking-gear-trend-2017-1 (name "lash tab or pig snout"; outdoor packs, string passed through to fasten equipment; rubber and plastic replaced leather as weatherproof alternatives; also on personal flotation devices for knives and whistles; now added for a vintage look) · https://www.nrs.com/learn/remove-knife-from-pfd-lash-tab (knife held in a PFD lash tab) · https://www.jandd.com/Lash+Tab+Sewable+or+Squadron+2+and+6+slot/p338.html (pack maker's lash tabs)
@@ -489,7 +493,11 @@ _Updated 24 Dec 2026, third scout run (vidIQ: YouTube Shorts trending + outliers
 - last line: finished; the picture (a fresh stripe landing on the brush) runs into the first frame. Tagline: THE STRIPES WIN
 - five openings: "How do stripes stay in toothpaste?" (question, strongest: the search phrase over a tube cut open) · "He stirred his toothpaste with a knife. It didn't work." (start in the middle) · "You can't mix this. A man really tried." (contradiction) · "Squash your toothpaste tonight. Then look at the stripes." (try-it) · "Somebody put a pizza in your toothpaste." (odd)
 - Nev shots: (a) Nev at the sink squashes a tube with both mittens, squeezes: perfect stripes, he freezes; (b) Nev (as the man of 2021) stirs a cut-open tube until it's grey, very pleased with himself; (c) Nev sits on the tube, stripes shoot onto the brush, he gives up
-- shot ideas: first frame moving: a clear tube cut open lengthwise, two colours lying side by side; answer shot (CUTAWAY): the grey stirred patch stays in the middle while striped paste slides out along the walls (glow EDGES, MIDDLE; year stamp 2021); the tube seen from above as pizza slices; use invented colours and a blank tube, no brand
+- first frame (changed 30 Dec, STYLE.md "v21" A; seconds measured in the recording): the open end of the tube fills the picture and from frame 0 a fat striped ribbon comes out towards us; by second 2 two mittens behind it squash and twist the tube as
+  hard as they can, and the stripes stay perfect. That is the question, without a word. The tube isn't opened before "already in there" (4.1 s), seen from above on "pizza" (8.7 s).
+  Was: "a clear tube cut open lengthwise, two colours lying side by side". That is the answer, four seconds before he says it, and nothing happens in it
+- the long pause after "He squeezed" (19.3 to 20.5 s): his thumb presses, the grey paste bulges in the opening and stops; on "Out" (20.5) the first clean stripe comes
+- shot ideas: answer shot (CUTAWAY): the grey stirred patch stays in the middle while striped paste slides out along the walls (glow EDGES, MIDDLE; year stamp 2021); the tube seen from above as pizza slices; use invented colours and a blank tube, no brand
 - comment question: Ever tried to mix them? Yes or no 👇
 - possible Amazon product type: toothpaste squeezer / tube roller
 - facts to keep exact: "in many tubes": this is how Colgate says it fills its own. Some other tubes add the stripe at the nozzle through small holes, so never say "every". The man really did mix part of the paste; the stripes came from the edges his knife missed, and it would have come out grey in the end. No advice about teeth or which paste is better (topic only: the stripes).
@@ -916,6 +924,19 @@ Already used on planes, never again: window hole, cabin lights, round windows, a
   6. Number one. The brushes. They guard a gap that loves shoelaces.
   7. The bristles tickle your foot, so you move away from the wall.
   8. Nev has been polishing his sneakers... on a warning sign.
+- changed 30 Dec: first frame, title and pictures added (before: "Only the 3D scene is missing", nothing else). The words stay as recorded; seconds measured in the recording with its gaps, `voice escalator` gives the exact ones, use w()
+- first frame (new, STYLE.md "v21" A): the brush fills the picture, close and low, the steps glide past behind it. From frame 0 the tip of a sneaker rubs along the bristles, they fan out and a little dust flies: exactly what everybody thinks they
+  are for. On "Not" (2.6 s) the foot is pulled back, the bristles spring straight, and behind them a thin dark line shows for a moment. Nobody explains it: the gap waits for line 6 (31.8 s). Only Nev's foot, no face yet
+- on-screen title: NOT FOR / YOUR SHOES, the yellow line on the word (3.0 s), both gone by 6 s; cover at about 3.5 s
+- pictures, ONE RIDE from the bottom to the top (the same escalator all the way, no new place for each thing):
+  * 3, grooves (6.9 to 16.4): first the FAILURE, for a second after "step": a smooth step, a sweet wrapper rides to the top and slips under the edge. Then grooves run across the step, on "slide" (12.1) they pass between the teeth of the comb from
+    the side, cut open, and the same wrapper is lifted off and stays on top. Only the wrapper, never a foot or a hand
+  * 2, handrail (16.7 to 28.4): Nev holds on, his hand creeps ahead and he slowly leans forward ("get there first", 20.8). On "two percent" (23.7) two rulers side by side, rail and steps: after 30 steps the rail is about half a step ahead
+    (our own sum: 2% of 30 is 0.6). On "Never slower" (26.1) the rail lags, he leans BACK, and the picture stops there: he doesn't fall
+  * 1, brushes (28.7 to 38.7): the first frame again, now the side is see-through: step, wall, the gap between them. A loose lace swings towards it, the bristles push it away. On "tickle" (35.5) the foot jumps a hand's width to the middle
+  * joke: the pause after "sneakers" (about 41 to 41.9): Nev polishes happily, the camera goes up and back, and on "warning sign" the brushes light up yellow along the whole escalator. Then down to the brush of the first frame
+- caption: stand in the middle of the step, laces tied
+- comment question: Which one surprised you, 1, 2 or 3? 👇
 - sources
   - Brushes: https://elevatorworld.com/blog/the-true-purpose-of-escalator-brushes and https://galaxus.ch/en/page/what-are-those-bristles-on-the-side-of-an-escalator-for-anyway-24372 (with an escalator designer)
   - Grooves and comb: https://www.mentalfloss.com/transportation/why-escalator-stairs-are-grooved and https://www.adamselevator.com/articles-videos/escalator-combs-a-small-part-that-makes-a-big-difference/
