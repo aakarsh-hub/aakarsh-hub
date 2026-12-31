@@ -613,7 +613,7 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
   as a visitor on 29 December: the Shorts page shows our covers for all 18 public Shorts that have one. The page takes them from i.ytimg.com/vi/<id>/sardefault.jpg; oar1, oar2 and oardefault still hold the frame YouTube picked, so don't judge by those.
   Not covered yet, suggest it once: goosebumps E6lCvuCWX7M, the five flat ones of 6 to 10 December, and the scheduled singles (milk jug, ball drop, sink, zipper, floor, toilet, seat belt, traffic lights).
 - WINDSOR'S FREE PLAN ALLOWS TEN YOUTUBE CHANGES A DAY (covers, playlists and comment replies together, counted from midnight in California = 08:00 London); the eleventh is refused. A cover given with the vidIQ draft (vidiq_upload_image is free, then
-  thumbnailImageId) doesn't count. vidiq_update_video_thumbnail costs 5 credits.
+  thumbnailImageId) doesn't count, but on 31 December YouTube had not taken it over (see "COVERS ON YOUTUBE" in decisions.md): look, and set it again. vidiq_update_video_thumbnail costs 5 credits.
 - PLAYLISTS, still open on 29 December (ten changes were used up): V26 I in weekly_batch_prompt.md has the list. The complete list since 30 December, with the traffic lights and the breath video, is at the end of "v27": use that one. The copies replaced on 24 and 27 December are already out.
 - CREDITS on 29 December in the evening: 252, plus the 100 a day; no voice to pay in the 3 Jan run.
 
