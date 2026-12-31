@@ -2,8 +2,8 @@
 https://nevernoticed.netlify.app is the one link in the profiles and the video descriptions. Netlify project "nevernoticed", site id dfecd469-fb64-48f3-b816-db58c10875f5. New since 31 December 2026 (his yes in chat, 05:42).
 
 ## What keeps itself up to date
-- `/api/films` (site/netlify/functions/films.mjs) reads the public feeds of both YouTube channels. Only Shorts published since 31 December 2026 count. Netlify keeps the answer for ten minutes; if a feed fails, the page shows the film that is written into index.html.
-- index.html puts the English and the Hindi film of the same London day together, shows the newest pair at the top and the older ones under "More films".
+- `/api/films` (site/netlify/functions/films.mjs) reads the public feeds of both YouTube channels. Only Shorts published since 31 December 2026 count. Netlify keeps the answer for ten minutes (not longer: on a page with few visitors an older answer would hide the new film); if a feed fails, the page shows the film that is written into index.html.
+- index.html puts the English and the Hindi film of the same London day together, shows the newest film that is out in both languages at the top and the others under "More films".
 - So nobody adds anything for a new film. Title and picture come from YouTube: a wrong title or cover is corrected there.
 
 ## What is written by hand

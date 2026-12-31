@@ -22,7 +22,7 @@ export default async () => {
     return Response.json({ en, hi }, {
       headers: {
         'Cache-Control': 'public, max-age=120',
-        'Netlify-CDN-Cache-Control': 'public, durable, max-age=600, stale-while-revalidate=86400',
+        'Netlify-CDN-Cache-Control': 'public, durable, max-age=600, stale-while-revalidate=60',
       },
     });
   } catch (err) {
