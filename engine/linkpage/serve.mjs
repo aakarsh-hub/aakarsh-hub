@@ -1,8 +1,9 @@
-// Test server for the link page: node serve.mjs [port]
+// Test server for the link pages: node serve.mjs [port] [hi]
 // Static files, the real feed reader and a stand-in for Netlify's picture service.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import films from './site/netlify/functions/films.mjs';
-const root = fileURLToPath(new URL('./site/public', import.meta.url));
+const site = process.argv[3] === 'hi' ? 'site_hi' : 'site';
+const { default: films } = await import(`./${site}/netlify/functions/films.mjs`);
+const root = fileURLToPath(new URL(`./${site}/public`, import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 http.createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x');

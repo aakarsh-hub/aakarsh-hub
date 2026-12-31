@@ -148,10 +148,10 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
   YouTube, Facebook and Instagram.
 
 ## Link page (new on 31 Dec 2026)
-- https://nevernoticed.netlify.app; source and how-to: engine/linkpage/README.md. It shows the newest pair of films, English and Hindi, by itself (it reads the public feeds of both YouTube channels). Scheduled runs do nothing for it and put nothing online there.
-- It links to all eight accounts. The 13 answers of the first videos stay on it with their Amazon links (tag nevernotice03-21, every such line begins with "Ad", the Associates sentence, no prices). The new films get no product links.
+- TWO pages since 31 Dec 2026, 19:40, one per language, and neither names the other: https://nevernoticed.netlify.app (English films and accounts) and https://nevernoticedhindi.netlify.app (Hindi films and accounts). Source and how-to: engine/linkpage/README.md. Each shows its channel's newest film by itself (it reads YouTube's public feed). Scheduled runs do nothing for them and put nothing online there.
+- The 13 answers of the first videos stand only on the English page, with their Amazon links (tag nevernotice03-21, every such line begins with "Ad", the Associates sentence, no prices). The new films get no product links.
 - The address has to stay as it is: Amazon Associates refused a claude.ai address on 17 Dec, and nevernoticed.netlify.app IS in the Associates website list.
-- Set as: YouTube channel link and Facebook Page link, both named "All our films" since 31 December 2026 (before: "Things from our videos"). Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
+- Set as: first link on the YouTube channel and on the Facebook Page of the same language, named "All our films"; under it the links to the other accounts of that language. Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
 - Captions: exact wording per platform is in the batch prompt, step 7 ("Ad · 🛒 <what it is>…"). YouTube descriptions carry "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags; on Facebook that line is the first comment ("v20"). Never a raw URL in Instagram/TikTok captions. A caption may point to the bio only when that product's card is live.
 
 ## v15 (17 Dec 2026, approved by Aakarsh) — loops, shorter singles, two-sided questions

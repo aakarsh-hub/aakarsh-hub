@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Never Noticed: everyday things, seen from the inside</title>
-<meta name="description" content="Short 3D films that take you inside the things you see every day. A new one every day, in English and in Hindi.">
+<meta name="description" content="Short 3D films that take you inside the things you see every day. A new one every day.">
 <meta name="theme-color" content="#ffcc00">
 <meta property="og:title" content="Never Noticed">
-<meta property="og:description" content="Everyday things, seen from the inside. A new short 3D film every day, in English and in Hindi.">
+<meta property="og:description" content="Everyday things, seen from the inside. A new short 3D film every day.">
 <meta property="og:image" content="https://nevernoticed.netlify.app/share.jpg">
 <meta property="og:url" content="https://nevernoticed.netlify.app/">
 <meta property="og:type" content="website">
@@ -30,7 +30,7 @@ a{color:inherit}
 h1,h2,p,ul{margin:0;padding:0}
 :focus-visible{outline:4px solid var(--scan);outline-offset:2px}
 
-/* The sign: newest film and the eight accounts */
+/* The sign: newest film and the four accounts */
 .sign{display:grid;grid-template-areas:"brand" "title" "still" "watch" "follow";background:var(--sign)}
 .brand{grid-area:brand;display:flex;align-items:center;gap:12px;padding:16px 20px 0}
 .brand img{width:52px;height:52px;flex:none}
@@ -39,22 +39,21 @@ h1,h2,p,ul{margin:0;padding:0}
 h1{grid-area:title;font-weight:900;font-size:clamp(2.25rem,10.4vw,4.5rem);line-height:1;letter-spacing:-.022em;padding:18px 20px 14px;text-wrap:balance}
 .still{grid-area:still;display:block;aspect-ratio:1;background:var(--ink);overflow:hidden}
 .still img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.watch{grid-area:watch;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding-top:4px}
-.watch a{display:grid;place-items:center;min-height:62px;padding:4px 8px;background:var(--ink);color:var(--sign);font-size:1.1875rem;font-weight:800;text-align:center;text-decoration:none}
+.watch{grid-area:watch;display:grid;place-items:center;min-height:66px;margin-top:4px;padding:4px 20px;background:var(--ink);color:var(--sign);font-size:1.25rem;font-weight:800;text-decoration:none}
 .follow{grid-area:follow;padding:30px 20px 36px}
 h2{font-weight:900;font-size:1.625rem;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
 .board{list-style:none;margin-top:16px;border-top:4px solid var(--ink)}
-.board li{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:4px solid var(--ink)}
-.board b,.board a{display:flex;align-items:center;min-height:56px;font-size:1.1875rem}
+.board li{border-bottom:4px solid var(--ink)}
+.board a{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 4px;font-size:1.1875rem;text-decoration:none}
 .board b{font-weight:800}
-.board a{justify-content:center;border-left:4px solid var(--ink);font-weight:600;text-underline-offset:.2em}
+.board span{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 
 /* Films before the newest one */
 .more{background:var(--ink);color:var(--paper);padding:36px var(--edge) 40px}
 .reel{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px;margin-top:20px}
 .reel img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#222}
-.reel p{display:flex;gap:18px;padding-top:4px}
-.reel p a{padding:10px 0;font-weight:600;text-underline-offset:.2em}
+.reel a{display:block;text-decoration:none}
+.reel p{padding-top:10px;font-weight:700;line-height:1.3;text-wrap:balance}
 
 /* Answers from the first videos */
 .small{background:var(--paper);padding:36px var(--edge) 28px}
@@ -71,8 +70,8 @@ footer{background:var(--paper);padding:0 var(--edge) 44px}
 footer p{max-width:44rem}
 
 @media (hover:hover){
-  .watch a:hover{background:var(--paper);color:var(--ink)}
-  .board a:hover{background:var(--ink);color:var(--sign)}
+  .watch:hover{background:var(--paper);color:var(--ink)}
+  .board a:hover{background:var(--ink);color:var(--sign);padding:0 14px}
 }
 @media (min-width:860px){
   .sign{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"brand still" "title still" "watch still" "follow still";grid-template-rows:auto auto auto 1fr;column-gap:48px;padding:0 var(--edge)}
@@ -81,7 +80,7 @@ footer p{max-width:44rem}
   h1{padding:26px 0 24px}
   .still{aspect-ratio:4/5;align-self:start}
   .still img{object-position:50% 90%}
-  .watch{padding:0;gap:12px;max-width:34rem}
+  .watch{margin:0;max-width:34rem}
   .follow{padding:44px 0 48px;max-width:34rem}
   .reel{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 }
@@ -96,17 +95,14 @@ footer p{max-width:44rem}
     </header>
     <h1 id="title">Where Does Your Suitcase Go After Check-In?</h1>
     <a class="still" id="still" href="https://www.youtube.com/shorts/XqNYR9JsqGI" tabindex="-1" aria-hidden="true"><img src="/suitcase.webp" width="900" height="1600" alt=""></a>
-    <div class="watch" id="watch">
-      <a href="https://www.youtube.com/shorts/XqNYR9JsqGI">Watch in English</a>
-      <a href="https://www.youtube.com/shorts/VbMtkRVibvE">Watch in Hindi</a>
-    </div>
+    <a class="watch" id="watch" href="https://www.youtube.com/shorts/XqNYR9JsqGI">Watch the film</a>
     <nav class="follow" aria-labelledby="where">
-      <h2 id="where">A new film every day. Where do you watch?</h2>
+      <h2 id="where">A new film every day</h2>
       <ul class="board">
-      <li><b>YouTube</b><a href="https://www.youtube.com/@nevernoticed_daily?sub_confirmation=1" aria-label="YouTube in English">English</a><a href="https://www.youtube.com/@nevernoticedhindi?sub_confirmation=1" aria-label="YouTube in Hindi">Hindi</a></li>
-      <li><b>Instagram</b><a href="https://www.instagram.com/nevernoticed.daily" aria-label="Instagram in English">English</a><a href="https://www.instagram.com/nevernoticedhindi" aria-label="Instagram in Hindi">Hindi</a></li>
-      <li><b>Facebook</b><a href="https://www.facebook.com/nevernoticed.daily" aria-label="Facebook in English">English</a><a href="https://www.facebook.com/nevernoticedhindi" aria-label="Facebook in Hindi">Hindi</a></li>
-      <li><b>TikTok</b><a href="https://www.tiktok.com/@nevernoticed.daily" aria-label="TikTok in English">English</a><a href="https://www.tiktok.com/@nevernoticedhindi" aria-label="TikTok in Hindi">Hindi</a></li>
+        <li><a href="https://www.youtube.com/@nevernoticed_daily?sub_confirmation=1"><b>YouTube</b><span>Subscribe</span></a></li>
+        <li><a href="https://www.instagram.com/nevernoticed.daily"><b>Instagram</b><span>Follow</span></a></li>
+        <li><a href="https://www.facebook.com/nevernoticed.daily"><b>Facebook</b><span>Follow</span></a></li>
+        <li><a href="https://www.tiktok.com/@nevernoticed.daily"><b>TikTok</b><span>Follow</span></a></li>
       </ul>
     </nav>
   </section>
@@ -187,54 +183,36 @@ footer p{max-width:44rem}
   </section>
 </main>
 <footer>
-  <p>The 3D scenes and the narrators' voices are made with AI. The facts are checked against sources, and each film's description on YouTube names them.</p>
+  <p>The 3D scenes and the narrator's voice are made with AI. The facts are checked against sources, and each film's description on YouTube names them.</p>
 </footer>
 <script>
 {
   const byId = id => document.getElementById(id);
   const film = id => 'https://www.youtube.com/shorts/' + id;
-  const cover = (id, w) => '/.netlify/images?w=' + w + '&url=' + encodeURIComponent('https://i.ytimg.com/vi/' + id + '/sardefault.jpg');
-  const london = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' });
-  const link = (id, text) => Object.assign(document.createElement('a'), { href: film(id), textContent: text });
-
-  // One film has two videos, English and Hindi, that come out on the same day.
-  const pairUp = ({ en = [], hi = [] }) => {
-    const days = new Map();
-    for (const [lang, list] of [['en', en], ['hi', hi]]) for (const v of list) {
-      const day = london.format(new Date(v.published));
-      const pair = days.get(day) || { day };
-      pair[lang] = pair[lang] || v;
-      days.set(day, pair);
-    }
-    return [...days.values()].sort((a, b) => a.day < b.day ? 1 : -1);
-  };
-  const name = p => (p.en || p.hi).title.split(' | ')[0].trim();
+  const name = v => v.title.split(' | ')[0].trim();
   // Without a cover of ours YouTube has another picture of the film.
   const picture = (id, w, alt) => {
     const img = Object.assign(new Image(), { alt, loading: w < 500 ? 'lazy' : 'eager' });
     img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + id + '/oardefault.jpg'; };
-    img.src = cover(id, w);
+    img.src = '/.netlify/images?w=' + w + '&url=' + encodeURIComponent('https://i.ytimg.com/vi/' + id + '/sardefault.jpg');
     return img;
   };
 
   window.newest.then(data => {
-    const films = data ? pairUp(data) : [];
+    const films = [...(data && data.films || [])].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
     if (!films.length) return;
-    const now = films.find(p => p.en && p.hi) || films[0];
-    const main = now.en || now.hi;
-    if (!(now.en && now.en.id === 'XqNYR9JsqGI')) {
+    const [now, ...others] = films;
+    if (now.id !== 'XqNYR9JsqGI') {
       byId('title').textContent = name(now);
-      byId('still').href = film(main.id);
-      if (now.day !== '2026-12-31') byId('still').replaceChildren(picture(main.id, 900, ''));
-      byId('watch').replaceChildren(...[now.en && link(now.en.id, 'Watch in English'), now.hi && link(now.hi.id, 'Watch in Hindi')].filter(Boolean));
+      byId('still').href = byId('watch').href = film(now.id);
+      byId('still').replaceChildren(picture(now.id, 900, ''));
     }
-    const others = films.filter(p => p !== now).slice(0, 12);
     if (!others.length) return;
-    byId('reel').replaceChildren(...others.map(p => {
-      const li = document.createElement('li'), a = link((p.en || p.hi).id, ''), langs = document.createElement('p');
-      a.append(picture((p.en || p.hi).id, 360, name(p)));
-      langs.append(...[p.en && link(p.en.id, 'English'), p.hi && link(p.hi.id, 'Hindi')].filter(Boolean));
-      li.append(a, langs);
+    byId('reel').replaceChildren(...others.slice(0, 12).map(v => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: film(v.id) });
+      a.append(picture(v.id, 360, ''), Object.assign(document.createElement('p'), { textContent: name(v) }));
+      li.append(a);
       return li;
     }));
     byId('more').hidden = false;

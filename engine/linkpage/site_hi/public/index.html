@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never Noticed Hindi: everyday things, seen from the inside</title>
+<meta name="description" content="Short 3D films, told in Hindi, that take you inside the things you see every day. A new one every day.">
+<meta name="theme-color" content="#ffcc00">
+<meta property="og:title" content="Never Noticed Hindi">
+<meta property="og:description" content="Everyday things, seen from the inside and told in Hindi. A new short 3D film every day.">
+<meta property="og:image" content="https://nevernoticedhindi.netlify.app/share.jpg">
+<meta property="og:url" content="https://nevernoticedhindi.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nevernoticedhindi.netlify.app/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Ask for the newest films straight away; the rest of the script is at the end of the page.
+window.newest = fetch('/api/films').then(r => r.ok ? r.json() : null).catch(() => null);
+</script>
+<style>
+@font-face{font-family:Overpass;src:url(/fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sign:#fc0;--ink:#000;--paper:#fff;--scan:#1c4dff;--edge:max(20px,calc((100vw - 1200px)/2))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--sign)}
+body{margin:0;color:var(--ink);font:400 1.0625rem/1.5 Overpass,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+h1,h2,p,ul{margin:0;padding:0}
+:focus-visible{outline:4px solid var(--scan);outline-offset:2px}
+
+/* The sign: newest film and the four accounts */
+.sign{display:grid;grid-template-areas:"brand" "title" "still" "watch" "follow";background:var(--sign)}
+.brand{grid-area:brand;display:flex;align-items:center;gap:12px;padding:16px 20px 0}
+.brand img{width:52px;height:52px;flex:none}
+.brand p{line-height:1.25}
+.brand b{display:block;font-size:1.25rem;font-weight:800}
+h1{grid-area:title;font-weight:900;font-size:clamp(2.25rem,10.4vw,4.5rem);line-height:1;letter-spacing:-.022em;padding:18px 20px 14px;text-wrap:balance}
+.still{grid-area:still;display:block;aspect-ratio:1;background:var(--ink);overflow:hidden}
+.still img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.watch{grid-area:watch;display:grid;place-items:center;min-height:66px;margin-top:4px;padding:4px 20px;background:var(--ink);color:var(--sign);font-size:1.25rem;font-weight:800;text-decoration:none}
+.follow{grid-area:follow;padding:30px 20px 36px}
+h2{font-weight:900;font-size:1.625rem;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.board{list-style:none;margin-top:16px;border-top:4px solid var(--ink)}
+.board li{border-bottom:4px solid var(--ink)}
+.board a{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 4px;font-size:1.1875rem;text-decoration:none}
+.board b{font-weight:800}
+.board span{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+
+/* Films before the newest one */
+.more{background:var(--ink);color:var(--paper);padding:36px var(--edge) 40px}
+.reel{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px;margin-top:20px}
+.reel img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#222}
+.reel a{display:block;text-decoration:none}
+.reel p{padding-top:10px;font-weight:700;line-height:1.3;text-wrap:balance}
+
+footer{background:var(--paper);padding:26px var(--edge) 52px}
+footer p{max-width:44rem}
+
+@media (hover:hover){
+  .watch:hover{background:var(--paper);color:var(--ink)}
+  .board a:hover{background:var(--ink);color:var(--sign);padding:0 14px}
+}
+@media (min-width:860px){
+  .sign{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"brand still" "title still" "watch still" "follow still";grid-template-rows:auto auto auto 1fr;column-gap:48px;padding:0 var(--edge)}
+  .brand{padding:28px 0 0}
+  .brand img{width:64px;height:64px}
+  h1{padding:26px 0 24px}
+  .still{aspect-ratio:4/5;align-self:start}
+  .still img{object-position:50% 90%}
+  .watch{margin:0;max-width:34rem}
+  .follow{padding:44px 0 48px;max-width:34rem}
+  .reel{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sign">
+    <header class="brand">
+      <img src="/logo.webp" width="168" height="168" alt="">
+      <p><b>Never Noticed Hindi</b>Everyday things, seen from the inside</p>
+    </header>
+    <h1 id="title">Where Does Your Suitcase Go After Check-In?</h1>
+    <a class="still" id="still" href="https://www.youtube.com/shorts/VbMtkRVibvE" tabindex="-1" aria-hidden="true"><img src="/suitcase.webp" width="900" height="1600" alt=""></a>
+    <a class="watch" id="watch" href="https://www.youtube.com/shorts/VbMtkRVibvE">Watch in Hindi</a>
+    <nav class="follow" aria-labelledby="where">
+      <h2 id="where">A new film in Hindi every day</h2>
+      <ul class="board">
+        <li><a href="https://www.youtube.com/@nevernoticedhindi?sub_confirmation=1"><b>YouTube</b><span>Subscribe</span></a></li>
+        <li><a href="https://www.instagram.com/nevernoticedhindi"><b>Instagram</b><span>Follow</span></a></li>
+        <li><a href="https://www.facebook.com/nevernoticedhindi"><b>Facebook</b><span>Follow</span></a></li>
+        <li><a href="https://www.tiktok.com/@nevernoticedhindi"><b>TikTok</b><span>Follow</span></a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="more" id="more" hidden>
+    <h2>More films</h2>
+    <ul class="reel" id="reel"></ul>
+  </section>
+
+</main>
+<footer>
+  <p>The 3D scenes and the narrator's voice are made with AI. The facts are checked against sources, and each film's description on YouTube names them.</p>
+</footer>
+<script>
+{
+  const byId = id => document.getElementById(id);
+  const film = id => 'https://www.youtube.com/shorts/' + id;
+  const name = v => v.title.split(' | ')[0].trim();
+  // Without a cover of ours YouTube has another picture of the film.
+  const picture = (id, w, alt) => {
+    const img = Object.assign(new Image(), { alt, loading: w < 500 ? 'lazy' : 'eager' });
+    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + id + '/oardefault.jpg'; };
+    img.src = '/.netlify/images?w=' + w + '&url=' + encodeURIComponent('https://i.ytimg.com/vi/' + id + '/sardefault.jpg');
+    return img;
+  };
+
+  window.newest.then(data => {
+    const films = [...(data && data.films || [])].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+    if (!films.length) return;
+    const [now, ...others] = films;
+    if (now.id !== 'VbMtkRVibvE') {
+      byId('title').textContent = name(now);
+      byId('still').href = byId('watch').href = film(now.id);
+      byId('still').replaceChildren(picture(now.id, 900, ''));
+    }
+    if (!others.length) return;
+    byId('reel').replaceChildren(...others.slice(0, 12).map(v => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: film(v.id) });
+      a.append(picture(v.id, 360, ''), Object.assign(document.createElement('p'), { textContent: name(v) }));
+      li.append(a);
+      return li;
+    }));
+    byId('more').hidden = false;
+  });
+}
+</script>
+</body>
+</html>

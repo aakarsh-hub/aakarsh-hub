@@ -1,0 +1,20 @@
+[build]
+  publish = "public"
+  command = "true"
+
+[functions]
+  directory = "netlify/functions"
+
+[images]
+  remote_images = ["https://i\\.ytimg\\.com/vi/.*"]
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

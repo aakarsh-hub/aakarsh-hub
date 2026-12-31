@@ -1,6 +1,6 @@
-// The newest films of both YouTube channels, read from YouTube's public feeds.
+// The newest films of the English YouTube channel, read from YouTube's public feed.
 // The page asks for this once per visit; Netlify keeps the answer for ten minutes.
-const CHANNELS = { en: 'UCspzabld17LOIcg6qcHZ9SQ', hi: 'UCWmdeBdLGLjiB7mrOm0_N9g' };
+const CHANNEL = 'UCspzabld17LOIcg6qcHZ9SQ';
 const FIRST_DAY = Date.parse('2026-12-31T00:00:00Z'); // the first film of the new kind
 
 const plain = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -18,8 +18,7 @@ async function films(channel) {
 
 export default async () => {
   try {
-    const [en, hi] = await Promise.all([films(CHANNELS.en), films(CHANNELS.hi)]);
-    return Response.json({ en, hi }, {
+    return Response.json({ films: await films(CHANNEL) }, {
       headers: {
         'Cache-Control': 'public, max-age=120',
         'Netlify-CDN-Cache-Control': 'public, durable, max-age=600, stale-while-revalidate=60',
