@@ -1,5 +1,5 @@
 """Draws a 3D scene in a headless browser. Used by make3d.py; run that instead."""
-import base64, functools, glob, http.server, io, os, subprocess, sys, threading, time
+import base64, functools, glob, http.server, io, json, os, subprocess, sys, threading, time
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
@@ -36,7 +36,8 @@ def open_scene(p, name, data=None, q=1):
     errs = []
     pg.on('console', lambda m: errs.append(m.text[:600]) if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:600]))
-    pg.goto(f'http://127.0.0.1:{serve()}/stage.html?scene={name}' + (f'&data={data}' if data else '') + (f'&q={q}' if q != 1 else ''))
+    j = os.path.join(ROOT, 'scenes', name + '.json'); pic = json.load(open(j, encoding='utf-8')).get('picture') if os.path.exists(j) else None      # "picture": another narration over a picture that exists
+    pg.goto(f'http://127.0.0.1:{serve()}/stage.html?scene={pic or name}' + (f'&v={name}' if pic else '') + (f'&data={data}' if data else '') + (f'&q={q}' if q != 1 else ''))
     pg.wait_for_function('window.ready||window.failed', timeout=90000)
     if pg.evaluate('window.failed||""'):
         raise SystemExit(f'Scene "{name}" failed to start: ' + pg.evaluate('window.failed') + '\n' + '\n'.join(errs[:3]))
@@ -69,15 +70,15 @@ def stills(name, times, cols=6, width=300, out=None, plain=False):
     print(f'{len(times)} stills, {(time.time() - t0) / len(times):.2f} s each -> {out}')
 
 
-def segment(name, a, z, path, fps=30, q=1):
+def segment(name, a, z, path, fps=30, q=1, plain=False, words=False):
     """Frames a..z-1 to one file. Written under a temporary name, so a stopped render never leaves a half file that looks finished."""
-    tmp = path[:-4] + '.part.mp4'
+    tmp = path[:-4] + '.part' + path[-4:]
     with sync_playwright() as p:
         b, pg, errs = open_scene(p, name, q=q)
-        ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(fps), '-i', '-', *ENC, tmp],
+        ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png' if words else 'mjpeg', '-framerate', str(fps), '-i', '-', *(['-c:v', 'copy'] if words else ENC), tmp],
                               stdin=subprocess.PIPE)
         for i in range(a, z):
-            ff.stdin.write(grab(pg, i / fps))
+            ff.stdin.write(base64.b64decode(pg.evaluate(f'words({i / fps})').split(',', 1)[1]) if words else grab(pg, i / fps, plain))
         ff.stdin.close()
         ok = ff.wait() == 0 and not errs
         b.close()
@@ -88,10 +89,10 @@ def segment(name, a, z, path, fps=30, q=1):
     return ok
 
 
-if __name__ == '__main__':          # worker:  python3 shoot.py <scene> [--draft] <first frame> <end frame> <file.mp4> [...]
+if __name__ == '__main__':          # worker:  python3 shoot.py <scene> [--draft | --plain | --words] <first frame> <end frame> <file.mp4> [...]
     n = sys.argv[1]
-    jobs = [x for x in sys.argv[2:] if x != '--draft']
-    how = dict(fps=10, q=.5) if '--draft' in sys.argv else {}
+    jobs = [x for x in sys.argv[2:] if x[:2] != '--']
+    how = dict(fps=10, q=.5) if '--draft' in sys.argv else dict(plain='--plain' in sys.argv, words='--words' in sys.argv)
     bad = 0
     for i in range(0, len(jobs), 3):
         if not segment(n, int(jobs[i]), int(jobs[i + 1]), jobs[i + 2], **how):

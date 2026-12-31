@@ -1,5 +1,23 @@
 # Never Noticed — ideas backlog
 
+## JOURNEY FILMS (since 31 December 2026 the ONLY kind of film we make; engine/decisions.md, STYLE.md "v28" and "v29")
+The Thursday scout writes them here, the Sunday batch (engine/journey_batch_prompt.md) films them. Everything below the line "OLD FORMAT" is from the time of the English object videos: nothing there is filmed any more. Its facts and sources may be used again.
+**One entry** = `### <date written> · <subject> · <story form>` with: status (`ready` → `used <date, film name>`) · why now (what is doing well this week, link, views; the pattern only, never their film) · story in two sentences · person (or none), places in order (8 to 10, for each: what is seen, what moves), colours and light, the ONE thing we follow and its colour ·
+the picture nobody has seen like this · the number that is SHOWN · music style, bpm, key, seed · the two scripts side by side, line by line (12 or 13 lines; Hindi 190 to 205 words, English .80 to .85 as many words per line, each under 1,000 characters with its voice tags) · what every line shows · facts, each with its source (two for numbers and surprises) and how the
+source defines the number · titles, texts and hashtags in both languages.
+**Never**: a subject of kkexplains2026 (WhatsApp call, the stop chain of a train, water in trains, tunnels under a road, bridges, dams) or of the table "Films made" in STYLE.md v29 · somebody else's story, order of scenes or words · medical, political or religious subjects · anything that helps people to cheat, break in or skip a check (security is told as what it does for you, never how to get past it).
+**No two films of a week alike**: another story form, person, look, music, first and last line for each. Story forms: a thing on its way · one second in slow motion · a whole life from birth to end · what if it goes wrong · backwards, from the end to the start · inside one machine · two ways compared.
+
+### Subjects to choose from (31 Dec 2026; ideas only, NO fact checked yet)
+Travel does best with our viewers, so two of every five should be about it.
+- Travel: the airline meal from the kitchen to your tray (backwards) · the one second after you press flush on a plane (slow motion; the button, the valve, the pressure outside) · what the gate knows when it beeps (boarding pass) · how a train changes tracks (inside one machine) · a train ticket at 10:00 sharp, thousands press at once (India; in English told as an Indian story) · the toll gate that opens
+  without stopping: FASTag in India, E-ZPass in the US (one second in slow motion).
+- Money: you scan, pay and it says "paid": where the money was in those three seconds (UPI, contactless) · how a cash machine counts notes and notices two stuck together (inside one machine).
+- Home and city: what if the cable of a lift snaps (what if it goes wrong; Otis 1853) · the milk packet at five in the morning (a thing on its way) · the gas cylinder, its whole life · the parcel between "shipped" and your doorbell (two ways compared: one with a clear address, one without) · the step of an escalator that goes home upside down under your feet · where your old phone number goes.
+
+---
+# OLD FORMAT (until 31 December 2026): English object videos
+
 Written by the weekly trend scout (Thursdays); the Sunday "Never Noticed weekly batch" picks its topics from here.
 Format: one `###` section per script — `### <date written> · <pillar> · <topic>` — with status, trend evidence,
 search phrase, shape/length/word count, numbered script lines (one line = one caption line), last line, tagline,

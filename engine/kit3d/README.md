@@ -202,7 +202,21 @@ Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: 
 - Signs in Hindi: real/deva700.woff2 (Noto Sans Devanagari, OFL): `await new FontFace('Deva','url(real/deva700.woff2)').load()`, then `700 60px Deva`. `finish` compares the speech letter by letter (88% or more is fine).
 **A film of a minute and more in many places**: write one file per place and one for the shots, join them, and look at each place on its own with `shoot.stills` (2-3 s a picture). The first draft showed what stills hide: the thing we follow slid out of the picture during fast pans. Rule: during a pan the look point IS the thing (use its own position function in the keys).
 - Hundreds of the same thing (`InstancedMesh`): `K.box(…,r)` has 1,452 triangles. A thousand cases built from it made 44 million triangles and 15 s a frame; the same cases with `new RoundedBoxGeometry(w,h,d,1,r)` and `K.box(…,0)` for the small parts take 3 s and look the same.
-- For a page with another name: `K.handle='@name'`.
+- For a page with another name: `K.handle='@name'`; `K.handle=''` = no address in the picture.
+- **Music**: not the same in two films of a week. `"music": {"style": "tabla", "bpm": 92, "key": 2, "seed": 7, "lufs": -32}` plays one of our own seven styles (engine/scores.py: tabla, mallets, strings, keys, ticks, bounce, pulse); another `seed` = another tune.
+
+## Two languages over one picture (31 Dec 2026)
+One scene (.js), two narrations. Each has its own .json, recordings (engine/vo/<name>_hi, <name>_en), captions, labels and sound; the 3D picture belongs to the main one.
+**A. New films: draw the picture ONCE** (the second language then costs about 5 minutes instead of an hour)
+- `<name>_hi.json` (the picture's own version): `"layers": true, "with": "<name>_en"`. `with` leaves room after every line for the longer of the two narrations.
+- `<name>_en.json`: `"picture": "<name>_hi", "fit": true, "lang": "en", "narrator": "...", "say": [...]`, the same number of lines. Every line starts exactly where the Hindi one starts. If a line is too long, `voice` stops and says which: shorten the line, never the voice.
+- Order: `voice <name>_hi`, `voice <name>_en`, then the scene, stills, draft; `render <name>_hi` (picture without words, then its words), `render <name>_en` (only its words), `sound` and `finish` for both.
+- The words inside a line come at other moments in the two languages. So tie the picture to the START of a line (`K.l(line)`), and to a word (`K.w`, `K.h`) only when both say it at about the same time; `"pause": {"7": [[2.05, .5]]}` holds the narrator for half a second at second 2.05 of line 7.
+- `K.lang` ('hi' or 'en') is the language being drawn: use it for labels, numbers with units, the follow line and the address: `K.lang==='hi'?32:20`, `K.handle=K.lang==='hi'?'@...':'@nevernoticed.daily'`. It has NO effect on anything in the 3D picture itself (that is drawn only once): signs in the world stay as they are, so use few and simple ones.
+- Make the last lines about equally long: the shorter one gets the calm end plus the difference.
+**B. A film that is finished already** (suitcase_en over suitcase_hi): only `"picture": "suitcase_hi"`. The narration keeps its own pace and the picture is bent to it: line starts always meet, `"anchor": {"7": [["tips", "झुकती"]]}` ties words inside a line. Every frame is drawn again (an hour). `voice` prints how fast the picture runs: .8 to 1.5 of its own speed looks natural.
+- Both ways: captions are cut by themselves at up to about 23 letters; `"show": {"twenty": "20"}` = what is written when the narrator says it. Units change with the language, the facts don't.
+- The first test of A (two lines, a box and a ball): labels, units and captions right in both languages, no edge around the letters.
 
 ## Cutting
 `const cut=K.cutter(group,{normal,at,wipe,span})` takes away everything on the `normal` side of `at`; `cut.open(0..1)` wipes the front away (0 = whole, 1 = open).
@@ -214,7 +228,7 @@ Scene: `K.sky(color)` `K.wall(mat,z)` `K.planks()` `K.sun K.rim K.low`. Camera: 
 Every solid must be closed. The plane must pass through the hollow, not just through the wall in front of it. Two parts that overlap: the one added later wins.
 
 ## Checks (in make3d.py, `PASS`, and `REAL` for the realistic look)
-Voice is Liam · 1080x1920 at 30 · 20-37 s (realistic: 20-60 s, or 60.5-80 with `long`) · 135-178 words a minute · at least 4 pauses of 0.3 s and 10-24% of the time silent · the voice moves over 14+ semitones
+Voice is Liam, or the one named in `narrator` · 1080x1920 at 30 · 20-37 s (realistic: 20-60 s, or 60.5-80 with `long`) · 135-178 words a minute · at least 4 pauses of 0.3 s and 10-24% of the time silent · the voice moves over 14+ semitones
 (our picture videos with Liam: 17-18; the flat stand-in: 10) · first piece of the answer by 5 s · movement 8+ (ours were ~3, the hits 12-30, these three 24-26) · first second 8+ ·
 at most 1 cut (realistic: no shot longer than 7 s) · loop join 9 or less, or not more than the picture moves there anyway · a finished last sentence with 0.35 s or more after it · -15.2 to -12.8 LUFS · peak below -0.9 dB · 95% of the words understood · under 95 MB.
 No speech recognition in the session? It says "not checked" and estimates the word times: then check the captions against the sound in the draft.

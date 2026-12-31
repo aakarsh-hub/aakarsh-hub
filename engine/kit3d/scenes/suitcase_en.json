@@ -1,0 +1,146 @@
+{
+ "title": "Where Your Suitcase Goes After Check-In",
+ "picture": "suitcase_hi",
+ "lang": "en",
+ "narrator": "Liam (vidIQ, recorded 31 Dec 2026)",
+ "note": "The English version of suitcase_hi: same picture, own narration. Facts and sources: suitcase_hi.json. 32 km/h = 19.9 mph",
+ "say": [
+  "After check-in, where does your suitcase really go?",
+  "At Delhi airport, Rahul drops his suitcase on the belt. And right here... a hidden journey begins.",
+  "Behind the curtain, lasers read its tag from every side. Ten digits are now its identity.",
+  "Then a CT scanner, like a hospital's, looks right inside. Only if something's off does a human check.",
+  "Upstairs, Rahul's in line for coffee. And right under his feet, his suitcase is racing.",
+  "At big airports, up to twenty miles an hour.",
+  "Early bag? At some airports, a robot parks it on a shelf.",
+  "Every bag gets its own tray. At the right flight, it tips... and down it goes.",
+  "On the plane, its spot is planned too. Some in front, some behind, for balance.",
+  "And then it flies with him, right below his seat.",
+  "Still, per thousand travelers, about five bags come late, damaged, or not at all.",
+  "One reason? Old tags. Lasers read those too. So some bags land in the wrong city.",
+  "So before check-in, peel off the old tags."
+ ],
+ "show": {
+  "twenty": "20",
+  "thousand": "1,000",
+  "five": "5"
+ },
+ "gap": [
+  0.25,
+  0.2,
+  0.2,
+  0.28,
+  0.12,
+  0.6,
+  0.22,
+  0.26,
+  0.24,
+  0.45,
+  0.24,
+  0.28,
+  0
+ ],
+ "pause": {
+  "7": [
+   [
+    2.05,
+    0.65
+   ]
+  ]
+ },
+ "tail": 0.85,
+ "anchor": {
+  "1": [
+   [
+    "And",
+    "और"
+   ]
+  ],
+  "2": [
+   [
+    "Ten",
+    "दस"
+   ]
+  ],
+  "3": [
+   [
+    "Only",
+    "गड़बड़"
+   ]
+  ],
+  "4": [
+   [
+    "feet",
+    "नीचे"
+   ]
+  ],
+  "7": [
+   [
+    "own",
+    "अपनी"
+   ],
+   [
+    "tips",
+    "झुकती"
+   ]
+  ],
+  "8": [
+   [
+    "front",
+    "आगे"
+   ],
+   [
+    "behind",
+    "पीछे"
+   ]
+  ],
+  "10": [
+   [
+    "five",
+    "पाँच"
+   ]
+  ],
+  "11": [
+   [
+    "Old",
+    "पुराने"
+   ],
+   [
+    "Lasers",
+    "लेज़र"
+   ],
+   [
+    "So",
+    "और"
+   ]
+  ],
+  "12": [
+   [
+    "peel",
+    "पुराने"
+   ]
+  ]
+ },
+ "answer": [
+  1,
+  "Delhi"
+ ],
+ "posts": {
+  "youtube": {
+   "title": "Where Does Your Suitcase Go After Check-In?",
+   "text": "After check-in, your suitcase is scanned from every side, checked by a CT scanner, raced across the airport and tipped down at your flight.\n\nHave you ever lost a bag? Yes or no 👇\n\nMore hidden journeys: https://nevernoticed.netlify.app\n\n#shorts #airport #travel #howitworks",
+   "tags": [
+    "where does your suitcase go after check in",
+    "airport baggage handling",
+    "what happens to luggage at the airport",
+    "how airports work",
+    "suitcase journey",
+    "airport secrets",
+    "travel facts",
+    "3d animation"
+   ]
+  },
+  "instagram": "Where does your suitcase go after check-in? ✈️🧳\n\nPast the curtain it gets scanned from every side, checked by a CT scanner and raced across the airport, sometimes right under your feet.\n\nHave you ever lost a bag? Yes or no 👇\n\n#travel #airport #howitworks #didyouknow #3danimation",
+  "facebook": "Where does your suitcase go after check-in? ✈️🧳 Past the curtain it gets scanned from every side, checked by a CT scanner and raced across the airport, sometimes right under your feet.\n\nHave you ever lost a bag? Yes or no 👇\n\n#travel #airport #howitworks",
+  "tiktok": "where does your suitcase go after check in ✈️🧳 watch what runs under his feet. ever lost a bag? yes or no 👇 #airport #travel #luggage #howitworks #3danimation"
+ }
+}

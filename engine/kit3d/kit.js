@@ -15,8 +15,11 @@ export const ring=(t,a,hz=9,damp=6)=>t<a?0:Math.sin((t-a)*hz*6.283)*Math.exp(-(t
 export const key=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const x=ss(t,k[i-1][0],k[i][0]),a=k[i-1][1],b=k[i][1];return Array.isArray(a)?a.map((v,j)=>lerp(v,b[j],x)):lerp(a,b,x)}return k[k.length-1][1]};
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647}, hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
-export async function start(name,dataUrl){
+export async function start(name,dataUrl,ver){
 const D=await (await fetch(dataUrl||`data/${name}.json`)).json(), DUR=D.dur;
+// ANOTHER NARRATION OVER THE SAME PICTURE (README, "Two languages"): ver = the name of the version.  D stays the picture's own times; C = the words that are heard and shown, VD = the length of this version, C.warp = for every frame of the version the second of the picture
+const C=ver?await (await fetch(`data/${ver}.json`)).json():D, VD=C.dur, WP=C.warp, bend=(x,k)=>{const i=Math.min(WP.length-2,Math.floor(x));return WP[i]+(WP[i+1]-WP[i])*(x-i)}, pic=t=>WP?bend(Math.max(0,t*FPS)):t;
+const heard=s=>{if(!WP)return s;let a=0,b=WP.length-1;while(b-a>1){const m=(a+b)>>1;if(WP[m]<=s)a=m;else b=m}return (a+cl((s-WP[a])/(WP[b]-WP[a]||1)))/FPS};
 await Promise.all([document.fonts.load('800 80px Cap'),document.fonts.load('900 84px Title')]);
 const out=document.getElementById('out'), g2=out.getContext('2d');
 const R=new T.WebGLRenderer({antialias:true,stencil:true,preserveDrawingBuffer:true}); R.setPixelRatio(+(new URLSearchParams(location.search).get('q')||1)); R.setSize(W,H); R.shadowMap.enabled=true; R.shadowMap.type=T.PCFShadowMap; R.toneMapping=T.NeutralToneMapping; R.toneMappingExposure=.88;   // neutral: a colour comes out as you wrote it
@@ -24,7 +27,7 @@ const R=new T.WebGLRenderer({antialias:true,stencil:true,preserveDrawingBuffer:t
 const S=new T.Scene(); S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture; S.environmentIntensity=.6; S.background=new T.Color('#9fb4c4');
 const cam=new T.PerspectiveCamera(32,W/H,.05,120); S.add(cam);
 const each=[], planes=[];                                              // run every frame, before the picture is drawn
-const K={T,S,cam,R,D,DUR,W,H,rnd,hash,RoundedBoxGeometry,fluid:[],post:{contrast:1.07,saturate:1.14,vignette:.55},center:[520,830],loopFade:.25,tags:[]};
+const K={T,S,cam,R,D,DUR,W,H,rnd,hash,RoundedBoxGeometry,fluid:[],post:{contrast:1.07,saturate:1.14,vignette:.55},center:[520,830],loopFade:.25,tags:[],lang:C.lang||'en'};
 K.on=f=>each.push(f);
 
 // ---------------------------------------------------------------- when is a word said?  K.w(3,'block') = the second at which line 3 says "block"
@@ -150,9 +153,9 @@ const countAt=t=>{const L=K.counts||[], i=L.findLastIndex(q=>t>=q[0]-.05); if(i<
 const titleAt=t=>{const k=K.title;if(!k||t<k[2]||t>k[3])return;const [a,b,t0,t1,wait=0,y=380]=k;[[a,'#fff'],[b,'#ffd400']].forEach(([s,col],j)=>{const q=t-t0-j*wait,al=cl(q/.1)*cl((t1-t)/.18);if(al<=0)return;const e=1-Math.pow(1-cl(q/.25),3),pop=1+.12*(1-e);g2.save();g2.globalAlpha=al;g2.translate(W/2,y);g2.scale(pop,pop);g2.translate(0,j*94);g2.font='900 84px Title';const z=Math.min(1,960/g2.measureText(s).width);g2.scale(z,z);g2.textAlign='center';g2.textBaseline='alphabetic';g2.lineJoin='round';g2.lineWidth=16.8;g2.strokeStyle='#000';g2.strokeText(s,0,0);g2.fillStyle=col;g2.fillText(s,0,0);g2.restore()})};
 // the follow line of the picture videos, small, over the last spoken line only.  K.follow='' turns it off
 K.follow='FOLLOW FOR EVERYDAY SECRETS';
-const followAt=t=>{if(!K.follow)return;const a=D.lines[D.lines.length-1].start-.05,b=DUR-.18,p=back(t,a,a+.3)*(1-ss(t,b-.14,b));if(p<=.02||t<a)return;g2.save();g2.globalAlpha=cl(p);g2.translate(CX,1282);g2.scale(p,p);g2.font='800 40px Cap';const w=g2.measureText(K.follow).width;g2.shadowColor='rgba(0,0,0,.45)';g2.shadowBlur=16;g2.fillStyle='#ffd21f';g2.beginPath();g2.roundRect(-w/2-32,-37,w+64,74,37);g2.fill();g2.shadowColor='transparent';g2.fillStyle='#10141c';g2.textAlign='center';g2.textBaseline='middle';g2.fillText(K.follow,0,2);g2.restore()};
+const followAt=t=>{if(!K.follow)return;const a=C.lines[C.lines.length-1].start-.05,b=VD-.18,p=back(t,a,a+.3)*(1-ss(t,b-.14,b));if(p<=.02||t<a)return;g2.save();g2.globalAlpha=cl(p);g2.translate(CX,1282);g2.scale(p,p);g2.font='800 40px Cap';const w=g2.measureText(K.follow).width;g2.shadowColor='rgba(0,0,0,.45)';g2.shadowBlur=16;g2.fillStyle='#ffd21f';g2.beginPath();g2.roundRect(-w/2-32,-37,w+64,74,37);g2.fill();g2.shadowColor='transparent';g2.fillStyle='#10141c';g2.textAlign='center';g2.textBaseline='middle';g2.fillText(K.follow,0,2);g2.restore()};
 // ---------------------------------------------------------------- captions, as in the picture videos: capitals, one to three words at a time, the spoken word yellow, key words cyan
-const HOT=new Set((D.hot||[]).map(nrm)), groups=[]; D.lines.forEach((l,li)=>{let cur=[];l.words.forEach((w,i)=>{cur.push(w);const nx=l.words[i+1],len=cur.map(c=>c.w).join(' ').length;if(cur.length===3||/[,.?!:]$/.test(w.w)||!nx||len>12||len+1+nx.w.length>17){groups.push({s:cur[0].s,e:cur[cur.length-1].e,ws:cur,li});cur=[]}})}); const SMALL=D.lang==='hi'; if(SMALL){groups.length=0;D.lines.forEach((l,li)=>{for(let g=0;;g++){const ws=l.words.filter(w=>w.g===g);if(!ws.length)break;groups.push({s:ws[0].s,e:ws[ws.length-1].e,ws,li})}})} groups.forEach((q,i)=>q.x=i<groups.length-1?Math.min(groups[i+1].s,q.e+.5):Math.min(DUR-.12,q.e+.4));
+const HOT=new Set((C.hot||[]).map(nrm)), groups=[]; C.lines.forEach((l,li)=>{let cur=[];l.words.forEach((w,i)=>{cur.push(w);const nx=l.words[i+1],len=cur.map(c=>c.w).join(' ').length;if(cur.length===3||/[,.?!:]$/.test(w.w)||!nx||len>12||len+1+nx.w.length>17){groups.push({s:cur[0].s,e:cur[cur.length-1].e,ws:cur,li});cur=[]}})}); const SMALL=D.lang==='hi'; if(SMALL){groups.length=0;C.lines.forEach((l,li)=>{for(let g=0;;g++){const ws=l.words.filter(w=>w.g===g);if(!ws.length)break;groups.push({s:ws[0].s,e:ws[ws.length-1].e,ws,li})}})} groups.forEach((q,i)=>q.x=i<groups.length-1?Math.min(groups[i+1].s,q.e+.5):Math.min(VD-.12,q.e+.4));
 const [CX,CY,CW]=[520,1412,760];
 const smallCaptions=t=>{const G=groups.find(x=>t>=x.s-.03&&t<x.x);if(!G)return;const p=cl((t-G.s+.03)/.10),now=G.ws.reduce((a,w,i)=>t>=w.s-.03?i:a,0),sp=17,z0=62;g2.save();g2.translate(540,1448);g2.globalAlpha=.25+.75*p;g2.font=`800 ${z0}px Cap`;g2.textAlign='left';const wd=G.ws.map(w=>g2.measureText(w.w).width),tot=wd.reduce((a,b)=>a+b,0)+sp*(wd.length-1),k=Math.min(1,860/tot);g2.scale(k,k);let x=-tot/2;G.ws.forEach((w,i)=>{text(w.w,x,0,z0,i===now?'#ff9d1c':'#fff',12);x+=wd[i]+sp});g2.restore()};
 const text=(s,x,y,size,fill,w=17)=>{g2.font=`800 ${size}px Cap`;g2.textBaseline='middle';g2.lineJoin='round';g2.shadowColor='rgba(0,0,0,.55)';g2.shadowBlur=22;g2.shadowOffsetY=6;g2.strokeStyle='#0b1016';g2.lineWidth=w;g2.strokeText(s,x,y);g2.shadowColor='transparent';g2.fillStyle=fill;g2.fillText(s,x,y)};
@@ -172,13 +175,19 @@ const lit=(i,cs)=>wipeC[i+cs]||(wipeC[i+cs]=(()=>{const c=document.createElement
 const wipeAt=t=>{const c=(K.shotList||[]).find(x=>x.wipe&&t>x.at-(x.wipe.rise||.45)&&t<x.at+(x.wipe.fall||.45));if(!c)return;const {top='#ffd2a8',mid='#dcb2ac',low='#9886ac',rise=.45,fall=.45}=c.wipe,a=cl((t-c.at+rise)/rise),b=cl((t-c.at)/fall),n=120;
   const edge=lerp(H*1.10,-H*.30,a*a*(3-2*a)), al=1-b*b*(3-2*b); {const g=g2.createLinearGradient(0,edge+H*.10,0,edge+H*.50);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,mid);g2.globalAlpha=al*al;g2.fillStyle=g;g2.fillRect(0,0,W,H)}
   for(let i=0;i<n;i++){const v=(i+.5)/n,y=edge+v*H*1.40+90*(hash(i+3)-.5),x=(hash(i*7+1)-.5)*W*1.30+W/2,s=(300+330*hash(i*3+2))*(1+.9*b),dx=(x-W/2)*(1+.9*b)+W/2+18*Math.sin(t*3+i),dy=(y-H*.5)*(1+.9*b)+H*.5,o=cl((al-.85*hash(i+50)*b)*1.05);if(o<=.01||dy>H*1.25||dy<-s)continue;g2.globalAlpha=o;g2.save();g2.translate(dx,dy);g2.rotate((hash(i+9)-.5)*.7);g2.drawImage(lit(i%4,[top,mid,low]),-s/2,-s/2,s,s);g2.restore()} g2.globalAlpha=1};
-const draw=t=>{seed=7;if(K.camera)K.camera(t);if(scene.frame)scene.frame(t);each.forEach(f=>f(t));S.updateMatrixWorld(true);planes.forEach(p=>p.world.set(p.n,p.c).applyMatrix4(p.g.matrixWorld));
-  if(K.center)cam.setViewOffset(W,H,W/2-K.center[0],H/2-K.center[1],W,H);cam.updateProjectionMatrix();if(!clipImg)R.render(S,cam);
+const pose=t=>{seed=7;if(K.camera)K.camera(t);if(scene.frame)scene.frame(t);each.forEach(f=>f(t));S.updateMatrixWorld(true);planes.forEach(p=>p.world.set(p.n,p.c).applyMatrix4(p.g.matrixWorld));
+  if(K.center)cam.setViewOffset(W,H,W/2-K.center[0],H/2-K.center[1],W,H);cam.updateProjectionMatrix()};
+const draw=t=>{pose(t);if(!clipImg)R.render(S,cam);
   g2.filter=`contrast(${K.post.contrast}) saturate(${K.post.saturate})`;if(clipImg)drawClip(t);else g2.drawImage(R.domElement,0,0,W,H);g2.filter='none';
   if(K.post.vignette){const q=g2.createRadialGradient(W/2,H*.45,H*.30,W/2,H*.5,H*.72);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,`rgba(4,8,16,${K.post.vignette})`);g2.fillStyle=q;g2.fillRect(0,0,W,H)} wipeAt(t)};
-window.frame=async(t,plain)=>{if(K.loopFade&&!f0&&t>DUR-K.loopFade){await prep(0);draw(0);f0=document.createElement('canvas');f0.width=W;f0.height=H;f0.getContext('2d').drawImage(out,0,0)}
-  await prep(t); draw(t); if(f0&&t>DUR-K.loopFade){g2.globalAlpha=ss(t,DUR-K.loopFade,DUR);g2.drawImage(f0,0,0);g2.globalAlpha=1}
-  if(!plain){tagsAt(t);yearAt(t);countAt(t);followAt(t);titleAt(t);SMALL?smallCaptions(t):captions(t);g2.save();g2.globalAlpha=.55;g2.fillStyle='#fff';g2.font='600 30px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.shadowColor='rgba(0,0,0,.5)';g2.shadowBlur=8;g2.fillText(K.handle||'@nevernoticed.daily',W/2,1668);g2.restore()}
+// t = second of the version, s = second of the picture (the same unless the version has a warp)
+const over=(t,s)=>{tagsAt(s);yearAt(s);countAt(s);followAt(t);titleAt(s);SMALL?smallCaptions(t):captions(t);g2.save();g2.globalAlpha=.55;g2.fillStyle='#fff';g2.font='600 30px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.shadowColor='rgba(0,0,0,.5)';g2.shadowBlur=8;g2.fillText(K.handle??'@nevernoticed.daily',W/2,1668);g2.restore()};
+window.frame=async(t,plain)=>{const s=pic(t);if(K.loopFade&&!f0&&t>VD-K.loopFade){await prep(pic(0));draw(pic(0));f0=document.createElement('canvas');f0.width=W;f0.height=H;f0.getContext('2d').drawImage(out,0,0)}
+  await prep(s); draw(s); if(f0&&t>VD-K.loopFade){g2.globalAlpha=ss(t,VD-K.loopFade,VD);g2.drawImage(f0,0,0);g2.globalAlpha=1}
+  if(!plain)over(t,s);
   return out.toDataURL('image/jpeg',.93)};
-window.DUR=DUR; window.K=K; await R.compileAsync?.(S,cam); window.ready=true;
+// only the words and labels, on nothing: laid over the clean picture afterwards (make3d.py, "layers")
+window.words=async t=>{const s=pic(t);pose(s);g2.clearRect(0,0,W,H);over(t,s);return out.toDataURL('image/png')};
+window.inside=()=>({fx:K.sounds.map(q=>({...q,at:+heard(q.at).toFixed(3)})),beds:K.beds.map(([k,db,...x])=>[k,db,...x.map(v=>+heard(v).toFixed(3))]),cuts:(K.cuts||[]).map(v=>+heard(v).toFixed(3))});
+window.DUR=VD; window.K=K; await R.compileAsync?.(S,cam); window.ready=true;
 }

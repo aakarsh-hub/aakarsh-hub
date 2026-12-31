@@ -8,7 +8,7 @@
   finish <scene> [OUT.mp4]               join, add the sound, run every check
   all    <scene> [OUT.mp4]               voice, render, sound, finish
 A scene is two files: scenes/<scene>.json (words, sounds) and scenes/<scene>.js (the 3D). README.md explains both."""
-import concurrent.futures as cf, difflib, hashlib, json, math, os, re, subprocess, sys
+import concurrent.futures as cf, difflib, hashlib, itertools, json, math, os, re, subprocess, sys
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); ENGINE = os.path.dirname(ROOT)
 sys.path[:0] = [ROOT, ENGINE]
@@ -17,7 +17,12 @@ PASS = dict(length=(20, 37), wpm=(135, 178), pauses=4, rest=(10, 24), tune=14, s
 REAL = dict(length=(20, 60), shot=7.0)                       # the realistic look ("look": "real" in the .json): several shots.  "long": true = just over a minute, 60.5 to 80 s
 norm = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('-', ' ')).replace("'", '').split()
 P = lambda n, *a: os.path.join(ROOT, 'out', n, *a)
-spec = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json')))
+read_ = lambda n: json.load(open(os.path.join(ROOT, 'scenes', n + '.json'), encoding='utf-8'))
+def spec(n):
+    """The scene's .json.  A version ("picture": "suitcase_hi" = another narration over a picture that exists) takes the look, the length rule, the clips and the music from the picture unless it says otherwise"""
+    s = read_(n); b = read_(s['picture']) if s.get('picture') else {}; return {**{k: b[k] for k in ('look', 'long', 'clips', 'music') if k in b}, **s}
+pic = lambda n: read_(n).get('picture', n)
+layered = lambda n: bool(spec(n).get('layers') or spec(n).get('fit'))      # the picture is drawn once without words; every narration gets its own words laid over it
 data = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json')))
 run = lambda *a: subprocess.run(a, check=True)
 
@@ -54,6 +59,75 @@ def hear(path):
         print('speech recognition not available:', str(e)[:120]); return None
 
 
+def pauses(s, clips):
+    """ "pause": {"7": [[2.05, .5]]} = half a second more silence at second 2.05 of line 7 (inside a pause the narrator makes anyway) """
+    out = []
+    for i, (a, sr) in enumerate(clips):
+        for t, k in sorted(s.get('pause', {}).get(str(i), []), reverse=True):
+            a = np.r_[a[:int(t * sr)], np.zeros(int(k * sr), a.dtype), a[int(t * sr):]] if k > 0 else np.r_[a[:int(t * sr)], a[int((t - k) * sr):]]
+        out.append((a, sr))
+    return out
+
+
+def track(n, s, clips, usual):
+    """The lines one after the other with the pauses of "gap".  "with": "film_en" (in the picture's own .json) leaves room after every line for the longer of the two narrations; "fit": true (in the version's .json) starts every line where the picture's own line starts"""
+    import engine as E
+    sr = clips[0][1]; gap = list(s.get('gap', [usual] * len(clips))); L = s['say']; t = .10; out = []; late = 0
+    if s.get('with'):
+        o = read_(s['with']); other = pauses(o, [E.vo_line(os.path.join(ENGINE, 'vo', o.get('vo', s['with'])), i) for i in range(len(clips))])
+        more = [len(b) / sb - len(a) / sr for (a, _), (b, sb) in zip(clips, other)]; gap = [max(g, m + .15) for g, m in zip(gap, more)]; late = max(0, more[-1])      # late: the other narration's last line needs its calm end as well
+    at_ = [l['start'] for l in data(s['picture'])['lines']] if s.get('fit') else None
+    for i, (a, _) in enumerate(clips):
+        if at_:
+            if t > at_[i] + .02:
+                raise SystemExit(f'{n}: line {i - 1} is {t - at_[i]:.2f} s too long for the picture (shorten it, never speed it up)')
+            t = at_[i]
+        out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); t += len(a) / sr + (.10 if at_ else gap[i])
+    dur = data(s['picture'])['dur'] if at_ else math.ceil((out[-1]['end'] + late + s.get('tail', .5)) * FPS) / FPS; v = np.zeros(int(dur * sr), np.float32)
+    for l, (a, _) in zip(out, clips):
+        i = int(l['start'] * sr); v[i:i + len(a)] = a[:len(v) - i]
+    return v, out, dur
+
+
+def link(n):
+    """Ties a second narration to its picture: for every frame of the version the second of the picture, so that the same thing is said and shown at the same time.  "anchor": {"7": [["tips", "झुकती"]]} ties words inside a line: the version's word, the picture's word"""
+    s = spec(n)
+    if not s.get('picture'):
+        return
+    d, D = data(n), data(s['picture']); clean = lambda x: re.sub(r'[^\w\u0900-\u097f]', '', x.lower())
+    if d.get('lang') != 'hi':                                   # small captions: up to about 22 letters at a time, never across a comma or a full stop
+        d['lang'] = s.get('lang', 'en')
+        for l in d['lines']:
+            W = l['words']; i = g = 0
+            while i < len(W):
+                j = i
+                while j < len(W) - 1 and W[j]['w'][-1] not in ',.?!:':
+                    j += 1
+                part = [len(w['w']) + 1 for w in W[i:j + 1]]; k = max(1, math.ceil((sum(part) - 1) / 23)); best = None
+                for cut in itertools.combinations(range(1, len(part)), k - 1):
+                    e = [0, *cut, len(part)]; m = max(sum(part[a:b]) for a, b in zip(e, e[1:])); best = min(best or (m, e), (m, e))
+                for a, b in zip(best[1], best[1][1:]):
+                    for w in W[i + a:i + b]:
+                        w['g'] = g
+                    g += 1
+                i = j + 1
+            for w in W:                                          # "show": {"twenty": "20"} = what is written when the narrator says it
+                x = w['w'].strip(',.?!:'); w['w'] = w['w'].replace(x, s.get('show', {}).get(x, x)) if x else w['w']
+    if not s.get('fit'):
+        from scipy.interpolate import PchipInterpolator
+        A = [(0, 0)]
+        for i, (l, p) in enumerate(zip(d['lines'], D['lines'])):
+            A.append((l['start'], p['start']))
+            for a, b in s.get('anchor', {}).get(str(i), []):
+                x = [w for w, o in zip(l.get('hi') or l['words'], l['say'].split()) if clean(o) == clean(a)]; y = [w for w, o in zip(p.get('hi') or p['words'], p['say'].split()) if clean(o) == clean(b)]
+                if not x or not y:
+                    raise SystemExit(f'{n}: anchor {a} / {b} not found in line {i}')
+                A.append((x[0]['s'], y[0]['s']))
+        A.append((d['dur'], D['dur'])); x, y = zip(*sorted(A)); N = round(d['dur'] * FPS); d['warp'] = [round(float(v), 4) for v in PchipInterpolator(x, y)(np.minimum(np.arange(N + 2) / FPS, d['dur']))]
+        q = np.diff(d['warp'])[:N] * FPS; print('  the picture runs at ' + ', '.join(f'{(b[1] - a[1]) / (b[0] - a[0]):.2f}' for a, b in zip(sorted(A)[1:], sorted(A)[2:])) + f' of its own speed (line by line and between the anchors); at any moment {q.min():.2f} to {q.max():.2f}')
+    json.dump(d, open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1, ensure_ascii=False)
+
+
 def voice(n, vo=None, stand=False):
     if spec(n).get('lang') == 'hi':
         return voice_hi(n, vo)
@@ -65,20 +139,17 @@ def voice(n, vo=None, stand=False):
     have = all(os.path.exists(os.path.join(d, f'l{i}.mp3')) for d, i in take)
     if have and not stand:
         raw = [E.vo_line(*t) for t in take]; words = sum(len(x.split()) for x in L); talk = sum(len(a) / sr for a, sr in raw)
-        gaps = sum(s.get('gap', [.3] * len(L))[:-1]); tempo = s.get('tempo') or float(np.clip(talk / max(.1, words * 60 / target - gaps), .95, 1.06)); clips = [E.vo_line(*t, tempo=tempo) for t in take]; who = f'Liam at tempo {tempo:.2f}'
+        gaps = sum(s.get('gap', [.3] * len(L))[:-1]); tempo = s.get('tempo') or (1.0 if s.get('picture') or s.get('narrator') else float(np.clip(talk / max(.1, words * 60 / target - gaps), .95, 1.06))); clips = pauses(s, [E.vo_line(*t, tempo=tempo) for t in take]); who = s.get('narrator') or f'Liam at tempo {tempo:.2f}'
     else:
         if not stand:
             print(f'No voice files l0.mp3 to l{len(L) - 1}.mp3 in {vo}: using a stand-in. Not for publishing.')
         clips, who = standin(L, target)
-    sr = clips[0][1]; gap = s.get('gap', [.3] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
-    for i, (a, _) in enumerate(clips):
-        t = sum(map(len, sig)) / sr; out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); sig += [a, np.zeros(int(gap[i] * sr), np.float32)]
-    v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .5)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
+    sr = clips[0][1]; v, out, dur = track(n, s, clips, .3); sf.write(P(n, 'voice.wav'), v, sr)
     heard = None if 'silent' in who else hear(P(n, 'voice.wav')); same = 0
     for l in out:
         l['words'] = spread(l['say'], l['start'], l['end'])
     if heard:
-        A = [(i, j, norm(w['w'])) for i, l in enumerate(out) for j, w in enumerate(l['words'])]; a = [''.join(x[2]) for x in A]; b = [''.join(norm(w)) for w, _, _ in heard]
+        A = [(i, j, norm(w['w'])) for i, l in enumerate(out) for j, w in enumerate(l['words'])]; a = [''.join(digits(x[2])) for x in A]; b = [''.join(digits(norm(w))) for w, _, _ in heard]
         for i, j, k in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
             for q in range(k):
                 li, wi, _ = A[i + q]; w = out[li]['words'][wi]; w['s'], w['e'], w['ok'] = round(float(heard[j + q][1]), 3), round(float(heard[j + q][2]), 3), 1; same += 1
@@ -107,7 +178,7 @@ def voice(n, vo=None, stand=False):
             out[int(li)]['words'][q].update(s=round(out[int(li)]['start'] + a, 3), e=round(out[int(li)]['start'] + b, 3))
     nw = sum(len(x.split()) for x in L)
     json.dump(dict(name=n, dur=round(dur, 4), voice=who, lines=out, hot=s.get('hot', [])), open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1)
-    q = delivery(P(n, 'voice.wav')); print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence' + (f', voice moves {q[2]:.0f} semitones' if q[2] else '') + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
+    link(n); q = delivery(P(n, 'voice.wav')); print(f'{n}: {who}, {dur:.2f} s, {nw} words, {nw / dur * 60:.0f} words a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence' + (f', voice moves {q[2]:.0f} semitones' if q[2] else '') + (f', {same} of {nw} word times from the recording' if heard else ', word times estimated'))
     for i, l in enumerate(out):
         print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['words']))
 
@@ -137,10 +208,7 @@ def voice_hi(n, vo=None):
     """ "lang": "hi": "say" = the Hindi lines, "cap" = for each line [[Hindi words, English caption], ...] in the order they are spoken (all Hindi words of the line, once) """
     import engine as E, soundfile as sf
     s = spec(n); L = s['say']; vo = vo or os.path.join(ENGINE, 'vo', s.get('vo', n)); os.makedirs(P(n), exist_ok=True); os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
-    clips = [E.vo_line(vo, i) for i in range(len(L))]; sr = clips[0][1]; gap = s.get('gap', [.2] * len(L)); sig = [np.zeros(int(.10 * sr), np.float32)]; out = []
-    for i, (a, _) in enumerate(clips):
-        t = sum(map(len, sig)) / sr; out.append(dict(say=L[i], start=round(t, 3), end=round(t + len(a) / sr, 3))); sig += [a, np.zeros(int(gap[i] * sr), np.float32)]
-    v = np.concatenate(sig); dur = math.ceil((out[-1]['end'] + s.get('tail', .5)) * FPS) / FPS; v = np.pad(v, (0, max(0, int(dur * sr) - len(v))))[:int(dur * sr)]; sf.write(P(n, 'voice.wav'), v, sr)
+    clips = pauses(s, [E.vo_line(vo, i) for i in range(len(L))]); sr = clips[0][1]; v, out, dur = track(n, s, clips, .2); sf.write(P(n, 'voice.wav'), v, sr)
     heard = hear_hi(P(n, 'voice.wav'), [(l['start'], l['end']) for l in out]); rests = rests_in(P(n, 'voice.wav')); good = tot = 0
     for li, l in enumerate(out):
         rec = [(plain_hi(w), a, b) for w, a, b in heard[li]]; rc = [(c, a + (b - a) * (k + .5) / len(w)) for w, a, b in rec if w for k, c in enumerate(w)]
@@ -170,7 +238,7 @@ def voice_hi(n, vo=None):
             m = len(h.split()); a, b = hi[k]['s'], hi[k + m - 1]['e']; k += m
             l['words'] += [dict(w, g=g) for w in spread(en, a, b)]
     nw = sum(len(x.split()) for x in L); json.dump(dict(name=n, dur=round(dur, 4), voice=s.get('narrator', 'Hindi narrator'), lang='hi', lines=out, hot=s.get('hot', [])), open(os.path.join(ROOT, 'data', n + '.json'), 'w'), indent=1, ensure_ascii=False)
-    q = delivery(P(n, 'voice.wav')); print(f'{n}: {dur:.2f} s, {nw} Hindi words, {nw / dur * 60:.0f} a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence, voice moves {q[2]:.0f} semitones, {100 * good / tot:.0f}% of the letters found in the recording')
+    link(n); q = delivery(P(n, 'voice.wav')); print(f'{n}: {dur:.2f} s, {nw} Hindi words, {nw / dur * 60:.0f} a minute, {q[0]} pauses of 0.3 s or more, {q[1]:.0f}% silence, voice moves {q[2]:.0f} semitones, {100 * good / tot:.0f}% of the letters found in the recording')
     for i, l in enumerate(out):
         print(f"  {i} {l['start']:5.2f}-{l['end']:5.2f}  " + ' '.join(f"{w['w']}@{w['s']:.2f}" for w in l['hi'])); print('       ' + ' | '.join(' '.join(w['w'] for w in l['words'] if w['g'] == g) + f"@{next(w['s'] for w in l['words'] if w['g'] == g):.2f}" for g in range(len(s['cap'][i]))))
 
@@ -229,8 +297,8 @@ def at(d, a):
 
 # ------------------------------------------------------------------ pictures
 def stamp(n):
-    h = hashlib.sha256()
-    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{n}.js', f'data/{n}.json') + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()) + tuple(q for q in ('people.js', 'plane.js') if f"'../{q}'" in open(os.path.join(ROOT, 'scenes', n + '.js')).read()):
+    h = hashlib.sha256(); m = pic(n)
+    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{m}.js', f'data/{m}.json') + ((f'data/{n}.json',) if m != n else ()) + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()) + tuple(q for q in ('people.js', 'plane.js') if f"'../{q}'" in open(os.path.join(ROOT, 'scenes', m + '.js')).read()):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
     for c in spec(n).get('clips', []):                      # AI video clips between the 3D shots
         h.update(open(clip_file(c), 'rb').read())
@@ -259,34 +327,44 @@ def clips(n):
 
 def inside(n):
     """What the scene itself says: its sounds (K.sfx), backgrounds (K.bed) and the seconds of its cuts (K.shots)"""
-    if not re.search(r'K\.(sfx|bed|shots)\(', open(os.path.join(ROOT, 'scenes', n + '.js')).read()):
+    if not re.search(r'K\.(sfx|bed|shots)\(', open(os.path.join(ROOT, 'scenes', pic(n) + '.js')).read()):
         return dict(fx=[], beds=[], cuts=[])
     f = P(n, 'inside.json'); st = stamp(n)
     if not os.path.exists(f) or json.load(open(f)).get('stamp') != st:
         import shoot
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            b, pg, _ = shoot.open_scene(p, n); d = pg.evaluate('({fx:K.sounds,beds:K.beds,cuts:K.cuts||[]})'); b.close()
+            b, pg, _ = shoot.open_scene(p, n); d = pg.evaluate('inside()'); b.close()
         json.dump(dict(d, stamp=st), open(f, 'w'))
     return json.load(open(f))
 
 
-def render(n):
-    N = round(data(n)['dur'] * FPS); d = P(n, 'seg'); os.makedirs(d, exist_ok=True); st = os.path.join(d, 'stamp.txt')
-    if not os.path.exists(st) or open(st).read() != stamp(n):
+def pieces(n, sub, st, N, seg, how=(), end='mp4'):
+    """Draws a film in pieces into out/<n>/<sub>, on all cores.  Finished pieces are kept; they are thrown away when the scene has changed (st)"""
+    d = P(n, sub); os.makedirs(d, exist_ok=True); sf_ = os.path.join(d, 'stamp.txt')
+    if not os.path.exists(sf_) or open(sf_).read() != st:
         for f in os.listdir(d):
             os.remove(os.path.join(d, f))
-        open(st, 'w').write(stamp(n))
-    todo = [(a, min(N, a + SEG)) for a in range(0, N, SEG)]; f = lambda a: os.path.join(d, f's{a:05d}.mp4'); left = [x for x in todo if not os.path.exists(f(x[0]))]
-    print(f'{n}: {N} frames, {len(left)} of {len(todo)} pieces to draw', flush=True)
-    work = lambda x: subprocess.run([sys.executable, os.path.join(ROOT, 'shoot.py'), n, str(x[0]), str(x[1]), f(x[0])]).returncode
+        open(sf_, 'w').write(st)
+    todo = [(a, min(N, a + seg)) for a in range(0, N, seg)]; f = lambda a: os.path.join(d, f's{a:05d}.{end}'); left = [x for x in todo if not os.path.exists(f(x[0]))]
+    print(f'{n}: {N} frames ({sub}), {len(left)} of {len(todo)} pieces to draw', flush=True)
+    work = lambda x: subprocess.run([sys.executable, os.path.join(ROOT, 'shoot.py'), n, *how, str(x[0]), str(x[1]), f(x[0])]).returncode
     with cf.ThreadPoolExecutor(max(1, os.cpu_count() or 1)) as ex:
         for x, r in zip(left, ex.map(work, left)):
             print(f'  frames {x[0]}-{x[1]}', 'done' if r == 0 else 'FAILED', flush=True)
     miss = [x for x in todo if not os.path.exists(f(x[0]))]
     if miss:
         raise SystemExit(f'{len(miss)} pieces missing: run render again')
-    open(P(n, 'list.txt'), 'w').write(''.join(f"file 'seg/s{a:05d}.mp4'\n" for a, _ in todo)); run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', P(n, 'list.txt'), '-c', 'copy', P(n, 'silent.mp4')); print('all pieces drawn')
+    lst, out = P(n, sub + '.txt'), P(n, {'seg': 'silent'}.get(sub, sub) + ('.mov' if end == 'mov' else '.mp4')); open(lst, 'w').write(''.join(f"file '{sub}/s{a:05d}.{end}'\n" for a, _ in todo)); run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out); return out
+
+
+def render(n):
+    N = round(data(n)['dur'] * FPS)
+    if not layered(n):
+        pieces(n, 'seg', stamp(n), N, SEG)
+    else:                                                       # the picture once without words, then this narration's own words
+        pieces(pic(n), 'clean', stamp(pic(n)), N, SEG, ('--plain',)); pieces(n, 'words', stamp(n), N, 450, ('--words',), 'mov')
+    print('all pieces drawn')
 
 
 def draft(n):
@@ -320,7 +398,7 @@ def sound(n):
     s, d = spec(n), data(n); N = round(d['dur'] * FPS) * SR // FPS; v, sr = sf.read(P(n, 'voice.wav')); v = resample_poly(v, SR // sr, 1); v = np.pad(v, (0, max(0, N - len(v))))[:N]; quiet = np.abs(v).max() < 1e-4; V = np.stack([v, v], 1); lvl = lambda x, t: x * 10 ** ((t - lufs(x)) / 20)
     if not quiet:
         V = lvl(V, -16)
-    m = s.get('music', {}); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=at(d, m.get('drop', s['answer']))); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
+    m = s.get('music', {}); drop = at(d, m.get('drop', s['answer'])); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=drop) if m.get('style', 'pulse') == 'pulse' else __import__('scores').score(m['style'], N, m.get('bpm'), m.get('key', 0), drop, m.get('seed', 1)); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
     talk = np.convolve((np.abs(v) > .01).astype(float), np.ones(9600) / 9600, 'same') > .04; duck = np.convolve(talk.astype(float), np.ones(7200) / 7200, 'same'); mus *= (1.6 - .6 * duck)[:, None]
     F = np.zeros((N, 2)); R = np.random.default_rng(11)
     own = inside(n)
@@ -377,7 +455,7 @@ def check(n, f):
     if real:
         r = dict(r, length=(60.5, 80) if spec(n).get('long') else REAL['length'])
     whole = end[-1] in '.!?।' and not re.search(r"\b(ask|asks|wonder|wonders|why|and|to|because|that|time)[.!?]*$", end, re.I)
-    rows = [('voice', hi or d['voice'].startswith('Liam'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
+    rows = [('voice', hi or d['voice'].startswith('Liam') or d['voice'] == spec(n).get('narrator'), d['voice']), ('size', fr.startswith('1080,1920,30/1'), fr), ('length', r['length'][0] <= D <= r['length'][1], f'{D:.1f} s'), ('words a minute', r['wpm'][0] <= w <= r['wpm'][1], f'{w:.0f}'),
             ('pauses', rests >= r['pauses'] and r['rest'][0] <= quiet <= r['rest'][1], f'{rests} of 0.3 s or more, {quiet:.0f}% of the time silent'), ('voice movement', tune is None or tune >= r['tune'], 'not checked (pip install praat-parselmouth)' if tune is None else f'{tune:.0f} semitones (our picture videos 17-18, a flat voice 10)'),
             ('answer said by', ans <= r['answer'], f'{ans:.1f} s'), ('movement', med >= r['move'], f'{med:.1f} (our picture videos score about 3, the hits 12 to 30)'), ('movement, first second', first >= r['first'], f'{first:.1f}'),
             ('cuts', len(cuts) <= r['cuts'], f'{len(cuts)} {cuts}') if not real else ('shots', longest <= REAL['shot'] and len(cuts) >= .5 * len(plan), f'{len(plan) + 1} shots, {D / (len(plan) + 1):.1f} s each, the longest {longest:.1f} s; {len(cuts)} of {len(plan)} cuts seen'), ('loop join', loop <= max(r['loop'], 1.6 * flow), f'{loop:.1f} difference between last and first frame ({flow:.1f} between two frames there)'), ('ending', whole and calm >= r['calm'], f'"{end}" and then {calm:.1f} s (a finished sentence, then {r["calm"]} s or more)'), ('loudness', r['lufs'][0] <= float(j['input_i']) <= r['lufs'][1], f"{j['input_i']} LUFS"),
@@ -388,7 +466,7 @@ def check(n, f):
 
 
 def finish(n, out=None):
-    out = out or P(n, n + '.mp4'); run('ffmpeg', '-loglevel', 'error', '-y', '-i', P(n, 'silent.mp4'), '-i', P(n, 'sound.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', *(['-maxrate', '9M', '-bufsize', '18M'] if spec(n).get('look') == 'real' else []), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
+    out = out or P(n, n + '.mp4'); run('ffmpeg', '-loglevel', 'error', '-y', *(['-i', P(n, 'silent.mp4'), '-i', P(n, 'sound.wav'), '-map', '0:v', '-map', '1:a'] if not layered(n) else ['-i', P(pic(n), 'clean.mp4'), '-i', P(n, 'sound.wav'), '-i', P(n, 'words.mov'), '-filter_complex', '[2:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva444p[w];[0:v][w]overlay=format=yuv420,format=yuv420p[v]', '-map', '[v]', '-map', '1:a']), '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', *(['-maxrate', '9M', '-bufsize', '18M'] if spec(n).get('look') == 'real' else []), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
     print(f'{n}: {out}'); print('all checks passed' if check(n, out) else 'look at the lines marked LOOK')
 
 

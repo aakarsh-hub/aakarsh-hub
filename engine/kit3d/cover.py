@@ -12,7 +12,8 @@ Result: out/<name>/<name>_c.mp4 and out/<name>/cover.jpg
 A 3D video that isn't a list has no title in the film. Its cover picture gets one: python3 cover.py zipper "WHY ZIPPERS" "HAVE THIS PIN" 0 0 --at 1.4 --still [--video path]
 takes that second from the finished video, puts the two lines on it and writes only out/<name>/cover.jpg (1080 x 1920, for YouTube and Facebook).
 With --still: --clean draws that second again without captions and labels (no second text under the title); --down 240 moves the picture down by that many
-pixels and stretches its top 100 rows (sky, wall, pole) over the gap, so the title doesn't stand on the thing itself (30 Dec 2026, traffic lights)."""
+pixels and stretches its top 100 rows (sky, wall, pole) over the gap, so the title doesn't stand on the thing itself (30 Dec 2026, traffic lights).
+Hindi covers: write the two lines in Devanagari, the rest is the same (31 Dec 2026)."""
 import argparse, json, os, shutil, subprocess
 import skia
 ROOT = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 30
@@ -46,6 +47,19 @@ def title(c, l1, l2, q, left, y, size, wait=0):     # q = seconds since it came,
         c.restore()
 
 
+def title_hi(c, l1, l2, y, size):
+    """The same two lines in Hindi. The browser draws them, because Hindi letters have to be joined (skia's drawString puts them side by side)"""
+    import base64, shoot
+    from playwright.sync_api import sync_playwright
+    font = base64.b64encode(open(os.path.join(ROOT, 'real', 'deva700.woff2'), 'rb').read()).decode()
+    js = """async ([f,a,b,y,size,W,H])=>{const F=new FontFace('Deva','url(data:font/woff2;base64,'+f+')');await F.load();document.fonts.add(F);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+      const lines=[[a,'#fff'],[b,'#ffd400']],one=(s,col,j,how)=>{g.save();g.font=`700 ${size}px Deva`;g.translate(W/2,y+j*size*1.30);const z=Math.min(1,960/g.measureText(s).width);g.scale(z,z);g.textAlign='center';g.lineJoin='round';g.lineWidth=size*.2;g.strokeStyle='#000';g.fillStyle=col;g[how](s,0,0);g.restore()};
+      ['strokeText','fillText'].forEach(how=>lines.forEach(([s,col],j)=>one(s,col,j,how)));return c.toDataURL('image/png')}"""
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=shoot.ARGS, executable_path=shoot.chrome(p)); pg = b.new_page(); pg.goto('about:blank'); x = pg.evaluate(js, [font, l1, l2, y, size, W, H]); b.close()
+    c.drawImage(skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(base64.b64decode(x.split(',', 1)[1]))), 0, 0)
+
+
 def follow(c, s, t, a, b):                           # drawn exactly over the old one: same place, same growth, a little wider
     p = max(back(t, a - .04, a + .26), back(t, a, a + .3))      # never smaller than the old one
     if p <= .02:
@@ -74,7 +88,7 @@ def main():
             c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 100 + o.down, W, H)); c.drawImage(im, 0, o.down); c.restore()
         else:
             c.drawImage(im, 0, 0)
-        title(c, o.l1, o.l2, 9, 9, o.y, o.size); f.makeImageSnapshot().save(P(o.name, 'cover.jpg'), skia.kJPEG, 92); os.remove(one)
+        (title_hi(c, o.l1, o.l2, o.y, o.size) if any('\u0900' <= x <= '\u097f' for x in o.l1 + o.l2) else title(c, o.l1, o.l2, 9, 9, o.y, o.size)); f.makeImageSnapshot().save(P(o.name, 'cover.jpg'), skia.kJPEG, 92); os.remove(one)
         return print(P(o.name, 'cover.jpg'))
     d = json.load(open(os.path.join(ROOT, 'data', o.name + '.json'))); dur = d['dur'] if 'dur' in d else d['duration']; n = o.name
     tmp = P(n, 'cover'); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); f0, f1 = round(o.t0 * FPS), round(o.t1 * FPS)

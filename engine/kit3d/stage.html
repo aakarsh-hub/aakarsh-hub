@@ -4,5 +4,5 @@
 <canvas id="out" width="1080" height="1920"></canvas>
 <script type="module">
 import {start} from './kit.js';
-const q=new URLSearchParams(location.search); start(q.get('scene'),q.get('data')).catch(e=>{console.error(String(e&&e.stack||e));window.failed=String(e&&e.message||e)});
+const q=new URLSearchParams(location.search); start(q.get('scene'),q.get('data'),q.get('v')).catch(e=>{console.error(String(e&&e.stack||e));window.failed=String(e&&e.message||e)});
 </script>

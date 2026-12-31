@@ -663,3 +663,26 @@ STATUS: approved on 29 Dec, 23:09 ("Yes" to the three rules, the two remakes and
   - Posting to a second page: the vidIQ plan with one channel takes ONE account per platform. A second, free vidIQ account can post to one YouTube channel (3 videos a day), one Instagram and one Facebook Page for 0 credits. Buffer's free plan has three places (all taken; its YouTube place is no longer used) and can't post Shorts by itself.
   - If all new videos are films like this one, no AI video clips are needed and the 6,000 credits of vidIQ Max are far too many: say so in the report of 3 January (renewal 11 January).
 - WINDSOR, tell Aakarsh in the report of 3 January: his account is on the free start period. After its first 30 days (about mid-January) the free plan keeps ONE account only. Then the comment replies on the other platforms, and covers and playlists on YouTube, stop unless another way is ready.
+
+## v29 (31 Dec 2026): JOURNEY FILMS replace everything else; two languages; how not to look mass-produced
+What Aakarsh decided and what is still open stands in engine/decisions.md (only his main chat changes it). How the week runs: engine/journey_batch_prompt.md. How films are built: v28 above and kit3d/README.md.
+- WHY (his words, 31 Dec, 00:39): "I'm not planning to continue never noticed current videos as we haven;t got good response from them yet so planning to replace them with these current kind of videos." The numbers agree: about 30 videos brought 64,451 views on YouTube (47% of them from ONE plane list), 81,510 plays on
+  Facebook, 20,553 views on Instagram and 11,860 on TikTok, but only about 93 followers in all. Planes and travel were the exception.
+- WHAT THE PLATFORMS SAY (read 31 Dec 2026)
+  - YouTube, spam (https://support.google.com/youtube/answer/2801973?hl=en): AI used to turn out many similar videos is spam; its example is a channel with the same background music and similar AI pictures in many videos, each reading out an AI script. Monetisation (https://support.google.com/youtube/answer/1311392?hl=en): a similar pattern
+    is allowed, but the CONTENT of every video must really differ; not allowed: interchangeable videos, the same storyline again and again, AI videos from a generic template without a view of their own. Reviewers may look at the main theme, the most viewed and the newest videos. A closed channel may cost him all his others (https://support.google.com/youtube/answer/2802168?hl=en).
+  - Posting every day is no problem and no bonus: YouTube found no link between the gap between uploads and the growth of views (https://support.google.com/youtube/answer/141805?hl=en). vidIQ's study: channels with 12 or more uploads a month grew fastest, no drop for frequent ones (https://vidiq.com/blog/post/How-Often-Post-on-Youtube/).
+  - The same film in two languages: fine on Facebook (own Pages), on YouTube a new voice and translated titles make it a new video (https://air.io/en/channel-protection/dubbed-and-translated-channels-when-youtube-calls-them-reused-content; a few creators had to appeal). Instagram recommends only the original of identical Reels
+    (https://creators.instagram.com/blog/recommendations-and-originality): compare the two accounts after the first week. Every channel needs its own followers and views to earn; one AdSense account can serve both channels.
+  - TikTok pays for views in the UK, not in India, and can't be opened there: English only. AdSense can't change its country: set it up after his move to India in February.
+- SO NO TWO FILMS OF A WEEK ARE ALIKE in: story form, person, colours and light, music, first picture and sentence, last line (journey_batch_prompt.md, 2). What stays: the 3D look, the narrator, small captions with the orange word, dark labels, the follow box: that is our face, not a template story.
+  About every 25 films suggest ONE visible change to him in the report (captions, opening, camera style or colours; he asked for this on 31 Dec, 01:11) and make it only after his yes.
+- MUSIC: engine/scores.py has seven styles of our own (tabla, mallets, strings, keys, ticks, bounce, pulse), all calculated, with key, tempo and seed. Before 31 Dec every video had the same drums and arpeggio: exactly what YouTube names.
+- TWO LANGUAGES: kit3d/README.md, "Two languages over one picture". New films draw the picture once (about an hour) and each language's words on top (5 minutes). Tested on 31 Dec.
+- THE ENGLISH SUITCASE FILM (suitcase_en) is read by Liam, recorded on 31 Dec at 00:49, his last day; engine/same_voice.py said 0.956, the same voice. From the next film on another narrator is needed (decisions.md).
+- SIZE: a film in two languages adds about 120 MB to the repository (4 GB on 31 Dec). Tell him at 8 GB; then finished films could go into GitHub releases instead.
+
+### Films made (the batch adds a line for every film and looks here before it chooses the next ones)
+| Date | Film | Story form | Person | Look | Music | First line | Last line |
+|---|---|---|---|---|---|---|---|
+| 30 Dec 2026 (en: 31 Dec) | suitcase_hi, suitcase_en | a thing on its way | Rahul, young man, dark jacket over a red shirt | airport, cool blue and steel, yellow case | pulse, 92 | a question: where does your suitcase really go? | peel off the old tags |
