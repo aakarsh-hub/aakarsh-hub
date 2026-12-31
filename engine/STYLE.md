@@ -702,4 +702,4 @@ There is no guarantee: in November 2026 many AI and faceless channels reported t
 "Goes out" = the day on the English accounts, or "waits for his yes"; the Hindi day is added when there is one.
 | Made | Goes out | Film | Story form | Person | Look | Music | First line | Last line |
 |---|---|---|---|---|---|---|---|---|
-| 30 Dec 2026 (en: 31 Dec) | 31 Dec 2026, in both languages (Hindi 13:30) | suitcase_hi, suitcase_en | a thing on its way | Rahul, young man, dark jacket over a red shirt | airport, cool blue and steel, yellow case | pulse, 92 | a question: where does your suitcase really go? | peel off the old tags |
+| 30 Dec 2026 (en: 31 Dec) | 31 Dec 2026, in both languages (English YouTube XqNYR9JsqGI 15:00; Hindi YouTube VbMtkRVibvE 13:30) | suitcase_hi, suitcase_en | a thing on its way | Rahul, young man, dark jacket over a red shirt | airport, cool blue and steel, yellow case | pulse, 92 | a question: where does your suitcase really go? | peel off the old tags |
