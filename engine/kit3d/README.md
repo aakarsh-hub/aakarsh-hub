@@ -13,6 +13,8 @@ Everything below stands in a finished scene. Copy the block into the new scene (
 - **Runway and clouds**: noises.js "RW: the runway" and, two lines below, `mist` / `clouds(t,from,to,{…})` = soft clouds that fly past (fog: many, big, slow, in the light of the place).
 - **Roads, streets, people waiting**: street.js "the crossing", traffic_lights.js "A" and "D"; an underground platform and a lift: buttons.js "TB", "LF"; an office: buttons.js "O"; ground cut open: manhole.js "C".
 - **Halls**: check-in hall with people queueing suitcase_hi.js "HA"; machines behind it "SB", "SO", "RK"; a tunnel ride that bends "TU"; a thousand things of which five turn red "GR".
+- **Fog, beams, a cockpit from behind, a cabin window from outside, a terminal with a board that flips** (31 Dec 2026), scenes/fog_hi.js: `air(colour,near,far)` = fog, `clouds`, `sheet` (a see-through sheet of light that sends waves, grows, lights up and bends: "BM"), `rampLine`, the whole runway with antennas, taxiway and stop lines "RY"/"AN", cockpit with two pilots "CK" (`cockpit(t,{red,ghostYoke,hands})`), window row "CB", departures board "TM", a hundred simple planes "LPS" (`lp(x,y,z,size,{…})`), a plane whose nose turns to glass `uK`.
+  A camera that looks towards +z has +x on its LEFT. Look at the thing's side before you choose `look`, or it stands outside the narrow picture. A K.ext frame with holes needs outer corners bigger than its bevel, or a slanted face covers the holes.
 - **Covers**: cover.py; the cover as the first picture of an Instagram copy: ig_cover.py (under a minute; only the first shot is encoded again, so the copy stays as small as the film: vidIQ refuses more than 100 MB for Instagram).
 
 ## The toy-like look: one object, cut open, in one shot that never stops

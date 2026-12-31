@@ -9,7 +9,7 @@ source defines the number · titles, texts and hashtags for both pages (ALL WRIT
 **No film like one of the five before it**: another story form, person, look, music, first and last line for each. Story forms: a thing on its way · one second in slow motion · a whole life from birth to end · what if it goes wrong · backwards, from the end to the start · inside one machine · two ways compared.
 
 ### 31 Dec 2026 · The pilots can't see the runway, the plane lands anyway (landing in fog) · a countdown to a moment
-Status: `in work 31 Dec` for FRIDAY 1 JANUARY: facts checked, both scripts written and recorded, data files finished and timed (77.8 s): scenes/fog_hi.json, scenes/fog_en.json, engine/vo/fog_hi, engine/vo/fog_en. STILL TO DO: the scene (scenes/fog_hi.js), `make3d.py film fog`, covers, his yes. Begin with journey_daily_prompt.md, section 3, point 4.
+Status: `waiting 31 Dec` for FRIDAY 1 JANUARY 2027: finished in both languages (videos_3d/fog_en.mp4, fog_hi.mp4), covers covers/yt/fog_en.jpg (second 3.4) and fog_hi.jpg (second 19.3). Goes out only after his yes.
 Why now: fog season in Delhi and London, flights late every morning; planes are what our viewers like best.
 Story: thirty seconds to landing and nobody on board can see the ground. Two radio beams, two autopilots and a radio wave that counts the last feet bring everybody down; the same beams are the reason why flights are late in fog.
 Person: Priya at the window (real/people: a woman who wasn't in the suitcase film, for example Business_Female_01). In the cockpit two new figures, converted on 31 Dec: Pilot_Male_02 (captain, left seat, dark jacket) and Pilot_Female_01 (right seat, white shirt).
