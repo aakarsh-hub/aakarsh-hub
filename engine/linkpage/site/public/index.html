@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never Noticed: everyday things, seen from the inside</title>
+<meta name="description" content="Short 3D films that take you inside the things you see every day. A new one every day, in English and in Hindi.">
+<meta name="theme-color" content="#ffcc00">
+<meta property="og:title" content="Never Noticed">
+<meta property="og:description" content="Everyday things, seen from the inside. A new short 3D film every day, in English and in Hindi.">
+<meta property="og:image" content="https://nevernoticed.netlify.app/share.jpg">
+<meta property="og:url" content="https://nevernoticed.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nevernoticed.netlify.app/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Ask for the newest films straight away; the rest of the script is at the end of the page.
+window.newest = fetch('/api/films').then(r => r.ok ? r.json() : null).catch(() => null);
+</script>
+<style>
+@font-face{font-family:Overpass;src:url(/fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sign:#fc0;--ink:#000;--paper:#fff;--scan:#1c4dff;--edge:max(20px,calc((100vw - 1200px)/2))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--sign)}
+body{margin:0;color:var(--ink);font:400 1.0625rem/1.5 Overpass,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+h1,h2,p,ul{margin:0;padding:0}
+:focus-visible{outline:4px solid var(--scan);outline-offset:2px}
+
+/* The sign: newest film and the eight accounts */
+.sign{display:grid;grid-template-areas:"brand" "title" "still" "watch" "follow";background:var(--sign)}
+.brand{grid-area:brand;display:flex;align-items:center;gap:12px;padding:16px 20px 0}
+.brand img{width:52px;height:52px;flex:none}
+.brand p{line-height:1.25}
+.brand b{display:block;font-size:1.25rem;font-weight:800}
+h1{grid-area:title;font-weight:900;font-size:clamp(2.25rem,10.4vw,4.5rem);line-height:1;letter-spacing:-.022em;padding:18px 20px 14px;text-wrap:balance}
+.still{grid-area:still;display:block;aspect-ratio:1;background:var(--ink);overflow:hidden}
+.still img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.watch{grid-area:watch;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding-top:4px}
+.watch a{display:grid;place-items:center;min-height:62px;padding:4px 8px;background:var(--ink);color:var(--sign);font-size:1.1875rem;font-weight:800;text-align:center;text-decoration:none}
+.follow{grid-area:follow;padding:30px 20px 36px}
+h2{font-weight:900;font-size:1.625rem;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.board{list-style:none;margin-top:16px;border-top:4px solid var(--ink)}
+.board li{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:4px solid var(--ink)}
+.board b,.board a{display:flex;align-items:center;min-height:56px;font-size:1.1875rem}
+.board b{font-weight:800}
+.board a{justify-content:center;border-left:4px solid var(--ink);font-weight:600;text-underline-offset:.2em}
+
+/* Films before the newest one */
+.more{background:var(--ink);color:var(--paper);padding:36px var(--edge) 40px}
+.reel{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px;margin-top:20px}
+.reel img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#222}
+.reel p{display:flex;gap:18px;padding-top:4px}
+.reel p a{padding:10px 0;font-weight:600;text-underline-offset:.2em}
+
+/* Answers from the first videos */
+.small{background:var(--paper);padding:36px var(--edge) 28px}
+.small>*{max-width:44rem}
+.small>p{margin:10px 0 18px}
+details{border-top:1px solid var(--ink)}
+details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:16px;padding:15px 0;font-size:1.125rem;font-weight:700;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:1.2em;text-align:center;font-weight:400;font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:14px;max-width:38rem}
+footer{background:var(--paper);padding:0 var(--edge) 44px}
+footer p{max-width:44rem}
+
+@media (hover:hover){
+  .watch a:hover{background:var(--paper);color:var(--ink)}
+  .board a:hover{background:var(--ink);color:var(--sign)}
+}
+@media (min-width:860px){
+  .sign{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"brand still" "title still" "watch still" "follow still";grid-template-rows:auto auto auto 1fr;column-gap:48px;padding:0 var(--edge)}
+  .brand{padding:28px 0 0}
+  .brand img{width:64px;height:64px}
+  h1{padding:26px 0 24px}
+  .still{aspect-ratio:4/5;align-self:start}
+  .still img{object-position:50% 90%}
+  .watch{padding:0;gap:12px;max-width:34rem}
+  .follow{padding:44px 0 48px;max-width:34rem}
+  .reel{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sign">
+    <header class="brand">
+      <img src="/logo.webp" width="168" height="168" alt="">
+      <p><b>Never Noticed</b>Everyday things, seen from the inside</p>
+    </header>
+    <h1 id="title">Where Does Your Suitcase Go After Check-In?</h1>
+    <a class="still" id="still" href="https://www.youtube.com/shorts/XqNYR9JsqGI" tabindex="-1" aria-hidden="true"><img src="/suitcase.webp" width="900" height="1600" alt=""></a>
+    <div class="watch" id="watch">
+      <a href="https://www.youtube.com/shorts/XqNYR9JsqGI">Watch in English</a>
+      <a href="https://www.youtube.com/shorts/VbMtkRVibvE">Watch in Hindi</a>
+    </div>
+    <nav class="follow" aria-labelledby="where">
+      <h2 id="where">A new film every day. Where do you watch?</h2>
+      <ul class="board">
+      <li><b>YouTube</b><a href="https://www.youtube.com/@nevernoticed_daily?sub_confirmation=1" aria-label="YouTube in English">English</a><a href="https://www.youtube.com/@nevernoticedhindi?sub_confirmation=1" aria-label="YouTube in Hindi">Hindi</a></li>
+      <li><b>Instagram</b><a href="https://www.instagram.com/nevernoticed.daily" aria-label="Instagram in English">English</a><a href="https://www.instagram.com/nevernoticedhindi" aria-label="Instagram in Hindi">Hindi</a></li>
+      <li><b>Facebook</b><a href="https://www.facebook.com/nevernoticed.daily" aria-label="Facebook in English">English</a><a href="https://www.facebook.com/nevernoticedhindi" aria-label="Facebook in Hindi">Hindi</a></li>
+      <li><b>TikTok</b><a href="https://www.tiktok.com/@nevernoticed.daily" aria-label="TikTok in English">English</a><a href="https://www.tiktok.com/@nevernoticedhindi" aria-label="TikTok in Hindi">Hindi</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="more" id="more" hidden>
+    <h2>More films</h2>
+    <ul class="reel" id="reel"></ul>
+  </section>
+
+  <section class="small">
+    <h2>Quick answers from our first videos</h2>
+    <p>Under each answer is a product that goes with it. Those links are adverts: as an Amazon Associate I earn from qualifying purchases.</p>
+    <details>
+      <summary>Why does your zipper keep falling down?</summary>
+      <p>There's a lock inside the slider. Lift the tab and a tiny pin pulls out; leave it flat and the pin drops between the teeth, so the zip stays up.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B0BV9F6NK3?tag=nevernotice03-21" rel="sponsored nofollow noopener">Haraqi zip repair kit with spare sliders, 105 pieces</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why do wooden floors have a gap at the wall?</summary>
+      <p>Wood soaks up moisture from the air and swells. The gap gives the whole floor room to grow. Without it, the only way out is up.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B001CBW3YC?tag=nevernotice03-21" rel="sponsored nofollow noopener">Wolfcraft floor fitting kit with spacers, 22 pieces</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why do milk jugs have a dent?</summary>
+      <p>It's not a spoil alarm. The dent stiffens the thin plastic wall, and its size lets the dairy fine-tune how much each jug holds.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B0DB2BMRWV?tag=nevernotice03-21" rel="sponsored nofollow noopener">HEFTMAN glass milk bottles, 1 litre, set of 3</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why do soda bottles have bumps on the bottom?</summary>
+      <p>Fizz pushes out in every direction, so the strongest bottom is round. A round bottom rolls, so the bumps turn it into five little feet.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B0B88HVF3Y?tag=nevernotice03-21" rel="sponsored nofollow noopener">SodaStream reusable bottles, 1 litre, pack of 2</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why does your sink have a second hole?</summary>
+      <p>It's the overflow. Leave the tap running and the water slips down a hidden channel instead of onto your floor. It also lets air in, so the basin drains more easily.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B08NWTZH9R?tag=nevernotice03-21" rel="sponsored nofollow noopener">AUMUA sink overflow cleaning brushes, pack of 2</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why does your windscreen have black dots?</summary>
+      <p>It's a baked-on ceramic called frit. It gives the glue something to grip, blocks the UV that would destroy that glue, and the dots fade the edge so the glass heats evenly.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B07K6YKZBK?tag=nevernotice03-21" rel="sponsored nofollow noopener">EcoNour windscreen frost cover</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why are there so many kinds of screws?</summary>
+      <p>Each new head fixes the last one's problem: flat heads slip out, Phillips strips when you push, square heads grip better and Torx almost never strips.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B0D2HGJFL2?tag=nevernotice03-21" rel="sponsored nofollow noopener">JOREST precision screwdriver set</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why does your padlock have a second hole?</summary>
+      <p>It's a drain. Rain runs straight out instead of rusting the pins or freezing inside, and it's the perfect spot for a drop of oil.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B003KIYBY0?tag=nevernotice03-21" rel="sponsored nofollow noopener">ABUS 145/40 combination padlock</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why does your towel have a flat strip?</summary>
+      <p>It's a dobby border, woven flat with no loops so it can't stretch. It holds the towel's shape in the wash and gives you a line to fold along.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B00GQP0XTQ?tag=nevernotice03-21" rel="sponsored nofollow noopener">Utopia Towels 8-piece cotton set</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why do F and J have tiny bumps?</summary>
+      <p>Your index fingers rest on them, so all eight fingers find their place without looking. It's why the 5 on a number pad has one too.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B00CL6353A?tag=nevernotice03-21" rel="sponsored nofollow noopener">Logitech MK270 wireless keyboard and mouse</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why are objects closer than they appear?</summary>
+      <p>The mirror is curved on purpose so you can see your blind spot. The curve shrinks everything, so that car is nearer than it looks.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B07BVZVCWF?tag=nevernotice03-21" rel="sponsored nofollow noopener">Ampper blind spot mirrors</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why aren't pencils round?</summary>
+      <p>Six flat sides stop it rolling off the desk, give each gripping finger a flat spot, and hexagons pack with zero gaps in the factory.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B09RB6YJLL?tag=nevernotice03-21" rel="sponsored nofollow noopener">Amazon Basics HB pencils, pack of 12</a> on Amazon UK</p>
+    </details>
+    <details>
+      <summary>Why is the hook on your tape measure loose?</summary>
+      <p>It slides exactly its own thickness, so hooking an edge and pushing against a wall both measure exactly right.</p>
+      <p class="ad">Ad: <a href="https://www.amazon.co.uk/dp/B000Y8W54C?tag=nevernotice03-21" rel="sponsored nofollow noopener">Stanley Tylon 5 m tape measure</a> on Amazon UK</p>
+    </details>
+  </section>
+</main>
+<footer>
+  <p>The 3D scenes and the narrators' voices are made with AI. The facts are checked against sources, and each film's description on YouTube names them.</p>
+</footer>
+<script>
+{
+  const byId = id => document.getElementById(id);
+  const film = id => 'https://www.youtube.com/shorts/' + id;
+  const cover = (id, w) => '/.netlify/images?w=' + w + '&url=' + encodeURIComponent('https://i.ytimg.com/vi/' + id + '/sardefault.jpg');
+  const london = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' });
+  const link = (id, text) => Object.assign(document.createElement('a'), { href: film(id), textContent: text });
+
+  // One film has two videos, English and Hindi, that come out on the same day.
+  const pairUp = ({ en = [], hi = [] }) => {
+    const days = new Map();
+    for (const [lang, list] of [['en', en], ['hi', hi]]) for (const v of list) {
+      const day = london.format(new Date(v.published));
+      const pair = days.get(day) || { day };
+      pair[lang] = pair[lang] || v;
+      days.set(day, pair);
+    }
+    return [...days.values()].sort((a, b) => a.day < b.day ? 1 : -1);
+  };
+  const name = p => (p.en || p.hi).title.split(' | ')[0].trim();
+  // Without a cover of ours YouTube has another picture of the film.
+  const picture = (id, w, alt) => {
+    const img = Object.assign(new Image(), { alt, loading: w < 500 ? 'lazy' : 'eager' });
+    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + id + '/oardefault.jpg'; };
+    img.src = cover(id, w);
+    return img;
+  };
+
+  window.newest.then(data => {
+    const films = data ? pairUp(data) : [];
+    if (!films.length) return;
+    const now = films.find(p => p.en && p.hi) || films[0];
+    const main = now.en || now.hi;
+    if (!(now.en && now.en.id === 'XqNYR9JsqGI')) {
+      byId('title').textContent = name(now);
+      byId('still').href = film(main.id);
+      if (now.day !== '2026-12-31') byId('still').replaceChildren(picture(main.id, 900, ''));
+      byId('watch').replaceChildren(...[now.en && link(now.en.id, 'Watch in English'), now.hi && link(now.hi.id, 'Watch in Hindi')].filter(Boolean));
+    }
+    const others = films.filter(p => p !== now).slice(0, 12);
+    if (!others.length) return;
+    byId('reel').replaceChildren(...others.map(p => {
+      const li = document.createElement('li'), a = link((p.en || p.hi).id, ''), langs = document.createElement('p');
+      a.append(picture((p.en || p.hi).id, 360, name(p)));
+      langs.append(...[p.en && link(p.en.id, 'English'), p.hi && link(p.hi.id, 'Hindi')].filter(Boolean));
+      li.append(a, langs);
+      return li;
+    }));
+    byId('more').hidden = false;
+  });
+}
+</script>
+</body>
+</html>

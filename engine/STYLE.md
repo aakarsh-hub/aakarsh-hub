@@ -147,14 +147,12 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
 - 22 Dec: the three queued videos with a product (milk jug 30 Dec, soda bottles 1 Jan, sink 4 Jan) were re-captioned this way on
   YouTube, Facebook and Instagram.
 
-## Link page (17 Dec 2026)
-- Public link-in-bio page: https://nevernoticed.netlify.app (Netlify project "nevernoticed", site id dfecd469-fb64-48f3-b816-db58c10875f5, Aakarsh's Netlify account). Source: engine/linkpage/build.py → index.html. To update: rebuild, zip index.html, and drop the zip on app.netlify.com/projects/nevernoticed/deploys (the cloud and Mac shells can't reach Netlify's deploy API; Chrome drag-and-drop works).
-- Moved off claude.ai/artifact/... on 17 Dec because Amazon Associates refused that address ("appears popular and may not be owned by you"); nevernoticed.netlify.app IS in the Associates website list.
-- Contents: Nev hero, follow buttons (YouTube, TikTok, Instagram, Facebook), one tap-to-reveal card per object video (question → one-line secret → Amazon UK link with tag nevernotice03-21), Associates disclosure, no prices.
+## Link page (new on 31 Dec 2026)
+- https://nevernoticed.netlify.app; source and how-to: engine/linkpage/README.md. It shows the newest pair of films, English and Hindi, by itself (it reads the public feeds of both YouTube channels). Scheduled runs do nothing for it and put nothing online there.
+- It links to all eight accounts. The 13 answers of the first videos stay on it with their Amazon links (tag nevernotice03-21, every such line begins with "Ad", the Associates sentence, no prices). The new films get no product links.
+- The address has to stay as it is: Amazon Associates refused a claude.ai address on 17 Dec, and nevernoticed.netlify.app IS in the Associates website list.
 - Set as: YouTube channel link "Things from our videos", Facebook Page link "Things from our videos". Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).
 - Captions: exact wording per platform is in the batch prompt, step 7 ("Ad · 🛒 <what it is>…"). YouTube descriptions carry "More everyday secrets: https://nevernoticed.netlify.app" before the hashtags; on Facebook that line is the first comment ("v20"). Never a raw URL in Instagram/TikTok captions. A caption may point to the bio only when that product's card is live.
-- Scheduled runs prepare the page (build.py reads imgs.json next to it since 22 Dec; run it, look at phone width, commit) but can't put it online: they list the new cards under "Add to link page" and Aakarsh has it uploaded in chat.
-- 22 Dec: three cards added (milk jug, soda bottles, sink) and every product link labelled "Ad · Amazon UK". Online since 23 Dec (11 cards, checked live).
 
 ## v15 (17 Dec 2026, approved by Aakarsh) — loops, shorter singles, two-sided questions
 - SEAMLESS LOOP on every v14+ video: build_q's V14_CARD now sets loop=True. The engine crossfades the last 0.5 s into frame 0 (test: last frame vs first differs ~0.6%), the music tail crossfades into the music's own start and the end no longer dips in volume. Script side, CHANGED 23 Dec ("v19"): the last spoken line is a finished sentence; only the picture and the music loop.
@@ -542,7 +540,7 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
 - Tracker reading of 27 Dec: Facebook figures of older rows are left as they were, because today's report counts plays differently (lower).
 - 27 Dec, after Aakarsh's yes: everything scheduled. YouTube: compilation oCTnAMksF60 (30 Dec 17:00), planes I4XQujkH8Ig (3 Jan, 3D), zipper FgPFACbpRb0 (5), street VAiVwdHpK2g (6, 3D), floor AHVoyT_ej3Q (7), toilet tCVsb1eQNkI (8), buttons OD08v4nKLzc (9, 3D), seat belt WCB4uWgM44Q (10); traffic lights XQbruANVEEs moved to 11 Jan. Files went straight to vidIQ (localFile) and Buffer (upload_asset file); Metricool took Buffer's asset link.
 - Buffer queue: planes and zipper are scheduled on both channels. Waiting as dated drafts for the QUEUE MOVER: street 6 Jan, floor 7, toilet 8, buttons 9, seat belt 10, traffic lights 11 (Instagram and TikTok each).
-- Link page: the zip and floor cards are online (checked on 27 Dec, 13:50: the live page has the same 13 product cards as linkpage/index.html).
+- Link page: replaced on 31 Dec 2026, see "Link page" above.
 - SWAPPED on all four platforms on 27 Dec, 13:50, after his yes: the plane list (3 January) and the buttons list (9 January) in realistic 3D instead of the picture versions, and the street list in realistic 3D on 6 January instead of the breath
   video. The ids above are the new ones; everything else is in ideas_backlog.md, "SWAPS DONE". Old private YouTube copies, never publish: K3LfbDCjcJg (planes), gSkk9P4uJlo (buttons).
 - The breath video has a new file since 30 Dec: videos_3d/breath.mp4 for Wed 13 January ("v27", end). The picture version Dw3wG3totHc and the files in videos_2027-01-12 are never published.
@@ -609,6 +607,7 @@ your phone · a school bus or train · a shirt (script ready) · baby gear (scri
   6b30f819e1a66c0620b9666c; 11 Jan traffic lights 6b2845b0f2c012c1b780e4ea / 6b2845b0f2c012c1b780e4ec.
 - 31 DECEMBER, FACEBOOK 12:00: the ball drop Reel goes through vidIQ (post c4c919fa-6648-4456-ada4-43c0d03d49ef), the first one of ours; its Metricool post is a draft (uuid 6234888352116983325), keep it as a draft. That makes 20 posts in
   Metricool in December. After it is out: is it a Reel, on time, with sound, and does the AI label show? Write the answer here.
+  ANSWER (31 Dec, looked at 14:06): the ball drop was taken off that night, so the first Reel of ours through vidIQ is the suitcase film (post b5af16d8-41ac-4da8-b91a-296fb4d357de): a real Reel, on time at 12:00, text right, with Facebook's "AI content" label. The sound was not checked by ear.
 - COVERS. 14 older Shorts have one now (windscreen, cabin lights, chair, Converse, towel, screws, padlock, rivets, plane window, F and J keys, coin, side mirror, pencil, tape measure), and the long video of 30 December on YouTube and Facebook. Looked at
   as a visitor on 29 December: the Shorts page shows our covers for all 18 public Shorts that have one. The page takes them from i.ytimg.com/vi/<id>/sardefault.jpg; oar1, oar2 and oardefault still hold the frame YouTube picked, so don't judge by those.
   Not covered yet, suggest it once: goosebumps E6lCvuCWX7M, the five flat ones of 6 to 10 December, and the scheduled singles (milk jug, ball drop, sink, zipper, floor, toilet, seat belt, traffic lights).
