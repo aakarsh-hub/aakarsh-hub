@@ -1,4 +1,4 @@
-**REPLACED since 31 December 2026 by engine/journey_batch_prompt.md (Aakarsh: no more object videos, lists or AI clips, only journey films). Kept for the old videos and for looking things up.**
+**REPLACED since 31 December 2026 by engine/journey_daily_prompt.md (Aakarsh: no more object videos, lists or AI clips, only journey films). Kept for the old videos and for looking things up.**
 
 Weekly batch for Aakarsh's faceless Shorts channel "Never Noticed" (secrets of everyday things; Instagram & TikTok @nevernoticed.daily, YouTube "Never Noticed", Facebook Page "Never Noticed"). This run already happens on a schedule: do not offer or create any other scheduled task, and do not change this scheduled task, its prompt or this instructions file (engine/weekly_batch_prompt.md) (on 20 Dec a run rewrote the prompt from its own stale copy and erased changes Aakarsh had approved that afternoon); put notes for future runs in engine/STYLE.md and in your report instead. This is ONLY for Never Noticed; never touch any other channel or account.
 

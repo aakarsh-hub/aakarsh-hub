@@ -7,6 +7,7 @@
   sound  <scene>                         voice + the channel's music + ambience + effects, at -14 LUFS
   finish <scene> [OUT.mp4]               join, add the sound, run every check
   all    <scene> [OUT.mp4]               voice, render, sound, finish
+  film   <name>                          a film in two languages: <name>_hi draws the picture, <name>_en puts its own words on it; sound, checks, movement, videos_3d, light and AI-marked copies. Safe to start again
 A scene is two files: scenes/<scene>.json (words, sounds) and scenes/<scene>.js (the 3D). README.md explains both."""
 import concurrent.futures as cf, difflib, hashlib, itertools, json, math, os, re, subprocess, sys
 import numpy as np
@@ -467,7 +468,29 @@ def check(n, f):
 
 def finish(n, out=None):
     out = out or P(n, n + '.mp4'); run('ffmpeg', '-loglevel', 'error', '-y', *(['-i', P(n, 'silent.mp4'), '-i', P(n, 'sound.wav'), '-map', '0:v', '-map', '1:a'] if not layered(n) else ['-i', P(pic(n), 'clean.mp4'), '-i', P(n, 'sound.wav'), '-i', P(n, 'words.mov'), '-filter_complex', '[2:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva444p[w];[0:v][w]overlay=format=yuv420,format=yuv420p[v]', '-map', '[v]', '-map', '1:a']), '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', *(['-maxrate', '9M', '-bufsize', '18M'] if spec(n).get('look') == 'real' else []), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
-    print(f'{n}: {out}'); print('all checks passed' if check(n, out) else 'look at the lines marked LOOK')
+    print(f'{n}: {out}'); ok = check(n, out); print('all checks passed' if ok else 'look at the lines marked LOOK'); return ok
+
+
+def film(name):
+    """<name>_hi and <name>_en over one picture, from the drawing to the files that are sent and posted.  Voices, scene and draft must be right before.  Start it in the background: about 75 minutes, finished pieces are kept"""
+    import shutil, time
+    both = [name + x for x in ('_hi', '_en') if os.path.exists(os.path.join(ROOT, 'scenes', name + x + '.json'))]; bad = []; V = os.path.join(os.path.dirname(ENGINE), 'videos_3d'); os.makedirs(V, exist_ok=True)
+    if not both:
+        raise SystemExit(f'no scenes/{name}_hi.json or {name}_en.json')
+    for n in both:                                              # the Hindi version first: the English lines start where its lines start
+        if not (os.path.exists(P(n, 'voice.wav')) and os.path.exists(os.path.join(ROOT, 'data', n + '.json'))):
+            voice(n)
+    for n in both:
+        t0 = time.time(); clips(n); render(n); sound(n); f = P(n, n + '.mp4'); ok = finish(n)
+        m = subprocess.run([sys.executable, os.path.join(ENGINE, 'motion.py'), f], capture_output=True, text=True); print(m.stdout.strip() or m.stderr[-300:]); bad += [] if ok and m.stdout.strip().endswith('ok') else [n]
+        shutil.copy(f, os.path.join(V, n + '.mp4')); run('ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium', '-maxrate', '2700k', '-bufsize', '5400k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', P(n, n + '_light.mp4'))
+        try:                                                    # the marked copy is for Facebook, which has no switch for "made with AI" in its scheduling
+            import c2pa                                         # noqa: F401
+        except ImportError:
+            subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'c2pa-python'])
+        k = subprocess.run([sys.executable, os.path.join(ENGINE, 'ai_mark.py'), f, P(n, n + '_ai.mp4')], capture_output=True, text=True); mb = lambda x: os.path.getsize(x) / 1e6 if os.path.exists(x) else 0
+        print(f"{n}: videos_3d/{n}.mp4 {mb(f):.0f} MB, to send: {n}_light.mp4 {mb(P(n, n + '_light.mp4')):.0f} MB, for Facebook: " + (f'{n}_ai.mp4' if k.returncode == 0 else 'NO marked copy: ' + k.stderr[-200:]) + f', {(time.time() - t0) / 60:.0f} minutes', flush=True)
+    print(f'FILM {name}: ' + ('everything ok' if not bad else 'LOOK at ' + ', '.join(bad)), flush=True); return not bad
 
 
 if __name__ == '__main__':
@@ -499,3 +522,5 @@ if __name__ == '__main__':
         sound(n)
     if step in ('finish', 'all'):
         finish(n, rest[0] if rest else None)
+    if step == 'film':
+        sys.exit(0 if film(n) else 1)

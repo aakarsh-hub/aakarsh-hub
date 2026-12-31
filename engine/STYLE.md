@@ -665,7 +665,7 @@ STATUS: approved on 29 Dec, 23:09 ("Yes" to the three rules, the two remakes and
 - WINDSOR, tell Aakarsh in the report of 3 January: his account is on the free start period. After its first 30 days (about mid-January) the free plan keeps ONE account only. Then the comment replies on the other platforms, and covers and playlists on YouTube, stop unless another way is ready.
 
 ## v29 (31 Dec 2026): JOURNEY FILMS replace everything else; two languages; how not to look mass-produced
-What Aakarsh decided and what is still open stands in engine/decisions.md (only his main chat changes it). How the week runs: engine/journey_batch_prompt.md. How films are built: v28 above and kit3d/README.md.
+What Aakarsh decided and what is still open stands in engine/decisions.md (only his main chat changes it). How a day runs: engine/journey_daily_prompt.md (one film a day since 31 Dec; first run 1 Jan). How films are built: v28 above and kit3d/README.md.
 - WHY (his words, 31 Dec, 00:39): "I'm not planning to continue never noticed current videos as we haven;t got good response from them yet so planning to replace them with these current kind of videos." The numbers agree: about 30 videos brought 64,451 views on YouTube (47% of them from ONE plane list), 81,510 plays on
   Facebook, 20,553 views on Instagram and 11,860 on TikTok, but only about 93 followers in all. Planes and travel were the exception.
 - WHAT THE PLATFORMS SAY (read 31 Dec 2026)
@@ -675,9 +675,10 @@ What Aakarsh decided and what is still open stands in engine/decisions.md (only 
   - The same film in two languages: fine on Facebook (own Pages), on YouTube a new voice and translated titles make it a new video (https://air.io/en/channel-protection/dubbed-and-translated-channels-when-youtube-calls-them-reused-content; a few creators had to appeal). Instagram recommends only the original of identical Reels
     (https://creators.instagram.com/blog/recommendations-and-originality): compare the two accounts after the first week. Every channel needs its own followers and views to earn; one AdSense account can serve both channels.
   - TikTok pays for views in the UK, not in India, and can't be opened there: English only. AdSense can't change its country: set it up after his move to India in February.
-- SO NO TWO FILMS OF A WEEK ARE ALIKE in: story form, person, colours and light, music, first picture and sentence, last line (journey_batch_prompt.md, 2). What stays: the 3D look, the narrator, small captions with the orange word, dark labels, the follow box: that is our face, not a template story.
+- SO NO FILM IS LIKE ONE OF THE FIVE BEFORE IT in: story form, person, colours and light, music, first picture and sentence, last line (journey_daily_prompt.md, 2). What stays: the 3D look, the narrator, small captions with the orange word, dark labels, the follow box: that is our face, not a template story.
   A change of the look itself (captions, opening, camera style, colours) is for the viewers, not a protection: suggest one only when the average share watched falls three weeks in a row, and make it only after his yes (decisions.md, TEMPLATE; no fixed rhythm of 25 films any more).
 - MUSIC: engine/scores.py has seven styles of our own (tabla, mallets, strings, keys, ticks, bounce, pulse), all calculated, with key, tempo and seed. Before 31 Dec every video had the same drums and arpeggio: exactly what YouTube names.
+- THIS WEEK (one change a week, from the numbers of the Monday run): nothing yet; the first numbers come on Monday 4 January.
 - TWO LANGUAGES: kit3d/README.md, "Two languages over one picture". New films draw the picture once (about an hour) and each language's words on top (5 minutes). Tested on 31 Dec.
 - THE ENGLISH SUITCASE FILM (suitcase_en) is read by Liam, recorded on 31 Dec at 00:49, his last day; engine/same_voice.py said 0.956, the same voice. From the next film on another narrator is needed (decisions.md).
 - SIZE: a film in two languages adds about 120 MB to the repository (4 GB on 31 Dec). Tell him at 8 GB; then finished films could go into GitHub releases instead.
@@ -697,7 +698,8 @@ There is no guarantee: in November 2026 many AI and faceless channels reported t
 8. TWO CHANNELS OF ONE OWNER HANG TOGETHER (https://air.io/en/channel-protection/suspended-due-to-a-related-channel-why-one-youtube-suspension-takes-down-your-other-channels, https://support.google.com/youtube/answer/1727191?hl=en): strikes or a suspension of one can cost the other its money. So the same care for both; never apply with one while the other is suspended; apply with one first and learn from it.
    The Hindi film is a new video for YouTube (own voice, title, description) and Instagram doesn't treat a new voice-over as a copy (https://creators.instagram.com/blog/recommendations-and-originality), but some one-person channels had to appeal: the Hindi channel's description names the English one.
 
-### Films made (the batch adds a line for every film and looks here before it chooses the next ones)
-| Date | Film | Story form | Person | Look | Music | First line | Last line |
-|---|---|---|---|---|---|---|---|
-| 30 Dec 2026 (en: 31 Dec) | suitcase_hi, suitcase_en | a thing on its way | Rahul, young man, dark jacket over a red shirt | airport, cool blue and steel, yellow case | pulse, 92 | a question: where does your suitcase really go? | peel off the old tags |
+### Films made (every run adds a line and looks here before it chooses the next film)
+"Goes out" = the day on the English accounts, or "waits for his yes"; the Hindi day is added when there is one.
+| Made | Goes out | Film | Story form | Person | Look | Music | First line | Last line |
+|---|---|---|---|---|---|---|---|---|
+| 30 Dec 2026 (en: 31 Dec) | 31 Dec 2026 (Hindi: not yet) | suitcase_hi, suitcase_en | a thing on its way | Rahul, young man, dark jacket over a red shirt | airport, cool blue and steel, yellow case | pulse, 92 | a question: where does your suitcase really go? | peel off the old tags |
