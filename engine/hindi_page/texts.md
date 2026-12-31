@@ -1,19 +1,19 @@
-# The Hindi page: texts and picture (31 December 2026)
-Name everywhere: Never Noticed हिंदी (recommended; decisions.md says whether he agreed). User name: nevernoticedhindi (free on Instagram and TikTok on 31 December). Picture: picture.png (drawn by picture.py: an eye with a jet engine in it, our navy, teal and yellow).
-**Instagram** name (64 characters at most): Never Noticed हिंदी | कभी गौर किया?
-Bio (150):
-रोज़ दिखने वाली चीज़ें, जिन पर आपने कभी गौर नहीं किया 👀
-3D में देखिए, अंदर क्या होता है ✈️
+# The Hindi accounts: texts and pictures (31 December 2026; all text in English, his words of 03:41)
+Name everywhere: Never Noticed Hindi. User name: nevernoticedhindi. Pictures: his own four (31 Dec, 03:40), prepared for each place; the name of a toy brand was wiped off the brick in them: never_noticed_profile.jpg, _banner.jpg (YouTube), _facebook_cover.jpg, _watermark.jpg.
+**Instagram** name: Never Noticed Hindi | Daily Secrets
+Bio (150 at most):
+Everyday things you've never really noticed 👀
+See inside them in 3D, told in Hindi ✈️
 English: @nevernoticed.daily
-**TikTok** name (30): Never Noticed हिंदी · bio (80): रोज़ की चीज़ें, अंदर से देखिए 👀 English: @nevernoticed.daily
-**Facebook** name: Never Noticed Hindi · category: Digital creator · bio (101): रोज़ दिखने वाली चीज़ें, जिन पर आपने कभी गौर नहीं किया। 3D में देखिए, अंदर क्या होता है।
+**TikTok** name: Never Noticed Hindi · bio (80 at most): Everyday things from the inside, in Hindi 👀 English: @nevernoticed.daily
+**Facebook** name: Never Noticed Hindi · category: Digital creator · bio (101 at most): Everyday things you've never really noticed. See inside them in 3D, told in Hindi.
 **YouTube** description:
-रोज़ दिखने वाली चीज़ें, जिन पर आपने कभी गौर नहीं किया।
+Everyday things you've never really noticed, told in Hindi.
 
-चेक-इन के बाद आपका सूटकेस कहाँ जाता है? प्लेन से अजीब आवाज़ें क्यों आती हैं? हर वीडियो एक छोटी कहानी है, जो आपको 3D में चीज़ों के अंदर ले जाती है।
+Where does your suitcase go after check-in? Why does a plane make those strange noises? Every video is a short story that takes you inside one ordinary thing in 3D.
 
-हर 3D सीन इसी चैनल के लिए, AI की मदद से बनाया जाता है, और हर तथ्य दो स्रोतों से जाँचा जाता है।
+Every 3D scene is made for this channel with the help of AI, and the facts are checked against sources.
 
-यह Never Noticed का हिंदी चैनल है। English: youtube.com/@nevernoticed_daily
+This is the Hindi channel of Never Noticed. In English: youtube.com/@nevernoticed_daily
 
-आप किस चीज़ के अंदर झाँकना चाहेंगे? कमेंट में लिखिए।
+What would you like to look inside? Tell us in the comments.

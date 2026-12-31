@@ -1,0 +1,55 @@
+{
+ "title": "The Pilots Can't See the Runway. The Plane Lands Anyway.",
+ "picture": "fog_hi",
+ "fit": true,
+ "lang": "en",
+ "narrator": "Liam (vidIQ, recorded 31 Dec 2026, his last day)",
+ "note": "The English version of fog_hi: same picture, own narration. Facts and sources: fog_hi.json",
+ "say": [
+  "Thirty seconds to landing... and this is all your pilots can see.",
+  "At the window, Priya sees white too. But from the runway, two radio beams cut through the fog.",
+  "One says left or right. The other, up or down. Where they meet... is an invisible ramp.",
+  "Normally, ninety-nine landings in a hundred are flown by hand.",
+  "But in fog like this, at least two autopilots fly together, checking each other.",
+  "The pilots' hands stay ready. One doubt, and the plane climbs away.",
+  "Under the belly, a radio wave measures the last few feet. Fifty... thirty... ten.",
+  "The nose lifts by itself...",
+  "and the wheels touch down, right on the center line. Only now, the lights appear!",
+  "So if planes can land without seeing... why is yours late in fog?",
+  "Because metal bends those beams. So planes on the ground wait farther back, and gaps in the air grow.",
+  "On a clear day, Heathrow lands over forty planes an hour. In thick fog, under thirty.",
+  "So next time it's all white outside... relax. Your plane can see just fine."
+ ],
+ "show": {
+  "ninety-nine": "99",
+  "hundred": "100",
+  "fifty": "50",
+  "thirty": "30",
+  "ten": "10",
+  "forty": "40"
+ },
+ "tail": 0.85,
+ "answer": [
+  1,
+  "window"
+ ],
+ "posts": {
+  "youtube": {
+   "title": "The Pilots Can't See the Runway. The Plane Lands Anyway.",
+   "text": "In thick fog the plane follows two radio beams to the runway while at least two autopilots fly it and check each other.\n\nWould you rather land by computer or by pilot? One word 👇\n\nSources: Cathay Pacific, NATS (UK air traffic control), BALPA.\nWritten and built in 3D for Never Noticed. The narrator is an AI voice.\n\nMore hidden journeys: https://nevernoticed.netlify.app\n\n#shorts #aviation #travel #howitworks",
+   "tags": [
+    "how do planes land in fog",
+    "autoland explained",
+    "instrument landing system",
+    "can planes land in fog",
+    "why are flights delayed in fog",
+    "aviation facts",
+    "how planes land",
+    "3d animation"
+   ]
+  },
+  "instagram": "30 seconds to landing, and the pilots can't see a thing ✈️🌫️\n\nWhat brings the plane down anyway: two radio beams, two autopilots and a voice that counts the last feet.\n\nComputer or pilot, who would you rather land with? 👇\n\n#aviation #travel #howitworks #didyouknow #3danimation",
+  "facebook": "30 seconds to landing, and the pilots can't see a thing ✈️🌫️ What brings the plane down anyway: two radio beams, two autopilots and a voice that counts the last feet.\n\nComputer or pilot, who would you rather land with? 👇\n\n#aviation #travel #howitworks #didyouknow",
+  "tiktok": "how do planes land in fog ✈️🌫️ the pilots can't see the runway either. computer or pilot, who would you rather land with? 👇 #aviation #planes #travel #howitworks #3danimation"
+ }
+}

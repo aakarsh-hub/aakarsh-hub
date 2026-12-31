@@ -1,0 +1,382 @@
+{
+ "title": "The Pilots Can't See the Runway. The Plane Lands Anyway.",
+ "lang": "hi",
+ "look": "real",
+ "long": true,
+ "layers": true,
+ "with": "fog_en",
+ "narrator": "Raju (vidIQ), a touch deeper",
+ "sources": [
+  "Two radio beams, one for left and right (localizer), one for the way down (glideslope): https://www.cathaypacific.com/cx/en_IN/inspiration/cathay-stories/how-we-fly-autoland-systems-on-aircraft.html , https://migflug.com/jetflights/how-autoland-cat-iii-landing-blind-works/ (3 degrees)",
+  "99 landings in 100 by hand: Cathay Pacific's captain (99%, page above); British pilots' union BALPA: fewer than 1% automatic, https://www.balpa.org/?p=1634",
+  "At least two autopilots that check each other, often three: https://en.wikipedia.org/wiki/Autoland , migflug page above (two or three; if one fails high up, they climb away and try again). A few airlines land by hand with a head-up display instead",
+  "The radio altimeter measures the last feet, the nose lifts at about 50 feet: https://en.wikipedia.org/wiki/Autoland , migflug page above (within a few feet; from touchdown the computer also steers along the centre line)",
+  "Metal bends the beams, planes on the ground wait farther back, wider gaps in the air (up to 50% more): https://nats.aero/blog/?p=12033 , https://nats.aero/blog/2025/10/low-visibility-procedures-what-you-need-to-know/ , Cathay page above",
+  "Heathrow, landings an hour: 40-45 on a normal day (air traffic control NATS, 2014: https://assets.publishing.service.gov.uk/media/5a7d8ff9e5274a6b89a50cdb/15-operational-risk--airspace-resilience.pdf); 44 in good weather, 22-30 in low visibility (paper for the 11th Air Navigation Conference of ICAO, 2003: https://www.icao.int/sites/default/files/Meetings/AMC/MA/Eleventh%20Air%20Navigation%20Conference%20%28ANConf11%29/anconf11_ip040_app_en.pdf); a Heathrow controller: 24, with the new system 28-30 (https://www.flyertalk.com/forum/british-airways-executive-club/1809471-why-there-delays-fog-printerfriendly.html). So: over forty, under thirty",
+  "How far one sees in the thickest fog a plane may still land in: 50 m at Delhi (https://www.tribuneindia.com/news/delhi/delhi-airport-geared-up-for-safe-flight-ops-during-fog-184700), usually 75 m (migflug; https://www.businesstoday.in/india/story/explained-why-even-cat-iii-compliant-flights-get-hit-by-low-visibility-during-fog-507230-2025-12-18). Only for a label, for example: 75 m = one jumbo jet",
+  "370 feet high at 30 seconds: about 140 knots on a 3 degree path = 740 feet a minute (calculated)"
+ ],
+ "say": [
+  "लैंडिंग में सिर्फ तीस सेकंड... और पायलट को बाहर बस इतना दिख रहा है।",
+  "प्रिया को भी खिड़की से सब सफेद दिखता है। लेकिन रनवे से, दो रेडियो बीम कोहरे को चीरती आ रही हैं।",
+  "एक बताती है, बाएँ या दाएँ। दूसरी, ऊपर या नीचे। जहाँ दोनों मिलती हैं, वही है रनवे का अदृश्य रास्ता।",
+  "आम दिनों में सौ में से निन्यानवे लैंडिंग पायलट हाथ से करते हैं।",
+  "लेकिन ऐसे कोहरे में, कम से कम दो ऑटोपायलट साथ उड़ाते हैं, और एक दूसरे को चेक करते हैं।",
+  "पायलट के हाथ तैयार रहते हैं। ज़रा सा शक हुआ, तो जहाज़ वापस ऊपर।",
+  "नीचे से एक रेडियो वेव ज़मीन से टकराकर बताती है, ज़मीन कितनी पास है। पचास... तीस... दस।",
+  "जहाज़ की नाक अपने आप उठती है...",
+  "और पहिए ठीक बीच की लाइन पर उतरते हैं। लाइटें अब जाकर दिखती हैं!",
+  "तो जहाज़ जब बिना देखे उतर सकता है, कोहरे में फ्लाइट लेट क्यों होती है?",
+  "क्योंकि मेटल इन बीम को मोड़ देता है। इसलिए ज़मीन पर जहाज़ दूर रुकते हैं, और हवा में दूरी बढ़ती है।",
+  "साफ मौसम में लंदन के हीथ्रो पर हर घंटे चालीस से ज़्यादा जहाज़ उतरते हैं। घने कोहरे में, तीस से कम।",
+  "तो अगली बार बाहर सब सफेद हो, तो घबराइए मत। आपका जहाज़ साफ देख रहा है।"
+ ],
+ "cap": [
+  [
+   [
+    "लैंडिंग में सिर्फ",
+    "Landing in just"
+   ],
+   [
+    "तीस सेकंड...",
+    "thirty seconds..."
+   ],
+   [
+    "और पायलट को",
+    "and all the pilots"
+   ],
+   [
+    "बाहर बस इतना",
+    "can see outside"
+   ],
+   [
+    "दिख रहा है।",
+    "is this."
+   ]
+  ],
+  [
+   [
+    "प्रिया को भी",
+    "Priya, too,"
+   ],
+   [
+    "खिड़की से",
+    "at her window,"
+   ],
+   [
+    "सब सफेद दिखता है।",
+    "sees only white."
+   ],
+   [
+    "लेकिन रनवे से,",
+    "But from the runway,"
+   ],
+   [
+    "दो रेडियो बीम",
+    "two radio beams"
+   ],
+   [
+    "कोहरे को चीरती",
+    "cut through"
+   ],
+   [
+    "आ रही हैं।",
+    "the fog."
+   ]
+  ],
+  [
+   [
+    "एक बताती है,",
+    "One says"
+   ],
+   [
+    "बाएँ या दाएँ।",
+    "left or right."
+   ],
+   [
+    "दूसरी,",
+    "The other,"
+   ],
+   [
+    "ऊपर या नीचे।",
+    "up or down."
+   ],
+   [
+    "जहाँ दोनों मिलती हैं,",
+    "Where they meet"
+   ],
+   [
+    "वही है रनवे का",
+    "is an invisible"
+   ],
+   [
+    "अदृश्य रास्ता।",
+    "path to the runway."
+   ]
+  ],
+  [
+   [
+    "आम दिनों में",
+    "On normal days,"
+   ],
+   [
+    "सौ में से निन्यानवे",
+    "99 in 100 landings"
+   ],
+   [
+    "लैंडिंग पायलट",
+    "are flown by pilots"
+   ],
+   [
+    "हाथ से करते हैं।",
+    "by hand."
+   ]
+  ],
+  [
+   [
+    "लेकिन ऐसे कोहरे में,",
+    "But in fog like this,"
+   ],
+   [
+    "कम से कम दो",
+    "at least two"
+   ],
+   [
+    "ऑटोपायलट साथ उड़ाते हैं,",
+    "autopilots fly together"
+   ],
+   [
+    "और एक दूसरे को",
+    "and check"
+   ],
+   [
+    "चेक करते हैं।",
+    "each other."
+   ]
+  ],
+  [
+   [
+    "पायलट के हाथ",
+    "The pilots' hands"
+   ],
+   [
+    "तैयार रहते हैं।",
+    "stay ready."
+   ],
+   [
+    "ज़रा सा शक हुआ,",
+    "One doubt,"
+   ],
+   [
+    "तो जहाज़ वापस ऊपर।",
+    "and the plane climbs."
+   ]
+  ],
+  [
+   [
+    "नीचे से",
+    "From below,"
+   ],
+   [
+    "एक रेडियो वेव",
+    "a radio wave"
+   ],
+   [
+    "ज़मीन से टकराकर",
+    "bounces off the ground"
+   ],
+   [
+    "बताती है,",
+    "and tells"
+   ],
+   [
+    "ज़मीन कितनी पास है।",
+    "how close it is."
+   ],
+   [
+    "पचास...",
+    "50..."
+   ],
+   [
+    "तीस...",
+    "30..."
+   ],
+   [
+    "दस।",
+    "10."
+   ]
+  ],
+  [
+   [
+    "जहाज़ की नाक",
+    "The nose"
+   ],
+   [
+    "अपने आप उठती है...",
+    "lifts by itself..."
+   ]
+  ],
+  [
+   [
+    "और पहिए",
+    "and the wheels"
+   ],
+   [
+    "ठीक बीच की लाइन पर",
+    "touch down right on"
+   ],
+   [
+    "उतरते हैं।",
+    "the center line."
+   ],
+   [
+    "लाइटें अब जाकर",
+    "Only now,"
+   ],
+   [
+    "दिखती हैं!",
+    "the lights appear!"
+   ]
+  ],
+  [
+   [
+    "तो जहाज़ जब",
+    "So if planes can"
+   ],
+   [
+    "बिना देखे उतर सकता है,",
+    "land without seeing,"
+   ],
+   [
+    "कोहरे में फ्लाइट",
+    "why are flights"
+   ],
+   [
+    "लेट क्यों होती है?",
+    "late in fog?"
+   ]
+  ],
+  [
+   [
+    "क्योंकि मेटल",
+    "Because metal"
+   ],
+   [
+    "इन बीम को मोड़ देता है।",
+    "bends those beams."
+   ],
+   [
+    "इसलिए ज़मीन पर जहाज़",
+    "So planes on the ground"
+   ],
+   [
+    "दूर रुकते हैं,",
+    "wait farther back,"
+   ],
+   [
+    "और हवा में",
+    "and in the air,"
+   ],
+   [
+    "दूरी बढ़ती है।",
+    "the gaps grow."
+   ]
+  ],
+  [
+   [
+    "साफ मौसम में",
+    "On a clear day,"
+   ],
+   [
+    "लंदन के हीथ्रो पर",
+    "at London Heathrow,"
+   ],
+   [
+    "हर घंटे चालीस से ज़्यादा",
+    "over 40 planes an hour"
+   ],
+   [
+    "जहाज़ उतरते हैं।",
+    "touch down."
+   ],
+   [
+    "घने कोहरे में,",
+    "In thick fog,"
+   ],
+   [
+    "तीस से कम।",
+    "under 30."
+   ]
+  ],
+  [
+   [
+    "तो अगली बार",
+    "So next time"
+   ],
+   [
+    "बाहर सब सफेद हो,",
+    "it's all white outside,"
+   ],
+   [
+    "तो घबराइए मत।",
+    "don't worry."
+   ],
+   [
+    "आपका जहाज़",
+    "Your plane"
+   ],
+   [
+    "साफ देख रहा है।",
+    "can see just fine."
+   ]
+  ]
+ ],
+ "gap": [
+  0.32,
+  0.22,
+  0.28,
+  0.22,
+  0.24,
+  0.34,
+  0.18,
+  0.1,
+  0.4,
+  0.26,
+  0.24,
+  0.34,
+  0
+ ],
+ "tail": 0.85,
+ "answer": [
+  1,
+  "प्रिया"
+ ],
+ "music": {
+  "style": "ticks",
+  "bpm": 104,
+  "key": 3,
+  "seed": 21,
+  "lufs": -32
+ },
+ "fx": [],
+ "ambience": [],
+ "posts": {
+  "youtube": {
+   "title": "How Planes Land in Fog When Pilots Can't See | Explained in Hindi",
+   "text": "In thick fog the plane follows two radio beams to the runway while at least two autopilots fly it and check each other. Told in Hindi, with English captions.\n\nWould you rather land by computer or by pilot? One word 👇\n\nSources: Cathay Pacific, NATS (UK air traffic control), BALPA.\nWritten and built in 3D for Never Noticed Hindi. The narrator is an AI voice.\n\nIn English: https://www.youtube.com/@nevernoticed_daily\n\n#shorts #hindi #aviation #travel",
+   "tags": [
+    "how planes land in fog hindi",
+    "autoland in hindi",
+    "flight facts hindi",
+    "kohre mein plane kaise utarta hai",
+    "aeroplane facts hindi",
+    "delhi fog flight",
+    "ils explained hindi",
+    "3d animation hindi"
+   ]
+  },
+  "instagram": "30 seconds to landing, and the pilots can't see a thing ✈️🌫️\n\nTwo radio beams, two autopilots and a voice that counts the last feet bring the plane down. Told in Hindi.\n\nComputer or pilot, who would you rather land with? 👇\n\n#aviation #travel #hindi #delhifog #3danimation",
+  "facebook": "30 seconds to landing, and the pilots can't see a thing ✈️🌫️ Two radio beams, two autopilots and a voice that counts the last feet bring the plane down. Told in Hindi.\n\nComputer or pilot, who would you rather land with? 👇\n\n#aviation #travel #hindi #delhifog",
+  "tiktok": "how do planes land in fog ✈️🌫️ told in hindi. computer or pilot, who would you rather land with? 👇 #aviation #planes #hindi #travel #3danimation"
+ }
+}

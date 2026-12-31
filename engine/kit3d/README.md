@@ -3,6 +3,18 @@
 TWO LOOKS. The toy-like look (one object, cut open, in one shot that never stops: `zipper`, `seatbelt`, `toilet`) is the first part of this file. **The realistic look** (scanned surfaces, photographed places, several shots:
 `manhole`, `planes`) is the default for new lists and for the video over a minute since 26 Dec 2026: read "The realistic look" further down first, then the parts here that it uses (story, voice, Nev, sounds, checks).
 
+## Ready parts (31 Dec 2026): look here before you build anything
+Everything below stands in a finished scene. Copy the block into the new scene (search for the capitals in quotes), change size, colour and light. Never copy a whole shot: no film may look like the last five.
+- **Small helpers**, scenes/suitcase_hi.js, the first 40 lines: `many` (hundreds of the same thing), `glow` (light that shines through), `mg` (joins shapes), `noSh`, `sign` (letters on a board), the materials (alu, steel, rubber, glass …), `belt`, `curtain`, `bags`.
+- **See-through skin** (clear in the middle, bright at the edges): `glassy` in suitcase_hi.js, block "PB".
+- **Planes**: whole plane plane.js (`planes(K)(group,{fin:'#…'})`, `p.up(1)` = wheels in); see-through plane with floor, seats and holds: suitcase_hi.js "PB"; one engine that turns: noises.js "an engine"; belly with folding wheels: noises.js "BAY"; the wing from outside and the CABIN WALL WITH A WINDOW: planes.js "W" and "C".
+- **Cabin with passengers**: noises.js "A: the slice" (from the front), suitcase_hi.js "FL" (real people), seat.js "C: the cabin" (rows, lockers, the box above the seat).
+- **Cockpit**: noises.js "CK" (desk, screens with a horizon, levers, side windows; there Nev sits in it, 1 = 1 m, so real people fit; give it a windscreen in front). Pilots: real/people Pilot_Male_01, Pilot_Male_02, Pilot_Female_01, movements `m_sit_chair_idle_neutral_01`, `f_sit_chair_idle_neutral_01`. All names: python3 -c "import json;print(list(json.load(open('real/people/moves.json'))['moves']))" (never print the file itself, it is one endless line), `p.reach` for the hands.
+- **Runway and clouds**: noises.js "RW: the runway" and, two lines below, `mist` / `clouds(t,from,to,{…})` = soft clouds that fly past (fog: many, big, slow, in the light of the place).
+- **Roads, streets, people waiting**: street.js "the crossing", traffic_lights.js "A" and "D"; an underground platform and a lift: buttons.js "TB", "LF"; an office: buttons.js "O"; ground cut open: manhole.js "C".
+- **Halls**: check-in hall with people queueing suitcase_hi.js "HA"; machines behind it "SB", "SO", "RK"; a tunnel ride that bends "TU"; a thousand things of which five turn red "GR".
+- **Covers**: cover.py; the cover as the first picture of an Instagram copy: ig_cover.py.
+
 ## The toy-like look: one object, cut open, in one shot that never stops
 
 Made on 23 Dec 2026 for the 3D TEST (why and rules: engine/STYLE.md "v18"). It draws real 3D with three.js in a headless browser.
