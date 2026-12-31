@@ -21,6 +21,15 @@ Keep the list at three points at most: the newest point that is proven best push
 - Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first.
   27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
 
+## 31 December 2026
+NO NEW VIDEOS, FOURTH NIGHT RUNNING: Firecrawl refused the first search at 21:32 (no credits left, new ones in about 12 hours). 0 videos looked at, 0 comments. No idea was counted again, "FOR THE NEXT BATCH" stays as it is (its half sentence about Nev is out of date: no Nev in journey films).
+Instead: our own two finished journey films, first three seconds and one picture every three seconds, next to the pictures planned for the next films and Liam's recordings:
+- THE COLORED THING CAN BE THERE FROM THE START. The yellow suitcase fills the first picture and is in all of the first five (0 to 12 s). In the fog film the first second is an empty grey pane with a wiper, and the yellow line first shows after about 18 s.
+  Planned for the lift: the green rope at 14 s, for the train: the magenta rim at 10 s. Let it stand in the first picture without a label: a thing you see before you know what it does. Our own thinking, not proven by views; both films are too new to compare.
+- A FIRST PICTURE GAVE THE ANSWER AWAY AGAIN (29 Dec below): the train's track split at second 0, he says "you turn the track" at second 15. The meal's label said 41°F at second 0, he says it at 27.
+- Movement in the first three seconds: suitcase 16.4, fog 13.3. Says nothing about views.
+- Changed in ideas_backlog.md, pictures only (the English words are recorded): lift (lines 0 to 2), train (lines 0 and 1), airplane meal (line 0). Two open fact checks closed: the year 1854, lukewarm food.
+
 ## 30 December 2026
 NO NEW VIDEOS, THIRD NIGHT RUNNING: Firecrawl refused the first search again at 21:34 (credits used up, new ones in about 12 hours). 0 videos looked at, 0 comments. Every vidIQ search costs 5 credits, and the free web search gave 20 links without views.
 No idea was counted again, "FOR THE NEXT BATCH" stays as it is. Instead, scripts for the 11 January run were read again next to Liam's recordings:
