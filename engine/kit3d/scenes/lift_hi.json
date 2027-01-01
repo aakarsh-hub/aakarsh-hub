@@ -1,0 +1,393 @@
+{
+ "title": "The Lift Cable Snaps, and Nobody Falls",
+ "lang": "hi",
+ "look": "real",
+ "long": true,
+ "layers": true,
+ "with": "lift_en",
+ "narrator": "Raju (vidIQ), a touch deeper",
+ "sources": [
+  "Often four to eight cables, any one holds the car (only lifts with cables; hydraulic ones have none): https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm , https://www.scienceabc.com/innovation/how-safe-are-you-in-an-elevator",
+  "Governor wheel, flyweights that swing out, a hook that locks it, the rope pulls a lever: https://science.howstuffworks.com/transport/engines-equipment/elevator5.htm",
+  "The governor rope is a loop from the wheel at the top to a pulley at the bottom, fixed to the car: https://patents.google.com/patent/US5377786 , https://patents.google.com/patent/US5299661",
+  "Works without electric power, clamps the car to its rails: https://elevatorworld.com/article/elevators-tend-to-fall-upward-too ; wedges move up and in: https://www.firgelliauto.com/blogs/mechanisms/elevator-safety-gear",
+  "Counterweight = empty car plus 40 to 50% of the load, so a nearly empty car runs up when the brake fails: Elevator World and Science ABC (above), https://arlweb.msha.gov/s&hinfo/paper4.htm (many, not all, have protection for the way up)",
+  "1854, Crystal Palace, New York, rope cut with an axe, the platform fell a few inches: https://www.asme.org/topics-resources/content/elisha-graves-otis , https://www.scientificamerican.com/blog/anecdotes-from-the-archive/hold-the-elevator-how-otis-s-early-systems-worked/ (a few pages say 1853: the fair ran over both years)",
+  "Stuck: stay inside, alarm, never force the doors: https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know , https://www.otis.com/en/us/w/5-steps-to-take-if-your-elevator-stops"
+ ],
+ "say": [
+  "लिफ्ट दसवीं मंज़िल पर है... और तभी, उसकी एक केबल टूट जाती है।",
+  "विक्रम गिरता नहीं। लिफ्ट अक्सर चार से आठ केबलों पर टँगी होती है, और हर एक अकेले उसे सँभाल सकती है।",
+  "तो चलिए, सोच में ही सही, सारी केबल काट देते हैं।",
+  "लिफ्ट गिरने लगती है। लेकिन सबसे ऊपर एक पहिया है, जो हमेशा उसके साथ-साथ घूमता है।",
+  "रफ्तार हद से बढ़ी, तो पहिए के दो वज़न बाहर खुलते हैं, एक हुक फँसता है... और पहिया जाम।",
+  "पहिया रुक गया, पर लिफ्ट नहीं। तो पहिए की रस्सी एक लीवर खींच देती है।",
+  "विक्रम के पैरों के नीचे, स्टील के जबड़े दोनों पटरियाँ पकड़ लेते हैं... और लिफ्ट रुक जाती है।",
+  "इसमें बिजली का कोई काम नहीं। बत्ती चली जाए, तब भी ये पकड़ेगा।",
+  "पर हैरानी ये है। ब्रेक फेल हो, तो लगभग खाली लिफ्ट नीचे नहीं... ऊपर भागती है!",
+  "क्योंकि दूसरी तरफ लटका वज़न उससे भारी है। इसलिए कई लिफ्टें ऊपर जाते हुए भी खुद को रोक सकती हैं।",
+  "ये भरोसा अठारह सौ चौवन में बना। न्यूयॉर्क में एक आविष्कारक ने भीड़ के सामने अपनी रस्सी कटवा दी। वो बस कुछ इंच गिरा।",
+  "लिफ्ट कभी बीच में रुक जाए, तो दरवाज़ा मत खोलिए। अलार्म दबाइए, अंदर रहिए। वही सबसे सुरक्षित जगह है।"
+ ],
+ "cap": [
+  [
+   [
+    "लिफ्ट दसवीं",
+    "The lift is on"
+   ],
+   [
+    "मंज़िल पर है...",
+    "the tenth floor..."
+   ],
+   [
+    "और तभी,",
+    "and right then,"
+   ],
+   [
+    "उसकी एक केबल",
+    "one of its cables"
+   ],
+   [
+    "टूट जाती है।",
+    "snaps."
+   ]
+  ],
+  [
+   [
+    "विक्रम गिरता नहीं।",
+    "Vikram doesn't fall."
+   ],
+   [
+    "लिफ्ट अक्सर",
+    "A lift often hangs"
+   ],
+   [
+    "चार से आठ",
+    "on four to eight"
+   ],
+   [
+    "केबलों पर",
+    "cables,"
+   ],
+   [
+    "टँगी होती है,",
+    "side by side,"
+   ],
+   [
+    "और हर एक अकेले",
+    "and each one alone"
+   ],
+   [
+    "उसे सँभाल सकती है।",
+    "can hold it."
+   ]
+  ],
+  [
+   [
+    "तो चलिए,",
+    "So come on,"
+   ],
+   [
+    "सोच में ही सही,",
+    "just in our heads,"
+   ],
+   [
+    "सारी केबल",
+    "let's cut"
+   ],
+   [
+    "काट देते हैं।",
+    "all the cables."
+   ]
+  ],
+  [
+   [
+    "लिफ्ट गिरने लगती है।",
+    "The lift starts to fall."
+   ],
+   [
+    "लेकिन सबसे ऊपर",
+    "But at the very top"
+   ],
+   [
+    "एक पहिया है,",
+    "there is a wheel"
+   ],
+   [
+    "जो हमेशा उसके",
+    "that always turns"
+   ],
+   [
+    "साथ-साथ घूमता है।",
+    "along with it."
+   ]
+  ],
+  [
+   [
+    "रफ्तार हद से बढ़ी,",
+    "Too much speed,"
+   ],
+   [
+    "तो पहिए के दो वज़न",
+    "and the wheel's weights"
+   ],
+   [
+    "बाहर खुलते हैं,",
+    "swing outward,"
+   ],
+   [
+    "एक हुक फँसता है...",
+    "a hook catches..."
+   ],
+   [
+    "और पहिया जाम।",
+    "and the wheel locks."
+   ]
+  ],
+  [
+   [
+    "पहिया रुक गया,",
+    "The wheel has stopped,"
+   ],
+   [
+    "पर लिफ्ट नहीं।",
+    "but not the lift."
+   ],
+   [
+    "तो पहिए की रस्सी",
+    "So the wheel's rope"
+   ],
+   [
+    "एक लीवर",
+    "pulls"
+   ],
+   [
+    "खींच देती है।",
+    "a lever."
+   ]
+  ],
+  [
+   [
+    "विक्रम के पैरों",
+    "Under Vikram's"
+   ],
+   [
+    "के नीचे,",
+    "feet,"
+   ],
+   [
+    "स्टील के जबड़े",
+    "steel jaws"
+   ],
+   [
+    "दोनों पटरियाँ",
+    "grab both"
+   ],
+   [
+    "पकड़ लेते हैं...",
+    "rails..."
+   ],
+   [
+    "और लिफ्ट",
+    "and the lift"
+   ],
+   [
+    "रुक जाती है।",
+    "stops."
+   ]
+  ],
+  [
+   [
+    "इसमें बिजली का",
+    "Electricity has"
+   ],
+   [
+    "कोई काम नहीं।",
+    "no part in this."
+   ],
+   [
+    "बत्ती चली जाए,",
+    "Even in a blackout,"
+   ],
+   [
+    "तब भी ये पकड़ेगा।",
+    "it will grab."
+   ]
+  ],
+  [
+   [
+    "पर हैरानी ये है।",
+    "Here's the strange part."
+   ],
+   [
+    "ब्रेक फेल हो,",
+    "If the brake fails,"
+   ],
+   [
+    "तो लगभग खाली",
+    "a nearly empty"
+   ],
+   [
+    "लिफ्ट नीचे नहीं...",
+    "lift doesn't go down..."
+   ],
+   [
+    "ऊपर भागती है!",
+    "it races up!"
+   ]
+  ],
+  [
+   [
+    "क्योंकि दूसरी तरफ",
+    "Because on the other side"
+   ],
+   [
+    "लटका वज़न",
+    "hangs a weight"
+   ],
+   [
+    "उससे भारी है।",
+    "that is heavier."
+   ],
+   [
+    "इसलिए कई लिफ्टें",
+    "So many lifts"
+   ],
+   [
+    "ऊपर जाते हुए भी",
+    "can stop themselves"
+   ],
+   [
+    "खुद को रोक सकती हैं।",
+    "going up, too."
+   ]
+  ],
+  [
+   [
+    "ये भरोसा",
+    "This trust began"
+   ],
+   [
+    "अठारह सौ चौवन में बना।",
+    "in 1854."
+   ],
+   [
+    "न्यूयॉर्क में",
+    "In New York,"
+   ],
+   [
+    "एक आविष्कारक ने",
+    "an inventor,"
+   ],
+   [
+    "भीड़ के सामने",
+    "before a crowd,"
+   ],
+   [
+    "अपनी रस्सी",
+    "had his own rope"
+   ],
+   [
+    "कटवा दी।",
+    "cut."
+   ],
+   [
+    "वो बस कुछ इंच",
+    "He only dropped"
+   ],
+   [
+    "गिरा।",
+    "a few inches."
+   ]
+  ],
+  [
+   [
+    "लिफ्ट कभी",
+    "If a lift ever"
+   ],
+   [
+    "बीच में रुक जाए,",
+    "stops halfway,"
+   ],
+   [
+    "तो दरवाज़ा",
+    "don't open"
+   ],
+   [
+    "मत खोलिए।",
+    "the doors."
+   ],
+   [
+    "अलार्म दबाइए,",
+    "Press the alarm,"
+   ],
+   [
+    "अंदर रहिए।",
+    "stay inside."
+   ],
+   [
+    "वही सबसे",
+    "That's"
+   ],
+   [
+    "सुरक्षित जगह है।",
+    "the safest place."
+   ]
+  ]
+ ],
+ "gap": [
+  0.34,
+  0.22,
+  0.3,
+  0.2,
+  0.26,
+  0.2,
+  0.36,
+  0.34,
+  0.24,
+  0.26,
+  0.36,
+  0
+ ],
+ "tail": 0.85,
+ "answer": [
+  1,
+  "Vikram"
+ ],
+ "music": {
+  "style": "strings",
+  "bpm": 84,
+  "key": 5,
+  "seed": 31,
+  "lufs": -32
+ },
+ "fx": [],
+ "ambience": [],
+ "real": [
+  "jersey_melange",
+  "metal_plate",
+  "wood_table_worn",
+  "concrete_pavement_02",
+  "red_brick_03",
+  "people"
+ ],
+ "posts": {
+  "youtube": {
+   "title": "If the Lift Cable Breaks, This Wheel Saves You | Explained in Hindi",
+   "text": "One cable can hold the whole car, and if all of them went, a small wheel and two steel jaws would catch it, without electricity. Told in Hindi, with English captions.\n\nElevator or stairs? One word 👇\n\nSources: ASME, Elevator World, HowStuffWorks, Technical Safety BC.\nWritten and built in 3D for Never Noticed Hindi. The narrator is an AI voice.\n\nMore hidden journeys in Hindi: https://nevernoticedhindi.netlify.app\nAlso on Instagram, Facebook and TikTok: nevernoticedhindi\n\n#shorts #hindi #lift #engineering",
+   "tags": [
+    "lift ki cable tut jaye to kya hoga",
+    "lift kaise kaam karti hai",
+    "lift me phas jaye to kya kare",
+    "lift cable break hindi",
+    "how lifts work in hindi",
+    "elevator safety hindi",
+    "engineering facts hindi",
+    "3d animation hindi"
+   ]
+  },
+  "instagram": "Told in Hindi: the lift cable breaks, and nobody falls 🛗\n\nCut open from top to bottom: the wheel, the rope and the steel jaws under your feet.\n\nHave you ever been stuck in a lift? Yes or no 👇\n\n#lift #engineering #hindi #howitworks #3danimation",
+  "facebook": "Told in Hindi: the lift cable breaks, and nobody falls 🛗 Cut open from top to bottom: the wheel, the rope and the steel jaws under your feet.\n\nHave you ever been stuck in a lift? Yes or no 👇\n\n#lift #engineering #hindi #howitworks",
+  "tiktok": "told in hindi: the lift cable breaks, and nobody falls 🛗 have you ever been stuck in a lift? yes or no 👇 #lift #engineering #hindi #howitworks #3danimation"
+ }
+}

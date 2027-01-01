@@ -1,0 +1,51 @@
+{
+ "title": "What Really Happens If an Elevator Cable Snaps?",
+ "picture": "lift_hi",
+ "fit": true,
+ "lang": "en",
+ "narrator": "Liam (vidIQ, recorded 31 Dec 2026, his last day)",
+ "note": "The English version of lift_hi: same picture, own narration. Facts and sources: lift_hi.json",
+ "say": [
+  "You're ten floors up in an elevator... and a cable snaps.",
+  "Vikram doesn't fall. Elevators often hang on four to eight cables, and any one can hold the car.",
+  "So let's cut them all. Only in our heads.",
+  "The car starts to drop. But up top, a little wheel always spins along with it.",
+  "Too fast, and two weights swing outward, a hook catches... and the wheel locks.",
+  "The wheel has stopped, the car hasn't. So the wheel's rope yanks a lever.",
+  "Under Vikram's feet, steel jaws grab the rails on both sides... and the car stops.",
+  "None of this needs electricity. Even in a blackout, it grabs.",
+  "Now the strange part. If the brake fails, a nearly empty car falls... up!",
+  "Because the weight on the other side is heavier. So many elevators can stop themselves going up, too.",
+  "That trust began in 1854. In New York, an inventor had his own rope cut before a crowd. He dropped a few inches.",
+  "So if yours ever gets stuck, leave the doors alone. Press the alarm, stay inside. That's the safest place."
+ ],
+ "show": {
+  "ten": "10",
+  "four": "4",
+  "eight": "8"
+ },
+ "tail": 0.85,
+ "answer": [
+  1,
+  "Vikram"
+ ],
+ "posts": {
+  "youtube": {
+   "title": "What Really Happens If an Elevator Cable Snaps?",
+   "text": "One cable can hold the whole car, and if all of them went, a small wheel and two steel jaws would catch it, without electricity.\n\nElevator or stairs? One word 👇\n\nSources: ASME, Elevator World, HowStuffWorks, Technical Safety BC.\nWritten and built in 3D for Never Noticed. The narrator is an AI voice.\n\nMore hidden journeys: https://nevernoticed.netlify.app\nAlso on Instagram, Facebook and TikTok: nevernoticed.daily\n\n#shorts #elevator #engineering #howitworks",
+   "tags": [
+    "what happens if an elevator cable snaps",
+    "elevator cable break",
+    "how elevators work",
+    "can an elevator fall",
+    "elevator safety brake",
+    "elevator governor",
+    "stuck in an elevator",
+    "3d animation"
+   ]
+  },
+  "instagram": "A cable snaps on the tenth floor... and nobody falls 🛗\n\nWatch the little wheel that catches an elevator, even in a blackout.\n\nElevator or stairs? 👇\n\n#elevator #engineering #howitworks #didyouknow #3danimation",
+  "facebook": "A cable snaps on the tenth floor... and nobody falls 🛗 Watch the little wheel that catches an elevator, even in a blackout.\n\nElevator or stairs? 👇\n\n#elevator #engineering #howitworks #didyouknow",
+  "tiktok": "what happens if an elevator cable snaps 🛗 watch the little wheel at the top. elevator or stairs? 👇 #elevator #engineering #howitworks #didyouknow #3danimation"
+ }
+}
