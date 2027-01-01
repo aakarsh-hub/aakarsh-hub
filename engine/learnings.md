@@ -4,10 +4,11 @@ Written every evening by the outreach run (STYLE.md "v21"). The weekly batch and
 Keep the list at three points at most: the newest point that is proven best pushes out the weakest. Each night adds one short entry, newest first; entries older than 30 days can be merged.
 
 ## FOR THE NEXT BATCH
-1. The thing fills the first frame AND something happens to it within three seconds: it opens, bends, comes apart, falls. Turning it or flying around it is not enough. Nev at most a quarter of the
-   picture, never in front of the detail. (v21 A; the change within three seconds was added on 27 Dec after one night: likely, not proven)
+1. The thing fills the first frame AND something happens to it within three seconds: it opens, bends, comes apart, falls. Turning it or flying around it is not enough. One solid thing that
+   everybody knows, close and in good light. (v21 A; backed by our own 27 videos on 1 Jan, see there; the change within three seconds: one night, likely, not proven)
 2. Within ten seconds, say what goes wrong without it. (v21 B)
-3. Every line causes the next: "but" or "so" must fit between them. (v21 C)
+3. Every line causes the next: "but" or "so" must fit between them (v21 C). Above all from second 25 to 50: no more than about 8 seconds there without the person or the colored thing we follow, and something of theirs is at stake.
+   (1 Jan, our own two films on TikTok: a hint, few viewers)
 
 ## IDEAS SEEN, NOT TESTED (nights seen)
 - "Did you notice?": something disappears halfway and the caption asks. One test in the 3 Jan run, v21 F. (1)
@@ -20,6 +21,18 @@ Keep the list at three points at most: the newest point that is proven best push
 - Something at home that looks broken or wrong and isn't, plus what to do about it: red chicken bones, rinsing plates, a washer that barely fills. (1)
 - Topics people own and never look at: the rod in the water heater, the shiny and dull side of foil, the grooves in the pavement. The rod would be a strong one for us with our own story and pictures; check that it applies in the UK first.
   27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
+
+## 1 January 2027
+NO NEW VIDEOS, FIFTH NIGHT RUNNING: Firecrawl refused the first search at 21:32 (no credits, new ones in about 12 hours). 0 videos of others, 0 comments, no idea counted again. Instead OUR OWN NUMBERS, free through Windsor: TikTok tells for every second how many still watch (27 videos), Instagram how many skip within 3 s.
+- JOURNEY FILMS HOLD PEOPLE LONGER: watched on average 18.4 s (suitcase, 695 views) and 18.1 s (fog, 254 views after 3.5 hours); the 25 older videos 3.6 to 11.9 s. After 20 s 26% are still there in both. But they are also 70 and 78 s long, so a smaller share is watched.
+- WHERE THEY LEAVE, per second, of those still there. Suitcase: robot shelf 3.4%, tray and slide 3.7% (seconds 34 to 45). Fog: two autopilots 3.0%, radio wave under the belly 2.9% (25 to 31 and 36 to 44). They stay (0 to 1%) when it is about the passenger or something can go wrong:
+  the ride at 20 mph, the case under his seat, 1,000 cases with five red ones, the captain's ready hands, the touchdown, the bent beams. The losing stretches are procedure: one more machine, nobody in the picture, nothing at stake. One machine is no problem (the scanner lost 0.6%), a row of them is.
+  Against this idea: the crowd under the DELAYED board lost 3.0%, too. 1% is 7 people in one film and 3 in the other.
+- THE END: fog lost half of its last viewers in the last 6 s (10% to 5%, about 12 people): "So next time ...", a woman leaning back, the yellow box from the first word. Suitcase lost 1 point in 3.3 s: a thing to do, a hand that does it. The last line should show something NEW, never a goodbye.
+- FIRST THREE SECONDS, 27 videos: TikTok and Instagram mostly agree (rank correlation .54), so an opening is good or bad by itself. Best on both: padlock, plastic chair, Converse, screws, milk jug: ONE solid thing from home, the odd spot in the middle. Worst: three lists without planes (27 to 38% left on TikTok), dimmed cabin lights, round windows, the fuel arrow.
+- DIDN'T MATTER MUCH: brightness (.24 and .27), though the three nearly black ones (cabin, car, dashboard) are among the worst six. Question or statement: suitcase (question) 51% after 3 s on TikTok and 34% skipped on Instagram, fog (statement) 48% and 29%: no clear answer; what Aakarsh decided stays.
+- Changed in ideas_backlog.md, pictures only: train (lines 3, 6, 7), milk (lines 4 to 9), airplane meal (line 11). In train and milk the thing we follow was gone for 22 seconds, a good part of it in that stretch.
+- FOR THE NEXT RUNS: when searches are refused, read this again for the newest films (Windsor, tiktok_organic: video_view_retention_second, video_view_retention_percentage; instagram: media_reel_skip_rate).
 
 ## 31 December 2026
 NO NEW VIDEOS, FOURTH NIGHT RUNNING: Firecrawl refused the first search at 21:32 (no credits left, new ones in about 12 hours). 0 videos looked at, 0 comments. No idea was counted again, "FOR THE NEXT BATCH" stays as it is (its half sentence about Nev is out of date: no Nev in journey films).

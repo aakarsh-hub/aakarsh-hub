@@ -448,6 +448,7 @@ RULES FROM THE FIRST NIGHT (26 Dec; 39 narrated TikToks read, 10 Reels measured,
 A. THE THING FILLS THE FIRST FRAME. The odd detail is the biggest and clearest thing on screen for the first two seconds. Nev takes at most about a quarter of the picture there and never covers it.
    Why: in the first two seconds of our milk jug video Nev's head is the biggest thing and the dent sits at the edge; in the first plane list the button is hidden under his hand. The two strongest Reels
    (296,000 views in 7.5 hours and 126,000 in 8) show only the thing, already happening. Our 3D zipper gets it right. Check: the first three seconds as six small pictures, sound off. Can a stranger point at the detail?
+   OUR OWN NUMBERS AGREE (1 Jan 2027, 27 videos): the five openings that kept most people on TikTok and Instagram (padlock, chair, Converse, screws, milk jug) show one solid thing with the odd spot in the middle; lists and nearly black pictures are among the worst.
 B. SAY WHAT GOES WRONG WITHOUT IT, within ten seconds. "And when it's gone, your tank is next." comes at 8.5 seconds in the Reel with 56 likes per 1,000 views (ours on Instagram: about 8). Our milk jug says what the dent does,
    never what happens without it. Only a true, everyday consequence (it leaks, it sticks, you pay more); no injuries, no "terrifying".
 C. EVERY LINE CAUSES THE NEXT. Between two lines you must be able to think "but" or "so". Where only "and also" fits, cut or move the line. The 14 bigger videos (over 10,000 views) turn about 8 times, the 25 smaller ones 3 times.
