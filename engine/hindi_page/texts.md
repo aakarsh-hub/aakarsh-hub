@@ -4,10 +4,10 @@ He said on 1 January: "don't change the bio and profile picture and cover". The 
 Pictures: his own four (31 Dec, 03:40), prepared for each place; the name of a toy brand was wiped off the brick in them: never_noticed_profile.jpg, _banner.jpg (YouTube), _facebook_cover.jpg, _watermark.jpg.
 
 **Instagram** bio (at most about 125 characters, or Instagram hides the end behind "more"):
-* Learn something new daily 🧠
-* See how things work inside in 3D✈️
+* Learn something new in 3D daily ✈️
 * 1 new video every day
 YouTube, Facebook & TikTok 👇
+(his new wording, seen on 1 January, 15:48)
 Links (phone app only): the Facebook Page, "All our films" (the old page address, it forwards to the new one); YouTube, TikTok and the new film page address are still to be added by him.
 
 **Facebook** category: Digital creator · bio (at most 101 characters, full): * Learn something new daily. / See how things work inside in 3D✈️ / 1 new video every day. · links: All our films (https://nevernoticedworld.netlify.app), YouTube, TikTok, Instagram · contact info, social links: the same three names · button "Learn more": https://nevernoticedworld.netlify.app
