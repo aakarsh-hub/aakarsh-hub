@@ -8,7 +8,7 @@ Pictures: his own two files of 1 January, 15:04, prepared for each place: there_
 Everyday things you've never really noticed 👀
 See inside them in 3D ✈️
 Also on YouTube, Facebook & TikTok 👇
-Links (phone app only): see engine/decisions.md, WHO LINKS TO WHOM.
+Links (phone app only; set on 1 January, 16:44, through iPhone Mirroring on his Mac): All our films (https://thereitgoes.netlify.app), YouTube (https://www.youtube.com/channel/UCspzabld17LOIcg6qcHZ9SQ), Facebook (https://www.facebook.com/thereitgoes.daily); TikTok follows after its new user name on 5 January. Others may share, remix and download the Reels: on.
 
 **Facebook** thereitgoes.daily, shown name "Never Noticed" with "There It Goes" as second name · category: Digital creator · bio (at most 101 characters): Everyday things you've never really noticed. See inside them in 3D. · links: All our films (https://thereitgoes.netlify.app), YouTube, TikTok, Instagram · contact info, social links: the same three names · button "Learn more": https://thereitgoes.netlify.app
 

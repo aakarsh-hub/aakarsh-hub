@@ -8,7 +8,7 @@ Pictures: his own four (31 Dec, 03:40), prepared for each place; the name of a t
 * 1 new video every day
 YouTube, Facebook & TikTok 👇
 (his newest wording, seen on 1 January, 16:08)
-Links (phone app only): the Facebook Page, "All our films" (the old page address, it forwards to the new one); YouTube, TikTok and the new film page address are still to be added by him.
+Links (phone app only; complete since 1 January, 16:36, set through iPhone Mirroring on his Mac): All our films (https://nevernoticedworld.netlify.app), YouTube (https://www.youtube.com/@nevernoticed_world), TikTok (https://www.tiktok.com/@nevernoticedhindi, changes with the name on 30 January) · the Facebook Page "Never Noticed" as the banner. Others may share, remix and download the Reels: on. Crossposting to the Facebook Page: off, because every film goes there by itself.
 
 **Facebook** category: Digital creator · bio (at most 101 characters, full): * Learn something new daily. / See how things work inside in 3D✈️ / 1 new video every day. · links: All our films (https://nevernoticedworld.netlify.app), YouTube, TikTok, Instagram · contact info, social links: the same three names · button "Learn more": https://nevernoticedworld.netlify.app
 

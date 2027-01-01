@@ -77,6 +77,7 @@ A take can also stand in a subfolder: `"uk/1"` is uk/l1.mp3. `"vo": "baby_gear"`
 - **Captions** as in the picture videos: capitals, the spoken word lights up yellow, key words (`hot`) are cyan. The kit does it.
 - **The follow line**, small, over the last sentence only. The kit does it. `K.follow='FOLLOW FOR MORE PLANE SECRETS'` for a plane list, `'FOLLOW FOR MORE DESIGN TRICKS'` for design psychology, `'FOLLOW FOR MORE HIDDEN THINGS'`
   for every other list; without it the kit writes "FOLLOW FOR EVERYDAY SECRETS" (28 Dec 2026).
+  **Since 1 January 2027: `K.next='HOW A TRAIN CHANGES TRACKS'`**, the name of the film that comes next (capitals, at most 32 letters). The box then has two rows, "NEXT: …" and "FOLLOW TO SEE IT", and K.follow isn't shown. Where the name comes from: engine/decisions.md, END OF EVERY FILM.
 - **The title, in LISTS only** (28 Dec 2026): it is the cover on every platform, the same two lines as in the picture videos. `K.title=['3 HIDDEN THINGS','ON YOUR STREET',from,to,wait,y]`: white line, yellow line, from and to in seconds,
   `wait` = the yellow line comes this much later (when it gives the surprise away: on the word itself), `y` = 380 unless something important is there. Rules: both lines readable for at least 1.3 s; not in the first 0.4 s, which belong
   to the thing itself; gone by second 6; over a calm part of the picture (sky, wall, sign), never over the thing, a face or a label. Lines of up to 16 letters stay big. The cover is the second when both stand there: write it down for the posts.
