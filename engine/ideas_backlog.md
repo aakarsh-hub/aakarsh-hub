@@ -42,7 +42,7 @@ Facts and sources: "sources" in fog_hi.json (all opened on 31 Dec). Careful: "at
 Titles, texts, hashtags: "posts" in both .json files, all in English.
 
 ### 31 Dec 2026 · The elevator cable snaps, and nobody falls · what if it goes wrong
-Status: `in work 2027-01-01` · No. 1, planned for Sat 2 Jan 2027 · name `lift` (lift_hi, lift_en)
+Status: `used 2027-01-02`, scheduled on all eight accounts on 1 Jan, 06:57: finished in both languages (videos_3d/lift_en.mp4, lift_hi.mp4), covers covers/yt/lift_en.jpg (second 2.45) and lift_hi.jpg (second 24.6). Don't post it again. · name `lift` (lift_hi, lift_en)
 **English recorded by Liam: engine/vo/lift_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: Indian 3D explainers that begin with a small everyday problem do best this week (no signal on a train: 2.6 million views, https://www.instagram.com/reel/Dhkt69AO_H-); everybody has had this thought in a lift.
 Story: A cable snaps on the tenth floor and nothing happens. So we cut all of them, in our heads, and watch a little wheel and two steel jaws catch the car without any electricity.
