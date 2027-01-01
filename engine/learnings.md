@@ -8,7 +8,7 @@ Keep the list at three points at most: the newest point that is proven best push
    everybody knows, close and in good light. (v21 A; backed by our own 27 videos on 1 Jan, see there; the change within three seconds: one night, likely, not proven)
 2. Within ten seconds, say what goes wrong without it. (v21 B)
 3. Every line causes the next: "but" or "so" must fit between them (v21 C). Above all from second 25 to 50: no more than about 8 seconds there without the person or the colored thing we follow, and something of theirs is at stake.
-   (1 Jan, our own two films on TikTok: a hint, few viewers)
+   (1 Jan, our own two films on the ENGLISH TikTok: a hint, few viewers; not checked on the Hindi accounts)
 
 ## IDEAS SEEN, NOT TESTED (nights seen)
 - "Did you notice?": something disappears halfway and the caption asks. One test in the 3 Jan run, v21 F. (1)
@@ -23,7 +23,7 @@ Keep the list at three points at most: the newest point that is proven best push
   27 Dec: the water level and the pole of a top-loading washer. The pole had only 1,298 views, but 4.6 saves and 3.9 shares per 1,000. (2)
 
 ## 1 January 2027
-NO NEW VIDEOS, FIFTH NIGHT RUNNING: Firecrawl refused the first search at 21:32 (no credits, new ones in about 12 hours). 0 videos of others, 0 comments, no idea counted again. Instead OUR OWN NUMBERS, free through Windsor: TikTok tells for every second how many still watch (27 videos), Instagram how many skip within 3 s.
+NO NEW VIDEOS, FIFTH NIGHT RUNNING: Firecrawl refused the first search at 21:32 (no credits, new ones in about 12 hours). 0 videos of others, 0 comments, no idea counted again. Instead OUR OWN NUMBERS, ENGLISH ACCOUNTS ONLY (TikTok and Instagram; the Hindi ones, with far more viewers, were not looked at), free through Windsor: TikTok tells for every second how many still watch (27 videos), Instagram how many skip within 3 s.
 - JOURNEY FILMS HOLD PEOPLE LONGER: watched on average 18.4 s (suitcase, 695 views) and 18.1 s (fog, 254 views after 3.5 hours); the 25 older videos 3.6 to 11.9 s. After 20 s 26% are still there in both. But they are also 70 and 78 s long, so a smaller share is watched.
 - WHERE THEY LEAVE, per second, of those still there. Suitcase: robot shelf 3.4%, tray and slide 3.7% (seconds 34 to 45). Fog: two autopilots 3.0%, radio wave under the belly 2.9% (25 to 31 and 36 to 44). They stay (0 to 1%) when it is about the passenger or something can go wrong:
   the ride at 20 mph, the case under his seat, 1,000 cases with five red ones, the captain's ready hands, the touchdown, the bent beams. The losing stretches are procedure: one more machine, nobody in the picture, nothing at stake. One machine is no problem (the scanner lost 0.6%), a row of them is.
