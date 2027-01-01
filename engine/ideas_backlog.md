@@ -83,7 +83,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · How a train changes tracks without a steering wheel · inside one machine
-Status: `ready` · No. 2, planned for Sun 3 Jan 2027 · name `train` (train_hi, train_en)
+Status: `ready` · No. 2, planned for Sun 3 Jan 2027 · name `train` (train_hi, train_en) · the film before it ends with K.next = `HOW A TRAIN CHANGES TRACKS`
 **English recorded by Liam: engine/vo/train_en** (31 Dec 2026, 13 lines l0 to l12, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: trains pull in India right now: why the general coaches stand at the ends of the train, 3.4 million views from 1,600 followers (https://www.instagram.com/reel/DhLADMqvBm-); no signal on a train, 2.6 million. Neither shows the track itself.
 Story: The driver can't turn. A motor pushes two pointed rails over by one phone length, a machine checks its own work, and the whole train bends away. The clatter you know from the station is exactly this.
@@ -124,7 +124,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · You paid for tea, but the money hasn't moved yet · one second in slow motion
-Status: `ready` · No. 3, planned for Mon 4 Jan 2027 · name `pay` (pay_hi, pay_en)
+Status: `ready` · No. 3, planned for Mon 4 Jan 2027 · name `pay` (pay_hi, pay_en) · the film before it ends with K.next = `YOU PAID. THE MONEY HASN'T MOVED`
 **English recorded by Liam: engine/vo/pay_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: how things behind the phone work: a 3D Reel about QR codes got 99,900 views from 38 followers (https://www.instagram.com/reel/DhcyA0NNFGd), how a stolen phone is still found 107,700 (https://www.tiktok.com/@futuretechskillsj/video/7723811186311040270). Ours is the payment, not the code.
 Story: The speaker says "paid", but between the banks nothing has moved. We slow the seconds after the PIN down and fly along with the message that carries no money, only a question.
@@ -164,7 +164,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · The airplane meal, told backward from your fork to the kitchen · backwards, from the end to the start
-Status: `ready` · No. 4, planned for Tue 5 Jan 2027 · name `meal` (meal_hi, meal_en)
+Status: `ready` · No. 4, planned for Tue 5 Jan 2027 · name `meal` (meal_hi, meal_en) · the film before it ends with K.next = `WHERE YOUR PLANE MEAL COMES FROM`
 **English recorded by Liam: engine/vo/meal_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: airports and flying keep pulling: a Hindi 3D film about a suitcase at the airport, 588,600 views in two weeks (https://www.tiktok.com/@interesting_videos32/video/7720343602001464582); ours of 31 December has that subject already, so now the food.
 Story: Neha's meal is steaming, but an hour ago it was fridge-cold. Time runs backward: galley, truck, cold room, icy air, big kitchen, where the cooks over-season it for a tongue that will be in the air.
@@ -203,7 +203,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · The gas cylinder tells its own life · a whole life from birth to end (told by the thing itself, a first for us)
-Status: `ready` · No. 5, planned for Wed 6 Jan 2027 · name `cylinder` (cylinder_hi, cylinder_en)
+Status: `ready` · No. 5, planned for Wed 6 Jan 2027 · name `cylinder` (cylinder_hi, cylinder_en) · the film before it ends with K.next = `THE LIFE OF A GAS CYLINDER`
 **English recorded by Liam: engine/vo/cylinder_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: one kitchen or house machine shown from inside is the strongest pattern in English this week (garbage disposal 1.1 million, https://www.youtube.com/shorts/axD-Lwms2Ns; pencil sharpener 2.1 million, https://www.youtube.com/shorts/-7j7U1v-eXk). In India this one stands in nearly every kitchen.
 Story: Two flat plates become a cylinder. It passes its exam, boils without fire, goes from home to home and is crushed on the day it fails. The date of its next exam stands on its collar.
@@ -244,7 +244,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · Five blue drops: the milk packet at five in the morning · a thing on its way
-Status: `ready` · No. 6, planned for Thu 7 Jan 2027 · name `milk` (milk_hi, milk_en)
+Status: `ready` · No. 6, planned for Thu 7 Jan 2027 · name `milk` (milk_hi, milk_en) · the film before it ends with K.next = `HOW MILK REACHES YOU BY 5 AM`
 **English recorded by Liam: engine/vo/milk_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: long Hindi 3D films that follow how something is made or kept do well far beyond their followers (grain stored under the ground, 88 seconds, 308,800 views, https://www.tiktok.com/@the_faizcreate/video/7722133165413862663). Milk is at nearly every door in India before six.
 Story: Savitri's cow gives five liters, and we paint them blue. We follow the blue through machine, tanker, heat and packet, until only five drops of it are left in yours.
@@ -285,7 +285,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · Two planes, the same people, and one is full in half the time · two ways compared
-Status: `ready` · No. 7, planned for Fri 8 Jan 2027 · name `board` (board_hi, board_en)
+Status: `ready` · No. 7, planned for Fri 8 Jan 2027 · name `board` (board_hi, board_en) · the film before it ends with K.next = `THE FASTEST WAY TO BOARD A PLANE`
 **English recorded by Liam: engine/vo/board_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: planes are what our own viewers like best, and films that show people in a line or a crowd as small figures travel far (general coaches of a train, 3.4 million, https://www.instagram.com/reel/DhLADMqvBm-). January is full of trips.
 Story: Seventy-two people board the same cabin in different orders. The order that feels right is the slowest, no order at all beats it, and one odd order needs half the time.
@@ -323,7 +323,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · What the pressure cooker's whistle is really saying · a countdown to a moment (not within five films of the fog film: from 7 January on)
-Status: `ready` · No. 8, planned for spare · name `cooker` (cooker_hi, cooker_en)
+Status: `ready` · No. 8, planned for Sat 9 Jan 2027 (or earlier as a spare, never within five films of the fog film) · name `cooker` (cooker_hi, cooker_en) · the film before it ends with K.next = `WHY A PRESSURE COOKER WHISTLES`
 **English recorded by Liam: engine/vo/cooker_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: things from the kitchen shown from inside pull in both languages (garbage disposal 1.1 million, see the cylinder; washing machine 145,100, https://www.youtube.com/shorts/_Ltn-y2yJJU). Nearly every kitchen in India counts whistles.
 Story: Five minutes to the whistle. Air leaves, steam stays, the lid carries the weight of four people, the water gets hotter than boiling, and then the valve jumps. It isn't a timer, it's a brake.
