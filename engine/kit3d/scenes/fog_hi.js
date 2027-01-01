@@ -5,7 +5,7 @@ import {ss,on,lerp,back,ring,key,cl,out3} from '../kit.js'; import {real} from '
 export default async K=>{
   const {T,S,mat,l,le,hash,DUR}=K, Q=await real(K), HP=await people(K), PI=Math.PI, H=PI/2, D2=PI/180, V=(...a)=>new T.Vector3(...a), M=o=>new T.MeshStandardMaterial(o), X=o=>new T.MeshPhysicalMaterial(o), h=K.h;
   const flat=(c,o={})=>new T.MeshBasicMaterial({color:c,toneMapped:false,...o});
-  K.tagStyle='box'; K.follow='FOLLOW FOR MORE HIDDEN JOURNEYS'; K.handle=K.lang==='en'?'@nevernoticed.daily':'@nevernoticedhindi'; K.loopFade=.3; Q.look(7); K.post={contrast:1.07,saturate:1.12,vignette:.24};
+  K.tagStyle='box'; K.follow='FOLLOW FOR MORE HIDDEN JOURNEYS'; K.handle=K.lang==='en'?'@nevernoticed.daily':'@nevernoticed.world'; K.loopFade=.3; Q.look(7); K.post={contrast:1.07,saturate:1.12,vignette:.24};
   const mg=g=>mergeGeometries(g.map(q=>q.index?q.toNonIndexed():q)), noSh=m=>{m.castShadow=false;return m};
   const many=(p,geo,m,list,col)=>{const q=new T.InstancedMesh(geo,m,list.length),A=new T.Matrix4(),E=new T.Euler(),Z=new T.Quaternion(),c=new T.Color();list.forEach(([x,y,z,ry=0,s=1,rx=0,rz=0],i)=>{q.setMatrixAt(i,A.compose(V(x,y,z),Z.setFromEuler(E.set(rx,ry,rz)),V(s,s,s)));if(col)q.setColorAt(i,c.set(col(i)))});q.castShadow=q.receiveShadow=true;q.frustumCulled=false;p.add(q);return q};
   // words of the English version, for labels only (the picture itself listens to the Hindi one)

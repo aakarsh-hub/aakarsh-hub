@@ -148,7 +148,7 @@ found on amazon.co.uk, no third-party link shorteners, never show prices, always
   YouTube, Facebook and Instagram.
 
 ## Link page (new on 31 Dec 2026)
-- TWO pages since 31 Dec 2026, 19:40, one per language, and neither names the other: https://nevernoticed.netlify.app (English films and accounts) and https://nevernoticedhindi.netlify.app (Hindi films and accounts). Source and how-to: engine/linkpage/README.md. Each shows its channel's newest film by itself (it reads YouTube's public feed). Scheduled runs do nothing for them and put nothing online there.
+- TWO pages since 31 Dec 2026, 19:40, one per language, and neither names the other: https://nevernoticed.netlify.app (English films and accounts) and https://nevernoticedworld.netlify.app (Hindi films and accounts; until 1 January 2027 nevernoticedhindi.netlify.app, which now forwards to it). Source and how-to: engine/linkpage/README.md. Each shows its channel's newest film by itself (it reads YouTube's public feed). Scheduled runs do nothing for them and put nothing online there.
 - The 13 answers of the first videos stand only on the English page, with their Amazon links (tag nevernotice03-21, every such line begins with "Ad", the Associates sentence, no prices). The new films get no product links.
 - The address has to stay as it is: Amazon Associates refused a claude.ai address on 17 Dec, and nevernoticed.netlify.app IS in the Associates website list.
 - Set as: first link on the YouTube channel and on the Facebook Page of the same language, named "All our films"; under it the links to the other accounts of that language. Instagram bio link must be added in the Instagram app (web can't edit links). TikTok once the account can add a bio link (1,000 followers).

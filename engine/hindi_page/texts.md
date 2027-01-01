@@ -1,20 +1,24 @@
-# The Hindi accounts: texts and pictures (31 December 2026; all text in English, his words of 03:41; since 19:23 they name only the other Hindi accounts)
-Name everywhere: Never Noticed Hindi. User name: nevernoticedhindi. Pictures: his own four (31 Dec, 03:40), prepared for each place; the name of a toy brand was wiped off the brick in them: never_noticed_profile.jpg, _banner.jpg (YouTube), _facebook_cover.jpg, _watermark.jpg.
-**Instagram** name: Never Noticed Hindi | Daily Secrets
-Bio (150 at most):
-Everyday things you've never really noticed 👀
-See inside them in 3D, told in Hindi ✈️
-Also on YouTube, Facebook & TikTok
-(at most about 125 characters, or Instagram hides the end behind "more"; once the page's link is on the profile, end the line with 👇)
-**TikTok** name: Never Noticed Hindi · bio (80 at most): Everyday things from the inside, in Hindi 👀 YouTube & Insta: nevernoticedhindi
-**Facebook** name: Never Noticed Hindi · category: Digital creator · bio (101 at most): Everyday things you've never really noticed. See inside them in 3D, told in Hindi. · links: All our films (https://nevernoticedhindi.netlify.app), YouTube, Instagram, TikTok
-**YouTube** links: All our films (https://nevernoticedhindi.netlify.app), Instagram, Facebook, TikTok · description:
-Everyday things you've never really noticed, told in Hindi.
+# The Hindi accounts: names, texts and pictures as they stand (1 January 2027; all text in English, his words of 31 December, 03:41; they name only each other)
+Names: engine/decisions.md, row USER NAMES. Since 1 January 2027: nevernoticed.world on Instagram and Facebook, @nevernoticed_world on YouTube, still nevernoticedhindi on TikTok (from 30 January it can change). Shown name "Never Noticed"; on Instagram "Never Noticed | Daily Secrets" (his own wording); Facebook has to confirm it first; TikTok from 7 January.
+He said on 1 January: "don't change the bio and profile picture and cover". The first lines marked with * are his own words. Nobody rewrites them.
+Pictures: his own four (31 Dec, 03:40), prepared for each place; the name of a toy brand was wiped off the brick in them: never_noticed_profile.jpg, _banner.jpg (YouTube), _facebook_cover.jpg, _watermark.jpg.
+
+**Instagram** bio (at most about 125 characters, or Instagram hides the end behind "more"):
+* Learn something Daily 🤝
+* See inside them in 3D ✈️
+Links: his Facebook Page, "All our films" (the old page address; it forwards to the new one; only the phone app can change it)
+
+**Facebook** category: Digital creator · bio: * Learn something Daily 🤝 / See inside them in 3D ✈️ · links: All our films (https://nevernoticedworld.netlify.app), YouTube, TikTok, Instagram
+
+**TikTok** bio (80 at most): Everyday things from the inside, in Hindi 👀 YouTube & Insta: nevernoticedhindi (old name: swapped only with his yes)
+
+**YouTube** links: All our films (https://nevernoticedworld.netlify.app), Instagram, Facebook, TikTok · description:
+* Learn something daily 🤝
 
 Where does your suitcase go after check-in? Why does a plane make those strange noises? Every video is a short story that takes you inside one ordinary thing in 3D.
 
 Every 3D scene is made for this channel with the help of AI, and the facts are checked against sources.
 
-Also on Instagram, Facebook and TikTok: nevernoticedhindi
+Also on Instagram, Facebook and TikTok: nevernoticedhindi (old name: swapped only with his yes)
 
 What would you like to look inside? Tell us in the comments.

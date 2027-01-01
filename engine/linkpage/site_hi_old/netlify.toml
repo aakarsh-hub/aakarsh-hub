@@ -1,0 +1,11 @@
+# The old address of the Hindi page, nevernoticedhindi.netlify.app. It only sends visitors on to the new one:
+# the Instagram profile and the descriptions of the first films still carry it. Never delete this project.
+[build]
+  publish = "public"
+  command = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "https://nevernoticedworld.netlify.app/:splat"
+  status = 302
+  force = true
