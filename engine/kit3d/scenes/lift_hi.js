@@ -104,7 +104,7 @@ export default async K=>{
   const sparks=(t,a,b,[x,y,z],{n=70,v=2.2,size=1,side=[1,0,0]}={})=>{for(let i=0;i<n&&sk<150;i++){const life=.28+.25*hash(i+2),per=life+.05,tt=t-a-hash(i*3)*per,c=Math.floor(tt/per),q=tt-c*per,t0=a+hash(i*3)*per+c*per;if(tt<0||t0>b||q>life)continue;const r=j=>hash(i*17+c*31+j)-.5,d=V(side[0]*.7+r(1)*1.5,.5+r(2)*1.6,side[2]*.7+r(3)*1.5).multiplyScalar(v),p=V(x+d.x*q,y+d.y*q-4.9*q*q,z+d.z*q),vel=V(d.x,d.y-9.8*q,d.z).normalize();sQ.setFromUnitVectors(V(0,0,1),vel);const s=size*(1-q/life*.7);SPK.setMatrixAt(sk++,sA.compose(p,sQ,V(s,s,s)))}};
 
   // ================================================================ ST: one cable very close, its strands burst one by one
-  const ST=K.group(), stM=[M({color:'#c3b8ab',metalness:.7,roughness:.36}),M({color:'#9f958b',metalness:.7,roughness:.4})], SN=7, SR=.040, BT=[.16,.70,1.22,1.72,2.18,2.62,3.14], SL_=[];
+  const ST=K.group(), stM=[M({color:'#c3b8ab',metalness:.7,roughness:.36}),M({color:'#9f958b',metalness:.7,roughness:.4})], SN=7, SR=.040, BT=[2.10,2.32,2.53,2.72,2.90,3.06,3.20], SL_=[];
   for(let i=0;i<SN;i++)for(const up of [1,-1]){const g=K.pipe([...Array(26)].map((_,j)=>[0,j*.05,0]),.0215,{n:60,sides:12});SL_.push({i,up,g,m:K.add(ST,g,stM[i%2])});SL_[SL_.length-1].m.frustumCulled=false}
   const strands=t=>SL_.forEach(({i,up,g})=>{const d=t-BT[i],k=d>0?1-Math.exp(-d*9):0,wob=d>0?Math.exp(-d*3.2)*Math.sin(d*34)*.5:0,all=t-BT[SN-1],gone=all>0?all:0,pts=[];for(let j=0;j<26;j++){const s=j/25, y=up*s*1.25, a=i/SN*2*PI+y*7.5+.0, e=Math.pow(1-s,2.2), tr=.006*Math.sin(t*61+i)*on(t,0,BT[6],.1);
       let r=SR+.0008, x=Math.cos(a)*r, z=Math.sin(a)*r; const out=e*k*(.34+.16*hash(i+up)+.10*wob), ca=Math.cos(i*2.4+.5), sa=Math.sin(i*2.4+.5); let px=x+ca*out+tr, pz=z+sa*out*.8, py=y+up*(e*k*(.16+.10*Math.sin(i*1.9))-.012*(1-k));
@@ -153,8 +153,20 @@ export default async K=>{
   const L=[...Array(12)].map((_,i)=>l(i)), C=.10, sm=(t,a,b)=>ss(t,a,b), Y10=10*FL; K.shake=[];
   const stand=(t,{yaw=0,x=-.04,z=-.10,look=null,lk=.8,mv}={})=>{VK.g.position.set(x,0,z);VK.g.rotation.y=yaw*D2;mv?VK.pose(t,mv):VK.pose(t);if(look)VK.look(look,lk)};
 
-  // 0  the cable, very close; strand after strand
-  shot(0,[ST],{fov:40,sway:.006,keys:[[0,[.16,-.02,1.02],[.0,.0,0]],[1.7,[.10,.05,1.16],[0,.01,0]],[BT[6],[.02,.02,1.42],[0,.0,0]],[L[1]-C,[-.10,-.06,1.75],[0,.04,-.1]]]},t=>{Q.room({colour:'#0f0c0b',light:.42,sun:2.1,from:[4,5,7],at:[0,0,0],warm:'#ffcf9a',soft:4});S.fog=new T.Fog('#0f0c0b',2.5,9);lit(0,'#ff9a45',3.2,.9,.8,-.5,4);lit(1,'#ffd9a8',1.4,-.8,-.4,.9,3);lit(2,'#fff',0,0,0,0);lit(3,'#fff',0,0,0,0);strands(t);gT.offset.y=0;BT.forEach((b,i)=>sparks(t,b,b+.12,[0,0,.04],{n:i===6?60:22,v:i===6?1.5:.9,size:.34,side:[Math.cos(i*2.4),0,Math.sin(i*2.4)]}));bgR.forEach((q,i)=>q.position.x+=0)});
+  // 0  a lift like everybody's: Vikram and his phone; the camera backs out and ten floors open up under his feet; a crack, the light flickers, he looks up ... and up we go
+  const TJ=1.66, TA=2.02, TD=BT[6]+.10, PH=K.group(); K.add(PH,K.box(.080,.160,.011,.008),M({color:'#14161b',roughness:.3,metalness:.45})); noSh(K.add(PH,new T.PlaneGeometry(.070,.148).rotateY(PI),flat('#cfe4ff'),0,0,-.0065)); noSh(K.add(PH,K.cyl(.011,.004,{axis:'z',seg:20}),M({color:'#3a3f4a',roughness:.2,metalness:.6}),-.022,.058,.006));
+  shot(0,[SH,CAR,RP,GR,PH],{fov:50,sway:.004,keys:[[0,[.16,Y10+1.47,2.42],[.03,Y10+1.20,-.1]],[.30,[.17,Y10+1.50,2.55],[.03,Y10+1.15,-.1]],[1.38,[.62,Y10+2.50,4.15],[.02,Y10-1.05,0]],[TJ+.08,[.64,Y10+2.54,4.20],[.02,Y10-1.05,0]],[TA,[.36,Y10+3.7,3.1],[.0,Y10+4.9,0]]]},t=>{
+    const d=Math.max(0,t-TJ), jr=ss(t,TJ,TJ+.16), y=Y10-.055*Math.exp(-d*6)*Math.sin(d*34)*(d>0?1:0), fl=d>0&&hash(Math.floor(t*30)*7+1)<.5?.28:1;
+    K.cam.fov=key(t,[[0,50],[.25,51],[1.38,74],[TJ+.06,74],[TA,58]]); dusk(Y10+.5,{light:.80,sun:2.1,from:[1.6,2.2,9],near:12,far:62}); car(y,{k:fl}); lit(3,'#fff0d8',3.1*fl,0,y+2.05,.55,8); ropes(y); grope(0);
+    stand(t,{look:[lerp(-.08,.15,jr),y+lerp(1.02,3.6,jr),lerp(.42,1.0,jr)],lk:lerp(.85,1,jr)}); VK.reach('R',[lerp(-.07,-.20,jr),y+lerp(1.17,1.02,jr),.25],{k:1}); if(jr>0)VK.reach('L',[.68,y+1.02,.06],{k:jr});
+    const H_=VK.hand('R'); PH.position.set(H_.x+.035,H_.y+.075,H_.z+.045); PH.rotation.set(.45-.5*jr,.10,-.10-.3*jr); lit(2,'#cfe4ff',.9*(1-jr),H_.x+.03,H_.y+.16,H_.z-.02,1.1)});
+  // the cable above him, very close; strand after strand
+  shot(TA,[ST],{fov:40,sway:.006,keys:[[TA,[.17,-.62,1.22],[.0,-.42,0]],[TA+.26,[.15,-.04,1.06],[.0,.02,0]],[2.72,[.10,.05,1.18],[0,.01,0]],[BT[6],[.02,.02,1.42],[0,.0,0]],[TD,[.01,.01,1.47],[0,.01,-.02]]]},t=>{Q.room({colour:'#17110d',light:.56,sun:2.7,from:[4,5,7],at:[0,0,0],warm:'#ffcf9a',soft:4});S.fog=new T.Fog('#17110d',2.5,9);lit(0,'#ff9a45',3.8,.9,.8,-.5,4);lit(1,'#ffe2b8',2.6,-.6,-1.1,.9,3.4);lit(2,'#fff',0,0,0,0);lit(3,'#fff',0,0,0,0);strands(t);gT.offset.y=0;BT.forEach((b,i)=>sparks(t,b,b+.12,[0,0,.04],{n:i===6?60:22,v:i===6?1.5:.9,size:.34,side:[Math.cos(i*2.4),0,Math.sin(i*2.4)]}))});
+  // ... and does it drop straight down?  The eye goes over the edge, past the car and down all ten floors ("सीधे नीचे गिरेगी?" / "Do you fall?")
+  shot(TD,[SH,CAR,RP,GR],{fov:66,sway:.004,keys:[[TD,[.52,Y10+2.25,3.15],[.04,Y10-1.6,.25]],[TD+.22,[.48,Y10+1.90,2.90],[.04,Y10-2.6,.28]],[TD+.50,[.45,Y10+1.2,2.80],[.04,Y10-3.4,.28]],[TD+.80,[.42,Y10-.9,2.75],[.04,Y10-5.5,.28]],[TD+1.05,[.40,Y10-3.6,2.72],[.04,Y10-8.2,.28]],[L[1]-C,[.38,Y10-7.2,2.70],[.04,Y10-11.8,.28]]]},t=>{
+    const d=t-TD, y=Y10+.022*Math.exp(-d*3)*Math.sin(d*30), fl=hash(Math.floor(t*30)*7+1)<.30?.45:1; K.cam.fov=key(t,[[TD,66],[TD+.30,74]]);
+    dusk(key(t,[[TD,Y10-.5],[TD+.5,Y10-3.5],[L[1]-C,Y10-11]]),{light:.80,sun:2.1,from:[1.6,4.5,7],near:12,far:62}); car(y,{k:fl}); lit(3,'#fff0d8',3.1*fl,0,y+2.05,.55,8); ropes(y,{broke:5}); grope(0); stand(t,{look:[.05,y-.3,1.2],lk:1}); rail(t)});
+  K.shake.push([TJ,TJ+.34,.05]);
   BT.forEach((b,i)=>K.shake.push([b,b+(i===6?.45:.16),i===6?.03:.007]));
   // 1  Vikram doesn't fall; eight cables, one is enough
   const LC=K.group(), lcT=strand('#b9afa5','#4a423c'); lcT.repeat.set(1,40); const lcG=K.add(LC,K.tube([...Array(22)].map((_,i)=>[.16*Math.sin(i*.9),i*.17,.10*Math.cos(i*.7)]),.022,160),M({color:'#b9afa5',metalness:.6,roughness:.42}));
@@ -215,7 +227,7 @@ export default async K=>{
 
   // ================================================================ labels
   const Tg=(at,s,a,b,o={})=>K.tag(at,s,a,b,o);
-  K.year([[.20,'10TH FLOOR'],[L[1]-.15,''],[T3a+.10,10,T3b-.05,8,'TH FLOOR'],[T3b,''],[T8b+.1,5,L[9]-.25,9,'TH FLOOR'],[L[9]-.2,''],[L[10]+.35,'NEW YORK, 1854'],[T10b+1.2,'']],[540,300]);
+  K.year([[0,''],[T3a+.10,10,T3b-.05,8,'TH FLOOR'],[T3b,''],[T8b+.1,5,L[9]-.25,9,'TH FLOOR'],[L[9]-.2,''],[L[10]+.35,'NEW YORK, 1854'],[T10b+1.2,'']],[540,300]);
   Tg(()=>[0,Y10+5.0,RZ(keep)],'ANY ONE IS ENOUGH',T1c+.75,L[2]-.2,{dx:60,dy:-240});
   Tg(()=>[gx,TOP+.22,GZ],'SPEED GOVERNOR',19.5,L[4]-.2,{dx:60,dy:-250,color:'#a6ff4d'});
   Tg(()=>[gx+.10,TOP+.14,GZ+.05],'WEIGHTS',24.15,TH-.1,{dx:-190,dy:-330,color:'#ffb27a'}); Tg(()=>[gx+.12,TOP+.33,GZ],'HOOK',TH+.05,L[5]-.3,{dx:60,dy:-220,color:'#ff8a66'});
@@ -228,7 +240,7 @@ export default async K=>{
 
   // ================================================================ sounds, next to what moves
   { const c=(t,k,g,...a)=>K.sfx(t,k,g,...a), B=K.bed;
-    B('wind',-41,0,L[1]); BT.forEach((b,i)=>{c(b,'crack_wood',i===6?.5:.20,.4,0,1.5+.1*(i%3));c(b+.01,'metal',i===6?.55:.22);}); c(BT[6]+.02,'iron_clang',.55); c(BT[6]+.05,'whoosh',.50,.9,0,1.1); c(.05,'creak',.22); c(1.5,'creak',.20);
+    B('room',-40,0,TA); B('wind',-40,TA,L[1]); c(.02,'ding',.16); c(.30,'whoosh',.24,1.2,0,.6); c(TJ,'crack_wood',.50,.4,0,1.5); c(TJ+.01,'metal',.45); c(TJ+.03,'thud',.55); c(TJ+.10,'switch',.20,.1,0,1.4); c(TJ+.14,'whoosh',.34,.6,0,1.1); BT.forEach((b,i)=>{c(b,'crack_wood',i===6?.5:.20,.4,0,1.5+.1*(i%3));c(b+.01,'metal',i===6?.55:.22);}); c(BT[6]+.02,'iron_clang',.55); c(BT[6]+.05,'whoosh',.50,.9,0,1.1); c(2.45,'creak',.20); c(TD+.02,'whoosh',.50,1.35,0,.55);
     B('room',-41,L[1],L[3]); c(L[1]-.05,'thud',.30); c(T1b,'creak',.16); for(let i=0;i<6;i++)c(T1c+.14+i*.08,'swish',.14,.3,0,1.1); c(T1c+.75,'ding',.20);
     c(L[2]+.1,'swish',.30); c(T2s-.42,'zip_slow',.20,.35,0,1.6); c(T2s-.06,'clips',.50,.5); c(T2s,'metal',.45); c(T2s+.05,'whoosh',.40,.7,0,1.0);
     B('wind',-37,T3a,T3b); c(T3a+.05,'drop_low',.40); c(T3a+.1,'whoosh',.45,1.5,0,.5); c(T3b,'whoosh',.45,1.4,0,.7); B('room',-42,T3b,L[5]); for(let t=18.9,i=0;t<TK;i++){c(t,'switch',Math.min(.22,.10+.01*i),.10,0,1.4);t+=Math.max(.07,.26-.012*i)}
