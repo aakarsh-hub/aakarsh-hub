@@ -28,7 +28,12 @@ const FILMS = [
     ['What happens if the other bank says no?', 'The amount goes straight back to your account.'],
     ['Do you have to type your UPI PIN to receive money?', "No, never. The PIN only sends money. If somebody asks for it so that you can receive some, don't type it."],
   ] },
-  { day: '2027-01-05', word: /\bfood\b|\bmeal\b/i, list: [
+  { day: '2027-01-05', word: /\bbags?\b|luggage/i, list: [
+    ['Why does your bag take so long after landing?', 'Nobody may go near the plane until its engines stand still and the red light under it is off. Then every bag is moved by hand, at least four times, before it reaches you.'],
+    ['How long may it take until the bags come?', 'In India the rule for airlines is: the first bag on the belt within 10 minutes after the engines stop, the last one within 30.'],
+    ['What if your bag never comes, or somebody took it?', "Compare the last digits on the tag with your receipt before you go. If your bag is missing, report it at the airline's desk before you leave the hall."],
+  ] },
+  { day: '2027-01-07', word: /\bfood\b|\bmeal\b/i, list: [
     ['Is airplane food cooked on the plane?', "No. It's cooked in a big kitchen on the ground, cooled fast and driven to the plane about two hours before takeoff. On board, the oven only warms it up."],
     ['Why does food taste bland on a plane?', 'The air pressure in the cabin is low, and then salt tastes 20 to 30 percent weaker, like when you have a cold. So the cooks add extra on purpose.'],
     ['Do both pilots eat the same meal?', 'Usually not. If one meal is bad, the other pilot is still fine.'],
@@ -38,20 +43,15 @@ const FILMS = [
     ['Why does cooking gas smell?', 'The gas itself has no smell. The stink is added on purpose, so that you notice a leak.'],
     ['Why does the cylinder get cold when you cook for long?', "Inside, the gas is a liquid. It boils without any fire and takes the heat for that from the cylinder's own walls."],
   ] },
-  { day: '2027-01-07', word: /\bmilk\b/i, list: [
+  { day: '2027-01-08', word: /\bmilk\b/i, list: [
     ['Whose milk is in one packet?', "Milk from hundreds of homes. It all gets mixed in one big tanker. Of one farmer's five liters, about five drops end up in your half-liter packet."],
     ['What happens to the milk at the dairy?', "It's heated to 72°C (161°F) for 15 seconds, which kills the germs that make people ill. If it's a touch too cool, a valve sends it back to be heated again."],
     ['Why does no cream float on packet milk?', "Often the milk is pushed through a gap as thin as a hair. That breaks up the fat, so it can't float to the top."],
   ] },
-  { day: '2027-01-08', word: /\bboard|sits first|two planes/i, list: [
+  { day: '2027-01-09', word: /\bboard|sits first|two planes/i, list: [
     ['What is the fastest way to board a plane?', 'In a test with 72 people it was window seats first, every other row, then middle seats, then aisles. That took about three and a half minutes. Back rows first took almost seven.'],
     ['Why is boarding from the back so slow?', 'Everybody puts their bag up in the same spot. One person with a bag stops the whole line.'],
     ["Why don't airlines use the fastest way?", 'It splits up families, and early boarding is something many airlines sell.'],
-  ] },
-  { day: '2027-01-09', word: /cooker|whistle/i, list: [
-    ["What does a pressure cooker's whistle mean?", 'That the pressure has reached its limit, not that the food is ready. The valve jumps up and lets the extra steam out.'],
-    ['Why does food cook faster in a pressure cooker?', 'The water gets hotter. Under pressure it reaches about 120°C (250°F), in an open pot it stops at 100°C (212°F). That cooks food up to three times faster.'],
-    ['Should you turn the flame down after the whistle?', 'Yes. Inside it stays about as hot, and you save gas. And never fill the cooker more than two-thirds: the steam needs room, too.'],
   ] },
 ];
 
