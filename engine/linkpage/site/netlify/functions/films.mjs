@@ -1,5 +1,8 @@
 // The newest films of the English YouTube channel, read from YouTube's public feed.
 // The page asks for this once per visit; Netlify keeps the answer for ten minutes.
+// Each film brings its questions and answers along (../answers.mjs).
+import { answersFor } from '../answers.mjs';
+
 const CHANNEL = 'UCspzabld17LOIcg6qcHZ9SQ';
 const FIRST_DAY = Date.parse('2026-12-31T00:00:00Z'); // the first film of the new kind
 
@@ -11,9 +14,9 @@ async function films(channel) {
   if (!res.ok) throw new Error(`feed answered ${res.status}`);
   const xml = await res.text();
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
-    .map(([, e]) => ({ id: field(e, 'yt:videoId'), title: plain(field(e, 'title')), published: field(e, 'published'), short: e.includes('/shorts/') }))
+    .map(([, e]) => ({ id: field(e, 'yt:videoId'), title: plain(field(e, 'title')), published: field(e, 'published'), text: plain(field(e, 'media:description')), short: e.includes('/shorts/') }))
     .filter((v) => /^[\w-]{11}$/.test(v.id) && v.short && Date.parse(v.published) >= FIRST_DAY)
-    .map(({ id, title, published }) => ({ id, title, published }));
+    .map(({ id, title, published, text }) => ({ id, title, published, answers: answersFor(title, published, text) }));
 }
 
 export default async () => {
