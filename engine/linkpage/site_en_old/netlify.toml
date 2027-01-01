@@ -1,0 +1,12 @@
+# The old address of the English page, nevernoticed.netlify.app. It only sends visitors on to the new one:
+# the Instagram profile, the first comments on Facebook and the descriptions of older films still carry it.
+# Never delete this project.
+[build]
+  publish = "public"
+  command = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "https://thereitgoes.netlify.app/:splat"
+  status = 302
+  force = true

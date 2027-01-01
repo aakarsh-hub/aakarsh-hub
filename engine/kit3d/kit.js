@@ -181,7 +181,7 @@ const draw=t=>{pose(t);if(!clipImg)R.render(S,cam);
   g2.filter=`contrast(${K.post.contrast}) saturate(${K.post.saturate})`;if(clipImg)drawClip(t);else g2.drawImage(R.domElement,0,0,W,H);g2.filter='none';
   if(K.post.vignette){const q=g2.createRadialGradient(W/2,H*.45,H*.30,W/2,H*.5,H*.72);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,`rgba(4,8,16,${K.post.vignette})`);g2.fillStyle=q;g2.fillRect(0,0,W,H)} wipeAt(t)};
 // t = second of the version, s = second of the picture (the same unless the version has a warp)
-const over=(t,s)=>{tagsAt(s);yearAt(s);countAt(s);followAt(t);titleAt(s);SMALL?smallCaptions(t):captions(t);g2.save();g2.globalAlpha=.55;g2.fillStyle='#fff';g2.font='600 30px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.shadowColor='rgba(0,0,0,.5)';g2.shadowBlur=8;g2.fillText(K.handle??'@nevernoticed.daily',W/2,1668);g2.restore()};
+const over=(t,s)=>{tagsAt(s);yearAt(s);countAt(s);followAt(t);titleAt(s);SMALL?smallCaptions(t):captions(t);g2.save();g2.globalAlpha=.55;g2.fillStyle='#fff';g2.font='600 30px Cap';g2.textAlign='center';g2.textBaseline='middle';g2.shadowColor='rgba(0,0,0,.5)';g2.shadowBlur=8;g2.fillText(K.handle??'@thereitgoes.daily',W/2,1668);g2.restore()};
 window.frame=async(t,plain)=>{const s=pic(t);if(K.loopFade&&!f0&&t>VD-K.loopFade){await prep(pic(0));draw(pic(0));f0=document.createElement('canvas');f0.width=W;f0.height=H;f0.getContext('2d').drawImage(out,0,0)}
   await prep(s); draw(s); if(f0&&t>VD-K.loopFade){g2.globalAlpha=ss(t,VD-K.loopFade,VD);g2.drawImage(f0,0,0);g2.globalAlpha=1}
   if(!plain)over(t,s);

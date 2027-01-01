@@ -3,10 +3,10 @@ One page per language since 31 December 2026, 19:40 (his words in chat, 19:23: H
 
 | | English | Hindi |
 |---|---|---|
-| Address | https://nevernoticed.netlify.app | https://nevernoticedworld.netlify.app (since 1 January 2027) |
+| Address | https://thereitgoes.netlify.app (since 1 January 2027) | https://nevernoticedworld.netlify.app (since 1 January 2027) |
 | Source | `site/` | `site_hi/` |
-| Netlify project | nevernoticed, dfecd469-fb64-48f3-b816-db58c10875f5 | nevernoticedworld, 4acd3996-6692-494d-917c-b713f69c0f35 |
-| Old address | none | https://nevernoticedhindi.netlify.app, project 63c71462-ae35-40dc-ba16-f70c106a8a70, source `site_hi_old/`: it only forwards to the new one. Never delete it: the Instagram profile still links it |
+| Netlify project | thereitgoes, 0e2a2997-3528-47bb-b840-d4770d9dcc63 | nevernoticedworld, 4acd3996-6692-494d-917c-b713f69c0f35 |
+| Old address | https://nevernoticed.netlify.app, project dfecd469-fb64-48f3-b816-db58c10875f5, source `site_en_old/`: it only forwards to the new one. Never delete it: older descriptions and first comments carry it, and it is the address in the Amazon Associates list | https://nevernoticedhindi.netlify.app, project 63c71462-ae35-40dc-ba16-f70c106a8a70, source `site_hi_old/`: it only forwards to the new one. Never delete it: the Instagram profile still links it |
 | On the page | English films, the four English accounts, the 13 answers with Amazon links | Hindi films, the four Hindi accounts |
 
 ## What keeps itself up to date
@@ -15,7 +15,7 @@ One page per language since 31 December 2026, 19:40 (his words in chat, 19:23: H
 - So nobody adds anything for a new film. Title (up to the first " | ") and picture come from YouTube: a wrong title or cover is corrected there.
 
 ## What is written by hand
-On the Hindi page Facebook is linked by the Page's number (facebook.com/1479338158605598), which survives every new name; YouTube, Instagram and TikTok by user name: after a new name change them here (TikTok is still nevernoticedhindi, from 30 January it can change).
+On the Hindi page Facebook is linked by the Page's number (facebook.com/1479338158605598), which survives every new name; YouTube, Instagram and TikTok by user name: after a new name change them here (TikTok is still nevernoticedhindi, from 30 January it can change). On the English page YouTube is linked by the channel's number; Instagram and Facebook thereitgoes.daily, TikTok still nevernoticed.daily (from 5 January it can change: then change it here).
 The addresses of the four accounts and the lines about AI and sources; on the English page also the 13 answers of the first videos with their Amazon links (tag nevernotice03-21, every such line begins with "Ad", no prices) and the Associates sentence. The new films get no product links. A change in the look goes into both pages.
 
 ## Changing them
@@ -26,7 +26,7 @@ The addresses of the four accounts and the lines about AI and sources; on the En
 
 A NEW Netlify project of his is closed to visitors at first ("team login for all"): set the visitor access to "non-production-projects", as on both pages.
 
-Going back: Netlify keeps every deploy. English page: the one with both languages was deploy 6b36674145d96ca6032e6b9a, the one before that 6b30fe6b4651dc18ace94e86. Now online: English 6b36ac72591e31b39ea3794e, Hindi 6b37b3243d9a2b0dbd3acaf1, the forwarding page 6b37b35c3316ba4fbefbc7c6 (before it, in that project, the Hindi page itself: 6b36ac9508a63c0b151f01d6).
+Going back: Netlify keeps every deploy. English page: the one with both languages was deploy 6b36674145d96ca6032e6b9a, the one before that 6b30fe6b4651dc18ace94e86. Now online: English 6b37c8d337a70d3863823b34, its forwarding page 6b37c930a0b2f1c877dbfd41 (before it, in that project, the English page itself: 6b36ac72591e31b39ea3794e), Hindi 6b37b3243d9a2b0dbd3acaf1, the forwarding page 6b37b35c3316ba4fbefbc7c6 (before it, in that project, the Hindi page itself: 6b36ac9508a63c0b151f01d6).
 
 ## The badge
 Netlify's free plan draws "Powered by Netlify" at the bottom right for teams created since 30 October 2026 (his is from 9 December); only a paid plan can turn it off. Don't hide it with CSS. Nothing that has to be tapped may stand at the very end of the page.
