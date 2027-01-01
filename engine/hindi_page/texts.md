@@ -4,21 +4,26 @@ He said on 1 January: "don't change the bio and profile picture and cover". The 
 Pictures: his own four (31 Dec, 03:40), prepared for each place; the name of a toy brand was wiped off the brick in them: never_noticed_profile.jpg, _banner.jpg (YouTube), _facebook_cover.jpg, _watermark.jpg.
 
 **Instagram** bio (at most about 125 characters, or Instagram hides the end behind "more"):
-* Learn something Daily 🤝
-* See inside them in 3D ✈️
-Links: his Facebook Page, "All our films" (the old page address; it forwards to the new one; only the phone app can change it)
+* Learn something new daily 🧠
+* See how things work inside in 3D✈️
+* 1 new video every day
+YouTube, Facebook & TikTok 👇
+Links (phone app only): the Facebook Page, "All our films" (the old page address, it forwards to the new one); YouTube, TikTok and the new film page address are still to be added by him.
 
-**Facebook** category: Digital creator · bio: * Learn something new daily. / See how things work inside in 3D ✈️ / 1 new video every day. · links: All our films (https://nevernoticedworld.netlify.app), YouTube, TikTok, Instagram
+**Facebook** category: Digital creator · bio (at most 101 characters, full): * Learn something new daily. / See how things work inside in 3D✈️ / 1 new video every day. · links: All our films (https://nevernoticedworld.netlify.app), YouTube, TikTok, Instagram · contact info, social links: the same three names · button "Learn more": https://nevernoticedworld.netlify.app
 
-**TikTok** bio (80 at most): Everyday things from the inside, in Hindi 👀 YouTube & Insta: nevernoticedhindi (old name: swapped only with his yes)
+**TikTok** bio: * Learn something new daily / See how things work inside in 3D 👀 / Insta: nevernoticed.world
 
 **YouTube** links: All our films (https://nevernoticedworld.netlify.app), Instagram, Facebook, TikTok · description:
-* Learn something daily 🤝
+* Learn how things really work. 1 new video every day.
 
 Where does your suitcase go after check-in? Why does a plane make those strange noises? Every video is a short story that takes you inside one ordinary thing in 3D.
 
 Every 3D scene is made for this channel with the help of AI, and the facts are checked against sources.
 
-Also on Instagram, Facebook and TikTok: nevernoticedhindi (old name: swapped only with his yes)
+All our films: https://nevernoticedworld.netlify.app
+Instagram: https://www.instagram.com/nevernoticed.world
+Facebook: https://www.facebook.com/nevernoticed.world
+TikTok: https://www.tiktok.com/@nevernoticedhindi (new name from 30 January)
 
 What would you like to look inside? Tell us in the comments.
