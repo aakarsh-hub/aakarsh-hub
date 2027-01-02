@@ -700,6 +700,7 @@ There is no guarantee: in November 2026 many AI and faceless channels reported t
 
 ### Films made (every run adds a line and looks here before it chooses the next film)
 "Goes out" = the day, the same for both languages; empty = finished but not scheduled yet; "waits for his answer" = section 5 of the daily instructions wasn't fulfilled.
+IS IT PUBLIC ON YOUTUBE? Free ways, found on 2 Jan 2027 (vidIQ's post list shows only the upload, not whether YouTube's own timer fired): ENGLISH channel: Windsor get_data, connector youtube, account 214543, fields video_title, videourl, privacy_status, published_at (one call lists every video). HINDI channel: WebFetch of https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D<id>&format=json answers with the title only when the video is public (the watch page itself is refused to the fetch tool). vidiq_user_videos and vidiq_get_videos_by_ids cost 5 credits each: not for this. Both fog films were public on 1 January, seen this way.
 | Made | Goes out | Film | Story form | Person | Look | Music | First line | Last line |
 |---|---|---|---|---|---|---|---|---|
 | 30 Dec 2026 (en: 31 Dec) | 31 Dec 2026, in both languages (English YouTube XqNYR9JsqGI 15:00; Hindi YouTube VbMtkRVibvE 13:30) | suitcase_hi, suitcase_en | a thing on its way | Rahul, young man, dark jacket over a red shirt | airport, cool blue and steel, yellow case | pulse, 92 | a question: where does your suitcase really go? | peel off the old tags |
