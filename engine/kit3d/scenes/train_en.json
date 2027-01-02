@@ -1,0 +1,48 @@
+{
+ "title": "A Train Has No Steering Wheel. So How Does It Turn?",
+ "picture": "train_hi",
+ "fit": true,
+ "lang": "en",
+ "narrator": "Liam (vidIQ, recorded 31 Dec 2026)",
+ "note": "The English version of train_hi: same picture, own narration. Facts and sources: train_hi.json",
+ "say": [
+  "A train has no steering wheel. So how does it change tracks?",
+  "Up front, Kavita can speed up or slow down. But turning? Not up to her.",
+  "The secret is in the wheel. The rim on its inside goes wherever the rail goes.",
+  "So you don't turn the train, you turn the track. In a control room, someone clicks.",
+  "A motor slides two pointed rails sideways. One way closes, the other opens.",
+  "But the machine doesn't trust itself. It checks: is that tip really closed?",
+  "One small pebble in the way, and it won't lock. No lock... no green light.",
+  "All clear. Locked, signal green... here comes the train.",
+  "Ahead, the two routes cross. There, the rail has a gap on purpose, to let the wheel's rim through.",
+  "So it can't wander off there, an extra rail opposite keeps its partner in line.",
+  "A whole train just turned... and the rails moved about one phone length.",
+  "And you've heard it. That clatter, that little jolt.",
+  "So when it clatters before a station, look outside. You may be changing tracks right now."
+ ],
+ "show": {},
+ "tail": 0.85,
+ "answer": [
+  2,
+  "wheel"
+ ],
+ "posts": {
+  "youtube": {
+   "title": "A Train Has No Steering Wheel. So How Does It Turn?",
+   "text": "Two pointed rails move by about the length of a phone, a machine checks and locks them, and the rim of each wheel does the rest.\n\nWindow seat or aisle on a train? 👇\n\nSources: Permanent Way Institution, RDSO (Indian Railways), CFL.\nWritten and built in 3D for There It Goes. The narrator is an AI voice.\n\nMore hidden journeys: https://thereitgoes.netlify.app\nAlso on Instagram and Facebook: thereitgoes.daily\n\n#shorts #trains #engineering #howitworks",
+   "tags": [
+    "how does a train change tracks",
+    "how do trains turn",
+    "railway switch explained",
+    "how train points work",
+    "why trains clatter",
+    "railroad switch",
+    "how trains work",
+    "3d animation"
+   ]
+  },
+  "instagram": "A train has no steering wheel 🚆 So who turns it?\n\nTwo rails move by one phone length, and the whole train follows. Look at the wheel with the pink rim.\n\nWindow seat or aisle? 👇\n\n#trains #railway #engineering #howitworks #3danimation",
+  "facebook": "A train has no steering wheel 🚆 So who turns it? Two rails move by one phone length, and the whole train follows. Look at the wheel with the pink rim.\n\nWindow seat or aisle? 👇\n\n#trains #railway #engineering #howitworks",
+  "tiktok": "how does a train change tracks 🚆 there is no steering wheel, watch the pink rim. window or aisle? 👇 #train #railway #engineering #howitworks #3danimation"
+ }
+}
