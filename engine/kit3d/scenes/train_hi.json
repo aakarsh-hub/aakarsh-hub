@@ -339,15 +339,19 @@
  ],
  "tail": 0.85,
  "answer": [
-  2,
-  "wheel"
+  1,
+  "Kavita"
  ],
  "music": {
   "style": "bounce",
   "bpm": 112,
   "key": -2,
   "seed": 12,
-  "lufs": -32
+  "lufs": -32,
+  "drop": [
+   2,
+   "wheel"
+  ]
  },
  "fx": [],
  "ambience": [],
