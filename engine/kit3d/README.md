@@ -79,7 +79,7 @@ A take can also stand in a subfolder: `"uk/1"` is uk/l1.mp3. `"vo": "baby_gear"`
 - **Captions** as in the picture videos: capitals, the spoken word lights up yellow, key words (`hot`) are cyan. The kit does it.
 - **The follow line**, small, over the last sentence only. The kit does it. `K.follow='FOLLOW FOR MORE PLANE SECRETS'` for a plane list, `'FOLLOW FOR MORE DESIGN TRICKS'` for design psychology, `'FOLLOW FOR MORE HIDDEN THINGS'`
   for every other list; without it the kit writes "FOLLOW FOR EVERYDAY SECRETS" (28 Dec 2026).
-  **Since 1 January 2027: `K.next='HOW A TRAIN CHANGES TRACKS'`**, the name of the film that comes next (capitals, at most 32 letters). The box then has two rows, "NEXT: …" and "FOLLOW TO SEE IT", and K.follow isn't shown. Where the name comes from: engine/decisions.md, END OF EVERY FILM.
+  **Since 2 January 2027, 07:35: no film sets `K.next` any more** (he asked to take the upcoming film's name off the end of all films: engine/decisions.md, NO "NEXT" CARD). Every film ends on `K.follow` alone. The kit can still draw the two-row box ("NEXT: …", "FOLLOW TO SEE IT") if `K.next` is set, but no scene may set it.
 - **The title, in LISTS only** (28 Dec 2026): it is the cover on every platform, the same two lines as in the picture videos. `K.title=['3 HIDDEN THINGS','ON YOUR STREET',from,to,wait,y]`: white line, yellow line, from and to in seconds,
   `wait` = the yellow line comes this much later (when it gives the surprise away: on the word itself), `y` = 380 unless something important is there. Rules: both lines readable for at least 1.3 s; not in the first 0.4 s, which belong
   to the thing itself; gone by second 6; over a calm part of the picture (sky, wall, sign), never over the thing, a face or a label. Lines of up to 16 letters stay big. The cover is the second when both stand there: write it down for the posts.
@@ -255,3 +255,43 @@ at most 1 cut (realistic: no shot longer than 7 s) · loop join 9 or less, or no
 No speech recognition in the session? It says "not checked" and estimates the word times: then check the captions against the sound in the draft.
 
 Files: hindi_voice.py (the Hindi narrator's own step), fxlevels.py (how loud is every effect), cover.py (covers), kit.js (the 3D), nev.js (Nev), people.js (people), plane.js (a whole plane), real.js (places, light, surfaces), props.js (helpers and clothes), get_real.py (fetches real things), real/ (what we have), stage.html, shoot.py (browser), make3d.py (steps). Inter font (SIL OFL 1.1) and three.js 0.188 (MIT) are included. data/ and out/ are made again on every run and are not committed.
+
+
+## The film look (since 2 Jan 2027; his four lists of that morning, rule in decisions.md "THE FILM LOOK")
+
+Every journey film from the train film on is drawn through `cine.js` (and `land.js` when it has water or grass). Model scenes: `scenes/train_hi.js` (dusk yard, sunset river ending) and `scenes/fog2_hi.js` (fog, cockpit, wet runway).
+
+```js
+import {cine} from '../cine.js'; import {land} from '../land.js';
+const CN=cine(K,{ao:true}), LD=land(CN);      // {ao:true} adds the depth picture that ambient occlusion needs; without it the picture is as before
+CN.look({exposure:1,bloom:.5,streak:.16,contrast:1.06,saturate:1.08,teal:.8,vignette:.24,ao:.75,aoRadius:.35,aoFar:30});   // call it in every shot (a shot may change single numbers)
+```
+
+What draws what (his words on the left):
+
+| He asked for | In the kit |
+|---|---|
+| PBR materials, textures, normal maps | `real.js` surfaces (`Q.surface`, CC0 maps with colour, normal and roughness), `CN.worn`, `CN.paintwork`, `CN.metal`, `CN.glass` |
+| HDRI lighting, HDRI sky, environment map | `Q.place` / `Q.use` (the sky photo lights the set and is what shiny things mirror) |
+| Soft shadows, shadow mapping | `K.sun` shadow map with soft edges (`soft` in `Q.use` / `Q.room`); `K.sun.shadow.camera.far` must cover a wide shot |
+| Ambient occlusion | `cine(K,{ao:true})` + `ao` in `CN.look` (radius in the set's own units: about .35 in a room at real size, 1.2 and more on a set at 1 = 4 m) |
+| Planar reflection(s) | `CN.wet` (wet ground, floors; `local:true` when the sheet moves with its parent), `LD.water` |
+| Water shader with ripples and reflections | `LD.water` (travelling waves, mirror, sun glitter, haze) |
+| Volumetric fog, god rays, atmospheric lighting | `CN.mist`, `CN.beam` (cones of light), `CN.rays`, scene fog; a sunset = warm low sun + `CN.sky` clouds lit from below + `CN.rays` |
+| Particle system(s), particles | `CN.sparks`, `CN.dust`, `CN.rain`, instanced drops on glass |
+| Bloom, emissive lighting | `CN.lit` (colours brighter than white), `CN.lamp`, `CN.glow`; `bloom`, `threshold`, `streak` in `CN.look` |
+| Colour grading / colour grade | `CN.look`: tone map, teal-and-orange split, contrast, saturation, vignette, grain |
+| Cel shading, stylised shading, painted textures | `CN.toon`, `CN.ink`, `CN.paint`; `CN.sky` paints three-tone clouds and a far town |
+| Parallax sky | `CN.sky` layers at different distances and speeds |
+| Drawn shadows | `CN.blob` under things that stand or roll |
+| Cloth simulation, wind simulation | `CN.cloth` (pinned cloth in wind), `LD.grass` (blades with travelling gusts and a local gust, e.g. a passing train) |
+| Procedural modelling, detailed modelling, instancing | everything is built in code (`K.box`, `K.ext`, `K.lathe`, `K.tube` ...); repeated small parts (rail clips, rivets, switches, blades) as one instanced mesh |
+| Camera pull-back to reveal the landscape | the last shot may leave the close view and show the whole place once (train film: from the coach window to the whole train by a river at sunset). Only when the story has such a place; our own composition, never another creator's shot |
+
+Rules that cost time to learn:
+- Colours given to shaders by hand must be in the picture's own light scale (`new T.Color(c)`), and only a little brighter than white, or the glow eats the picture.
+- A light cone seen along its length shows rings: `CN.beam` fades there by itself; keep `k` low (.3 to .5).
+- Mirrors draw the set a second time: give them to the shots that need them (`K.shots` hides the rest), and keep at most two in one shot.
+- MEMORY: the machine has 8 GB for everything. Two draw workers plus ONE single-picture job is the limit. `make3d.py draft` starts two workers of its own, so never run a draft while a film is being drawn.
+- The stamp (`make3d.stamp`) watches `cine.js` and `land.js`: changing them redraws every film that imports them. Change them only between films, never while one is drawn.
+- No brands, logos or readable names on objects. The Indian flag on the train film's loco (nose and left side, nowhere else) is his own request of 2 January.

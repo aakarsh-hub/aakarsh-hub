@@ -9,6 +9,7 @@ source defines the number · titles, texts and hashtags for both pages (ALL WRIT
 **No film like one of the five before it**: another story form, person, look, music, first and last line for each. Story forms: a thing on its way · one second in slow motion · a whole life from birth to end · what if it goes wrong · backwards, from the end to the start · inside one machine · two ways compared.
 
 ### THE ORDER UNTIL 9 JANUARY (1 Jan 2027, 19:27, his yes)
+NOTE OF 2 JANUARY: no film names the next one any more (decisions.md, NO "NEXT" CARD), so he can change this order at any time. On 2 January, 07:45, he said he will set the schedule for today, this week and next week himself after looking at the films; until decisions.md says he has, the runs keep to this order.
 Sat 2 `lift` · Sun 3 `train` · Mon 4 `pay` · Tue 5 `bag` (new) · Wed 6 `cylinder` · Thu 7 `meal` · Fri 8 `milk` · Sat 9 `board`. `cooker` is off. Every one of them now opens with a question (decisions.md, FIRST THREE SECONDS). From 10 January on the scout fills the list, two or three of every seven films about airport, plane or luggage (decisions.md, AIRPORT AND FLIGHT).
 
 ### What is doing well this week (31 Dec 2026, posted 17 to 31 December; vidIQ, 15 credits; patterns only, never their film)
@@ -86,7 +87,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · How a train changes tracks without a steering wheel · inside one machine
-Status: `used 2027-01-03` (made in his main chat on 2 January, 00:30 to 04:00, and put on all eight accounts for Sunday 3 January; STYLE.md, Films made). Before that: `in work` IN HIS MAIN CHAT since 00:30 (his word: "Please create train changes tracks video as well right now"); no run touches it (decisions.md, A WEEK IN ADVANCE, c). The Hindi lines below are the OLD ones: they were rewritten on 2 Jan 2027 (decisions.md, HINDI NARRATION: STRONG WORDS) and stand in kit3d/scenes/train_hi.json · No. 2, planned for Sun 3 Jan 2027 · name `train` (train_hi, train_en) · the film before it ends with K.next = `HOW A TRAIN CHANGES TRACKS`
+Status: `used 2027-01-03` (made in his main chat; decisions.md, A WEEK IN ADVANCE, c: first version 2 January, 00:30 to 04:00, on all eight accounts for Sunday 3 January; MADE AGAIN the same morning with the film look, finished 07:46 and 08:08, and sent to him; he sets the schedule himself, so no run touches it). The Hindi lines below are the calm planned ones and they are VALID again: the louder rewrite of 2 January (in kit3d/scenes/train_hi.json) was withdrawn by him at 08:22, and these lines were recorded and laid on the finished picture as `trainc_hi` (kit3d/scenes/trainc_hi.json) · No. 2, planned for Sun 3 Jan 2027 · name `train` (train_hi, train_en)
 **English recorded by Liam: engine/vo/train_en** (31 Dec 2026, 13 lines l0 to l12, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: trains pull in India right now: why the general coaches stand at the ends of the train, 3.4 million views from 1,600 followers (https://www.instagram.com/reel/DhLADMqvBm-); no signal on a train, 2.6 million. Neither shows the track itself.
 Story: The driver can't turn. A motor pushes two pointed rails over by one phone length, a machine checks its own work, and the whole train bends away. The clatter you know from the station is exactly this.
@@ -127,7 +128,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · You paid for tea, but the money hasn't moved yet · one second in slow motion
-Status: `ready` · No. 3, planned for Mon 4 Jan 2027 · name `pay` (pay_hi, pay_en) · the film before it ends with K.next = `YOU PAID. DID THE MONEY MOVE?`
+Status: `ready` · No. 3, planned for Mon 4 Jan 2027 · name `pay` (pay_hi, pay_en)
 **English recorded by Liam: engine/vo/pay_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits). **Line l0 was recorded again on 1 Jan 2027, 19:44** (Liam, the same voice; the question his hook idea of 19:37 asked for): the words of line 0 below are the valid ones.
 Why now: how things behind the phone work: a 3D Reel about QR codes got 99,900 views from 38 followers (https://www.instagram.com/reel/DhcyA0NNFGd), how a stolen phone is still found 107,700 (https://www.tiktok.com/@futuretechskillsj/video/7723811186311040270). Ours is the payment, not the code.
 Story: The speaker says "paid", but between the banks nothing has moved. We slow the seconds after the PIN down and fly along with the message that carries no money, only a question.
@@ -167,7 +168,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 1 Jan 2027 · Your plane has landed, so where is your bag? (part two of the suitcase story) · the same minutes on two sides of one wall (a new form)
-Status: `ready` · No. 4, planned for Tue 5 Jan 2027 (his yes of 1 Jan, 19:27) · name `bag` (bag_hi, bag_en) · the film before it ends with K.next = `WHERE IS YOUR BAG RIGHT NOW?`
+Status: `ready` · No. 4, planned for Tue 5 Jan 2027 (his yes of 1 Jan, 19:27) · name `bag` (bag_hi, bag_en)
 **English recorded by Liam: engine/vo/bag_en** (1 Jan 2027, 12 lines l0 to l11, engine/same_voice.py: .958, the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits).
 Why now: the first part, the way of the suitcase to the plane, is our first hit: 908,000 views, 1,031 shares and 521 new followers on the Hindi Instagram in one day, and its viewers ask for the rest of the way. January is full of trips. Patterns that work in this field: airport luggage in 61 s 660,100 (https://www.tiktok.com/@interesting_videos32/video/7720343602001464582), plane waits with closed doors 1.1 million from 15,000 followers (https://www.instagram.com/reel/DhR4GUxhawH).
 Story: Everybody takes a bag off the belt, only Rahul's is missing. The film goes through the rubber flaps and shows the same minutes from behind: engines, a red light, a man on his knees, a little train, four pairs of hands. Then the bag comes, and a stranger takes it.
@@ -209,7 +210,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · The airplane meal, told backward from your fork to the kitchen · backwards, from the end to the start
-Status: `ready` · No. 6, planned for Thu 7 Jan 2027 · name `meal` (meal_hi, meal_en) · the film before it ends with K.next = `WHERE YOUR PLANE MEAL COMES FROM`
+Status: `ready` · No. 6, planned for Thu 7 Jan 2027 · name `meal` (meal_hi, meal_en)
 **English recorded by Liam: engine/vo/meal_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits). **Line l0 was recorded again on 1 Jan 2027, 19:44** (Liam, the same voice; the question his hook idea of 19:37 asked for): the words of line 0 below are the valid ones.
 Why now: airports and flying keep pulling: a Hindi 3D film about a suitcase at the airport, 588,600 views in two weeks (https://www.tiktok.com/@interesting_videos32/video/7720343602001464582); ours of 31 December has that subject already, so now the food.
 Story: Neha's meal is steaming, but an hour ago it was fridge-cold. Time runs backward: galley, truck, cold room, icy air, big kitchen, where the cooks over-season it for a tongue that will be in the air.
@@ -248,7 +249,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · The gas cylinder tells its own life · a whole life from birth to end (told by the thing itself, a first for us)
-Status: `ready` · No. 5, planned for Wed 6 Jan 2027 · name `cylinder` (cylinder_hi, cylinder_en) · the film before it ends with K.next = `THE LIFE OF A GAS CYLINDER`
+Status: `ready` · No. 5, planned for Wed 6 Jan 2027 · name `cylinder` (cylinder_hi, cylinder_en)
 **English recorded by Liam: engine/vo/cylinder_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits). **Line l0 was recorded again on 1 Jan 2027, 19:44** (Liam, the same voice; the question his hook idea of 19:37 asked for): the words of line 0 below are the valid ones.
 Why now: one kitchen or house machine shown from inside is the strongest pattern in English this week (garbage disposal 1.1 million, https://www.youtube.com/shorts/axD-Lwms2Ns; pencil sharpener 2.1 million, https://www.youtube.com/shorts/-7j7U1v-eXk). In India this one stands in nearly every kitchen.
 Story: Two flat plates become a cylinder. It passes its exam, boils without fire, goes from home to home and is crushed on the day it fails. The date of its next exam stands on its collar.
@@ -289,7 +290,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · Five blue drops: the milk packet at five in the morning · a thing on its way
-Status: `ready` · No. 7, planned for Fri 8 Jan 2027 · name `milk` (milk_hi, milk_en) · the film before it ends with K.next = `HOW MILK REACHES YOU BY 5 AM`
+Status: `ready` · No. 7, planned for Fri 8 Jan 2027 · name `milk` (milk_hi, milk_en)
 **English recorded by Liam: engine/vo/milk_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits). **Line l0 was recorded again on 1 Jan 2027, 19:44** (Liam, the same voice; the question his hook idea of 19:37 asked for): the words of line 0 below are the valid ones.
 Why now: long Hindi 3D films that follow how something is made or kept do well far beyond their followers (grain stored under the ground, 88 seconds, 308,800 views, https://www.tiktok.com/@the_faizcreate/video/7722133165413862663). Milk is at nearly every door in India before six.
 Story: Savitri's cow gives five liters, and we paint them blue. We follow the blue through machine, tanker, heat and packet, until only five drops of it are left in yours.
@@ -330,7 +331,7 @@ Texts, Hindi page (written in English):
 - TikTok: the first and the last sentence of the Instagram text in small letters, the same 5 hashtags
 
 ### 31 Dec 2026 · Two planes, the same people, and one is full in half the time · two ways compared
-Status: `ready` · No. 8, planned for Sat 9 Jan 2027 · name `board` (board_hi, board_en) · the film before it ends with K.next = `THE FASTEST WAY TO BOARD A PLANE`
+Status: `ready` · No. 8, planned for Sat 9 Jan 2027 · name `board` (board_hi, board_en)
 **English recorded by Liam: engine/vo/board_en** (31 Dec 2026, 12 lines l0 to l11, engine/same_voice.py: the same voice, words read back). Don't change an English word; the Hindi one still has to be recorded (Raju, 14 credits). **Line l0 was recorded again on 1 Jan 2027, 19:44** (Liam, the same voice; the question his hook idea of 19:37 asked for): the words of line 0 below are the valid ones.
 Why now: planes are what our own viewers like best, and films that show people in a line or a crowd as small figures travel far (general coaches of a train, 3.4 million, https://www.instagram.com/reel/DhLADMqvBm-). January is full of trips.
 Story: Seventy-two people board the same cabin in different orders. The order that feels right is the slowest, no order at all beats it, and one odd order needs half the time.

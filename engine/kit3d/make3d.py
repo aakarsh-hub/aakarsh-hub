@@ -299,7 +299,7 @@ def at(d, a):
 # ------------------------------------------------------------------ pictures
 def stamp(n):
     h = hashlib.sha256(); m = pic(n)
-    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{m}.js', f'data/{m}.json') + ((f'data/{n}.json',) if m != n else ()) + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()) + tuple(q for q in ('people.js', 'plane.js') if f"'../{q}'" in open(os.path.join(ROOT, 'scenes', m + '.js')).read()):
+    for f in ('kit.js', 'nev.js', 'stage.html', f'scenes/{m}.js', f'data/{m}.json') + ((f'data/{n}.json',) if m != n else ()) + (('real.js', 'props.js') if spec(n).get('look') == 'real' else ()) + tuple(q for q in ('people.js', 'plane.js', 'cine.js', 'land.js') if f"'../{q}'" in open(os.path.join(ROOT, 'scenes', m + '.js')).read()):
         h.update(open(os.path.join(ROOT, f), 'rb').read())
     for c in spec(n).get('clips', []):                      # AI video clips between the 3D shots
         h.update(open(clip_file(c), 'rb').read())
@@ -385,6 +385,12 @@ def lufs(x):
     return float(p.split('Integrated loudness:')[1].split('I:')[1].split('LUFS')[0])
 
 
+def tame(x):
+    """The narrator's loudest syllables come down a little (2:1 above -12 dB, nothing above -6 dB). Without this the volume step at the end had to squash them, and the voice sounded pressed"""
+    y = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'acompressor=threshold=0.25:ratio=2:attack=2:release=100:knee=3:detection=peak,alimiter=limit=0.5:attack=4:release=80:level=0:latency=1', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stdout
+    y = np.frombuffer(y, np.float32).reshape(-1, 2).astype(float); return np.pad(y, ((0, max(0, len(x) - len(y))), (0, 0)))[:len(x)]
+
+
 def foley(E, R, k, a):
     """one sound: [seconds, from second, speed] works for the engine's own sounds (pop, ding, thud ...) just as for the recordings"""
     if len(a) == 3 and k != 'vox' and dict.__contains__(E.FOLEY, k):
@@ -398,7 +404,7 @@ def sound(n):
     from scipy.signal import resample_poly
     s, d = spec(n), data(n); N = round(d['dur'] * FPS) * SR // FPS; v, sr = sf.read(P(n, 'voice.wav')); v = resample_poly(v, SR // sr, 1); v = np.pad(v, (0, max(0, N - len(v))))[:N]; quiet = np.abs(v).max() < 1e-4; V = np.stack([v, v], 1); lvl = lambda x, t: x * 10 ** ((t - lufs(x)) / 20)
     if not quiet:
-        V = lvl(V, -16)
+        V = lvl(tame(lvl(V, -16)), -16)                                     # the loudest syllables come down here, so that nothing has to squash them at the end
     m = s.get('music', {}); drop = at(d, m.get('drop', s['answer'])); mus = E.music(N / SR, N, m.get('bpm', 112), m.get('prog', 0), payoff=drop) if m.get('style', 'pulse') == 'pulse' else __import__('scores').score(m['style'], N, m.get('bpm'), m.get('key', 0), drop, m.get('seed', 1)); L = int(.5 * SR); r = np.linspace(0, 1, L)[:, None]; mus[N - L:] = mus[N - L:] * (1 - r) + mus[:L] * r; mus = lvl(mus, m.get('lufs', -34))
     talk = np.convolve((np.abs(v) > .01).astype(float), np.ones(9600) / 9600, 'same') > .04; duck = np.convolve(talk.astype(float), np.ones(7200) / 7200, 'same'); mus *= (1.6 - .6 * duck)[:, None]
     F = np.zeros((N, 2)); R = np.random.default_rng(11)
@@ -413,9 +419,12 @@ def sound(n):
         if len(q) > 2:
             a, b = at(d, q[2]), at(d, q[3]); x = x * np.clip((t - a) / .5, 0, 1) * np.clip((b - t) / .5, 0, 1)
         A += np.stack([x, x], 1)
-    mix = V + mus + F + A; tmp = P(n, 'mix.wav'); sf.write(tmp, np.clip(mix, -1.5, 1.5).astype(np.float32), SR, subtype='FLOAT')
-    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True).stderr.decode(); j = json.loads(p[p.rindex('{'):p.rindex('}') + 1])
-    run('ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', '-c:a', 'pcm_s16le', P(n, 'sound.wav'))
+    if not quiet and d.get('lines'):                                        # THE FIRST SENTENCE HAS TO BE CRYSTAL CLEAR: while it is spoken, effects and backgrounds stay far below it
+        first = np.clip((d['lines'][0]['end'] + .25 - np.arange(N) / SR) / .3, 0, 1) * np.maximum(duck, .75); F *= (1 - .7 * first)[:, None]; A *= (1 - .6 * first)[:, None]; mus *= (1 - .37 * first)[:, None]
+    mix = V + mus + F + A; mix = mix * 10 ** ((-14 - lufs(mix)) / 20); over = 20 * math.log10(np.abs(mix).max() / .79 + 1e-9); tmp = P(n, 'mix.wav'); sf.write(tmp, np.clip(mix, -1.5, 1.5).astype(np.float32), SR, subtype='FLOAT')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, *(['-af', 'alimiter=limit=0.79:attack=5:release=60:level=0:latency=1'] if over > 0 else []), '-ar', '48000', '-c:a', 'pcm_s16le', P(n, 'sound.wav'))   # ONE fixed volume for the whole film: loudnorm used to ride the volume up and down whenever a peak was too high, and that squashed the narrator; now only a single peak is held
+    if over > 1.5:
+        print(f'LOOK at {n}: the loudest moment of the sound was {over:.1f} dB too high and is held by the limiter')
     k = duck > .6; q = lambda x: 20 * np.log10(np.sqrt((x[k] ** 2).mean()) + 1e-9) if k.any() else 0
     print(f'{n}: voice is {q(V) - q(mus):.0f} dB above the music and {q(V) - q(F):.0f} dB above the effects' if not quiet else f'{n}: no voice in this track (stand-in)')
 

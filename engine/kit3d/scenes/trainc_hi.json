@@ -1,0 +1,350 @@
+{
+ "title": "How a Train Changes Its Track",
+ "lang": "hi",
+ "picture": "train_hi",
+ "fit": true,
+ "narrator": "Raju (vidIQ), a touch deeper",
+ "note": "The calm Hindi narration of the train film (2 Jan 2027, 08:22: his instructions of 00:29 to 00:46 withdrawn): the lines as they were planned on 1 January, laid on the finished picture of train_hi. Facts and sources: train_hi.json",
+ "say": [
+  "ट्रेन में स्टीयरिंग नहीं होता। तो फिर ये पटरी बदलती कैसे है?",
+  "इंजन चला रही कविता ट्रेन को तेज़ या धीमा कर सकती है। लेकिन मोड़ना उसके हाथ में नहीं।",
+  "राज़ पहिए में है। अंदर की तरफ एक उभरा किनारा है। जहाँ पटरी जाती है, वहीं वो जाता है।",
+  "तो मोड़ते ट्रेन को नहीं, पटरी को हैं। दूर कंट्रोल रूम में, कोई बटन दबाता है।",
+  "एक मोटर दो नुकीली पटरियाँ खिसकाती है। एक तरफ रास्ता बंद, दूसरी तरफ खुल जाता है।",
+  "लेकिन मशीन खुद पर भरोसा नहीं करती। वो नापती है, नोक चिपकी या नहीं।",
+  "बीच में छोटा सा पत्थर भी फँस जाए, तो ताला नहीं लगता। ताला नहीं... तो हरी बत्ती नहीं।",
+  "सब ठीक। ताला लगा, सिग्नल हरा... और अब आती है पूरी ट्रेन।",
+  "आगे दोनों रास्ते एक दूसरे को काटते हैं। वहाँ पटरी में जानबूझकर एक गैप है, ताकि पहिए का किनारा निकल सके।",
+  "पहिया वहाँ भटक न जाए, इसलिए सामने एक और पटरी दूसरे पहिए को सीधा रखती है।",
+  "सोचिए, पूरी ट्रेन मुड़ गई, और पटरी खिसकी बस एक मोबाइल की लंबाई जितनी।",
+  "और आपने ये सुना भी है। वही खट-खट, और हल्का सा झटका।",
+  "स्टेशन से पहले खट-खट हो, तो खिड़की से देखिए। शायद आपकी ट्रेन पटरी बदल रही है।"
+ ],
+ "cap": [
+  [
+   [
+    "ट्रेन में",
+    "A train has"
+   ],
+   [
+    "स्टीयरिंग नहीं होता।",
+    "no steering wheel."
+   ],
+   [
+    "तो फिर ये",
+    "So how does it"
+   ],
+   [
+    "पटरी बदलती कैसे है?",
+    "change tracks?"
+   ]
+  ],
+  [
+   [
+    "इंजन चला रही कविता",
+    "Kavita, the driver,"
+   ],
+   [
+    "ट्रेन को तेज़ या धीमा",
+    "can speed the train up"
+   ],
+   [
+    "कर सकती है।",
+    "or slow it down."
+   ],
+   [
+    "लेकिन मोड़ना",
+    "But turning it"
+   ],
+   [
+    "उसके हाथ में नहीं।",
+    "is not up to her."
+   ]
+  ],
+  [
+   [
+    "राज़",
+    "The secret"
+   ],
+   [
+    "पहिए में है।",
+    "is in the wheel."
+   ],
+   [
+    "अंदर की तरफ",
+    "On its inner side"
+   ],
+   [
+    "एक उभरा किनारा है।",
+    "is a raised rim."
+   ],
+   [
+    "जहाँ पटरी जाती है,",
+    "Where the rail goes,"
+   ],
+   [
+    "वहीं वो जाता है।",
+    "it goes too."
+   ]
+  ],
+  [
+   [
+    "तो मोड़ते",
+    "So you don't turn"
+   ],
+   [
+    "ट्रेन को नहीं,",
+    "the train,"
+   ],
+   [
+    "पटरी को हैं।",
+    "you turn the track."
+   ],
+   [
+    "दूर कंट्रोल रूम में,",
+    "In a far control room,"
+   ],
+   [
+    "कोई बटन दबाता है।",
+    "someone presses a button."
+   ]
+  ],
+  [
+   [
+    "एक मोटर",
+    "A motor"
+   ],
+   [
+    "दो नुकीली पटरियाँ",
+    "slides two pointed rails"
+   ],
+   [
+    "खिसकाती है।",
+    "sideways."
+   ],
+   [
+    "एक तरफ रास्ता बंद,",
+    "One way closes,"
+   ],
+   [
+    "दूसरी तरफ खुल जाता है।",
+    "the other opens."
+   ]
+  ],
+  [
+   [
+    "लेकिन मशीन",
+    "But the machine"
+   ],
+   [
+    "खुद पर भरोसा नहीं करती।",
+    "doesn't trust itself."
+   ],
+   [
+    "वो नापती है,",
+    "It checks:"
+   ],
+   [
+    "नोक चिपकी या नहीं।",
+    "is the tip closed or not?"
+   ]
+  ],
+  [
+   [
+    "बीच में छोटा सा पत्थर भी",
+    "Even one small stone"
+   ],
+   [
+    "फँस जाए,",
+    "stuck in between,"
+   ],
+   [
+    "तो ताला नहीं लगता।",
+    "and it won't lock."
+   ],
+   [
+    "ताला नहीं...",
+    "No lock..."
+   ],
+   [
+    "तो हरी बत्ती नहीं।",
+    "no green light."
+   ]
+  ],
+  [
+   [
+    "सब ठीक।",
+    "All clear."
+   ],
+   [
+    "ताला लगा,",
+    "Locked,"
+   ],
+   [
+    "सिग्नल हरा...",
+    "signal green..."
+   ],
+   [
+    "और अब आती है",
+    "and here comes"
+   ],
+   [
+    "पूरी ट्रेन।",
+    "the whole train."
+   ]
+  ],
+  [
+   [
+    "आगे दोनों रास्ते",
+    "Ahead, the two routes"
+   ],
+   [
+    "एक दूसरे को काटते हैं।",
+    "cross each other."
+   ],
+   [
+    "वहाँ पटरी में",
+    "There the rail has"
+   ],
+   [
+    "जानबूझकर एक गैप है,",
+    "a gap on purpose,"
+   ],
+   [
+    "ताकि पहिए का किनारा",
+    "so the wheel's rim"
+   ],
+   [
+    "निकल सके।",
+    "can get through."
+   ]
+  ],
+  [
+   [
+    "पहिया वहाँ",
+    "So the wheel"
+   ],
+   [
+    "भटक न जाए,",
+    "can't wander off there,"
+   ],
+   [
+    "इसलिए सामने",
+    "an extra rail"
+   ],
+   [
+    "एक और पटरी",
+    "opposite"
+   ],
+   [
+    "दूसरे पहिए को",
+    "keeps the other wheel"
+   ],
+   [
+    "सीधा रखती है।",
+    "in line."
+   ]
+  ],
+  [
+   [
+    "सोचिए,",
+    "Think about it:"
+   ],
+   [
+    "पूरी ट्रेन मुड़ गई,",
+    "a whole train turned,"
+   ],
+   [
+    "और पटरी खिसकी",
+    "and the rails moved"
+   ],
+   [
+    "बस एक मोबाइल की",
+    "only about one"
+   ],
+   [
+    "लंबाई जितनी।",
+    "phone length."
+   ]
+  ],
+  [
+   [
+    "और आपने ये",
+    "And you have"
+   ],
+   [
+    "सुना भी है।",
+    "heard it too."
+   ],
+   [
+    "वही खट-खट,",
+    "That clatter,"
+   ],
+   [
+    "और हल्का सा झटका।",
+    "and that little jolt."
+   ]
+  ],
+  [
+   [
+    "स्टेशन से पहले",
+    "So when it clatters"
+   ],
+   [
+    "खट-खट हो,",
+    "before a station,"
+   ],
+   [
+    "तो खिड़की से देखिए।",
+    "look out the window."
+   ],
+   [
+    "शायद आपकी ट्रेन",
+    "Maybe your train"
+   ],
+   [
+    "पटरी बदल रही है।",
+    "is changing tracks."
+   ]
+  ]
+ ],
+ "tail": 0.85,
+ "answer": [
+  1,
+  "Kavita"
+ ],
+ "posts": {
+  "youtube": {
+   "title": "How a Train Changes Its Track, Seen From Below | Explained in Hindi",
+   "text": "Two pointed rails move by about the length of a phone, a machine checks and locks them, and the rim of each wheel does the rest. Told in Hindi, with English captions.\n\nWindow seat or aisle on a train? 👇\n\nSources: Permanent Way Institution, RDSO (Indian Railways), CFL.\nWritten and built in 3D for Never Noticed. The narrator is an AI voice.\n\nMore hidden journeys in Hindi: https://nevernoticedworld.netlify.app\nAlso on Instagram and Facebook: nevernoticed.world\n\n#shorts #hindi #train #indianrailways",
+   "tags": [
+    "train patri kaise badalti hai",
+    "train me steering kyon nahi hota",
+    "railway track kaise change hota hai",
+    "train track change hindi",
+    "how trains change tracks in hindi",
+    "indian railways facts hindi",
+    "engineering facts hindi",
+    "3d animation hindi"
+   ]
+  },
+  "instagram": "Told in Hindi: the driver can't turn the train 🚆 This is what does.\n\nThe motor, the lock that refuses a pebble, and the gap every wheel has to cross.\n\nDo you hear the clatter before your station? Yes or no 👇\n\n#indianrailways #train #hindi #howitworks #3danimation",
+  "facebook": "Told in Hindi: the driver can't turn the train 🚆 This is what does. The motor, the lock that refuses a pebble, and the gap every wheel has to cross.\n\nDo you hear the clatter before your station? Yes or no 👇\n\n#indianrailways #train #hindi #howitworks",
+  "tiktok": "told in hindi: the driver can't turn the train 🚆 do you hear the clatter before your station? yes or no 👇 #indianrailways #train #hindi #howitworks #3danimation"
+ },
+ "gap": [
+  0.5,
+  0.25,
+  0.3,
+  0.3,
+  0.25,
+  0.3,
+  0.4,
+  0.3,
+  0.25,
+  0.25,
+  0.35,
+  0.3,
+  0
+ ]
+}
