@@ -44,7 +44,7 @@ export default async K=>{
     const cB=ptsB(sH,sX-GAP,-G,.5), eB=cB[cB.length-1]; for(const d of [.6,1.2,1.8])cB.push([eB[0],eB[1]+d]); rail(YD,cB);
     rail(YD,[[G,zX+.03],[G,226]]); rail(YD,ptsB(sX+.03,238,-G,1));
     // masts and the wire above both tracks
-    const mz=[]; for(let z=-96;z<226;z+=34)mz.push(z); many(YD,K.box(.24,7.6,.24,0),grey,mz.flatMap(z=>[[-3.5,3.8,z],[DX+3.6,3.8,z]])); many(YD,K.box(DX+7.4,.22,.22,0),grey,mz.map(z=>[DX/2+.05,7.5,z])); many(YD,K.box(.06,1.7,.06,0),grey,mz.flatMap(z=>[[0,6.55,z],[DX,6.55,z]]));
+    const mz=[]; for(let z=-96;z<226;z+=34)if(z!==40)mz.push(z); many(YD,K.box(.24,7.6,.24,0),grey,mz.flatMap(z=>[[-3.5,3.8,z],[DX+3.6,3.8,z]])); many(YD,K.box(DX+7.4,.22,.22,0),grey,mz.map(z=>[DX/2+.05,7.5,z])); many(YD,K.box(.06,1.7,.06,0),grey,mz.flatMap(z=>[[0,6.55,z],[DX,6.55,z]]));
     for(const x of [0,DX])noSh(K.add(YD,K.box(.03,.03,346,0),dark,x,5.72,53));
     // the platform beside the second track, with a roof, lamps and benches
     const pm=M({...Q.again(pave0,[3,70]),roughness:.9}); pm.color.setRGB(1.1,1.06,.98); const PX=DX+1.72; K.add(YD,K.box(6.2,1.15,168,0),pm,PX+3.1,.575,132); noSh(K.add(YD,K.box(.28,.02,168,0),flat(GOLD),PX+.42,1.16,132));
@@ -145,7 +145,7 @@ export default async K=>{
     many(OUT,K.box(2.6,.2,.26,0),conc,sl).castShadow=false;
     const mz=[];for(let z=-190;z<900;z+=42)mz.push(z); many(OUT,K.box(.24,7.4,.24,0),grey,mz.map(z=>[7.2,2.4,z])); many(OUT,K.box(.24,7.4,.24,0),grey,mz.map(z=>[29,2.4,z+20]));
     CO.sun=glow(CO,'#ffc778',110,.9); CO.sun.position.set(267,82,194); CO.sun2=glow(CO,'#fff1d2',30,1); CO.sun2.position.set(265,81,193);
-    for(const [x,y,z,c,w,h2,d] of [[.55,.62,1.12,'#e94f37',.46,.30,.3],[1.28,.93,-.2,'#2f8fe0',.07,.2,.07]])K.add(CO,K.box(w,h2,d,.03),M({color:c,roughness:.6}),x,y,z); for(const z of [-.95,.95,-3.02,-1.1,1.1,3.02])K.add(CO,K.box(.03,.9,.16,.01),M({color:'#ff9a3c',roughness:.8}),1.42,1.47,z); }
+    for(const [x,y,z,c,w,h2,d] of [[.55,.62,1.12,'#e94f37',.46,.30,.3],[1.28,.93,-.2,'#2f8fe0',.07,.2,.07]])K.add(CO,K.box(w,h2,d,.03),M({color:c,roughness:.6}),x,y,z); for(const z of [-3.02,-1.1,1.1,3.02])K.add(CO,K.box(.03,.9,.16,.01),M({color:'#ff9a3c',roughness:.8}),1.42,1.47,z); }
   const SL=await HP.person('Male_Adult_07',CO,{at:[.98,0,-1.0],yaw:0,move:'m_sit_chair_idle_neutral_01',phase:2.1});
   const slide=d=>{OUT.position.z=110-d};
   // ================================================================ things every shot shares: lamps, sparks, dust, light drawn on the ground, the measuring light
@@ -177,7 +177,7 @@ export default async K=>{
 
   // ================================================================ the shots.  L = start of each line · F(i,p) = the moment p of the way through line i (both voices share these)
   const L=[...Array(13)].map((_,i)=>l(i)), C=.10, E=i=>i<12?L[i+1]:DUR, F=(i,p)=>lerp(L[i],E(i),p); K.shake=[];
-  const T0b=F(0,.50),T1=L[1]-C,T1b=F(1,.55),T2=L[2]-C,T2b=F(2,.40),T3=L[3]-C,T3b=F(3,.44),TCK=F(3,.86),T4=L[4]-C,T4b=F(4,.48),TCL=T4b+.95,T5=L[5]-C,T6=L[6]-C,TSQ=T6+1.0,T6b=F(6,.42),TK1=T6b+.40,TK2=T6b+1.0,T6c=F(6,.72),T7=L[7]-C,TC7=T7+.62,TB7=T7+1.30,T7b=F(7,.40),TG7=T7b+.30,T7c=F(7,.62),T8=L[8]-C,T8b=F(8,.42),T9=L[9]-C,TGAP=lerp(T8b,T9,.571),T10=L[10]-C,T10b=F(10,.46),T11=L[11]-C,TKa=F(11,.42),TKb=TKa+.17,TJ=F(11,.76),T12=L[12]-C,T12b=F(12,.36), SHORT=.02;
+  const T0b=F(0,.50),T1=L[1]-C,T1b=F(1,.55),T2=L[2]-C,T2b=F(2,.40),T3=L[3]-C,T3b=F(3,.44),TCK=F(3,.86),T4=L[4]-C,T4b=F(4,.48),TCL=T4b+.95,T5=L[5]-C,T6=L[6]-C,TSQ=T6+1.0,T6b=F(6,.42),TK1=T6b+.40,TK2=T6b+1.0,T6c=F(6,.72),T7=L[7]-C,TC7=T7+.62,TB7=T7+1.30,T7b=F(7,.40),TG7=T7b+.30,T7c=F(7,.62),T8=L[8]-C,T8b=F(8,.42),T9=L[9]-C,TGAP=lerp(T8b,T9,.667),T10=L[10]-C,T10b=F(10,.46),T11=L[11]-C,TKa=F(11,.42),TKb=TKa+.17,TJ=F(11,.76),T12=L[12]-C,T12b=F(12,.36), SHORT=.02;
   let NOSE=[0,3.5,0], KNOB=cw(.13,1.14,8.42), RIM2=[-.745,.38,0];
   // 0  the train comes at us; then the whole train goes over onto the other track
   shot(0,[YD,TR],{fov:52,sway:.01,keys:[[0,[-.16,.66,-35.2],[-.25,1.9,-70]],[T0b,[-.40,.52,-34.6],[-.80,.80,-42]]]},t=>{const q=cl(t/T0b),S_=-118+78.5*(1-(1-q)**2); day([0,0,-40],{from:[-5,8,6],area:16}); points(1); signal(1); train(S_,{rim:1.6,glow:.55,gs:1.2}); NOSE=[.9,3.3,S_-1]; const r=rimAt(S_); sparks(t,T0b-1.0,T0b,[r[0]+.05,r[1]-.44,r[2]],{n:26,v:2.4,size:.8,side:[.6,0,1]}); dust(t,T0b-1.3,[-.8,.3,S_-6],{n:6,r:1.4,rise:.8,o:.3,id:1})});
@@ -217,18 +217,18 @@ export default async K=>{
   K.shake.push([T7c+.35,T8+.25,.03]);
   // 8  where the two rails cross; then, through the see-through loco, the magenta rim goes through the gap
   shot(T8,[YD,TR],{fov:46,sway:.015,keys:[[T8,[4.4,5.6,8.0],[.9,.2,14.2]],[T8b,[2.6,2.5,12.4],[.82,.3,14.25]]]},t=>{const u=t-T8,a=ss(u,.2,.6); day([.8,0,14],{from:[6,8,-3],area:9}); points(1); signal(1); train(5.2+1.2*u,{rim:1.4,glow:.6}); lines(.9*a); CAPS.forEach(m=>m.material.opacity=a); RING.material.opacity=.95*ss(u,.9,1.3)*(.7+.3*Math.sin(u*9)); RING.scale.setScalar(1+.12*Math.sin(u*9))});
-  shot(T8b,[YD,TR],{fov:30,sway:.006,keys:[[T8b,[2.30,.62,17.9],[.84,.44,14.1]],[T9,[2.05,.54,17.3],[.86,.42,14.3]]]},t=>{const q=cl((t-T8b)/(T9-T8b)),S_=sX-1.9+2.8*q+2.32,r=rimAt(S_); day([.8,.3,14.2],{from:[7,6,5],area:3,light:1.25}); points(1); signal(1); train(S_,{rim:2.0,glow:.9,gs:1.1,ghost:1,hl:0}); xray(); lines(.45,.25); CAPS.forEach(m=>m.material.opacity=.95); lit(0,MAG,1.3,1.0,.5,14.3,1.6); sparks(t,TGAP-.12,TGAP+.2,[r[0]+.05,.40,r[2]],{n:16,v:.7,size:.3,side:[1,0,1]})});
+  shot(T8b,[YD,TR],{fov:30,sway:.006,keys:[[T8b,[2.30,.62,17.9],[.84,.44,14.1]],[T9,[2.05,.54,17.3],[.86,.42,14.3]]]},t=>{const q=cl((t-T8b)/(T9-T8b)),S_=sX-1.9+2.4*q+2.32,r=rimAt(S_); day([.8,.3,14.2],{from:[7,6,5],area:3,light:1.25}); points(1); signal(1); train(S_,{rim:2.0,glow:.9,gs:1.1,ghost:1,hl:0}); xray(); lines(.45,.25); CAPS.forEach(m=>m.material.opacity=.95); lit(0,MAG,1.3,1.0,.5,14.3,1.6); sparks(t,TGAP-.12,TGAP+.2,[r[0]+.05,.40,r[2]],{n:16,v:.7,size:.3,side:[1,0,1]})});
   K.shake.push([TGAP-.03,TGAP+.15,.004]);
   // 9  from the front: the extra rail holds the other wheel
   shot(T9,[YD,TR],{fov:44,sway:.008,keys:[[T9,[2.75,.66,20.6],[1.75,.80,15.2]],[T10,[2.62,.56,20.2],[1.85,.72,16.0]]]},t=>{const q=cl((t-T9)/(T10-T9)),S_=14.9+3.2*q,p=off(sX+.6,G-.105),w=off(S_-2.32,G-.06); day([1.8,.3,16],{from:[5,6,9],area:5,light:1.22}); points(1); signal(1); train(S_,{rim:1.8,glow:.8,gs:1.2,ghost:1,hl:0}); xray(); chM.emissiveIntensity=.9+.5*Math.sin(t*7); lit(0,GOLD,1.4,p[0]-.2,.6,p[1]+.5,1.8); sparks(t,T9+.5,T10,[w[0],.40,w[1]],{n:12,v:.7,size:.3,side:[-1,0,1]})});
   // 10  from high up the train bends away; then down to a phone lying in the gap the rail left
-  shot(T10,[YD,TR],{fov:26,sway:.02,keys:[[T10,[-2.2,8,-34],[2.4,1.5,24]],[T10b,[-1.6,10,-30],[2.8,1.5,30]]]},t=>{const q=cl((t-T10)/(T10b-T10)); day([2,0,16],{area:40}); points(1); signal(1); train(44+42*q,{rim:1.2,glow:.5})});
+  shot(T10,[YD,TR],{fov:26,sway:.02,keys:[[T10,[-2.2,8.5,-26],[2.4,1.5,24]],[T10b,[-1.6,10,-22],[2.8,1.5,30]]]},t=>{const q=cl((t-T10)/(T10b-T10)); day([2,0,16],{area:40}); points(1); signal(1); train(44+42*q,{rim:1.2,glow:.5})});
   shot(T10b,[YD],{fov:40,sway:.008,keys:[[T10b,[1.9,3.6,-2.6],[.72,.25,.2]],[T10b+1.0,[.55,1.3,-.9],[.69,.24,.04]],[T11,[.50,.80,-.44],[.69,.24,.03]]]},t=>{const a=ss(t,T10b+.9,T10b+1.3); day([.7,.2,.1],{from:[5,7,-6],area:2.2,light:1.25}); points(1); signal(1); bolt(1); PHONE.visible=true; PB.visible=a>0; PB.scale.x=Math.max(.001,a); lit(0,MAG,.25*a,.7,.6,-.1,1.2)});
   // 11, 12  in the coach: the tea trembles, a head tips; then out of the window, where the tracks run together and apart
   const ride=t=>{const j=Math.max(0,t-TJ),o=t>TJ?1:0,hop=.014*Math.exp(-j*9)*Math.abs(Math.sin(j*26))*o,tr=.0016*Math.sin(t*61)+.0012*Math.sin(t*97),nod=.30*ss(t,TJ,TJ+.25)*(1-.5*ss(t,TJ+.6,TJ+1.4)); day([.6,.8,0],{from:[7,2.2,5],area:5,light:1.0,near:60,far:420,colour:'#ffd6a0',tint:[1.08,.97,.84],haze:'#f3dfc6'}); slide(40+26*(t-T11)); SL.pose(t); CO.cup.position.set(1.12+tr,.84+hop,.08+.6*tr); CO.cup.rotation.z=.05*Math.exp(-j*6)*Math.sin(j*20)*o+2*tr; CO.tea.rotation.x=3*tr+.12*Math.exp(-j*5)*Math.sin(j*17)*o; CO.steam.forEach((m,i)=>{const q=(t*.35+i/3)%1;m.position.set(.01*Math.sin(t*2+i*2),.11+.16*q,.01*Math.cos(t*1.7+i));m.scale.setScalar(.05+.09*q);m.material.opacity=.22*Math.sin(Math.PI*q)}); SL.bend('Bip01_Head',[1,0,0],.28+nod); SL.bend('Bip01_Spine1',[1,0,0],.06+.2*nod)};
   shot(T11,[CO],{fov:48,sway:.02,keys:[[T11,[-.80,1.46,1.62],[1.10,.95,-.25]],[T12,[-.42,1.32,1.12],[1.15,.92,-.35]]]},t=>ride(t));
   K.shake.push([TKa,TKa+.12,.006],[TKb,TKb+.12,.006],[TJ,TJ+.4,.02]);
-  shot(T12,[CO],{fov:48,sway:.02,keys:[[T12,[-.42,1.32,1.12],[1.15,.92,-.35]],[T12b,[.92,1.50,.55],[5.5,.3,5.5]]]},t=>ride(t));
+  shot(T12,[CO],{fov:48,sway:.02,keys:[[T12,[-.42,1.32,1.12],[1.15,.92,-.35]],[T12b,[.95,1.50,.05],[6.5,.2,6.0]]]},t=>ride(t));
   shot(T12b,[CO],{fov:50,sway:.03,keys:[[T12b,[1.82,1.50,.25],[10.3,.3,8.6]],[DUR,[1.95,1.68,.7],[11.4,.5,10.0]]]},t=>{ride(t); OUT.position.x=-1.6*ss(t,T12b,DUR)});
 
   // ================================================================ words in the picture (English, short) and the sounds, next to what moves
@@ -238,7 +238,7 @@ export default async K=>{
   Tg(()=>RIM2,'THE RIM',T2b+.7,T3-.05,{dx:260,dy:-200,color:MAG});
   Tg(()=>[-2.55,.62,.30],'POINT MOTOR',T4+.5,T4b-.05,{dx:150,dy:-300});
   Tg(()=>[-.05,.4,21],'CLOSED',TCL+.45,T5-.05,{dx:-250,dy:-170,color:'#ff6a5a'}); Tg(()=>[2.8,.4,21],'OPEN',TCL+.6,T5-.05,{dx:170,dy:-230,color:MAG});
-  Tg(()=>[-.765,.40,.02],'GAP: 0 mm',F(5,.62),T6-.05,{dx:150,dy:-330,color:'#7dffb0'});
+  Tg(()=>[-.765,.40,.02],'TIP CLOSED',F(5,.62),T6-.05,{dx:150,dy:-330,color:'#7dffb0'});
   Tg(()=>[-G+.047,.39,.16],'A FEW MILLIMETERS STOP IT',TSQ+.15,T6b-.05,{dx:40,dy:-420,size:50});
   Tg(()=>[-1.28,.30,.42],'LOCKED',TB7+.05,T7b-.03,{dx:140,dy:-300,color:LIME});
   Tg(()=>[G,.42,zX-.3],'GAP',T8+1.1,T9-.05,{dx:170,dy:-300,color:GOLD});
